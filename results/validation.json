@@ -1,0 +1,19 @@
+{
+  "valid": true,
+  "error_count": 0,
+  "errors": [],
+  "counts": {
+    "raw_source_event_count": 2655821,
+    "annotation_rows": 2655821,
+    "malicious": 1817236,
+    "legitimate": 636035,
+    "uncertain": 14557,
+    "legitimate_chunk_events": 636035,
+    "uncertain_chunk_events": 14557,
+    "source_rows": 2655821,
+    "annotation_references": 2655821,
+    "unique_event_count": 2467828
+  },
+  "max_chunk_bytes": 40000000,
+  "annotation_archive_checked": true
+}

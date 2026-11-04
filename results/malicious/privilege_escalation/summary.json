@@ -1,0 +1,45 @@
+{
+  "unique_event_count": 183,
+  "source_row_count": 183,
+  "duplicates_removed": 0,
+  "earliest_timestamp": "2022-01-17T11:58:27.000000Z",
+  "latest_timestamp": "2022-02-08T08:37:08.610000Z",
+  "scenario_counts": {
+    "fox": 7,
+    "harrison": 41,
+    "russellmitchell": 15,
+    "santos": 28,
+    "shaw": 28,
+    "wardbeck": 28,
+    "wheeler": 28,
+    "wilson": 8
+  },
+  "sourcetype_counts": {
+    "wazuh": 56,
+    "aminer": 127
+  },
+  "event_label_counts": {
+    "escalated_sudo_command": 183
+  },
+  "time_label_counts": {
+    "privilege_escalation": 183
+  },
+  "events_with_detector_mitre_annotations": 40,
+  "duplicate_label_conflict_count": 0,
+  "field_availability": {
+    "event_id": 183,
+    "timestamp": 183,
+    "index": 183,
+    "source": 183,
+    "sourcetype": 183,
+    "host": 183,
+    "username": 56,
+    "command": 24,
+    "signature": 183,
+    "attack_category": 183,
+    "severity": 183,
+    "event_message": 183,
+    "additional_fields": 183,
+    "custom_processed_data": 183
+  }
+}

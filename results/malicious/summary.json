@@ -1,0 +1,72 @@
+{
+  "unique_event_count": 1817236,
+  "source_row_count": 1817250,
+  "duplicates_removed": 14,
+  "earliest_timestamp": "2022-01-14T00:00:09.000000Z",
+  "latest_timestamp": "2022-02-08T09:15:00.830000Z",
+  "scenario_counts": {
+    "fox": 419918,
+    "harrison": 472062,
+    "russellmitchell": 10962,
+    "santos": 36874,
+    "shaw": 6058,
+    "wardbeck": 6096,
+    "wheeler": 430550,
+    "wilson": 434716
+  },
+  "sourcetype_counts": {
+    "suricata": 73112,
+    "wazuh": 1698013,
+    "aminer": 46111
+  },
+  "event_label_counts": {
+    "service_scan": 258,
+    "wpscan": 54768,
+    "dirb": 1688945,
+    "online_cracking": 6,
+    "attacker_change_user": 100,
+    "escalated_sudo_command": 183,
+    "dnsteal": 72934,
+    "webshell_cmd": 25,
+    "crack_passwords": 11,
+    "dns_scan": 6
+  },
+  "time_label_counts": {
+    "service_scans": 354,
+    "wpscan": 54776,
+    "dirb": 1689151,
+    "cracking": 330,
+    "privilege_escalation": 289,
+    "false_positive": 72212,
+    "service_stop": 18,
+    "webshell": 16,
+    "network_scans": 86,
+    "reverse_shell": 4
+  },
+  "events_with_detector_mitre_annotations": 124811,
+  "duplicate_label_conflict_count": 0,
+  "field_availability": {
+    "event_id": 1817236,
+    "timestamp": 1817236,
+    "index": 1817236,
+    "source": 1817236,
+    "sourcetype": 1817236,
+    "host": 1817236,
+    "source_ip": 1771047,
+    "destination_ip": 73112,
+    "source_port": 75695,
+    "destination_port": 73112,
+    "signature": 1817236,
+    "attack_category": 1817236,
+    "severity": 1817236,
+    "event_message": 1817236,
+    "additional_fields": 1817236,
+    "custom_processed_data": 1817236,
+    "http_method": 140,
+    "url": 1695502,
+    "uri_path": 1695502,
+    "status_code": 140,
+    "username": 78,
+    "command": 24
+  }
+}

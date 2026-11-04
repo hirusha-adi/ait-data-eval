@@ -1,0 +1,60 @@
+{
+  "unique_event_count": 14557,
+  "source_row_count": 19543,
+  "duplicates_removed": 4986,
+  "earliest_timestamp": "2022-01-16T07:16:18.000000Z",
+  "latest_timestamp": "2022-02-08T11:15:00.000000Z",
+  "scenario_counts": {
+    "fox": 1127,
+    "harrison": 4554,
+    "russellmitchell": 730,
+    "santos": 1180,
+    "shaw": 606,
+    "wardbeck": 617,
+    "wheeler": 1592,
+    "wilson": 4151
+  },
+  "sourcetype_counts": {
+    "wazuh": 8816,
+    "suricata": 5090,
+    "aminer": 651
+  },
+  "event_label_counts": {},
+  "time_label_counts": {
+    "dnsteal": 5992,
+    "network_scans": 1325,
+    "service_scans": 1661,
+    "wpscan": 118,
+    "dirb": 1559,
+    "cracking": 3712,
+    "reverse_shell": 62,
+    "webshell": 83,
+    "privilege_escalation": 42,
+    "service_stop": 3
+  },
+  "events_with_detector_mitre_annotations": 2386,
+  "duplicate_label_conflict_count": 0,
+  "field_availability": {
+    "event_id": 14557,
+    "timestamp": 14557,
+    "index": 14557,
+    "source": 14557,
+    "sourcetype": 14557,
+    "host": 14557,
+    "signature": 14557,
+    "attack_category": 14557,
+    "severity": 14557,
+    "event_message": 14557,
+    "additional_fields": 14557,
+    "custom_processed_data": 14557,
+    "source_ip": 11457,
+    "destination_ip": 11115,
+    "destination_port": 11110,
+    "source_port": 5242,
+    "url": 223,
+    "uri_path": 223,
+    "username": 10,
+    "http_method": 37,
+    "status_code": 14
+  }
+}

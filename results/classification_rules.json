@@ -1,0 +1,23 @@
+{
+  "label_to_category": {
+    "service_scan": "reconnaissance",
+    "dns_scan": "reconnaissance",
+    "wpscan": "reconnaissance",
+    "dirb": "reconnaissance",
+    "online_cracking": "brute_force",
+    "crack_passwords": "brute_force",
+    "escalated_sudo_command": "privilege_escalation",
+    "attacker_change_user": "account_switching",
+    "webshell_cmd": "web_attacks",
+    "dnsteal": "data_exfiltration"
+  },
+  "classification": "Malicious means matched to an upstream attack event label. Legitimate means no upstream attack event label and a false_positive time label: background candidates, not independently proven benign. Unmatched alerts inside attack windows and alerts omitted by upstream remain uncertain. No MITRE gold labels are supplied; Wazuh mappings are detector annotations kept in additional_fields.",
+  "precedence": [
+    "attack_event_label",
+    "unmatched_false_positive_time",
+    "uncertain"
+  ],
+  "mitre_techniques": "No gold labels; detector mappings retained only in additional_fields.source_mitre_annotations",
+  "severity": "Source Wazuh level: <=3 informational, <=6 low, <=9 medium, <=12 high, otherwise critical; AMiner unknown",
+  "max_json_chunk_bytes": 40000000
+}

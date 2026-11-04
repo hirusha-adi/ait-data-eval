@@ -1,0 +1,44 @@
+{
+  "unique_event_count": 100,
+  "source_row_count": 100,
+  "duplicates_removed": 0,
+  "earliest_timestamp": "2022-01-17T11:58:17.000000Z",
+  "latest_timestamp": "2022-02-08T08:36:39.050000Z",
+  "scenario_counts": {
+    "fox": 10,
+    "harrison": 17,
+    "russellmitchell": 9,
+    "santos": 17,
+    "shaw": 17,
+    "wardbeck": 10,
+    "wheeler": 9,
+    "wilson": 11
+  },
+  "sourcetype_counts": {
+    "wazuh": 22,
+    "aminer": 78
+  },
+  "event_label_counts": {
+    "attacker_change_user": 100
+  },
+  "time_label_counts": {
+    "privilege_escalation": 100
+  },
+  "events_with_detector_mitre_annotations": 22,
+  "duplicate_label_conflict_count": 0,
+  "field_availability": {
+    "event_id": 100,
+    "timestamp": 100,
+    "index": 100,
+    "source": 100,
+    "sourcetype": 100,
+    "host": 100,
+    "username": 22,
+    "signature": 100,
+    "attack_category": 100,
+    "severity": 100,
+    "event_message": 100,
+    "additional_fields": 100,
+    "custom_processed_data": 100
+  }
+}

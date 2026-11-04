@@ -1,0 +1,93 @@
+{
+  "retrieved_at_utc": "2026-11-04T14:31:49.801788+00:00",
+  "zenodo_record": "https://zenodo.org/records/8263181",
+  "upstream_repository": "https://github.com/ait-aecid/alert-data-set",
+  "upstream_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd",
+  "upstream_commit_url": "https://github.com/ait-aecid/alert-data-set/commit/ce927ddaeaa674f6909e1de676fa7dc293e393bd",
+  "artifacts": [
+    {
+      "path": "data/annotations/labels.csv",
+      "url": "https://zenodo.org/records/8263181/files/labels.csv?download=1",
+      "sha256": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+      "bytes": 3703
+    },
+    {
+      "path": "data/annotations/alerts_csv.zip",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/alerts_csv/alerts_csv.zip",
+      "sha256": "2bf1a81527a3fe15d92079a7834c9d77c5305546e15569657d2097d6294825c3",
+      "bytes": 3429496
+    },
+    {
+      "path": "data/annotations/analyze.py",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/analyze.py",
+      "sha256": "13904f4a3db63f8f56d3a05f9e2faf701d7325b43c8fdfb8211f3f3714c55cc7",
+      "bytes": 20931
+    },
+    {
+      "path": "data/annotations/abbrvs.py",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/abbrvs.py",
+      "sha256": "9790090af205605ec64ec569e8d91880174e6c2cdb7c7fd7fe9cb24ab4ac677f",
+      "bytes": 9746
+    },
+    {
+      "path": "data/annotations/timestampExtractor.py",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/timestampExtractor.py",
+      "sha256": "da41257d9e60a5b62cfea3d025ad240eca3cd26312f68f70f10c68b35a48c8f4",
+      "bytes": 4377
+    },
+    {
+      "path": "data/annotations/attacktimes.py",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/attacktimes.py",
+      "sha256": "e28fc1ba5330af89bd2827928b12d81b2cef8e404ca739fb87044bde4252450d",
+      "bytes": 43494
+    },
+    {
+      "path": "data/annotations/server_configs/fox.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/fox.yaml",
+      "sha256": "cedb4eb1f255e0cc8884d097c8720032693430efcc10c886bfa67d1b377a379f",
+      "bytes": 19238
+    },
+    {
+      "path": "data/annotations/server_configs/harrison.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/harrison.yaml",
+      "sha256": "658a6b1ed082c1b96edc811fa18291b46a13cc864ba1096ca5496bbd45f7f471",
+      "bytes": 17420
+    },
+    {
+      "path": "data/annotations/server_configs/russellmitchell.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/russellmitchell.yaml",
+      "sha256": "992bb3533597cb597023697c6172a92f267605ff1a6c55321934a162c8a808e2",
+      "bytes": 14835
+    },
+    {
+      "path": "data/annotations/server_configs/santos.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/santos.yaml",
+      "sha256": "46ed4c9c9dbfe280be30cd1163ffb62a1536d7e72f838f0742f13b3ff76d3a38",
+      "bytes": 19256
+    },
+    {
+      "path": "data/annotations/server_configs/shaw.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/shaw.yaml",
+      "sha256": "6c25372a467fb2d5fc37f23baa29766ed700e8c23db2126decc53abc539919f8",
+      "bytes": 17296
+    },
+    {
+      "path": "data/annotations/server_configs/wardbeck.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/wardbeck.yaml",
+      "sha256": "67ebe4c47216c55ff7b0af0d8ab412e7910e1eb06f70fc6df10db6395f2655f8",
+      "bytes": 19633
+    },
+    {
+      "path": "data/annotations/server_configs/wheeler.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/wheeler.yaml",
+      "sha256": "0506a4a53c75de850770189a5c786dd4884d069122ee4b73fb6b67a0b36d3a75",
+      "bytes": 22838
+    },
+    {
+      "path": "data/annotations/server_configs/wilson.yaml",
+      "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/wilson.yaml",
+      "sha256": "47a358b832986134203f20d416a8fd6c9481b0fc46fb067601250fb2a60ad122",
+      "bytes": 22624
+    }
+  ]
+}

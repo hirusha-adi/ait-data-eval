@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Original and generated event payloads stay local; reports and code remain visible.
+data/*.json
+data/*.zip
+data/annotations/alerts_csv.zip
+results/**/events.jsonl
+results/**/source_rows.jsonl
+results/**/events-split/*-part-*.json
+results/.*-building-*/

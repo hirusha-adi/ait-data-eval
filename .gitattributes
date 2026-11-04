@@ -1,0 +1,2 @@
+# Preserve the exact bytes and whitespace of checksum-pinned upstream artifacts.
+data/annotations/** -text -whitespace

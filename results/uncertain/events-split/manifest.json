@@ -1,0 +1,22 @@
+{
+  "max_file_bytes": 40000000,
+  "event_count": 14557,
+  "files": [
+    {
+      "file": "2022-01-part-001.json",
+      "month": "2022-01",
+      "events": 5852,
+      "bytes": 11087979,
+      "earliest_timestamp": "2022-01-16T07:16:18.000000Z",
+      "latest_timestamp": "2022-01-30T17:52:15.012049Z"
+    },
+    {
+      "file": "2022-02-part-001.json",
+      "month": "2022-02",
+      "events": 8705,
+      "bytes": 16764011,
+      "earliest_timestamp": "2022-02-06T10:47:31.000000Z",
+      "latest_timestamp": "2022-02-08T11:15:00.000000Z"
+    }
+  ]
+}

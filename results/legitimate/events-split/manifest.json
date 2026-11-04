@@ -1,0 +1,262 @@
+{
+  "max_file_bytes": 40000000,
+  "event_count": 636035,
+  "files": [
+    {
+      "file": "2022-01-part-001.json",
+      "month": "2022-01",
+      "events": 20710,
+      "bytes": 39999479,
+      "earliest_timestamp": "2022-01-15T02:32:32.000000Z",
+      "latest_timestamp": "2022-01-18T09:17:19.000000Z"
+    },
+    {
+      "file": "2022-01-part-002.json",
+      "month": "2022-01",
+      "events": 20501,
+      "bytes": 39997572,
+      "earliest_timestamp": "2022-01-15T00:00:01.160000Z",
+      "latest_timestamp": "2022-01-22T10:47:46.516959Z"
+    },
+    {
+      "file": "2022-01-part-003.json",
+      "month": "2022-01",
+      "events": 20903,
+      "bytes": 39999253,
+      "earliest_timestamp": "2022-01-14T00:00:09.728242Z",
+      "latest_timestamp": "2022-01-24T23:39:13.000000Z"
+    },
+    {
+      "file": "2022-01-part-004.json",
+      "month": "2022-01",
+      "events": 22357,
+      "bytes": 39998097,
+      "earliest_timestamp": "2022-01-14T07:58:09.847124Z",
+      "latest_timestamp": "2022-01-15T07:20:06.821380Z"
+    },
+    {
+      "file": "2022-01-part-005.json",
+      "month": "2022-01",
+      "events": 22156,
+      "bytes": 39999310,
+      "earliest_timestamp": "2022-01-15T07:20:06.821380Z",
+      "latest_timestamp": "2022-01-16T04:28:13.487746Z"
+    },
+    {
+      "file": "2022-01-part-006.json",
+      "month": "2022-01",
+      "events": 20502,
+      "bytes": 39998827,
+      "earliest_timestamp": "2022-01-16T04:28:29.515755Z",
+      "latest_timestamp": "2022-01-17T15:23:47.066297Z"
+    },
+    {
+      "file": "2022-01-part-007.json",
+      "month": "2022-01",
+      "events": 20625,
+      "bytes": 39998923,
+      "earliest_timestamp": "2022-01-14T00:00:01.750000Z",
+      "latest_timestamp": "2022-01-27T17:54:45.932845Z"
+    },
+    {
+      "file": "2022-01-part-008.json",
+      "month": "2022-01",
+      "events": 20353,
+      "bytes": 39999234,
+      "earliest_timestamp": "2022-01-27T17:54:45.932845Z",
+      "latest_timestamp": "2022-01-30T10:14:39.693511Z"
+    },
+    {
+      "file": "2022-01-part-009.json",
+      "month": "2022-01",
+      "events": 20284,
+      "bytes": 39999154,
+      "earliest_timestamp": "2022-01-19T00:38:02.000000Z",
+      "latest_timestamp": "2022-01-30T23:31:06.000000Z"
+    },
+    {
+      "file": "2022-01-part-010.json",
+      "month": "2022-01",
+      "events": 20196,
+      "bytes": 39998985,
+      "earliest_timestamp": "2022-01-19T19:12:27.749378Z",
+      "latest_timestamp": "2022-01-21T12:58:03.581817Z"
+    },
+    {
+      "file": "2022-01-part-011.json",
+      "month": "2022-01",
+      "events": 20308,
+      "bytes": 39999669,
+      "earliest_timestamp": "2022-01-21T12:58:03.581817Z",
+      "latest_timestamp": "2022-01-23T12:06:24.269211Z"
+    },
+    {
+      "file": "2022-01-part-012.json",
+      "month": "2022-01",
+      "events": 20139,
+      "bytes": 39998831,
+      "earliest_timestamp": "2022-01-19T00:00:01.000000Z",
+      "latest_timestamp": "2022-01-26T10:37:12.571648Z"
+    },
+    {
+      "file": "2022-01-part-013.json",
+      "month": "2022-01",
+      "events": 19878,
+      "bytes": 39998683,
+      "earliest_timestamp": "2022-01-26T10:37:12.571648Z",
+      "latest_timestamp": "2022-01-27T07:37:29.559464Z"
+    },
+    {
+      "file": "2022-01-part-014.json",
+      "month": "2022-01",
+      "events": 19850,
+      "bytes": 39999397,
+      "earliest_timestamp": "2022-01-27T07:37:29.560421Z",
+      "latest_timestamp": "2022-01-27T15:42:30.428359Z"
+    },
+    {
+      "file": "2022-01-part-015.json",
+      "month": "2022-01",
+      "events": 19856,
+      "bytes": 39999822,
+      "earliest_timestamp": "2022-01-27T15:42:30.428359Z",
+      "latest_timestamp": "2022-01-28T10:54:39.543013Z"
+    },
+    {
+      "file": "2022-01-part-016.json",
+      "month": "2022-01",
+      "events": 19856,
+      "bytes": 39998174,
+      "earliest_timestamp": "2022-01-28T10:54:39.543013Z",
+      "latest_timestamp": "2022-01-29T06:50:16.000000Z"
+    },
+    {
+      "file": "2022-01-part-017.json",
+      "month": "2022-01",
+      "events": 19842,
+      "bytes": 39999260,
+      "earliest_timestamp": "2022-01-29T06:50:49.586407Z",
+      "latest_timestamp": "2022-01-29T15:51:52.000000Z"
+    },
+    {
+      "file": "2022-01-part-018.json",
+      "month": "2022-01",
+      "events": 19827,
+      "bytes": 39999429,
+      "earliest_timestamp": "2022-01-29T15:52:05.000000Z",
+      "latest_timestamp": "2022-01-30T10:31:49.000000Z"
+    },
+    {
+      "file": "2022-01-part-019.json",
+      "month": "2022-01",
+      "events": 19827,
+      "bytes": 39999236,
+      "earliest_timestamp": "2022-01-30T10:31:49.116568Z",
+      "latest_timestamp": "2022-01-30T20:06:20.725692Z"
+    },
+    {
+      "file": "2022-01-part-020.json",
+      "month": "2022-01",
+      "events": 1964,
+      "bytes": 3764405,
+      "earliest_timestamp": "2022-01-26T00:00:01.000000Z",
+      "latest_timestamp": "2022-01-30T23:54:15.000000Z"
+    },
+    {
+      "file": "2022-02-part-001.json",
+      "month": "2022-02",
+      "events": 21791,
+      "bytes": 39998138,
+      "earliest_timestamp": "2022-02-04T00:00:07.756748Z",
+      "latest_timestamp": "2022-02-04T19:30:48.564188Z"
+    },
+    {
+      "file": "2022-02-part-002.json",
+      "month": "2022-02",
+      "events": 22843,
+      "bytes": 39998601,
+      "earliest_timestamp": "2022-02-04T19:30:48.564684Z",
+      "latest_timestamp": "2022-02-06T01:22:52.868156Z"
+    },
+    {
+      "file": "2022-02-part-003.json",
+      "month": "2022-02",
+      "events": 22879,
+      "bytes": 39998244,
+      "earliest_timestamp": "2022-02-06T01:22:52.868964Z",
+      "latest_timestamp": "2022-02-07T07:38:46.599254Z"
+    },
+    {
+      "file": "2022-02-part-004.json",
+      "month": "2022-02",
+      "events": 22305,
+      "bytes": 39999291,
+      "earliest_timestamp": "2022-02-07T07:38:46.599524Z",
+      "latest_timestamp": "2022-02-08T11:49:15.530023Z"
+    },
+    {
+      "file": "2022-02-part-005.json",
+      "month": "2022-02",
+      "events": 19974,
+      "bytes": 39998889,
+      "earliest_timestamp": "2022-02-03T00:45:06.000000Z",
+      "latest_timestamp": "2022-02-08T23:59:46.130000Z"
+    },
+    {
+      "file": "2022-02-part-006.json",
+      "month": "2022-02",
+      "events": 19877,
+      "bytes": 39998673,
+      "earliest_timestamp": "2022-02-03T12:13:32.298916Z",
+      "latest_timestamp": "2022-02-04T09:44:19.896973Z"
+    },
+    {
+      "file": "2022-02-part-007.json",
+      "month": "2022-02",
+      "events": 19853,
+      "bytes": 39998353,
+      "earliest_timestamp": "2022-02-04T09:44:19.898151Z",
+      "latest_timestamp": "2022-02-04T16:24:35.640040Z"
+    },
+    {
+      "file": "2022-02-part-008.json",
+      "month": "2022-02",
+      "events": 19877,
+      "bytes": 39998597,
+      "earliest_timestamp": "2022-02-04T16:24:35.640249Z",
+      "latest_timestamp": "2022-02-05T12:52:24.682674Z"
+    },
+    {
+      "file": "2022-02-part-009.json",
+      "month": "2022-02",
+      "events": 19937,
+      "bytes": 39999046,
+      "earliest_timestamp": "2022-02-05T12:52:24.682674Z",
+      "latest_timestamp": "2022-02-06T11:54:10.721552Z"
+    },
+    {
+      "file": "2022-02-part-010.json",
+      "month": "2022-02",
+      "events": 19865,
+      "bytes": 39999769,
+      "earliest_timestamp": "2022-02-06T11:54:14.000000Z",
+      "latest_timestamp": "2022-02-07T09:50:30.700172Z"
+    },
+    {
+      "file": "2022-02-part-011.json",
+      "month": "2022-02",
+      "events": 19844,
+      "bytes": 39999917,
+      "earliest_timestamp": "2022-02-07T09:50:30.700172Z",
+      "latest_timestamp": "2022-02-08T09:31:37.728528Z"
+    },
+    {
+      "file": "2022-02-part-012.json",
+      "month": "2022-02",
+      "events": 17056,
+      "bytes": 33899428,
+      "earliest_timestamp": "2022-02-03T00:00:01.000000Z",
+      "latest_timestamp": "2022-02-08T23:50:14.000000Z"
+    }
+  ]
+}

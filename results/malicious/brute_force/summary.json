@@ -1,0 +1,49 @@
+{
+  "unique_event_count": 17,
+  "source_row_count": 17,
+  "duplicates_removed": 0,
+  "earliest_timestamp": "2022-01-17T11:24:39.481507Z",
+  "latest_timestamp": "2022-02-08T07:58:16.130000Z",
+  "scenario_counts": {
+    "fox": 3,
+    "harrison": 1,
+    "russellmitchell": 2,
+    "santos": 6,
+    "shaw": 2,
+    "wardbeck": 2,
+    "wilson": 1
+  },
+  "sourcetype_counts": {
+    "suricata": 6,
+    "aminer": 11
+  },
+  "event_label_counts": {
+    "online_cracking": 6,
+    "crack_passwords": 11
+  },
+  "time_label_counts": {
+    "cracking": 17
+  },
+  "events_with_detector_mitre_annotations": 0,
+  "duplicate_label_conflict_count": 0,
+  "field_availability": {
+    "event_id": 17,
+    "timestamp": 17,
+    "index": 17,
+    "source": 17,
+    "sourcetype": 17,
+    "host": 17,
+    "source_ip": 6,
+    "destination_ip": 6,
+    "source_port": 6,
+    "destination_port": 6,
+    "url": 6,
+    "uri_path": 6,
+    "signature": 17,
+    "attack_category": 17,
+    "severity": 17,
+    "event_message": 17,
+    "additional_fields": 17,
+    "custom_processed_data": 17
+  }
+}

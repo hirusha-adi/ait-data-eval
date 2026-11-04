@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "source": "AIT Alert Data Set",
+  "extraction_datetime": "2026-11-04T14:52:49.707883+00:00",
+  "extraction_datetime_local": "2026-11-05T01:52:49.707883+11:00",
+  "source_raw_event_count": 2655821,
+  "raw_source_event_count": 2655821,
+  "source_files": [
+    {
+      "path": "fox_wazuh.json",
+      "rows": 462523,
+      "bytes": 491410473,
+      "sha256": "e03787f1a4402b034c4c2648c0632d92c5982aecaa6146837695ca7aa3023b51"
+    },
+    {
+      "path": "fox_aminer.json",
+      "rows": 10581,
+      "bytes": 8879125,
+      "sha256": "3de2f6d87c843b99dbc5ca3d5225fcd42f60938187d6391dc33d01c216fffcb4"
+    },
+    {
+      "path": "harrison_wazuh.json",
+      "rows": 583754,
+      "bytes": 632912134,
+      "sha256": "6c5571aca9b55812f7497a929008a740515c9f866f026f25ddf94cc01ac1ad10"
+    },
+    {
+      "path": "harrison_aminer.json",
+      "rows": 10194,
+      "bytes": 8693273,
+      "sha256": "bf10cf4aae7513f02da68b6bf5221c8bdc2a7ecffde25d534455da7f1823dd92"
+    },
+    {
+      "path": "russellmitchell_wazuh.json",
+      "rows": 41488,
+      "bytes": 45282051,
+      "sha256": "da4b882de7df765d4fbedd772a5bf892e7a440580d3654c585d6d124bfb94832"
+    },
+    {
+      "path": "russellmitchell_aminer.json",
+      "rows": 4056,
+      "bytes": 3411024,
+      "sha256": "f8f7698833836d0e24624d53981474795ec6f8991a1b33d5fb2e9e411c24752f"
+    },
+    {
+      "path": "santos_wazuh.json",
+      "rows": 126513,
+      "bytes": 145438925,
+      "sha256": "df298d52ab555a75b1e6a60e80aae973e845d85ba9875d001bd2f5f4f3b5097b"
+    },
+    {
+      "path": "santos_aminer.json",
+      "rows": 4266,
+      "bytes": 3634879,
+      "sha256": "45d9e531e66b047df69dfe128548e1d8f314b8c6c2df976a026cc47709b7df9f"
+    },
+    {
+      "path": "shaw_wazuh.json",
+      "rows": 68539,
+      "bytes": 74755213,
+      "sha256": "45e34b65ce08c6a49b0ba52a4f36dbe5829d26240a2acccf8b3842201b6afca8"
+    },
+    {
+      "path": "shaw_aminer.json",
+      "rows": 2243,
+      "bytes": 1944470,
+      "sha256": "1e18cd6b3f94ec32c72741351887f975c3157c7c271adcd5e4589617c70c161c"
+    },
+    {
+      "path": "wardbeck_wazuh.json",
+      "rows": 88204,
+      "bytes": 96564119,
+      "sha256": "b4e483c67e4de2a20b1b559692981e912fb83f1d1831b6e1f7e5760b16fe7117"
+    },
+    {
+      "path": "wardbeck_aminer.json",
+      "rows": 3053,
+      "bytes": 2583498,
+      "sha256": "cc4f073ff9f7bea57b17aa263d58c7cc0b4a7a3b9499cdf3491cf1510d3a98bd"
+    },
+    {
+      "path": "wheeler_wazuh.json",
+      "rows": 603939,
+      "bytes": 650679741,
+      "sha256": "3dbbb2da0d190eb5d0b9384a724806c1c65d170e8e84955650b778f3019e40fc"
+    },
+    {
+      "path": "wheeler_aminer.json",
+      "rows": 12222,
+      "bytes": 10220678,
+      "sha256": "aa2f2240d627f6cd37916f1ab7ad6452edf51a01f8ab831b29f9d0e2567b357e"
+    },
+    {
+      "path": "wilson_wazuh.json",
+      "rows": 625303,
+      "bytes": 673722526,
+      "sha256": "dddc4b891425750c25bfe7fceb95f68e0dd5bd4e93f7a1d16577024703c41478"
+    },
+    {
+      "path": "wilson_aminer.json",
+      "rows": 8943,
+      "bytes": 7570675,
+      "sha256": "08f87d83a5b4095b7fc7b2fb07ed105bc3cfd5bf23ca25529f2f1b932d51613f"
+    }
+  ],
+  "unique_event_count": 2467828,
+  "duplicates_removed": 187993,
+  "classification_counts": {
+    "legitimate": 636035,
+    "uncertain": 14557,
+    "malicious": 1817236
+  },
+  "raw_annotation_classification_counts": {
+    "legitimate": 819028,
+    "uncertain": 19543,
+    "malicious": 1817250
+  },
+  "raw_event_label_counts": {
+    "-": 838571,
+    "service_scan": 258,
+    "wpscan": 54779,
+    "dirb": 1688945,
+    "online_cracking": 6,
+    "attacker_change_user": 100,
+    "escalated_sudo_command": 183,
+    "dnsteal": 72934,
+    "webshell_cmd": 25,
+    "crack_passwords": 11,
+    "dns_scan": 9
+  },
+  "category_counts": {
+    "account_switching": 100,
+    "brute_force": 17,
+    "data_exfiltration": 72934,
+    "privilege_escalation": 183,
+    "reconnaissance": 1743977,
+    "web_attacks": 25
+  },
+  "category_memberships": 1817236,
+  "annotation_join": {
+    "verified_rows": 2655821,
+    "omitted_by_upstream_rows": 0,
+    "projection_mismatches": 0,
+    "unused_annotation_rows": 0,
+    "method": "ordered source alignment, independently checking original timestamp second, full description, agent IP and configured host on every row"
+  },
+  "classification_note": "Malicious means matched to an upstream attack event label. Legitimate means no upstream attack event label and a false_positive time label: background candidates, not independently proven benign. Unmatched alerts inside attack windows and alerts omitted by upstream remain uncertain. No MITRE gold labels are supplied; Wazuh mappings are detector annotations kept in additional_fields.",
+  "mitre_gold_label_count": 0,
+  "upstream_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd",
+  "annotation_sources": {
+    "retrieved_at_utc": "2026-11-04T14:31:49.801788+00:00",
+    "zenodo_record": "https://zenodo.org/records/8263181",
+    "upstream_repository": "https://github.com/ait-aecid/alert-data-set",
+    "upstream_commit": "ce927ddaeaa674f6909e1de676fa7dc293e393bd",
+    "upstream_commit_url": "https://github.com/ait-aecid/alert-data-set/commit/ce927ddaeaa674f6909e1de676fa7dc293e393bd",
+    "artifacts": [
+      {
+        "path": "data/annotations/labels.csv",
+        "url": "https://zenodo.org/records/8263181/files/labels.csv?download=1",
+        "sha256": "633e09b42772eabbbe5b48598220860eead60b7352efb01973fc45a5034290c0",
+        "bytes": 3703
+      },
+      {
+        "path": "data/annotations/alerts_csv.zip",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/alerts_csv/alerts_csv.zip",
+        "sha256": "2bf1a81527a3fe15d92079a7834c9d77c5305546e15569657d2097d6294825c3",
+        "bytes": 3429496
+      },
+      {
+        "path": "data/annotations/analyze.py",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/analyze.py",
+        "sha256": "13904f4a3db63f8f56d3a05f9e2faf701d7325b43c8fdfb8211f3f3714c55cc7",
+        "bytes": 20931
+      },
+      {
+        "path": "data/annotations/abbrvs.py",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/abbrvs.py",
+        "sha256": "9790090af205605ec64ec569e8d91880174e6c2cdb7c7fd7fe9cb24ab4ac677f",
+        "bytes": 9746
+      },
+      {
+        "path": "data/annotations/timestampExtractor.py",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/timestampExtractor.py",
+        "sha256": "da41257d9e60a5b62cfea3d025ad240eca3cd26312f68f70f10c68b35a48c8f4",
+        "bytes": 4377
+      },
+      {
+        "path": "data/annotations/attacktimes.py",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/attacktimes.py",
+        "sha256": "e28fc1ba5330af89bd2827928b12d81b2cef8e404ca739fb87044bde4252450d",
+        "bytes": 43494
+      },
+      {
+        "path": "data/annotations/server_configs/fox.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/fox.yaml",
+        "sha256": "cedb4eb1f255e0cc8884d097c8720032693430efcc10c886bfa67d1b377a379f",
+        "bytes": 19238
+      },
+      {
+        "path": "data/annotations/server_configs/harrison.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/harrison.yaml",
+        "sha256": "658a6b1ed082c1b96edc811fa18291b46a13cc864ba1096ca5496bbd45f7f471",
+        "bytes": 17420
+      },
+      {
+        "path": "data/annotations/server_configs/russellmitchell.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/russellmitchell.yaml",
+        "sha256": "992bb3533597cb597023697c6172a92f267605ff1a6c55321934a162c8a808e2",
+        "bytes": 14835
+      },
+      {
+        "path": "data/annotations/server_configs/santos.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/santos.yaml",
+        "sha256": "46ed4c9c9dbfe280be30cd1163ffb62a1536d7e72f838f0742f13b3ff76d3a38",
+        "bytes": 19256
+      },
+      {
+        "path": "data/annotations/server_configs/shaw.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/shaw.yaml",
+        "sha256": "6c25372a467fb2d5fc37f23baa29766ed700e8c23db2126decc53abc539919f8",
+        "bytes": 17296
+      },
+      {
+        "path": "data/annotations/server_configs/wardbeck.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/wardbeck.yaml",
+        "sha256": "67ebe4c47216c55ff7b0af0d8ab412e7910e1eb06f70fc6df10db6395f2655f8",
+        "bytes": 19633
+      },
+      {
+        "path": "data/annotations/server_configs/wheeler.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/wheeler.yaml",
+        "sha256": "0506a4a53c75de850770189a5c786dd4884d069122ee4b73fb6b67a0b36d3a75",
+        "bytes": 22838
+      },
+      {
+        "path": "data/annotations/server_configs/wilson.yaml",
+        "url": "https://raw.githubusercontent.com/ait-aecid/alert-data-set/ce927ddaeaa674f6909e1de676fa7dc293e393bd/server_configs/wilson.yaml",
+        "sha256": "47a358b832986134203f20d416a8fd6c9481b0fc46fb067601250fb2a60ad122",
+        "bytes": 22624
+      }
+    ]
+  },
+  "deduplication": {
+    "identity": [
+      "scenario",
+      "detector",
+      "host",
+      "original_event_timestamp",
+      "rule_or_component_id",
+      "description",
+      "event_message"
+    ],
+    "source_locations_excluded": true,
+    "conflict_precedence": [
+      "malicious",
+      "uncertain",
+      "legitimate"
+    ],
+    "source_row_index": "source_rows.jsonl"
+  },
+  "validation_passed": true,
+  "paths": {
+    "malicious": "malicious/",
+    "legitimate": "legitimate/",
+    "uncertain": "uncertain/",
+    "classification_rules": "classification_rules.json",
+    "provenance": "source_rows.jsonl"
+  },
+  "validation_report": "validation.json",
+  "validated_at_utc": "2026-11-04T15:02:14.977822+00:00",
+  "validated_at_local": "2026-11-05T02:02:14.977822+11:00",
+  "reproduction": {
+    "python_version": "3.14.9",
+    "script_sha256": {
+      "scripts/prepare_dataset.py": "33a1a200aadf0cca39174a5170684956e774897ede05bf2863a6c50352b37919",
+      "scripts/validate_results.py": "d371c8426c1b284d28bb9e7c31e2498ca191d5fb60ec3438bc193cf8c7112b22",
+      "scripts/fetch_annotations.py": "9e98a86ac0aca4350400462693fb678426dd2f81437d1badbfc65fa159664fff"
+    },
+    "full_validation_script_sha256_at_run": "edbb08aedba799be5552dcec7493c10bf0420d1cd5b1ed278305bad754a4c320",
+    "validation_script_note": "After full validation, CLI summary handling and default output paths were updated; checking logic and event payloads are unchanged.",
+    "offline_tests": {
+      "command": "python -m unittest discover -s tests -q",
+      "passed": 30,
+      "failed": 0
+    },
+    "scope": "Dataset organization and integrity checks. No ADSIS model inference or RAG accuracy benchmark was run."
+  },
+  "output_directory": "results",
+  "layout_note": "Exports reside directly in results/. File identities and sizes were preserved during relocation; event payloads remain unchanged from full validation."
+}

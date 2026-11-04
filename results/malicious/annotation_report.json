@@ -1,0 +1,6 @@
+{
+  "mitre_gold_labels_available": false,
+  "semantic_technique_annotations_added": 0,
+  "review_required": true,
+  "note": "Empty technique arrays do not assert no technique occurred. They mean no independent MITRE gold annotation is supplied. Original Wazuh annotations are detector metadata."
+}
