@@ -6,7 +6,8 @@ __pycache__/
 data/*.json
 data/*.zip
 data/annotations/alerts_csv.zip
-results/**/events.jsonl
-results/**/source_rows.jsonl
-results/**/events-split/*-part-*.json
-results/.*-building-*/
+corpus_full/**/events.jsonl
+corpus_full/**/source_rows.jsonl
+corpus_full/**/events-split/*-part-*.json
+.corpus_full-building-*/
+.corpus_adsis-building-*/

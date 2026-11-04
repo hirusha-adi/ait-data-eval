@@ -272,8 +272,8 @@
   "reproduction": {
     "python_version": "3.14.9",
     "script_sha256": {
-      "scripts/prepare_dataset.py": "33a1a200aadf0cca39174a5170684956e774897ede05bf2863a6c50352b37919",
-      "scripts/validate_results.py": "d371c8426c1b284d28bb9e7c31e2498ca191d5fb60ec3438bc193cf8c7112b22",
+      "scripts/prepare_dataset.py": "926935d1aaf88c53e11d4dcf4b65b8dcf572a302b4c4b2376e19d22c72f0cb72",
+      "scripts/validate_results.py": "e63aa4283f1335d01f2bf48c574d2b16905597a04767696eac581640ade9e578",
       "scripts/fetch_annotations.py": "9e98a86ac0aca4350400462693fb678426dd2f81437d1badbfc65fa159664fff"
     },
     "full_validation_script_sha256_at_run": "edbb08aedba799be5552dcec7493c10bf0420d1cd5b1ed278305bad754a4c320",
@@ -285,6 +285,6 @@
     },
     "scope": "Dataset organization and integrity checks. No ADSIS model inference or RAG accuracy benchmark was run."
   },
-  "output_directory": "results",
-  "layout_note": "Exports reside directly in results/. File identities and sizes were preserved during relocation; event payloads remain unchanged from full validation."
+  "output_directory": "corpus_full",
+  "layout_note": "The full corpus resides directly in corpus_full/. File identities and sizes were preserved during relocation; event payloads remain unchanged from full validation."
 }

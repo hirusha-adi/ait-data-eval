@@ -552,7 +552,7 @@ def validate_results(results: Path | str, data_root: Path | str,
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=Path("results"))
+    parser.add_argument("--results", type=Path, default=Path("corpus_full"))
     parser.add_argument("--data-root", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, help="Write the validation report as JSON")
     args = parser.parse_args()

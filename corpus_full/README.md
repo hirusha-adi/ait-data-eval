@@ -33,8 +33,8 @@ The annotation join verifies each original event's integer-second timestamp, com
 From the repository root:
 
 ```bash
-python scripts/prepare_dataset.py --data-root data --output results
-python scripts/validate_results.py --data-root data --results results --output results/validation.json
+python scripts/prepare_dataset.py --data-root data --output corpus_full
+python scripts/validate_results.py --data-root data --results corpus_full --output corpus_full/validation.json
 ```
 
 Use a fresh output directory for each build. Preparation and validation are offline after the annotation sources have been downloaded. Original alert JSON objects can be recovered by file and 1-based line number; their SHA256 hashes are in the summary.
@@ -53,6 +53,6 @@ partitions contain 2,467,828 disjoint alert identities, with 187,993 duplicate
 observations merged. Category copies and all 34 monthly JSON chunks conserve their
 parent exports; every chunk is below 40,000,000 bytes.
 
-All 30 offline tests pass. These checks verify dataset organization and integrity;
+Full-corpus preparation was verified with 30 offline tests. These checks verify dataset organization and integrity;
 no ADSIS model inference or RAG accuracy benchmark was run. Reproduction script
 hashes and the validation timestamp are recorded in `summary.json`.
