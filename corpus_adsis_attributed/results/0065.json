@@ -1,0 +1,170 @@
+{
+  "event_id": "fd9d786a5abdc61dc3a094ba0d9d9d76da4b02e60b464a4622c93e198eacf723",
+  "alert_id": "fd9d786a5abdc61dc3a094ba0d9d9d76da4b02e60b464a4622c93e198eacf723",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a long, structured subdomain that could be used to encode and exfiltrate data over DNS, matching the mechanism of exfiltration over an alternative protocol.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "note": "The alert shows a DNS query for a suspiciously long and structured subdomain, which could indicate data encoded in DNS queries. This matches the mechanism described in T1048 (Exfiltration Over Alternative Protocol) via DNS. However, there is no direct evidence of successful exfiltration, only the presence of a potentially data-bearing DNS query. No other ATT&CK techniques are supported by the evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:09.647451+00:00",
+      "request_sha256": "0dd6391bb750cbee63f2c95bbb7a7c457bb0993b9b6fcff5edf1c6894e38b174",
+      "id": "gen-1794108309-PZYsNQwONLdx66VBODfg",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 302,
+        "total_tokens": 989,
+        "cost": 0.00379,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00379,
+          "upstream_inference_prompt_cost": 0.001374,
+          "upstream_inference_completions_cost": 0.002416
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a file name and email address, which may indicate data exfiltration or command and control via DNS. However, there is no evidence of successful exploitation or further context about the process or user involved.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains what appears to be a file name and email address embedded in the subdomain, which is a common pattern for data exfiltration over application layer protocols such as DNS."
+          }
+        ]
+      },
+      "latency_seconds": 2.409
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:14.447448+00:00",
+      "request_sha256": "2be94e623628d95f5864250505b422bdd3e507a048a2dcc2d481804b6b37a5aa",
+      "id": "gen-1794108314-ilh3z0qmEPjqTOa0YIxu",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1119,
+        "completion_tokens": 323,
+        "total_tokens": 1442,
+        "cost": 0.004822,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004822,
+          "upstream_inference_prompt_cost": 0.002238,
+          "upstream_inference_completions_cost": 0.002584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and structured subdomain, which could indicate data encoded in DNS queries. This matches the mechanism described in T1048 (Exfiltration Over Alternative Protocol) via DNS. However, there is no direct evidence of successful exfiltration, only the presence of a potentially data-bearing DNS query. No other ATT&CK techniques are supported by the evidence.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a long, structured subdomain that could be used to encode and exfiltrate data over DNS, matching the mechanism of exfiltration over an alternative protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.62
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "b8abb2bb06a1205912ba1c58a882e5e9b73c0975f7fccafe534bfa459fccfacb",
+  "started_at": "2026-11-08T03:25:06.197778+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a file name and email address, which may indicate data exfiltration or command and control via DNS. However, there is no evidence of successful exploitation or further context about the process or user involved.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains what appears to be a file name and email address embedded in the subdomain, which is a common pattern for data exfiltration over application layer protocols such as DNS."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains what appears to be a file name and email address embedded in the subdomain, which is a common pattern for data exfiltration over application layer protocols such as DNS.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and structured subdomain, which could indicate data encoded in DNS queries. This matches the mechanism described in T1048 (Exfiltration Over Alternative Protocol) via DNS. However, there is no direct evidence of successful exfiltration, only the presence of a potentially data-bearing DNS query. No other ATT&CK techniques are supported by the evidence.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a long, structured subdomain that could be used to encode and exfiltrate data over DNS, matching the mechanism of exfiltration over an alternative protocol."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048"
+  ],
+  "latency_seconds": 10.869
+}

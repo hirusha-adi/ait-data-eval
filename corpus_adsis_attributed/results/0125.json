@@ -1,0 +1,194 @@
+{
+  "event_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
+  "alert_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.182.193.78 - - [07/Feb/2022:10:59:33 +0000] \"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+        },
+        {
+          "field": "uri_path",
+          "quote": "/HNAP1"
+        }
+      ],
+      "id": "T1595",
+      "reason": "The use of the Nmap Scripting Engine user agent in a GET request to a known device management path ('/HNAP1') is direct evidence of active scanning.",
+      "name": "Active Scanning"
+    }
+  ],
+  "note": "The alert shows a web request to '/HNAP1' with a user agent indicating the Nmap Scripting Engine, which is commonly used for active scanning. The event message provides direct evidence of a scan attempt. There is no evidence of exploitation or other techniques.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:26.447447+00:00",
+      "request_sha256": "0b5f176cbe477db3f176b5d6993fea5e2eb4ef44d6254593777f5d1884417979",
+      "id": "gen-1794108506-ugK4qkOs2KmlPRQZzxRn",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 220,
+        "total_tokens": 849,
+        "cost": 0.003018,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003018,
+          "upstream_inference_prompt_cost": 0.001258,
+          "upstream_inference_completions_cost": 0.00176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to /HNAP1 with a user agent indicating the Nmap Scripting Engine. This suggests web application enumeration or probing, but there is no evidence of successful exploitation or credential access. The 404 status indicates the resource was not found, so no exploitation is confirmed.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+              },
+              {
+                "field": "uri_path",
+                "quote": "/HNAP1"
+              }
+            ],
+            "id": "T1595",
+            "reason": "The use of the Nmap Scripting Engine user agent and a request to a known device management endpoint (/HNAP1) indicates active service or application enumeration."
+          }
+        ]
+      },
+      "latency_seconds": 2.159
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:31.247448+00:00",
+      "request_sha256": "542e20e8915241cb20a7a443311dfdd8df8923aef69373f77b14ca9fec8dd361",
+      "id": "gen-1794108511-1A0YJpbSqe14leEA5NUU",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1014,
+        "completion_tokens": 240,
+        "total_tokens": 1254,
+        "cost": 0.003948,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003948,
+          "upstream_inference_prompt_cost": 0.002028,
+          "upstream_inference_completions_cost": 0.00192
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a web request to '/HNAP1' with a user agent indicating the Nmap Scripting Engine, which is commonly used for active scanning. The event message provides direct evidence of a scan attempt. There is no evidence of exploitation or other techniques.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "10.182.193.78 - - [07/Feb/2022:10:59:33 +0000] \"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+              },
+              {
+                "field": "uri_path",
+                "quote": "/HNAP1"
+              }
+            ],
+            "id": "T1595",
+            "reason": "The use of the Nmap Scripting Engine user agent in a GET request to a known device management path ('/HNAP1') is direct evidence of active scanning."
+          }
+        ]
+      },
+      "latency_seconds": 2.259
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "42a46769515473f3f569e157ff619df599a3252b75767b6f5eea228d286a9430",
+  "started_at": "2026-11-08T03:28:23.642968+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request to /HNAP1 with a user agent indicating the Nmap Scripting Engine. This suggests web application enumeration or probing, but there is no evidence of successful exploitation or credential access. The 404 status indicates the resource was not found, so no exploitation is confirmed.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+          },
+          {
+            "field": "uri_path",
+            "quote": "/HNAP1"
+          }
+        ],
+        "id": "T1595",
+        "reason": "The use of the Nmap Scripting Engine user agent and a request to a known device management endpoint (/HNAP1) indicates active service or application enumeration."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+        },
+        {
+          "field": "uri_path",
+          "quote": "/HNAP1"
+        }
+      ],
+      "id": "T1595",
+      "reason": "The use of the Nmap Scripting Engine user agent and a request to a known device management endpoint (/HNAP1) indicates active service or application enumeration.",
+      "name": "Active Scanning"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a web request to '/HNAP1' with a user agent indicating the Nmap Scripting Engine, which is commonly used for active scanning. The event message provides direct evidence of a scan attempt. There is no evidence of exploitation or other techniques.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.182.193.78 - - [07/Feb/2022:10:59:33 +0000] \"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\""
+          },
+          {
+            "field": "uri_path",
+            "quote": "/HNAP1"
+          }
+        ],
+        "id": "T1595",
+        "reason": "The use of the Nmap Scripting Engine user agent in a GET request to a known device management path ('/HNAP1') is direct evidence of active scanning."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1595"
+  ],
+  "latency_seconds": 9.864
+}

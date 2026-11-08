@@ -1,0 +1,57 @@
+{
+  "event_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
+  "alert_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert only shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, credential use, or any adversarial action. The alert signature is informational and does not indicate malicious activity by itself. No ATT&CK technique is justified based on the observable evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:12.047446+00:00",
+      "request_sha256": "118055374a2327d6bdeee6177c6dc4d9d20922de91b1aaa6968707e5e5f06d7b",
+      "id": "gen-1794108672-56CiwlTUvmKDvMhswuZC",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 883,
+        "completion_tokens": 72,
+        "total_tokens": 955,
+        "cost": 0.002342,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002342,
+          "upstream_inference_prompt_cost": 0.001766,
+          "upstream_inference_completions_cost": 0.000576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert only shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, credential use, or any adversarial action. The alert signature is informational and does not indicate malicious activity by itself. No ATT&CK technique is justified based on the observable evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.464
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "59777d98574a453724ea7d26fa381fed637d80132cfddf1e22c443ad8b8d19cf",
+  "started_at": "2026-11-08T03:31:08.823827+00:00",
+  "proposal_response": {
+    "note": "This alert only shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, credential use, or any adversarial action. The alert signature is informational and does not indicate malicious activity by itself. No ATT&CK technique is justified based on the observable evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.688
+}

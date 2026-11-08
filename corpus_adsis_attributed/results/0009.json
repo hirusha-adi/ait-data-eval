@@ -1,0 +1,57 @@
+{
+  "event_id": "e8a918be479d5fc7a4ca29efde231d64504d0de95cf89354b939d4d33a802720",
+  "alert_id": "e8a918be479d5fc7a4ca29efde231d64504d0de95cf89354b939d4d33a802720",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert only shows a session opened for user 'gmarsh' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:26.447449+00:00",
+      "request_sha256": "0e23ae4f0a22c02c6f8fcd4313327a4fa636516a407dfda6df7a3a4404c6682f",
+      "id": "gen-1794108146-1ZecMU4vatw8WJEHnJti",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 68,
+        "total_tokens": 643,
+        "cost": 0.001694,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001694,
+          "upstream_inference_prompt_cost": 0.00115,
+          "upstream_inference_completions_cost": 0.000544
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert only shows a session opened for user 'gmarsh' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login.",
+        "techniques": []
+      },
+      "latency_seconds": 1.491
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "866f4b973b1ea2b590fbffb14b7209449ecb605278504deedaada019ce5b99dc",
+  "started_at": "2026-11-08T03:22:22.957729+00:00",
+  "proposal_response": {
+    "note": "This alert only shows a session opened for user 'gmarsh' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.981
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "2eb51a67b19e657fa7f0e4c4310189967924b5a377ee662e711a977d76cde789",
+  "alert_id": "2eb51a67b19e657fa7f0e4c4310189967924b5a377ee662e711a977d76cde789",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a session opened for user 'jwilkinson' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session opening. No ATT&CK technique is mapped due to insufficient context.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:28.847448+00:00",
+      "request_sha256": "aeb306c05f72f5e80a3d3fb6121fd60baef0f9cc6eb11ab69a9bc40fbc4a72c1",
+      "id": "gen-1794108148-Re9dgjSacHOGb4FM6HJc",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 67,
+        "total_tokens": 644,
+        "cost": 0.00169,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00169,
+          "upstream_inference_prompt_cost": 0.001154,
+          "upstream_inference_completions_cost": 0.000536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a session opened for user 'jwilkinson' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session opening. No ATT&CK technique is mapped due to insufficient context.",
+        "techniques": []
+      },
+      "latency_seconds": 1.356
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4602484ba9f50bb14e417695a02a6803acb6dd447409377b485479b8390dbc67",
+  "started_at": "2026-11-08T03:22:25.425921+00:00",
+  "proposal_response": {
+    "note": "This alert shows a session opened for user 'jwilkinson' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session opening. No ATT&CK technique is mapped due to insufficient context.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.778
+}

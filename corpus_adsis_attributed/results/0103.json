@@ -1,0 +1,194 @@
+{
+  "event_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
+  "alert_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "command",
+          "quote": "/bin/cat /etc/passwd"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/passwd"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command accesses /etc/passwd, which contains user account information relevant to credential access, aligning with OS Credential Dumping.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "note": "The alert shows the use of 'sudo' to run 'cat /etc/passwd', which reads the system's user account information. While /etc/passwd contains usernames and other account details, it does not contain password hashes on modern systems (those are in /etc/shadow). The evidence supports access to credential-related data, but not direct dumping of password hashes. The context does not confirm malicious intent or further credential access.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:12.047433+00:00",
+      "request_sha256": "67b0709e78c2ab073dfdc795f4034001cbbd236d60a224002ac847e6441495b1",
+      "id": "gen-1794108432-KYbLQnTkVgGvoyJUY0XF",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 606,
+        "completion_tokens": 133,
+        "total_tokens": 739,
+        "cost": 0.002276,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002276,
+          "upstream_inference_prompt_cost": 0.001212,
+          "upstream_inference_completions_cost": 0.001064
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a user running 'sudo' to execute 'cat /etc/passwd', which is a common method to access system account information. The evidence is limited to a single command execution event, with no indication of further malicious activity or context.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "command",
+                "quote": "/bin/cat /etc/passwd"
+              },
+              {
+                "field": "event_message",
+                "quote": "COMMAND=/bin/cat /etc/passwd"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command 'cat /etc/passwd' is used to access credential information stored in the passwd file, which aligns with credential access techniques."
+          }
+        ]
+      },
+      "latency_seconds": 2.054
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:16.847449+00:00",
+      "request_sha256": "cec39ffdb0698fd504dac5a8eb40c002b1dc20ea9e9730416ddf01ef61e0d8a8",
+      "id": "gen-1794108436-iYfES1wt6L1eflKgV6Ps",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 860,
+        "completion_tokens": 204,
+        "total_tokens": 1064,
+        "cost": 0.003352,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003352,
+          "upstream_inference_prompt_cost": 0.00172,
+          "upstream_inference_completions_cost": 0.001632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows the use of 'sudo' to run 'cat /etc/passwd', which reads the system's user account information. While /etc/passwd contains usernames and other account details, it does not contain password hashes on modern systems (those are in /etc/shadow). The evidence supports access to credential-related data, but not direct dumping of password hashes. The context does not confirm malicious intent or further credential access.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "command",
+                "quote": "/bin/cat /etc/passwd"
+              },
+              {
+                "field": "event_message",
+                "quote": "COMMAND=/bin/cat /etc/passwd"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command accesses /etc/passwd, which contains user account information relevant to credential access, aligning with OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 2.145
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "b08fb9e37e61e3ec4274973d3b18c0e6380fbcc0ea3bf441eb40b4028164b295",
+  "started_at": "2026-11-08T03:27:08.576441+00:00",
+  "proposal_response": {
+    "note": "This alert shows a user running 'sudo' to execute 'cat /etc/passwd', which is a common method to access system account information. The evidence is limited to a single command execution event, with no indication of further malicious activity or context.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "command",
+            "quote": "/bin/cat /etc/passwd"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/passwd' is used to access credential information stored in the passwd file, which aligns with credential access techniques."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "command",
+          "quote": "/bin/cat /etc/passwd"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/passwd"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command 'cat /etc/passwd' is used to access credential information stored in the passwd file, which aligns with credential access techniques.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows the use of 'sudo' to run 'cat /etc/passwd', which reads the system's user account information. While /etc/passwd contains usernames and other account details, it does not contain password hashes on modern systems (those are in /etc/shadow). The evidence supports access to credential-related data, but not direct dumping of password hashes. The context does not confirm malicious intent or further credential access.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "command",
+            "quote": "/bin/cat /etc/passwd"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command accesses /etc/passwd, which contains user account information relevant to credential access, aligning with OS Credential Dumping."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1003"
+  ],
+  "latency_seconds": 10.417
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "225e54f904b226ce4b266b8eedeebe260569b2608f3a001b03ceec50ce124ab6",
+  "alert_id": "225e54f904b226ce4b266b8eedeebe260569b2608f3a001b03ceec50ce124ab6",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a single HTTP GET request for the path '/~lp' resulting in a 404 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request could be benign or a scan, but there is insufficient context to map this to a specific ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:24.047450+00:00",
+      "request_sha256": "5eefc89599f01c26f2de5b6e04551a893239e0536f9f0159956923edd32221b1",
+      "id": "gen-1794108504-nFQ421utRdtepKDdwMpF",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 606,
+        "completion_tokens": 77,
+        "total_tokens": 683,
+        "cost": 0.001828,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001828,
+          "upstream_inference_prompt_cost": 0.001212,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request for the path '/~lp' resulting in a 404 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request could be benign or a scan, but there is insufficient context to map this to a specific ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.359
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "711469ef32c342097a243ef62e99dba032890986cac48f7f7e0424e4ec969da8",
+  "started_at": "2026-11-08T03:28:21.706867+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request for the path '/~lp' resulting in a 404 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request could be benign or a scan, but there is insufficient context to map this to a specific ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.7
+}

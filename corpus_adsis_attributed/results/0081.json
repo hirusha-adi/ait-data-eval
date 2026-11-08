@@ -1,0 +1,57 @@
+{
+  "event_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
+  "alert_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:02.447447+00:00",
+      "request_sha256": "7f8db3015fe1bb7571646daa872387a9fa064be4bf4213d583d3686e5d82fe03",
+      "id": "gen-1794108362-reZOZzZJUVxvWYBd49Qx",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 76,
+        "total_tokens": 688,
+        "cost": 0.001832,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001832,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.354
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ab26734844e5dad401ba49adef022591a71190e64d7378a2e7f9b3cb0a42443b",
+  "started_at": "2026-11-08T03:25:59.401990+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.399
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
+  "alert_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a systemd service start event for a unit named 'hic'. There is no evidence of adversarial activity, only that a service was started by systemd. No process, command, or parent process details indicate malicious or suspicious behavior. No ATT&CK technique is justified based on this isolated event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:40.847450+00:00",
+      "request_sha256": "53f1b8b2d8e43cd9802be56069bc9206749a2eb3bed1fb202ad7f73b37756543",
+      "id": "gen-1794108280-psRygS2ZycM4gPoLU7uy",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 77,
+        "total_tokens": 680,
+        "cost": 0.001822,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001822,
+          "upstream_inference_prompt_cost": 0.001206,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a systemd service start event for a unit named 'hic'. There is no evidence of adversarial activity, only that a service was started by systemd. No process, command, or parent process details indicate malicious or suspicious behavior. No ATT&CK technique is justified based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.518
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "60d2311108fae87c20befbb505dbc3d2ceba8fbcdfa778ceae3e567562fc1c46",
+  "started_at": "2026-11-08T03:24:38.666220+00:00",
+  "proposal_response": {
+    "note": "The alert shows a systemd service start event for a unit named 'hic'. There is no evidence of adversarial activity, only that a service was started by systemd. No process, command, or parent process details indicate malicious or suspicious behavior. No ATT&CK technique is justified based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.699
+}

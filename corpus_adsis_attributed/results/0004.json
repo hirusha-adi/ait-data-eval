@@ -1,0 +1,57 @@
+{
+  "event_id": "92a45a7575576ffe709cbfd12cc30a000224c8f8c5a795538728d16e7a811f01",
+  "alert_id": "92a45a7575576ffe709cbfd12cc30a000224c8f8c5a795538728d16e7a811f01",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful authentication event using PAM with the /bin/su executable. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is annotated due to insufficient evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:14.447452+00:00",
+      "request_sha256": "34c2384efa3f5523cde00367f210a492d080feac91490d0f551dfd838b673258",
+      "id": "gen-1794108134-X9VtIfO5sbBOy9eJvVj1",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 611,
+        "completion_tokens": 62,
+        "total_tokens": 673,
+        "cost": 0.001718,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001718,
+          "upstream_inference_prompt_cost": 0.001222,
+          "upstream_inference_completions_cost": 0.000496
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication event using PAM with the /bin/su executable. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is annotated due to insufficient evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.714
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "c436a04ad09545159994bf7c0a59b56cd27963ab34b2f9f5d72d54153dd36841",
+  "started_at": "2026-11-08T03:22:12.048191+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication event using PAM with the /bin/su executable. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is annotated due to insufficient evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.114
+}

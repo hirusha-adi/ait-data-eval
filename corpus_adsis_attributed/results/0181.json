@@ -1,0 +1,57 @@
+{
+  "event_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
+  "alert_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:52.847450+00:00",
+      "request_sha256": "961e36e8abe83f92c02dcefd2b1fb5d2d2e9ff9ab76f65cdcad6bbac625e6136",
+      "id": "gen-1794108712-Ap2ihkmDA0SsuFfyji9m",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 638,
+        "completion_tokens": 89,
+        "total_tokens": 727,
+        "cost": 0.001988,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001988,
+          "upstream_inference_prompt_cost": 0.001276,
+          "upstream_inference_completions_cost": 0.000712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone.",
+        "techniques": []
+      },
+      "latency_seconds": 1.504
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "c4c5d58994146c56a554a080ade3c421ad3d12ec3cba84a029d21c2660372080",
+  "started_at": "2026-11-08T03:31:49.558535+00:00",
+  "proposal_response": {
+    "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.794
+}

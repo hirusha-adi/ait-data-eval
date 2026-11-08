@@ -1,0 +1,183 @@
+{
+  "event_id": "0107c31af47bbead6e8b6908aa94d6539ff4c6e328390badbac147c93dc05efd",
+  "alert_id": "0107c31af47bbead6e8b6908aa94d6539ff4c6e328390badbac147c93dc05efd",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.19.131.174 - - [24/Jan/2022:03:59:22 +0000] \"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\" 200 506741 \"-\" \"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1071.001",
+      "reason": "The event message shows an HTTP GET request to a PHP file with a suspicious parameter, using a non-browser user agent, which is consistent with the use of web protocols for communication.",
+      "name": "Web Protocols"
+    }
+  ],
+  "note": "The alert shows an HTTP GET request to a PHP file with a suspicious high-entropy parameter, using the 'python-requests' user agent. This is evidence of web protocol usage, but there is no direct evidence of command-and-control or adversarial communication. The evidence supports the use of web protocols, but not necessarily malicious use beyond the suspicious request.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:52.847452+00:00",
+      "request_sha256": "141ab416541796315303f9d1ae262d47aa162b15302f6a6ae88d4808a63f9334",
+      "id": "gen-1794108592-wT4J1xFwc5rvcDpJaz9k",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 705,
+        "completion_tokens": 307,
+        "total_tokens": 1012,
+        "cost": 0.003866,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003866,
+          "upstream_inference_prompt_cost": 0.00141,
+          "upstream_inference_completions_cost": 0.002456
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and a high-entropy query parameter, using a non-browser user agent ('python-requests/2.27.1'). There is no evidence of execution or exploitation, only a web resource access.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1071.001",
+            "reason": "The use of an automated tool (python-requests) to interact with a web resource (PHP file) is consistent with Web Protocols for Command and Control or automated access."
+          }
+        ]
+      },
+      "latency_seconds": 2.456
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:57.647445+00:00",
+      "request_sha256": "14614b758d52a6b6949b856e056bb55c2d61d00423802077b63f6c3fb3ce066b",
+      "id": "gen-1794108597-YJ8jfSFCeftbRYkNIuar",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1198,
+        "completion_tokens": 336,
+        "total_tokens": 1534,
+        "cost": 0.005084,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005084,
+          "upstream_inference_prompt_cost": 0.002396,
+          "upstream_inference_completions_cost": 0.002688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file with a suspicious high-entropy parameter, using the 'python-requests' user agent. This is evidence of web protocol usage, but there is no direct evidence of command-and-control or adversarial communication. The evidence supports the use of web protocols, but not necessarily malicious use beyond the suspicious request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.19.131.174 - - [24/Jan/2022:03:59:22 +0000] \"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\" 200 506741 \"-\" \"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1071.001",
+            "reason": "The event message shows an HTTP GET request to a PHP file with a suspicious parameter, using a non-browser user agent, which is consistent with the use of web protocols for communication."
+          }
+        ]
+      },
+      "latency_seconds": 2.552
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "a21c115ca830a66eaf3ff4572f3a6464e94e0f3292f169fa9aed5e7de2342f26",
+  "started_at": "2026-11-08T03:29:50.965092+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and a high-entropy query parameter, using a non-browser user agent ('python-requests/2.27.1'). There is no evidence of execution or exploitation, only a web resource access.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1071.001",
+        "reason": "The use of an automated tool (python-requests) to interact with a web resource (PHP file) is consistent with Web Protocols for Command and Control or automated access."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1071.001",
+      "reason": "The use of an automated tool (python-requests) to interact with a web resource (PHP file) is consistent with Web Protocols for Command and Control or automated access.",
+      "name": "Web Protocols"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file with a suspicious high-entropy parameter, using the 'python-requests' user agent. This is evidence of web protocol usage, but there is no direct evidence of command-and-control or adversarial communication. The evidence supports the use of web protocols, but not necessarily malicious use beyond the suspicious request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 - - [24/Jan/2022:03:59:22 +0000] \"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\" 200 506741 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1071.001",
+        "reason": "The event message shows an HTTP GET request to a PHP file with a suspicious parameter, using a non-browser user agent, which is consistent with the use of web protocols for communication."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1071",
+    "T1071.001"
+  ],
+  "latency_seconds": 9.234
+}

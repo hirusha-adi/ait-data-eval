@@ -1,0 +1,57 @@
+{
+  "event_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
+  "alert_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The HTTP status is 200, and the request uses a headless browser user agent, but this alone does not establish a technique. No explicit malicious action or mechanism is present.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:16.847447+00:00",
+      "request_sha256": "564544873ac86da5cbaab60ffe2cc0bd81db29096c2df0d50acb636adf34ddfd",
+      "id": "gen-1794108736-JuxFOXOovhhxQmjDbAE3",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 898,
+        "completion_tokens": 97,
+        "total_tokens": 995,
+        "cost": 0.002572,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002572,
+          "upstream_inference_prompt_cost": 0.001796,
+          "upstream_inference_completions_cost": 0.000776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The HTTP status is 200, and the request uses a headless browser user agent, but this alone does not establish a technique. No explicit malicious action or mechanism is present.",
+        "techniques": []
+      },
+      "latency_seconds": 1.858
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "6516c72b91cbb9b0a96c6521600b1019f617f50c3fd6598bca17e5a3762c8656",
+  "started_at": "2026-11-08T03:32:13.751218+00:00",
+  "proposal_response": {
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The HTTP status is 200, and the request uses a headless browser user agent, but this alone does not establish a technique. No explicit malicious action or mechanism is present.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.954
+}

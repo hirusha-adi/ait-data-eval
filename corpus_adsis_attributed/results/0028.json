@@ -1,0 +1,136 @@
+{
+  "event_id": "e0b16f351638adb684d693a5fd5ee55221635e96076361197c54fd50b340b43e",
+  "alert_id": "e0b16f351638adb684d693a5fd5ee55221635e96076361197c54fd50b340b43e",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a successful UID change using 'su' on a Linux system: 'su[6892]: + /dev/pts/2 www-data:kford'. While this is a form of session/context switch, the candidate technique T1134 is defined for Windows access token manipulation, specifically involving Windows tokens and APIs. There is no evidence of adversarial manipulation or abuse, only a successful user context switch via a standard Linux command. The evidence does not meet the ATT&CK definition for T1134, which is Windows-specific and requires malicious manipulation.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:14.447448+00:00",
+      "request_sha256": "9f107250e0a36aa5ffee6d62f22f458e0447604796fee98e1a24dda714a9f640",
+      "id": "gen-1794108194-hzSx6oYGeaxxh8iqX0wP",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 563,
+        "completion_tokens": 166,
+        "total_tokens": 729,
+        "cost": 0.002454,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002454,
+          "upstream_inference_prompt_cost": 0.001126,
+          "upstream_inference_completions_cost": 0.001328
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful use of 'su' to change user identity from 'www-data' to 'kford' on a Linux system. There is no evidence of adversarial intent or further activity. No parent or child process details are provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 30 17:51:52 intranet-server su[6892]: + /dev/pts/2 www-data:kford"
+              }
+            ],
+            "id": "T1134",
+            "reason": "The use of 'su' to switch from 'www-data' to 'kford' demonstrates access token manipulation by changing the user context."
+          }
+        ]
+      },
+      "latency_seconds": 1.809
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:19.247448+00:00",
+      "request_sha256": "b96b76e22711e081bfe92c1b06bd761cfc8040eae74338a8ec44f178ca21bf27",
+      "id": "gen-1794108199-T9LQRb47R6yq5ShUy1Cf",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1034,
+        "completion_tokens": 126,
+        "total_tokens": 1160,
+        "cost": 0.003076,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003076,
+          "upstream_inference_prompt_cost": 0.002068,
+          "upstream_inference_completions_cost": 0.001008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' on a Linux system: 'su[6892]: + /dev/pts/2 www-data:kford'. While this is a form of session/context switch, the candidate technique T1134 is defined for Windows access token manipulation, specifically involving Windows tokens and APIs. There is no evidence of adversarial manipulation or abuse, only a successful user context switch via a standard Linux command. The evidence does not meet the ATT&CK definition for T1134, which is Windows-specific and requires malicious manipulation.",
+        "techniques": []
+      },
+      "latency_seconds": 1.656
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "164b03433d87502e56040a99e42bc59941935908691449d62173a0c19f45a2af",
+  "started_at": "2026-11-08T03:23:11.420006+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful use of 'su' to change user identity from 'www-data' to 'kford' on a Linux system. There is no evidence of adversarial intent or further activity. No parent or child process details are provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 30 17:51:52 intranet-server su[6892]: + /dev/pts/2 www-data:kford"
+          }
+        ],
+        "id": "T1134",
+        "reason": "The use of 'su' to switch from 'www-data' to 'kford' demonstrates access token manipulation by changing the user context."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 30 17:51:52 intranet-server su[6892]: + /dev/pts/2 www-data:kford"
+        }
+      ],
+      "id": "T1134",
+      "reason": "The use of 'su' to switch from 'www-data' to 'kford' demonstrates access token manipulation by changing the user context.",
+      "name": "Access Token Manipulation"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a successful UID change using 'su' on a Linux system: 'su[6892]: + /dev/pts/2 www-data:kford'. While this is a form of session/context switch, the candidate technique T1134 is defined for Windows access token manipulation, specifically involving Windows tokens and APIs. There is no evidence of adversarial manipulation or abuse, only a successful user context switch via a standard Linux command. The evidence does not meet the ATT&CK definition for T1134, which is Windows-specific and requires malicious manipulation.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1134"
+  ],
+  "latency_seconds": 9.484
+}

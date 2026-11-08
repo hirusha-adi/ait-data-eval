@@ -1,0 +1,194 @@
+{
+  "event_id": "de29e4ef04f8a4c864a5907df9e7d07499256a98546249c01e7751431985f1ee",
+  "alert_id": "de29e4ef04f8a4c864a5907df9e7d07499256a98546249c01e7751431985f1ee",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiZ21hcnNoIl0%3D HTTP/1.1\" 200 506894 \"-\" \"python-requests/2.27.1\""
+        },
+        {
+          "field": "signature",
+          "quote": "AMiner: High entropy in Apache Access request."
+        }
+      ],
+      "id": "T1190",
+      "reason": "The evidence shows an HTTP request targeting a PHP file in a public uploads directory with a suspicious query parameter and a non-browser user agent, which is consistent with an attempt to exploit a public-facing application.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query parameter and a high-entropy signature. The request uses a non-browser user agent (python-requests/2.27.1). This is consistent with an attempt to exploit a public-facing web application, but there is no evidence of successful exploitation or post-exploitation activity. No other techniques are supported by the evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:21.647448+00:00",
+      "request_sha256": "2cf59fdb309fea4bceb3402e19c6224afaae6f6e808af548f1c814f0903675cd",
+      "id": "gen-1794108621-wVPTbIDGCXARHOwwmnbB",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 744,
+        "completion_tokens": 339,
+        "total_tokens": 1083,
+        "cost": 0.0042,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0042,
+          "upstream_inference_prompt_cost": 0.001488,
+          "upstream_inference_completions_cost": 0.002712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in the uploads directory with a suspicious query parameter and a Python requests user agent. This may indicate an attempt to access a web shell or upload malicious code, but there is no evidence of successful code execution or file modification. No parent or child process information is available.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiZ21hcnNoIl0%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in an uploads directory with a suspicious query parameter, which is a common vector for exploiting web application vulnerabilities."
+          }
+        ]
+      },
+      "latency_seconds": 2.401
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:26.447454+00:00",
+      "request_sha256": "f886f922bd3fa9663bc6ef9b684690835e08a9c6195fbf9a4be591226e735375",
+      "id": "gen-1794108626-QCz2ZO82ofVVs4Hw6DFV",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1351,
+        "completion_tokens": 390,
+        "total_tokens": 1741,
+        "cost": 0.005822,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005822,
+          "upstream_inference_prompt_cost": 0.002702,
+          "upstream_inference_completions_cost": 0.00312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query parameter and a high-entropy signature. The request uses a non-browser user agent (python-requests/2.27.1). This is consistent with an attempt to exploit a public-facing web application, but there is no evidence of successful exploitation or post-exploitation activity. No other techniques are supported by the evidence.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiZ21hcnNoIl0%3D HTTP/1.1\" 200 506894 \"-\" \"python-requests/2.27.1\""
+              },
+              {
+                "field": "signature",
+                "quote": "AMiner: High entropy in Apache Access request."
+              }
+            ],
+            "id": "T1190",
+            "reason": "The evidence shows an HTTP request targeting a PHP file in a public uploads directory with a suspicious query parameter and a non-browser user agent, which is consistent with an attempt to exploit a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 3.114
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "28fb272aa71c33bc8509d9e7468a61ce5571fc8a3707ee99f3c2a65330ae9d57",
+  "started_at": "2026-11-08T03:30:20.621763+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in the uploads directory with a suspicious query parameter and a Python requests user agent. This may indicate an attempt to access a web shell or upload malicious code, but there is no evidence of successful code execution or file modification. No parent or child process information is available.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiZ21hcnNoIl0%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in an uploads directory with a suspicious query parameter, which is a common vector for exploiting web application vulnerabilities."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiZ21hcnNoIl0%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in an uploads directory with a suspicious query parameter, which is a common vector for exploiting web application vulnerabilities.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query parameter and a high-entropy signature. The request uses a non-browser user agent (python-requests/2.27.1). This is consistent with an attempt to exploit a public-facing web application, but there is no evidence of successful exploitation or post-exploitation activity. No other techniques are supported by the evidence.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiZ21hcnNoIl0%3D HTTP/1.1\" 200 506894 \"-\" \"python-requests/2.27.1\""
+          },
+          {
+            "field": "signature",
+            "quote": "AMiner: High entropy in Apache Access request."
+          }
+        ],
+        "id": "T1190",
+        "reason": "The evidence shows an HTTP request targeting a PHP file in a public uploads directory with a suspicious query parameter and a non-browser user agent, which is consistent with an attempt to exploit a public-facing application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 8.94
+}

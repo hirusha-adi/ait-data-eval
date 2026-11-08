@@ -1,0 +1,57 @@
+{
+  "event_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
+  "alert_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:00.047448+00:00",
+      "request_sha256": "004e7fc839f19709f786f02d84af8bc2bb303e6f75d7f14335d2f3d7ce586f5b",
+      "id": "gen-1794108540-SL70qb3eHH4C6w4bSXCY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 82,
+        "total_tokens": 786,
+        "cost": 0.002064,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002064,
+          "upstream_inference_prompt_cost": 0.001408,
+          "upstream_inference_completions_cost": 0.000656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.555
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "2eaa19c161f613ac112d9faa085e679ac4c93bfbd12655a1f24b1aa0b0a0d5e4",
+  "started_at": "2026-11-08T03:28:57.003321+00:00",
+  "proposal_response": {
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.6
+}

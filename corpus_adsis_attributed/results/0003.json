@@ -1,0 +1,57 @@
+{
+  "event_id": "711f2cda68797b710c344e5dc73eb23546541a785fda56d1c9d018e43fda686d",
+  "alert_id": "711f2cda68797b710c344e5dc73eb23546541a785fda56d1c9d018e43fda686d",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful authentication event using 'su' for the account 'jhall'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:12.047363+00:00",
+      "request_sha256": "282e81522f66d45ee75d312423e133c1754d5d402a3f0e993e2f0f05172a16bc",
+      "id": "gen-1794108132-e7T5dL5zaTkmMiKD9y1H",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 611,
+        "completion_tokens": 64,
+        "total_tokens": 675,
+        "cost": 0.001734,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001734,
+          "upstream_inference_prompt_cost": 0.001222,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication event using 'su' for the account 'jhall'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 2.678
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "27fcaa0d59c718bbf5318ab21b9333125ad935c42e2ca23f5cd203f45be85a39",
+  "started_at": "2026-11-08T03:22:12.047307+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication event using 'su' for the account 'jhall'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 2.678
+}

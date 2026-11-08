@@ -1,0 +1,57 @@
+{
+  "event_id": "15be1507a6e73b95c770682ed5dc124fc44eaca2a2bc46da2cb39d8580e90b65",
+  "alert_id": "15be1507a6e73b95c770682ed5dc124fc44eaca2a2bc46da2cb39d8580e90b65",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates an anomaly in SMTP protocol usage: specifically, the absence of a server welcome message. This could be a misconfiguration or a non-standard SMTP implementation, but there is no evidence of adversarial activity or a specific ATT&CK technique. No explicit malicious action or technique is observable from the provided data.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:31.247451+00:00",
+      "request_sha256": "ebebabc9c55aa2b00778cc3052ea21ae12911e5d49e739f20b90642ecaf39771",
+      "id": "gen-1794108451-cPvSh2AUnBe38INKjzo2",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 767,
+        "completion_tokens": 77,
+        "total_tokens": 844,
+        "cost": 0.00215,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00215,
+          "upstream_inference_prompt_cost": 0.001534,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an anomaly in SMTP protocol usage: specifically, the absence of a server welcome message. This could be a misconfiguration or a non-standard SMTP implementation, but there is no evidence of adversarial activity or a specific ATT&CK technique. No explicit malicious action or technique is observable from the provided data.",
+        "techniques": []
+      },
+      "latency_seconds": 1.403
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "2e42c44ae31f517d3dbbfebb63656a556e99d010a89b4397a26314b7a305a51a",
+  "started_at": "2026-11-08T03:27:27.869955+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an anomaly in SMTP protocol usage: specifically, the absence of a server welcome message. This could be a misconfiguration or a non-standard SMTP implementation, but there is no evidence of adversarial activity or a specific ATT&CK technique. No explicit malicious action or technique is observable from the provided data.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.781
+}

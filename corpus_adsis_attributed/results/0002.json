@@ -1,0 +1,57 @@
+{
+  "event_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+  "alert_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:21:55.423366+00:00",
+      "request_sha256": "a27143e168ede474cd659d35ad664e43394b9ff339a89aac2ace63064863e509",
+      "id": "gen-1794108115-VodWDjRdCWqOpnVZ7ePg",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 66,
+        "total_tokens": 678,
+        "cost": 0.001752,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001752,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.43
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "962367677eb2b48e7feec3e3b12fb64f73bbd52dca32eb3a8da604c7b020f2e6",
+  "started_at": "2026-11-08T03:21:53.023974+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.829
+}

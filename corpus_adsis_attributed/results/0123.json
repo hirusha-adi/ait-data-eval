@@ -1,0 +1,170 @@
+{
+  "event_id": "929d9b1b014b3781b310ec15df2c8bebcd372eaf0387d21dbffc8965baa17079",
+  "alert_id": "929d9b1b014b3781b310ec15df2c8bebcd372eaf0387d21dbffc8965baa17079",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+        }
+      ],
+      "id": "T1595",
+      "reason": "The event_message shows a direct HTTP GET request to /xmlrpc.php, which is consistent with active scanning for web application features or vulnerabilities.",
+      "name": "Active Scanning"
+    }
+  ],
+  "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common target for reconnaissance or vulnerability scanning, but there is no evidence of exploitation or further activity. The event_message provides the only observable action. There is insufficient context to determine intent or success beyond the observed scan-like request.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:16.847448+00:00",
+      "request_sha256": "49de51b065617938fb9d9b39e125d4813e1f58ffa8b951c2168606ef956f7bba",
+      "id": "gen-1794108496-7TCys0ZqNL3ZIcOjDCyF",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 608,
+        "completion_tokens": 206,
+        "total_tokens": 814,
+        "cost": 0.002864,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002864,
+          "upstream_inference_prompt_cost": 0.001216,
+          "upstream_inference_completions_cost": 0.001648
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to /xmlrpc.php resulting in a 405 status code. There is no evidence of successful exploitation, credential access, or adversarial modification. The event only demonstrates an attempt to access a potentially sensitive endpoint.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1595",
+            "reason": "The request to /xmlrpc.php may indicate reconnaissance for exposed remote procedure call interfaces, which can be used for further attacks if accessible."
+          }
+        ]
+      },
+      "latency_seconds": 1.922
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:21.647436+00:00",
+      "request_sha256": "bab675c980c71c12cab6822e77ceac0b3216a242402ae91c94200892a654981d",
+      "id": "gen-1794108501-alcZhqAvzqYTtXjU4Ya2",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 993,
+        "completion_tokens": 189,
+        "total_tokens": 1182,
+        "cost": 0.003498,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003498,
+          "upstream_inference_prompt_cost": 0.001986,
+          "upstream_inference_completions_cost": 0.001512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common target for reconnaissance or vulnerability scanning, but there is no evidence of exploitation or further activity. The event_message provides the only observable action. There is insufficient context to determine intent or success beyond the observed scan-like request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1595",
+            "reason": "The event_message shows a direct HTTP GET request to /xmlrpc.php, which is consistent with active scanning for web application features or vulnerabilities."
+          }
+        ]
+      },
+      "latency_seconds": 1.995
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "5ad62eaa02be785cd7a22a0038f5e3239e5190c0a2fa0032c747ffb0fca61b87",
+  "started_at": "2026-11-08T03:28:14.233519+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request to /xmlrpc.php resulting in a 405 status code. There is no evidence of successful exploitation, credential access, or adversarial modification. The event only demonstrates an attempt to access a potentially sensitive endpoint.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The request to /xmlrpc.php may indicate reconnaissance for exposed remote procedure call interfaces, which can be used for further attacks if accessible."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+        }
+      ],
+      "id": "T1595",
+      "reason": "The request to /xmlrpc.php may indicate reconnaissance for exposed remote procedure call interfaces, which can be used for further attacks if accessible.",
+      "name": "Active Scanning"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common target for reconnaissance or vulnerability scanning, but there is no evidence of exploitation or further activity. The event_message provides the only observable action. There is insufficient context to determine intent or success beyond the observed scan-like request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The event_message shows a direct HTTP GET request to /xmlrpc.php, which is consistent with active scanning for web application features or vulnerabilities."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1595"
+  ],
+  "latency_seconds": 9.409
+}

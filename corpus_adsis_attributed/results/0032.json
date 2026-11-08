@@ -1,0 +1,57 @@
+{
+  "event_id": "3b4e5caf9bddde92b29100e399967ee91e90d2a42cdc9305147389c5725896ec",
+  "alert_id": "3b4e5caf9bddde92b29100e399967ee91e90d2a42cdc9305147389c5725896ec",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is based on a CPU metric deviation detected by monitoring logs. There is no evidence of adversarial activity, process execution, command usage, network activity, or explicit malicious behavior. The event only reports a system metric anomaly, which is insufficient to map to any ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:31.247447+00:00",
+      "request_sha256": "244cf1c2b2c1967dbac2cc34547c9b11a839aa7ee76dea689426edda64db1c78",
+      "id": "gen-1794108211-CmmzuiU130dOd6oRnKXp",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 896,
+        "completion_tokens": 66,
+        "total_tokens": 962,
+        "cost": 0.00232,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00232,
+          "upstream_inference_prompt_cost": 0.001792,
+          "upstream_inference_completions_cost": 0.000528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is based on a CPU metric deviation detected by monitoring logs. There is no evidence of adversarial activity, process execution, command usage, network activity, or explicit malicious behavior. The event only reports a system metric anomaly, which is insufficient to map to any ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.466
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "dcf0a180d0aa3f339e2f5ab322b38416f405d7c8370589e6c440c298ce9053f1",
+  "started_at": "2026-11-08T03:23:27.922037+00:00",
+  "proposal_response": {
+    "note": "This alert is based on a CPU metric deviation detected by monitoring logs. There is no evidence of adversarial activity, process execution, command usage, network activity, or explicit malicious behavior. The event only reports a system metric anomaly, which is insufficient to map to any ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.792
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
+  "alert_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:09.647447+00:00",
+      "request_sha256": "93c412f5268daad6abcedf325ada8a8ed9dd078c53342aafd4a59cf7dadd31c0",
+      "id": "gen-1794108249-JZTg2RCJL5Y0YOBhpfXk",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 64,
+        "total_tokens": 667,
+        "cost": 0.001718,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001718,
+          "upstream_inference_prompt_cost": 0.001206,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.347
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "89430420f6e91822af249a1f7b5c122fb1f94e44747c7823426deb5cebb37a06",
+  "started_at": "2026-11-08T03:24:06.391142+00:00",
+  "proposal_response": {
+    "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.603
+}

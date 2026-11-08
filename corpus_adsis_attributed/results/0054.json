@@ -1,0 +1,170 @@
+{
+  "event_id": "3bbba547fa4626ef1a3dfc99225d4f53942850d8339f911fa724826874d83294",
+  "alert_id": "3bbba547fa4626ef1a3dfc99225d4f53942850d8339f911fa724826874d83294",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a filename and a long, structured subdomain, which is indicative of data exfiltration over DNS, matching the definition of Exfiltration Over Alternative Protocol.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "note": "The event shows a DNS query for a suspiciously long and structured subdomain containing what appears to be a filename ('customers_2018.xlsx'), which is a common indicator of data exfiltration over DNS. The event_message provides direct evidence of this DNS query. There is no evidence of other techniques or context about the broader activity.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:31.247449+00:00",
+      "request_sha256": "172c12724f62358da541aa607c0b706ab5af8f241bdd955e067b768f3b00e4e9",
+      "id": "gen-1794108271-PWlvAmS3dlBQp7Ta50Fv",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 717,
+        "completion_tokens": 325,
+        "total_tokens": 1042,
+        "cost": 0.004034,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004034,
+          "upstream_inference_prompt_cost": 0.001434,
+          "upstream_inference_completions_cost": 0.0026
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a file name ('customers_2018.xlsx'), which may indicate an attempt to exfiltrate data via DNS queries. However, there is no evidence of successful exfiltration or command execution, only the DNS query itself. No evidence of credential access, lateral movement, or execution is present. The context is limited to a single DNS query log entry.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a suspicious string resembling a file name, suggesting possible data exfiltration over an alternative protocol (DNS)."
+          }
+        ]
+      },
+      "latency_seconds": 2.189
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:36.047446+00:00",
+      "request_sha256": "783a0cc0c8fa3273dc42b2e366c18b30093fad1aab2cd9e5c52ab5051f9b1fee",
+      "id": "gen-1794108276-9v3lLruOha7N598yww9y",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1149,
+        "completion_tokens": 343,
+        "total_tokens": 1492,
+        "cost": 0.005042,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005042,
+          "upstream_inference_prompt_cost": 0.002298,
+          "upstream_inference_completions_cost": 0.002744
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The event shows a DNS query for a suspiciously long and structured subdomain containing what appears to be a filename ('customers_2018.xlsx'), which is a common indicator of data exfiltration over DNS. The event_message provides direct evidence of this DNS query. There is no evidence of other techniques or context about the broader activity.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a filename and a long, structured subdomain, which is indicative of data exfiltration over DNS, matching the definition of Exfiltration Over Alternative Protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.619
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "8e9a32486e0162985b9e46705581ef6372ed2b06fa2a6276d9fdf1e52d663209",
+  "started_at": "2026-11-08T03:24:28.561924+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a file name ('customers_2018.xlsx'), which may indicate an attempt to exfiltrate data via DNS queries. However, there is no evidence of successful exfiltration or command execution, only the DNS query itself. No evidence of credential access, lateral movement, or execution is present. The context is limited to a single DNS query log entry.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspicious string resembling a file name, suggesting possible data exfiltration over an alternative protocol (DNS)."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a suspicious string resembling a file name, suggesting possible data exfiltration over an alternative protocol (DNS).",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The event shows a DNS query for a suspiciously long and structured subdomain containing what appears to be a filename ('customers_2018.xlsx'), which is a common indicator of data exfiltration over DNS. The event_message provides direct evidence of this DNS query. There is no evidence of other techniques or context about the broader activity.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a filename and a long, structured subdomain, which is indicative of data exfiltration over DNS, matching the definition of Exfiltration Over Alternative Protocol."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048"
+  ],
+  "latency_seconds": 10.104
+}

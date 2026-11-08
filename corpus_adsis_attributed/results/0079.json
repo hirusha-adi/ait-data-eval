@@ -1,0 +1,57 @@
+{
+  "event_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
+  "alert_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:57.647447+00:00",
+      "request_sha256": "72ec2ca4a1fd8f2bac4a88d97fee3df4e0e5c398915bc750f064b4bb16b9683a",
+      "id": "gen-1794108357-hHQjz8gu7TFAqKxNvy6K",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 668,
+        "completion_tokens": 128,
+        "total_tokens": 796,
+        "cost": 0.00236,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00236,
+          "upstream_inference_prompt_cost": 0.001336,
+          "upstream_inference_completions_cost": 0.001024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity.",
+        "techniques": []
+      },
+      "latency_seconds": 1.754
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4fce0effa4eca42f7795d55eaf37b234a76d8077284361d6dbd5a809cb6052e1",
+  "started_at": "2026-11-08T03:25:54.299654+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.102
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "d40a975a981f62dc6837307d1004393544743f00e9e93ebef12033d3d44197c1",
+  "alert_id": "d40a975a981f62dc6837307d1004393544743f00e9e93ebef12033d3d44197c1",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a WordPress admin PHP file, which could be indicative of reconnaissance or probing, but the evidence is insufficient to confidently assign a specific ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:33.647449+00:00",
+      "request_sha256": "26c11ab81747f76b615a46b365e2fe22a5e76cbe45b61fc7bd5a63a8cf91142c",
+      "id": "gen-1794108513-wYBTDmbGsX8P2m7MBw9n",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 631,
+        "completion_tokens": 87,
+        "total_tokens": 718,
+        "cost": 0.001958,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001958,
+          "upstream_inference_prompt_cost": 0.001262,
+          "upstream_inference_completions_cost": 0.000696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a WordPress admin PHP file, which could be indicative of reconnaissance or probing, but the evidence is insufficient to confidently assign a specific ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.653
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ef0a945853c85371b6fcfaf042a42d1535ca568079cfada1f2d24815ccbf3c5b",
+  "started_at": "2026-11-08T03:28:30.464521+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a WordPress admin PHP file, which could be indicative of reconnaissance or probing, but the evidence is insufficient to confidently assign a specific ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.836
+}

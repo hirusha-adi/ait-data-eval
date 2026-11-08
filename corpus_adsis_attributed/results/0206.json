@@ -1,0 +1,182 @@
+{
+  "event_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
+  "alert_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The event message shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious query string and an automated user agent, indicating a likely attempt to exploit a public-facing application.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. The event message suggests a possible attempt to exploit a public-facing web application (WordPress uploads directory). However, there is no direct evidence of successful exploitation or code execution, only an attempt. No other techniques are supported by the evidence provided.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:55.247450+00:00",
+      "request_sha256": "1b9c09d94f5ec9fcd2d6d8384f3801b1d14b0473f98c216f82b522b4a8e7fdcc",
+      "id": "gen-1794108775-R4pnUL8yOy8vnEcdUk2M",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 707,
+        "completion_tokens": 309,
+        "total_tokens": 1016,
+        "cost": 0.003886,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003886,
+          "upstream_inference_prompt_cost": 0.001414,
+          "upstream_inference_completions_cost": 0.002472
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data. The user agent is 'python-requests/2.27.1', which is commonly used for automated scripts. There is no evidence of successful code execution or system modification, only a web request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in an uploads directory with a suspicious query string, which is a common vector for exploiting web application vulnerabilities."
+          }
+        ]
+      },
+      "latency_seconds": 2.341
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:00.047448+00:00",
+      "request_sha256": "942a79d061a1292ec2a364850aef108a9aa22a054578bbf32d57ce2d105ce627",
+      "id": "gen-1794108780-ieCl33Uj7p3SpkVZmxit",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1314,
+        "completion_tokens": 344,
+        "total_tokens": 1658,
+        "cost": 0.00538,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00538,
+          "upstream_inference_prompt_cost": 0.002628,
+          "upstream_inference_completions_cost": 0.002752
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. The event message suggests a possible attempt to exploit a public-facing web application (WordPress uploads directory). However, there is no direct evidence of successful exploitation or code execution, only an attempt. No other techniques are supported by the evidence provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The event message shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious query string and an automated user agent, indicating a likely attempt to exploit a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 3.504
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "f62482c59130d8b3a7885dbb370b520e3b0819fcf63ea7a150daac89f7b16b0a",
+  "started_at": "2026-11-08T03:32:53.847067+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data. The user agent is 'python-requests/2.27.1', which is commonly used for automated scripts. There is no evidence of successful code execution or system modification, only a web request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in an uploads directory with a suspicious query string, which is a common vector for exploiting web application vulnerabilities."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in an uploads directory with a suspicious query string, which is a common vector for exploiting web application vulnerabilities.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. The event message suggests a possible attempt to exploit a public-facing web application (WordPress uploads directory). However, there is no direct evidence of successful exploitation or code execution, only an attempt. No other techniques are supported by the evidence provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The event message shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious query string and an automated user agent, indicating a likely attempt to exploit a public-facing application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 9.704
+}

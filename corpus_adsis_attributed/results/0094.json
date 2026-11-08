@@ -1,0 +1,194 @@
+{
+  "event_id": "e304c59a201276513f536f3e0f531304d9bf0160ad78e53836c24f5237e8e9b4",
+  "alert_id": "e304c59a201276513f536f3e0f531304d9bf0160ad78e53836c24f5237e8e9b4",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        {
+          "field": "event_message",
+          "quote": "res=success"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command executed decodes to 'cat /etc/shadow', which is a direct attempt to access credential storage on Linux, matching the OS Credential Dumping technique.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "note": "The only observable action is a user command execution recorded in the audit log: 'cmd=636174202F6574632F736861646F77'. This is the hex encoding for 'cat /etc/shadow', which is a common method to attempt to access credential material on Linux systems. The event_message shows the command was executed successfully. There is no evidence of lateral movement, exploitation, or other techniques. The context does not confirm adversarial intent, but the action matches the mechanism for OS Credential Dumping.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:36.047446+00:00",
+      "request_sha256": "a15b6fe0edebd9b3d98305d42986dc9668d747608490f955e0ffa87af468dc07",
+      "id": "gen-1794108396-a7LZqvd5qmjsL5aNUP3r",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 627,
+        "completion_tokens": 215,
+        "total_tokens": 842,
+        "cost": 0.002974,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002974,
+          "upstream_inference_prompt_cost": 0.001254,
+          "upstream_inference_completions_cost": 0.00172
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user command event from the Linux audit log. The command executed is 'cat /etc/shadow', which attempts to read the sensitive /etc/shadow file. The event_message indicates the command was run successfully. There is no evidence of lateral movement, persistence, or other techniques. Only the explicit command execution is observable.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F736861646F77"
+              },
+              {
+                "field": "event_message",
+                "quote": "res=success"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access credential material stored in /etc/shadow, which is consistent with OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 2.03
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:40.847540+00:00",
+      "request_sha256": "97bc99243a32b3dc42a6a1c9d8d22f31ceb32998a5eb03fd3252050da85043dd",
+      "id": "gen-1794108400-TEr1bga1WuGHYQLWPr1O",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 880,
+        "completion_tokens": 234,
+        "total_tokens": 1114,
+        "cost": 0.003632,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003632,
+          "upstream_inference_prompt_cost": 0.00176,
+          "upstream_inference_completions_cost": 0.001872
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The only observable action is a user command execution recorded in the audit log: 'cmd=636174202F6574632F736861646F77'. This is the hex encoding for 'cat /etc/shadow', which is a common method to attempt to access credential material on Linux systems. The event_message shows the command was executed successfully. There is no evidence of lateral movement, exploitation, or other techniques. The context does not confirm adversarial intent, but the action matches the mechanism for OS Credential Dumping.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F736861646F77"
+              },
+              {
+                "field": "event_message",
+                "quote": "res=success"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command executed decodes to 'cat /etc/shadow', which is a direct attempt to access credential storage on Linux, matching the OS Credential Dumping technique."
+          }
+        ]
+      },
+      "latency_seconds": 2.191
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "9d2ee1c1dbabd70af4daa496e14234e78bc82c33973679422b44adf551cf6f4b",
+  "started_at": "2026-11-08T03:26:33.543112+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user command event from the Linux audit log. The command executed is 'cat /etc/shadow', which attempts to read the sensitive /etc/shadow file. The event_message indicates the command was run successfully. There is no evidence of lateral movement, persistence, or other techniques. Only the explicit command execution is observable.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "res=success"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access credential material stored in /etc/shadow, which is consistent with OS Credential Dumping."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        {
+          "field": "event_message",
+          "quote": "res=success"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access credential material stored in /etc/shadow, which is consistent with OS Credential Dumping.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The only observable action is a user command execution recorded in the audit log: 'cmd=636174202F6574632F736861646F77'. This is the hex encoding for 'cat /etc/shadow', which is a common method to attempt to access credential material on Linux systems. The event_message shows the command was executed successfully. There is no evidence of lateral movement, exploitation, or other techniques. The context does not confirm adversarial intent, but the action matches the mechanism for OS Credential Dumping.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "res=success"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command executed decodes to 'cat /etc/shadow', which is a direct attempt to access credential storage on Linux, matching the OS Credential Dumping technique."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1003"
+  ],
+  "latency_seconds": 9.496
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
+  "alert_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'blord'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is mapped because the evidence does not indicate malicious or suspicious behavior, only a successful authentication.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:24.047445+00:00",
+      "request_sha256": "00a465bcfee126aee37c18ea2350babe436b34970301b543aa8c0522bf1c270a",
+      "id": "gen-1794108144-xqR7BfkVvRvd98dr9xLm",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 611,
+        "completion_tokens": 74,
+        "total_tokens": 685,
+        "cost": 0.001814,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001814,
+          "upstream_inference_prompt_cost": 0.001222,
+          "upstream_inference_completions_cost": 0.000592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'blord'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is mapped because the evidence does not indicate malicious or suspicious behavior, only a successful authentication.",
+        "techniques": []
+      },
+      "latency_seconds": 1.378
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "24a09225dc566d25c61d853de368505cbc549b96853dbecf0811e5976e7aa1f3",
+  "started_at": "2026-11-08T03:22:20.625504+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'blord'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is mapped because the evidence does not indicate malicious or suspicious behavior, only a successful authentication.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.8
+}

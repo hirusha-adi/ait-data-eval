@@ -1,0 +1,57 @@
+{
+  "event_id": "44cfcaaf7f83e27ae5c74409831c62eeb8134516492d871ebd35010af56e81f1",
+  "alert_id": "44cfcaaf7f83e27ae5c74409831c62eeb8134516492d871ebd35010af56e81f1",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a session opened for user 'kford' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or misuse.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:33.647448+00:00",
+      "request_sha256": "0ec6a02af203dd46869028f608962442aa2a510c5ef7aa4945de2e02456bfc3c",
+      "id": "gen-1794108153-v9VY03xJGRgmbULmOh3Q",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 64,
+        "total_tokens": 638,
+        "cost": 0.00166,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00166,
+          "upstream_inference_prompt_cost": 0.001148,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a session opened for user 'kford' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or misuse.",
+        "techniques": []
+      },
+      "latency_seconds": 1.348
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "3b01f335dc57586b8e2d9358b716e0eda161ed753f82c3ae6a769e5082fbfc34",
+  "started_at": "2026-11-08T03:22:30.204153+00:00",
+  "proposal_response": {
+    "note": "This alert shows a session opened for user 'kford' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or misuse.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.792
+}

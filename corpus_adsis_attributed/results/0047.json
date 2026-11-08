@@ -1,0 +1,57 @@
+{
+  "event_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
+  "alert_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show a protocol decoding issue, not a clear adversarial technique. There is no evidence of specific ATT&CK techniques such as exploitation, credential access, or command execution. The anomaly could be due to benign network issues or malformed traffic, but there is insufficient context to attribute this to a specific adversarial technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:07.247447+00:00",
+      "request_sha256": "4cb09873d4c1f8bf18f70037f0292495681c10e818643efdd5f664cf3672d2d2",
+      "id": "gen-1794108247-4pku7HgdJ4jmBJbmoDXP",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 102,
+        "total_tokens": 920,
+        "cost": 0.002452,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002452,
+          "upstream_inference_prompt_cost": 0.001636,
+          "upstream_inference_completions_cost": 0.000816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show a protocol decoding issue, not a clear adversarial technique. There is no evidence of specific ATT&CK techniques such as exploitation, credential access, or command execution. The anomaly could be due to benign network issues or malformed traffic, but there is insufficient context to attribute this to a specific adversarial technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.888
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4594728c1e50a341cff2cf0a762891df56211d240f88a9eacf1c6ed0ddddd517",
+  "started_at": "2026-11-08T03:24:03.812061+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show a protocol decoding issue, not a clear adversarial technique. There is no evidence of specific ATT&CK techniques such as exploitation, credential access, or command execution. The anomaly could be due to benign network issues or malformed traffic, but there is insufficient context to attribute this to a specific adversarial technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.324
+}

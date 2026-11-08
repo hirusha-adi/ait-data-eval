@@ -1,0 +1,57 @@
+{
+  "event_id": "09d5b1fdfcfac4cb992faf82b349bea02c0a6e8428e08e13e4165d9fc05114ef",
+  "alert_id": "09d5b1fdfcfac4cb992faf82b349bea02c0a6e8428e08e13e4165d9fc05114ef",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS query for 'motd.ubuntu.com' from an internal IP. There is no evidence of adversarial activity, exploitation, or suspicious behavior. The event is a standard DNS query log entry.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:24.047449+00:00",
+      "request_sha256": "b8c291d3cdfb4960e9af1800365568c9a1e933111bb8cec475dd62aee3f93b7a",
+      "id": "gen-1794108684-GEN8NN1zCsVhbCnYXwat",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 570,
+        "completion_tokens": 58,
+        "total_tokens": 628,
+        "cost": 0.001604,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001604,
+          "upstream_inference_prompt_cost": 0.00114,
+          "upstream_inference_completions_cost": 0.000464
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for 'motd.ubuntu.com' from an internal IP. There is no evidence of adversarial activity, exploitation, or suspicious behavior. The event is a standard DNS query log entry.",
+        "techniques": []
+      },
+      "latency_seconds": 1.407
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "125d9cf10d73634bc2dd9349cc3965749a8bf381570fc33ab9e6faac77e4bcba",
+  "started_at": "2026-11-08T03:31:20.668525+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for 'motd.ubuntu.com' from an internal IP. There is no evidence of adversarial activity, exploitation, or suspicious behavior. The event is a standard DNS query log entry.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.787
+}

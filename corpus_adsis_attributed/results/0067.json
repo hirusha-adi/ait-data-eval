@@ -1,0 +1,57 @@
+{
+  "event_id": "7281fd1fe341f5b710cd9c36065e93cd266e8b6e941287c8923299db0e3128fa",
+  "alert_id": "7281fd1fe341f5b710cd9c36065e93cd266e8b6e941287c8923299db0e3128fa",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process creation, or data exfiltration. The alert is informational and only observes the DNS query. There is insufficient evidence to confidently map this to a specific ATT&CK technique, as DNS queries alone do not establish malicious activity or intent.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:19.247448+00:00",
+      "request_sha256": "e2fddc0b21923584b8a40d50992c0c12335b5b1c68c3fceca6a80fce39b5396b",
+      "id": "gen-1794108319-IZBdDsE5hoFcq0KOmC5C",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 968,
+        "completion_tokens": 85,
+        "total_tokens": 1053,
+        "cost": 0.002616,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002616,
+          "upstream_inference_prompt_cost": 0.001936,
+          "upstream_inference_completions_cost": 0.00068
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process creation, or data exfiltration. The alert is informational and only observes the DNS query. There is insufficient evidence to confidently map this to a specific ATT&CK technique, as DNS queries alone do not establish malicious activity or intent.",
+        "techniques": []
+      },
+      "latency_seconds": 1.536
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "01835b6f5448b3cf28e42b998f8e690e378b9edaa0cc3245b2b785deec34f5eb",
+  "started_at": "2026-11-08T03:25:17.067265+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process creation, or data exfiltration. The alert is informational and only observes the DNS query. There is insufficient evidence to confidently map this to a specific ATT&CK technique, as DNS queries alone do not establish malicious activity or intent.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.717
+}

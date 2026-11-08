@@ -1,0 +1,182 @@
+{
+  "event_id": "ed217048b6180ef43b7ab20bd919ed0894e6b2817311c689d801f4cebda7be82",
+  "alert_id": "ed217048b6180ef43b7ab20bd919ed0894e6b2817311c689d801f4cebda7be82",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507682 \"-\" \"python-requests/2.27.1\""
+        },
+        {
+          "field": "signature",
+          "quote": "AMiner: High entropy in Apache Access request."
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in a public WordPress uploads directory with a suspicious filename and query, suggesting an attempt to exploit a public-facing application.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious high-entropy filename and query string, which may indicate an attempt to access or execute a potentially malicious file on a public-facing web application. However, there is no direct evidence of successful exploitation or code execution, only an access attempt. The context does not confirm compromise or further activity.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:02.447448+00:00",
+      "request_sha256": "459757803f5af9b98a531ac6a5a623ff4f01e8cb1bee744aa32420562e60bfd8",
+      "id": "gen-1794108602-PbSSRYcRpzC71mT1kVHZ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 708,
+        "completion_tokens": 267,
+        "total_tokens": 975,
+        "cost": 0.003552,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003552,
+          "upstream_inference_prompt_cost": 0.001416,
+          "upstream_inference_completions_cost": 0.002136
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query parameter containing base64-like encoded data. The event message is the only strong evidence. There is no evidence of execution, only access. No process or authentication context is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in an uploads directory, which is a common vector for exploiting web application vulnerabilities such as uploading and accessing web shells."
+          }
+        ]
+      },
+      "latency_seconds": 2.807
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:07.247448+00:00",
+      "request_sha256": "810c1f857fd89cb14d6ab09b2523962684f2110e43297ba9bf9f178e4f071e99",
+      "id": "gen-1794108607-3z1Q2LgJsNPQTfj5cLIH",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1315,
+        "completion_tokens": 336,
+        "total_tokens": 1651,
+        "cost": 0.005318,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005318,
+          "upstream_inference_prompt_cost": 0.00263,
+          "upstream_inference_completions_cost": 0.002688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious high-entropy filename and query string, which may indicate an attempt to access or execute a potentially malicious file on a public-facing web application. However, there is no direct evidence of successful exploitation or code execution, only an access attempt. The context does not confirm compromise or further activity.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507682 \"-\" \"python-requests/2.27.1\""
+              },
+              {
+                "field": "signature",
+                "quote": "AMiner: High entropy in Apache Access request."
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in a public WordPress uploads directory with a suspicious filename and query, suggesting an attempt to exploit a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 2.726
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "2d2cac0894b8fd0d8d1644341a0ed9b92e81b18ba0c927750b327f4031346a18",
+  "started_at": "2026-11-08T03:30:00.199321+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query parameter containing base64-like encoded data. The event message is the only strong evidence. There is no evidence of execution, only access. No process or authentication context is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in an uploads directory, which is a common vector for exploiting web application vulnerabilities such as uploading and accessing web shells."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in an uploads directory, which is a common vector for exploiting web application vulnerabilities such as uploading and accessing web shells.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious high-entropy filename and query string, which may indicate an attempt to access or execute a potentially malicious file on a public-facing web application. However, there is no direct evidence of successful exploitation or code execution, only an access attempt. The context does not confirm compromise or further activity.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507682 \"-\" \"python-requests/2.27.1\""
+          },
+          {
+            "field": "signature",
+            "quote": "AMiner: High entropy in Apache Access request."
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a public WordPress uploads directory with a suspicious filename and query, suggesting an attempt to exploit a public-facing application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 9.774
+}

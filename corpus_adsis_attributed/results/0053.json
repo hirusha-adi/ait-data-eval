@@ -1,0 +1,183 @@
+{
+  "event_id": "a98a3b2141b99f4c601591b6c29ed5034a287e8be5e7a3ac6c3ba6823da65df9",
+  "alert_id": "a98a3b2141b99f4c601591b6c29ed5034a287e8be5e7a3ac6c3ba6823da65df9",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"signature\":\"ET INFO Observed DNS Query to .biz TLD\""
+        }
+      ],
+      "id": "T1071.004",
+      "reason": "The alert contains a DNS query with a highly unusual and lengthy subdomain, which is characteristic of DNS tunneling or beaconing as described in T1071.004. The evidence is the observed DNS query string and the alert signature indicating a suspicious DNS query.",
+      "name": "DNS"
+    }
+  ],
+  "note": "The alert shows a DNS query for a suspiciously long and complex subdomain ending in .biz, which may indicate DNS tunneling or exfiltration. However, there is no direct evidence of command-and-control or data exfiltration, only the presence of an unusual DNS query. The alert signature is informational and does not confirm malicious use of DNS, only that a potentially suspicious query was observed.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:28.847450+00:00",
+      "request_sha256": "2795265616ba11060dadd6ff4389caa255d8b0555a17855375fa487cead551ad",
+      "id": "gen-1794108268-smHnXwmRp4QMUzxs6hm3",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1019,
+        "completion_tokens": 320,
+        "total_tokens": 1339,
+        "cost": 0.004598,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004598,
+          "upstream_inference_prompt_cost": 0.002038,
+          "upstream_inference_completions_cost": 0.00256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process activity, or successful exploitation. The event is an allowed DNS query, not a confirmed attack. The context is insufficient to attribute a specific ATT&CK technique beyond DNS use.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+              }
+            ],
+            "id": "T1071.004",
+            "reason": "A DNS query with a suspiciously encoded and lengthy subdomain was observed, which may indicate use of DNS for command and control or data exfiltration, but no further context is available."
+          }
+        ]
+      },
+      "latency_seconds": 2.412
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:33.647447+00:00",
+      "request_sha256": "3c8ed4a09b92d249796787a69e9aa6698795c5814f828efd7c54b1d8e458c224",
+      "id": "gen-1794108273-oYhoAPm35pZjhRM4sgqx",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1656,
+        "completion_tokens": 381,
+        "total_tokens": 2037,
+        "cost": 0.00636,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00636,
+          "upstream_inference_prompt_cost": 0.003312,
+          "upstream_inference_completions_cost": 0.003048
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and complex subdomain ending in .biz, which may indicate DNS tunneling or exfiltration. However, there is no direct evidence of command-and-control or data exfiltration, only the presence of an unusual DNS query. The alert signature is informational and does not confirm malicious use of DNS, only that a potentially suspicious query was observed.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"signature\":\"ET INFO Observed DNS Query to .biz TLD\""
+              }
+            ],
+            "id": "T1071.004",
+            "reason": "The alert contains a DNS query with a highly unusual and lengthy subdomain, which is characteristic of DNS tunneling or beaconing as described in T1071.004. The evidence is the observed DNS query string and the alert signature indicating a suspicious DNS query."
+          }
+        ]
+      },
+      "latency_seconds": 2.447
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "a575fa58d1d10430fb6a90259d8dc25e8c3a4f0df55987d3f6bc11f05d06eb53",
+  "started_at": "2026-11-08T03:24:25.535326+00:00",
+  "proposal_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process activity, or successful exploitation. The event is an allowed DNS query, not a confirmed attack. The context is insufficient to attribute a specific ATT&CK technique beyond DNS use.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+          }
+        ],
+        "id": "T1071.004",
+        "reason": "A DNS query with a suspiciously encoded and lengthy subdomain was observed, which may indicate use of DNS for command and control or data exfiltration, but no further context is available."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+        }
+      ],
+      "id": "T1071.004",
+      "reason": "A DNS query with a suspiciously encoded and lengthy subdomain was observed, which may indicate use of DNS for command and control or data exfiltration, but no further context is available.",
+      "name": "DNS"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain ending in .biz, which may indicate DNS tunneling or exfiltration. However, there is no direct evidence of command-and-control or data exfiltration, only the presence of an unusual DNS query. The alert signature is informational and does not confirm malicious use of DNS, only that a potentially suspicious query was observed.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"signature\":\"ET INFO Observed DNS Query to .biz TLD\""
+          }
+        ],
+        "id": "T1071.004",
+        "reason": "The alert contains a DNS query with a highly unusual and lengthy subdomain, which is characteristic of DNS tunneling or beaconing as described in T1071.004. The evidence is the observed DNS query string and the alert signature indicating a suspicious DNS query."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1071",
+    "T1071.004"
+  ],
+  "latency_seconds": 10.559
+}

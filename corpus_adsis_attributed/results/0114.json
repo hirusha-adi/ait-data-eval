@@ -1,0 +1,57 @@
+{
+  "event_id": "01fb9824e57eae2a15b55d46a0b9d21f3c352b8e2d8996b1ebf129b74cd5403f",
+  "alert_id": "01fb9824e57eae2a15b55d46a0b9d21f3c352b8e2d8996b1ebf129b74cd5403f",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates that an SMTP connection was observed without a server welcome message, which may be an anomaly or misconfiguration but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of command execution, credential access, or other adversarial actions in this single event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:43.247456+00:00",
+      "request_sha256": "123ffb8836bf3f11affceeb73e11948f05e7bc08acc508171be3b2568c2390e5",
+      "id": "gen-1794108463-Bw0iv8ECOUzmGMO8XPgQ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 75,
+        "total_tokens": 766,
+        "cost": 0.001982,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001982,
+          "upstream_inference_prompt_cost": 0.001382,
+          "upstream_inference_completions_cost": 0.0006
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates that an SMTP connection was observed without a server welcome message, which may be an anomaly or misconfiguration but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of command execution, credential access, or other adversarial actions in this single event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.354
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "42fa9a7b59ad90b9712482c38a1bff416d5ecb644a1366c42a6bdb67c64b3dc7",
+  "started_at": "2026-11-08T03:27:40.226653+00:00",
+  "proposal_response": {
+    "note": "The alert indicates that an SMTP connection was observed without a server welcome message, which may be an anomaly or misconfiguration but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of command execution, credential access, or other adversarial actions in this single event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.375
+}

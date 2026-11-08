@@ -1,0 +1,57 @@
+{
+  "event_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
+  "alert_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:52.847447+00:00",
+      "request_sha256": "c635dd1ef3740fc1c74fd17509dba73b4357d52bc76e9c4a7b1c2f72c3f19797",
+      "id": "gen-1794108232-YyDRvNuCbOTNfoWBKwsF",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 896,
+        "completion_tokens": 97,
+        "total_tokens": 993,
+        "cost": 0.002568,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002568,
+          "upstream_inference_prompt_cost": 0.001792,
+          "upstream_inference_completions_cost": 0.000776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.555
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "50dffc11e26bda6e628d115856129bcce00cffe7b03ccd8f4893d72871879664",
+  "started_at": "2026-11-08T03:23:49.520837+00:00",
+  "proposal_response": {
+    "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.882
+}

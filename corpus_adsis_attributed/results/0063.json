@@ -1,0 +1,57 @@
+{
+  "event_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
+  "alert_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:04.847448+00:00",
+      "request_sha256": "2619749d7e7c220e589bbd5f23d012d8c4b4d8cb394a17aea707a01cdc47b20d",
+      "id": "gen-1794108304-iiZeNuFd8vIRDEERW7Vs",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 604,
+        "completion_tokens": 77,
+        "total_tokens": 681,
+        "cost": 0.001824,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001824,
+          "upstream_inference_prompt_cost": 0.001208,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.35
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ffe52e82083dff15b1252563b6b3ec52b966291daf304629dbe7fb02a2e616d6",
+  "started_at": "2026-11-08T03:25:01.798063+00:00",
+  "proposal_response": {
+    "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.4
+}

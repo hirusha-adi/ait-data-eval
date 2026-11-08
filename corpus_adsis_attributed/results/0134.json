@@ -1,0 +1,57 @@
+{
+  "event_id": "46aa4ee5ee07458bb1ab8fac2560a039b746d5a7cc1b6dfbbe11cf6936c1483e",
+  "alert_id": "46aa4ee5ee07458bb1ab8fac2560a039b746d5a7cc1b6dfbbe11cf6936c1483e",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of successful exploitation, credential access, or command execution. The context is insufficient to map to a MITRE ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:55.247448+00:00",
+      "request_sha256": "52edb6dc6d89dd6d7f6293793b5380131fa64b51e11546c06ea8778b7b5cc34d",
+      "id": "gen-1794108535-UvSQbfw0nN5BTeqV1Nxk",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 705,
+        "completion_tokens": 94,
+        "total_tokens": 799,
+        "cost": 0.002162,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002162,
+          "upstream_inference_prompt_cost": 0.00141,
+          "upstream_inference_completions_cost": 0.000752
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of successful exploitation, credential access, or command execution. The context is insufficient to map to a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.756
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "9aa3e65802a97e6686a4412d84f84815c04bc0d0e28218b04dbbb5b17dba2e46",
+  "started_at": "2026-11-08T03:28:54.395748+00:00",
+  "proposal_response": {
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of successful exploitation, credential access, or command execution. The context is insufficient to map to a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 2.608
+}

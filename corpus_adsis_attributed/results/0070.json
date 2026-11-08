@@ -1,0 +1,57 @@
+{
+  "event_id": "f06a7c45a2115c18691219d6b939874d972be34fcf74ebb1c74e3582f33ea433",
+  "alert_id": "f06a7c45a2115c18691219d6b939874d972be34fcf74ebb1c74e3582f33ea433",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a systemd service start event from the audit log, but does not specify the service name or any adversarial action. There is no evidence of adversarial technique or abuse; this could be a normal system operation. No ATT&CK technique is justified based on the available evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:33.647447+00:00",
+      "request_sha256": "419095b1b4a4963be1321f2333dfafaab06d4f29842fa8377e55853ae1b2000f",
+      "id": "gen-1794108333-phwVm6TCLVUfmTMgDG0q",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 604,
+        "completion_tokens": 73,
+        "total_tokens": 677,
+        "cost": 0.001792,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001792,
+          "upstream_inference_prompt_cost": 0.001208,
+          "upstream_inference_completions_cost": 0.000584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a systemd service start event from the audit log, but does not specify the service name or any adversarial action. There is no evidence of adversarial technique or abuse; this could be a normal system operation. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.541
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "bb7e30d1aa03ca3ea9c3b4ff39893eaccd34bed105ea37b89338479687aae7b2",
+  "started_at": "2026-11-08T03:25:31.635494+00:00",
+  "proposal_response": {
+    "note": "The alert shows a systemd service start event from the audit log, but does not specify the service name or any adversarial action. There is no evidence of adversarial technique or abuse; this could be a normal system operation. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.553
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "231d591cae7957423a128df0cb04b4a67d51362030769b430b982f7cb25bc135",
+  "alert_id": "231d591cae7957423a128df0cb04b4a67d51362030769b430b982f7cb25bc135",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful session open via PAM for user 'jwilkinson' using '/bin/su'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious behavior is indicated by the event_message alone.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:48.047450+00:00",
+      "request_sha256": "6c5566644cbb240a3d36b07b2f8780d78254730036220643f355b74340791e31",
+      "id": "gen-1794108168-nvY91A2wH0GuzVsdmaL7",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 613,
+        "completion_tokens": 64,
+        "total_tokens": 677,
+        "cost": 0.001738,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001738,
+          "upstream_inference_prompt_cost": 0.001226,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful session open via PAM for user 'jwilkinson' using '/bin/su'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious behavior is indicated by the event_message alone.",
+        "techniques": []
+      },
+      "latency_seconds": 1.263
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "639be62c09cbcc33bc67e459e32750cb495eb8dd0075910b739e87e11977a147",
+  "started_at": "2026-11-08T03:22:44.637857+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful session open via PAM for user 'jwilkinson' using '/bin/su'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious behavior is indicated by the event_message alone.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.673
+}

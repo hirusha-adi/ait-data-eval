@@ -1,0 +1,57 @@
+{
+  "event_id": "5cde40f815e459f04a5f5f2f25bf1d02d6906115f26e9fe6f45a55a96e58dc54",
+  "alert_id": "5cde40f815e459f04a5f5f2f25bf1d02d6906115f26e9fe6f45a55a96e58dc54",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is a monitoring log entry reporting CPU metrics from a host. The event_message contains only system performance data (CPU usage, etc.) collected by Metricbeat. There is no evidence of adversarial activity, suspicious process execution, or any ATT&CK-relevant technique. The signature refers to a deviation in CPU value, but this alone does not indicate malicious behavior or a specific ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:50.447449+00:00",
+      "request_sha256": "268fc88d40f4ea7814982e15ed03ffe756120366d76bcf8e96554e12df693367",
+      "id": "gen-1794108230-UugW6MzWsgplwm8i0jw5",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 894,
+        "completion_tokens": 89,
+        "total_tokens": 983,
+        "cost": 0.0025,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0025,
+          "upstream_inference_prompt_cost": 0.001788,
+          "upstream_inference_completions_cost": 0.000712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is a monitoring log entry reporting CPU metrics from a host. The event_message contains only system performance data (CPU usage, etc.) collected by Metricbeat. There is no evidence of adversarial activity, suspicious process execution, or any ATT&CK-relevant technique. The signature refers to a deviation in CPU value, but this alone does not indicate malicious behavior or a specific ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.417
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "2db2e787a8c183a735356d180ba7e92320aff81469ea99981bb56e4f03171aff",
+  "started_at": "2026-11-08T03:23:47.013362+00:00",
+  "proposal_response": {
+    "note": "This alert is a monitoring log entry reporting CPU metrics from a host. The event_message contains only system performance data (CPU usage, etc.) collected by Metricbeat. There is no evidence of adversarial activity, suspicious process execution, or any ATT&CK-relevant technique. The signature refers to a deviation in CPU value, but this alone does not indicate malicious behavior or a specific ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.851
+}

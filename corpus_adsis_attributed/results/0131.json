@@ -1,0 +1,194 @@
+{
+  "event_id": "9bb608cdef6ff96c4fa2e42316dc296e37726e0028651a341f5eaa7c0b3c1b79",
+  "alert_id": "9bb608cdef6ff96c4fa2e42316dc296e37726e0028651a341f5eaa7c0b3c1b79",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.132.56.81 - - [23/Jan/2022:12:11:36 +0000] \"HEAD /wp-config.php.bak HTTP/1.1\" 404 146 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+        },
+        {
+          "field": "uri_path",
+          "quote": "/wp-config.php.bak"
+        }
+      ],
+      "id": "T1595",
+      "reason": "The use of WPScan to probe for a backup configuration file is direct evidence of active scanning for reconnaissance.",
+      "name": "Active Scanning"
+    }
+  ],
+  "note": "The alert shows a HEAD request to \"/wp-config.php.bak\" from a user agent identifying as \"WPScan v3.8.20\", which is a known WordPress security scanner. The event message provides direct evidence of active scanning for backup configuration files, a common reconnaissance technique. There is no evidence of exploitation or further attack stages in this single alert.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:45.647450+00:00",
+      "request_sha256": "bef3fe71f1ab1dcf2315cefe4bd57d0dec1da72f8098276221ee06eb7eacf250",
+      "id": "gen-1794108525-cb5oDDS3N6w7Zo28eBoq",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 634,
+        "completion_tokens": 229,
+        "total_tokens": 863,
+        "cost": 0.0031,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0031,
+          "upstream_inference_prompt_cost": 0.001268,
+          "upstream_inference_completions_cost": 0.001832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP HEAD request to '/wp-config.php.bak' from a user agent identifying as WPScan. This is a typical reconnaissance action to discover backup configuration files in a WordPress environment. The 404 status indicates the file was not found, so this is an attempted action. There is no evidence of successful exploitation or further activity.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"HEAD /wp-config.php.bak HTTP/1.1\" 404 146 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+              },
+              {
+                "field": "uri_path",
+                "quote": "/wp-config.php.bak"
+              }
+            ],
+            "id": "T1595",
+            "reason": "The use of WPScan and the request for a backup configuration file indicate active reconnaissance for application weaknesses or sensitive files."
+          }
+        ]
+      },
+      "latency_seconds": 2.313
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:48.047448+00:00",
+      "request_sha256": "28db15b1004b132a2ef6fda09c783719f155ed7596cbb24da3c30d1236100429",
+      "id": "gen-1794108528-DMios22XRw2jtpV9G1SL",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1019,
+        "completion_tokens": 220,
+        "total_tokens": 1239,
+        "cost": 0.003798,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003798,
+          "upstream_inference_prompt_cost": 0.002038,
+          "upstream_inference_completions_cost": 0.00176
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a HEAD request to \"/wp-config.php.bak\" from a user agent identifying as \"WPScan v3.8.20\", which is a known WordPress security scanner. The event message provides direct evidence of active scanning for backup configuration files, a common reconnaissance technique. There is no evidence of exploitation or further attack stages in this single alert.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "10.132.56.81 - - [23/Jan/2022:12:11:36 +0000] \"HEAD /wp-config.php.bak HTTP/1.1\" 404 146 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+              },
+              {
+                "field": "uri_path",
+                "quote": "/wp-config.php.bak"
+              }
+            ],
+            "id": "T1595",
+            "reason": "The use of WPScan to probe for a backup configuration file is direct evidence of active scanning for reconnaissance."
+          }
+        ]
+      },
+      "latency_seconds": 2.122
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4e01d5afbd81a24952838256437c7db03d00e9906ec314faba4be711ada8460e",
+  "started_at": "2026-11-08T03:28:42.418079+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP HEAD request to '/wp-config.php.bak' from a user agent identifying as WPScan. This is a typical reconnaissance action to discover backup configuration files in a WordPress environment. The 404 status indicates the file was not found, so this is an attempted action. There is no evidence of successful exploitation or further activity.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"HEAD /wp-config.php.bak HTTP/1.1\" 404 146 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+          },
+          {
+            "field": "uri_path",
+            "quote": "/wp-config.php.bak"
+          }
+        ],
+        "id": "T1595",
+        "reason": "The use of WPScan and the request for a backup configuration file indicate active reconnaissance for application weaknesses or sensitive files."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"HEAD /wp-config.php.bak HTTP/1.1\" 404 146 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+        },
+        {
+          "field": "uri_path",
+          "quote": "/wp-config.php.bak"
+        }
+      ],
+      "id": "T1595",
+      "reason": "The use of WPScan and the request for a backup configuration file indicate active reconnaissance for application weaknesses or sensitive files.",
+      "name": "Active Scanning"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a HEAD request to \"/wp-config.php.bak\" from a user agent identifying as \"WPScan v3.8.20\", which is a known WordPress security scanner. The event message provides direct evidence of active scanning for backup configuration files, a common reconnaissance technique. There is no evidence of exploitation or further attack stages in this single alert.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81 - - [23/Jan/2022:12:11:36 +0000] \"HEAD /wp-config.php.bak HTTP/1.1\" 404 146 \"https://intranet.hurstwong.wardbeck.info\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+          },
+          {
+            "field": "uri_path",
+            "quote": "/wp-config.php.bak"
+          }
+        ],
+        "id": "T1595",
+        "reason": "The use of WPScan to probe for a backup configuration file is direct evidence of active scanning for reconnaissance."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1595"
+  ],
+  "latency_seconds": 7.752
+}

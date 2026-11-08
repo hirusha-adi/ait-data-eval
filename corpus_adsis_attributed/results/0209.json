@@ -1,0 +1,57 @@
+{
+  "event_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
+  "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert describes the start of a ClamAV update process, as indicated by the event message. There is no evidence of adversarial activity or any MITRE ATT&CK technique being used. The event appears to be a routine antivirus update.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:04.847450+00:00",
+      "request_sha256": "7efd3d21af0b912a1a5913234a59a2fb13e1072ac40f72d481a488c408275d6b",
+      "id": "gen-1794108784-8zLKOfj3VWe6mdaO4vsC",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 592,
+        "completion_tokens": 63,
+        "total_tokens": 655,
+        "cost": 0.001688,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001688,
+          "upstream_inference_prompt_cost": 0.001184,
+          "upstream_inference_completions_cost": 0.000504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert describes the start of a ClamAV update process, as indicated by the event message. There is no evidence of adversarial activity or any MITRE ATT&CK technique being used. The event appears to be a routine antivirus update.",
+        "techniques": []
+      },
+      "latency_seconds": 1.31
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "86df4ea727ddc2b7b9b5e3e8b3b4c461b5b17fb9d360c734e2f362059168aec9",
+  "started_at": "2026-11-08T03:33:03.551444+00:00",
+  "proposal_response": {
+    "note": "This alert describes the start of a ClamAV update process, as indicated by the event message. There is no evidence of adversarial activity or any MITRE ATT&CK technique being used. The event appears to be a routine antivirus update.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 2.606
+}

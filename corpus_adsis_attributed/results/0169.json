@@ -1,0 +1,57 @@
+{
+  "event_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
+  "alert_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:19.247455+00:00",
+      "request_sha256": "380f880f196fc21d8e5befcd6f60667f1f3b1bdd3c615844c7d7ca0685a9a498",
+      "id": "gen-1794108679-JEOIGa9E0P3v7ydBI71M",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 71,
+        "total_tokens": 958,
+        "cost": 0.002342,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002342,
+          "upstream_inference_prompt_cost": 0.001774,
+          "upstream_inference_completions_cost": 0.000568
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly.",
+        "techniques": []
+      },
+      "latency_seconds": 1.421
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "d71ca6646b14cd48e2f1833d73bca774a3646817040ce76c072115a36e9fc276",
+  "started_at": "2026-11-08T03:31:16.370328+00:00",
+  "proposal_response": {
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.298
+}

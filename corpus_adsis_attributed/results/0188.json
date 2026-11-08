@@ -1,0 +1,57 @@
+{
+  "event_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
+  "alert_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:09.647450+00:00",
+      "request_sha256": "2980dfa6f63509ca9b2e1c330db40f6593b6d059f1e6b103180a8d5b69d19fc5",
+      "id": "gen-1794108729-j42G3HypOtU1eDusw1iu",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 88,
+        "total_tokens": 1030,
+        "cost": 0.002588,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002588,
+          "upstream_inference_prompt_cost": 0.001884,
+          "upstream_inference_completions_cost": 0.000704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present.",
+        "techniques": []
+      },
+      "latency_seconds": 1.604
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "220a2d15a98f11854d929444de66599e906674d4d985afe021194db86f5da6f4",
+  "started_at": "2026-11-08T03:32:06.421590+00:00",
+  "proposal_response": {
+    "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.83
+}

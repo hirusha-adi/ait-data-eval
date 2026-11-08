@@ -1,0 +1,182 @@
+{
+  "event_id": "6a42efb0b1068edea078b68484d65fa7e635a131776fc40993b8f969b3c29ea5",
+  "alert_id": "6a42efb0b1068edea078b68484d65fa7e635a131776fc40993b8f969b3c29ea5",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507430 \"-\" \"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in a WordPress uploads directory with a suspicious query string and uses an automated tool, indicating a possible attempt to exploit a public-facing application.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests a possible attempt to exploit a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The evidence is limited to a single web request.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:04.847452+00:00",
+      "request_sha256": "e4b917b753a795d44113b824448111d9ccce09f47345f27c94d7c014f54644ec",
+      "id": "gen-1794108544-8LCCvuRXOvKWYNIF1oRs",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 706,
+        "completion_tokens": 313,
+        "total_tokens": 1019,
+        "cost": 0.003916,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003916,
+          "upstream_inference_prompt_cost": 0.001412,
+          "upstream_inference_completions_cost": 0.002504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and query string, using a Python requests user agent. This suggests possible exploitation of a web application to upload or access a web shell. However, there is no evidence of command execution or credential access. The evidence is limited to a single HTTP request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in a WordPress uploads directory, which is a common indicator of web application exploitation, possibly to upload or access a web shell."
+          }
+        ]
+      },
+      "latency_seconds": 2.501
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:09.647450+00:00",
+      "request_sha256": "e33c8668dc35a356a2d5c345e6561154c32d230c55b0d4a3ae8d5ca76dffed05",
+      "id": "gen-1794108549-IBWrLy68eY8xJow6bRJ5",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1313,
+        "completion_tokens": 314,
+        "total_tokens": 1627,
+        "cost": 0.005138,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005138,
+          "upstream_inference_prompt_cost": 0.002626,
+          "upstream_inference_completions_cost": 0.002512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests a possible attempt to exploit a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The evidence is limited to a single web request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507430 \"-\" \"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in a WordPress uploads directory with a suspicious query string and uses an automated tool, indicating a possible attempt to exploit a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 3.117
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "fb164af2be1ce2bb63496ed5464d2bed550f1c6ff8aeec528265d14dafa69594",
+  "started_at": "2026-11-08T03:29:01.603000+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and query string, using a Python requests user agent. This suggests possible exploitation of a web application to upload or access a web shell. However, there is no evidence of command execution or credential access. The evidence is limited to a single HTTP request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a WordPress uploads directory, which is a common indicator of web application exploitation, possibly to upload or access a web shell."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in a WordPress uploads directory, which is a common indicator of web application exploitation, possibly to upload or access a web shell.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests a possible attempt to exploit a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The evidence is limited to a single web request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507430 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a WordPress uploads directory with a suspicious query string and uses an automated tool, indicating a possible attempt to exploit a public-facing application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 11.162
+}

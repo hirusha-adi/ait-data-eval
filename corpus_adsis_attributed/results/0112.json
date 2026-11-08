@@ -1,0 +1,57 @@
+{
+  "event_id": "13001201af4441748faf9eed06e7c93b101be16cea6f45cf4f42455af15385a9",
+  "alert_id": "13001201af4441748faf9eed06e7c93b101be16cea6f45cf4f42455af15385a9",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates an SMTP protocol anomaly: 'no server welcome message' was detected by Suricata. This is a protocol irregularity, not direct evidence of adversarial activity. There is no evidence of command execution, credential access, or other ATT&CK techniques. The alert does not provide enough context to map to a specific ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:38.447449+00:00",
+      "request_sha256": "3b52e3161cdb5f693a64ba11e12e5128d580413df5ad89a0863e26694318e1cb",
+      "id": "gen-1794108458-ROgWRVkaJ8HebOJz88rZ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 770,
+        "completion_tokens": 85,
+        "total_tokens": 855,
+        "cost": 0.00222,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00222,
+          "upstream_inference_prompt_cost": 0.00154,
+          "upstream_inference_completions_cost": 0.00068
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an SMTP protocol anomaly: 'no server welcome message' was detected by Suricata. This is a protocol irregularity, not direct evidence of adversarial activity. There is no evidence of command execution, credential access, or other ATT&CK techniques. The alert does not provide enough context to map to a specific ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.779
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "1928f6de52d70c97fee2d8e2fef6a789887b897a397ace1a371d5564046252dd",
+  "started_at": "2026-11-08T03:27:35.013198+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an SMTP protocol anomaly: 'no server welcome message' was detected by Suricata. This is a protocol irregularity, not direct evidence of adversarial activity. There is no evidence of command execution, credential access, or other ATT&CK techniques. The alert does not provide enough context to map to a specific ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.213
+}

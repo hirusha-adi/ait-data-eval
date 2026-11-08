@@ -1,0 +1,194 @@
+{
+  "event_id": "a6d7bb82c826a5d09c342de830632cee8477e49a85512ccf5d4c85b1bedd2461",
+  "alert_id": "a6d7bb82c826a5d09c342de830632cee8477e49a85512ccf5d4c85b1bedd2461",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "command",
+          "quote": "/bin/cat /etc/shadow"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/shadow"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command accesses /etc/shadow, which stores hashed credentials, matching OS Credential Dumping.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "note": "The alert shows the command '/bin/cat /etc/shadow' being executed with sudo privileges. The /etc/shadow file contains hashed credentials on Linux systems. This is direct evidence of an attempt to access credential material. There is no evidence of other techniques or context beyond this credential access.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:28.847450+00:00",
+      "request_sha256": "0a0e0e05b4d79d857e9f5a157894a52cea27192d939c298f9368db842eec0e24",
+      "id": "gen-1794108388-9vAAIWd5N8jUHEpObJMI",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 602,
+        "completion_tokens": 173,
+        "total_tokens": 775,
+        "cost": 0.002588,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002588,
+          "upstream_inference_prompt_cost": 0.001204,
+          "upstream_inference_completions_cost": 0.001384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful sudo command where the user 'phopkins' executed '/bin/cat /etc/shadow', which is a sensitive file containing password hashes. There is no evidence of lateral movement, persistence, or remote access. The evidence is limited to a single command execution.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "command",
+                "quote": "/bin/cat /etc/shadow"
+              },
+              {
+                "field": "event_message",
+                "quote": "COMMAND=/bin/cat /etc/shadow"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command accesses '/etc/shadow', which stores password hashes, matching the technique for OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 1.838
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:33.647449+00:00",
+      "request_sha256": "0d2d95d2ac1c2c39eded3066d2d49be22ae7df419d596ec1300280c07c1df595",
+      "id": "gen-1794108393-eHQvOKX3UnlJpXLbiT3a",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 856,
+        "completion_tokens": 171,
+        "total_tokens": 1027,
+        "cost": 0.00308,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00308,
+          "upstream_inference_prompt_cost": 0.001712,
+          "upstream_inference_completions_cost": 0.001368
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows the command '/bin/cat /etc/shadow' being executed with sudo privileges. The /etc/shadow file contains hashed credentials on Linux systems. This is direct evidence of an attempt to access credential material. There is no evidence of other techniques or context beyond this credential access.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "command",
+                "quote": "/bin/cat /etc/shadow"
+              },
+              {
+                "field": "event_message",
+                "quote": "COMMAND=/bin/cat /etc/shadow"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command accesses /etc/shadow, which stores hashed credentials, matching OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 1.844
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ecf05b728495cd17b4ccd609d335efb47b916ed89908d5281429d5e915c7da66",
+  "started_at": "2026-11-08T03:26:25.594645+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful sudo command where the user 'phopkins' executed '/bin/cat /etc/shadow', which is a sensitive file containing password hashes. There is no evidence of lateral movement, persistence, or remote access. The evidence is limited to a single command execution.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "command",
+            "quote": "/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command accesses '/etc/shadow', which stores password hashes, matching the technique for OS Credential Dumping."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "command",
+          "quote": "/bin/cat /etc/shadow"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/shadow"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command accesses '/etc/shadow', which stores password hashes, matching the technique for OS Credential Dumping.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows the command '/bin/cat /etc/shadow' being executed with sudo privileges. The /etc/shadow file contains hashed credentials on Linux systems. This is direct evidence of an attempt to access credential material. There is no evidence of other techniques or context beyond this credential access.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "command",
+            "quote": "/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command accesses /etc/shadow, which stores hashed credentials, matching OS Credential Dumping."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1003"
+  ],
+  "latency_seconds": 9.897
+}

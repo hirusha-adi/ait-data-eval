@@ -1,0 +1,57 @@
+{
+  "event_id": "e8096f5459d5559ecac31d6a805aa806b5f48616f81ffcb181fa114114d82d8d",
+  "alert_id": "e8096f5459d5559ecac31d6a805aa806b5f48616f81ffcb181fa114114d82d8d",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is a monitoring log entry reporting CPU metrics from a host. There is no evidence of adversarial activity, execution, or manipulation. The event_message contains only system performance data, and the signature refers to an out-of-range CPU value, which is not sufficient to map to any ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:02.447448+00:00",
+      "request_sha256": "9e5eb6850eaa56536dd4b7c6ef05d8bca7db8e1b29153653958abd465ee7a27e",
+      "id": "gen-1794108242-gjkmTNa9JtKkHrZCPTn8",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 890,
+        "completion_tokens": 76,
+        "total_tokens": 966,
+        "cost": 0.002388,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002388,
+          "upstream_inference_prompt_cost": 0.00178,
+          "upstream_inference_completions_cost": 0.000608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is a monitoring log entry reporting CPU metrics from a host. There is no evidence of adversarial activity, execution, or manipulation. The event_message contains only system performance data, and the signature refers to an out-of-range CPU value, which is not sufficient to map to any ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.364
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "c391a4e726d112b93985a1ddb813c78aaa2aea7a1c514a1c6c091497aa20cbdd",
+  "started_at": "2026-11-08T03:23:59.247429+00:00",
+  "proposal_response": {
+    "note": "This alert is a monitoring log entry reporting CPU metrics from a host. There is no evidence of adversarial activity, execution, or manipulation. The event_message contains only system performance data, and the signature refers to an out-of-range CPU value, which is not sufficient to map to any ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.565
+}

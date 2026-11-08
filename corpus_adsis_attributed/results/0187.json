@@ -1,0 +1,57 @@
+{
+  "event_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
+  "alert_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes a single TCP connection to port 445, flagged by a Suricata signature as 'Unusual Port 445 traffic Potential Scan or Infection.' However, there is no direct evidence of scanning (such as multiple connection attempts or a pattern of activity), exploitation, or lateral movement. The event is a single allowed connection, and the signature alone is not sufficient to infer a specific ATT&CK technique. No explicit adversarial technique is observable from this isolated event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:07.247451+00:00",
+      "request_sha256": "dcf38ad40d1991e1bcfbba4d53203d3d80553d4904cb15c93d6edf88ae9c558f",
+      "id": "gen-1794108727-bIhns3CB3lMIvuM4ga3K",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 791,
+        "completion_tokens": 109,
+        "total_tokens": 900,
+        "cost": 0.002454,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002454,
+          "upstream_inference_prompt_cost": 0.001582,
+          "upstream_inference_completions_cost": 0.000872
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a single TCP connection to port 445, flagged by a Suricata signature as 'Unusual Port 445 traffic Potential Scan or Infection.' However, there is no direct evidence of scanning (such as multiple connection attempts or a pattern of activity), exploitation, or lateral movement. The event is a single allowed connection, and the signature alone is not sufficient to infer a specific ATT&CK technique. No explicit adversarial technique is observable from this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 2.455
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "15c1fe5da080dc257196191eb95b0ce4b35f2569e8698edeaa199c9f4c5de66a",
+  "started_at": "2026-11-08T03:32:03.909274+00:00",
+  "proposal_response": {
+    "note": "The alert describes a single TCP connection to port 445, flagged by a Suricata signature as 'Unusual Port 445 traffic Potential Scan or Infection.' However, there is no direct evidence of scanning (such as multiple connection attempts or a pattern of activity), exploitation, or lateral movement. The event is a single allowed connection, and the signature alone is not sufficient to infer a specific ATT&CK technique. No explicit adversarial technique is observable from this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.793
+}

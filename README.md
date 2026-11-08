@@ -38,6 +38,61 @@ examples: **222 unique records**. Uncertain examples are for review and abstenti
 testing; they do not have a verified binary label. This sample has no independent
 MITRE technique ground truth.
 
+## Optional model MITRE annotations
+
+[`scripts/sample_adsis_attribute.py`](scripts/sample_adsis_attribute.py) creates a
+separate `corpus_adsis_attributed/` export using OpenRouter. It reads the222 clean
+events once, proposes techniques, then checks supported candidates against active
+ATT&CK definitions in a separate model review. Both passes require exact evidence
+quotes. Unsupported cases can remain unannotated; there is no target label count
+
+```bash
+# Offline input/catalog check, no key or requests needed
+python3 scripts/sample_adsis_attribute.py --dry-run
+
+# OPENROUTER_API_KEY may also be set privately in the environment
+python3 scripts/sample_adsis_attribute.py --env-file ../ADSIS/.env
+
+# Resume pending events only, with the same source, script, catalog and settings
+python3 scripts/sample_adsis_attribute.py --env-file ../ADSIS/.env --resume
+```
+
+Defaults are `openai/gpt-4.1`, temperature0, two workers,25 requests per minute,
+1600 output tokens per request,90 seconds per request and at most two HTTP
+attempts. Use `--model`, `--rpm`, `--workers`, `--timeout`, `--attempts` and
+`--max-tokens` to change those bounds. `--stop-after 4` saves a partial run for
+review before continuing with `--resume`. Retries are limited to transport errors
+and transient HTTP statuses; failed completed records remain preserved. Auth or
+credit errors stop new requests. Use a fresh directory to retry failed cases
+
+The catalog defaults to `../ADSIS/rag_data/mitre_enterprise_raw.json`; use
+`--catalog` for another local Enterprise ATT&CK STIX bundle. Catalog, source,
+script and prompt hashes are recorded. The script uses Python's standard library
+on Linux/macOS. Its [OpenRouter structured output contract](https://openrouter.ai/docs/guides/features/structured-outputs)
+requires a compatible model/provider. No key is embedded in the script, manifests
+or logs. Only the requested key is read from `--env-file`
+
+The attributed `events.json` preserves all source fields and IDs, adding
+`mitre_techniques` and model provenance. `events.clean.json` retains the original
+clean inputs. `annotations.jsonl` stores accepted/rejected suggestions, evidence,
+errors, latency and request metadata. Original labels stay unchanged under
+`source/`; category arrays remain alternate views of the same events. Neither
+reference labels nor category paths enter model prompts
+
+**These are unverified model suggestions, not ground truth or measured accuracy.**
+Human review is still needed. ADSIS skips its mapper when `mitre_techniques` is
+nonempty, so the attributed file is for testing pre-annotated ingestion. Use the
+clean copy when evaluating ADSIS mapping. An abstention is not a negative label.
+Keep the sidecars out of ADSIS inputs, and limit HTTP batch requests to50 records
+
+The 8 November 2026 export processed all222 events with57 model suggestions,
+165 abstentions and no failures. It made288 OpenRouter requests using GPT-4.1.
+The original corpus and clean copy passed byte/hash checks. All222 saved results
+replayed,69 evidence quotes matched source text, and666 ADSIS source-mapping
+checks passed. The offline repository suite passed56 tests. These checks cover
+artifact integrity and input handling, not semantic label accuracy or a full
+ADSIS analysis run. See the generated `summary.json` and `verification.json`
+
 ## Labels and evaluation limits
 
 Classification uses the authors' precomputed **event labels**, aligned against

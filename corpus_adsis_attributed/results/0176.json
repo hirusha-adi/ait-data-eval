@@ -1,0 +1,57 @@
+{
+  "event_id": "d36673ca4658c60726b60a2891d0d110216b39db74089ddfd5848ae5d69e973e",
+  "alert_id": "d36673ca4658c60726b60a2891d0d110216b39db74089ddfd5848ae5d69e973e",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is applicable based on the provided information.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:40.847455+00:00",
+      "request_sha256": "ff7b794a613008d74a1713a6c1cd3b1e5263e89973baf886fe58b283bc5f67ac",
+      "id": "gen-1794108700-nr7w2L1TqB2M9hXaioKn",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 579,
+        "completion_tokens": 51,
+        "total_tokens": 630,
+        "cost": 0.001566,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001566,
+          "upstream_inference_prompt_cost": 0.001158,
+          "upstream_inference_completions_cost": 0.000408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is applicable based on the provided information.",
+        "techniques": []
+      },
+      "latency_seconds": 1.398
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "0510bae9499722edd58189d7e5c7b9a958a7a6fe783bb5a08aa50679ef580a5f",
+  "started_at": "2026-11-08T03:31:39.030529+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is applicable based on the provided information.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.215
+}

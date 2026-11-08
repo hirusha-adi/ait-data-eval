@@ -1,0 +1,57 @@
+{
+  "event_id": "818b48fb2feae0464d4fc7471d9c5afa36f4c8284f321b46ac29b63c3b972499",
+  "alert_id": "818b48fb2feae0464d4fc7471d9c5afa36f4c8284f321b46ac29b63c3b972499",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is based on a monitoring log showing CPU metrics from a host. There is no evidence of adversarial activity, only a deviation in CPU usage. No observable action or mechanism matches a MITRE ATT&CK technique. The alert is informational and does not indicate an attack.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:43.247456+00:00",
+      "request_sha256": "52ba334655a8f57c4c9db14dc783e4fb2d3feef7cf63e0b0b52697195dbe9767",
+      "id": "gen-1794108223-9macN45LQ7EcqO1pYaqI",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 906,
+        "completion_tokens": 64,
+        "total_tokens": 970,
+        "cost": 0.002324,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002324,
+          "upstream_inference_prompt_cost": 0.001812,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is based on a monitoring log showing CPU metrics from a host. There is no evidence of adversarial activity, only a deviation in CPU usage. No observable action or mechanism matches a MITRE ATT&CK technique. The alert is informational and does not indicate an attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.603
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "768bc44a6f4dd2849415f50bd6be2df7e48d7e47d179a6540e09d496f8c08e6a",
+  "started_at": "2026-11-08T03:23:39.954875+00:00",
+  "proposal_response": {
+    "note": "This alert is based on a monitoring log showing CPU metrics from a host. There is no evidence of adversarial activity, only a deviation in CPU usage. No observable action or mechanism matches a MITRE ATT&CK technique. The alert is informational and does not indicate an attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.896
+}

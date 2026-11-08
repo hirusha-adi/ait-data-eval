@@ -1,0 +1,57 @@
+{
+  "event_id": "c08b08be71ec6207583b6613f51727076a8e95bc0a8e7c4fc1095ce4933f8913",
+  "alert_id": "c08b08be71ec6207583b6613f51727076a8e95bc0a8e7c4fc1095ce4933f8913",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS query for a suspiciously long and complex subdomain under a .biz TLD, which may indicate data exfiltration or command and control, but there is no direct evidence of adversarial activity or successful exploitation. The alert is informational and only observes the DNS query, not its intent or result. No ATT&CK technique is assigned due to insufficient evidence of malicious action.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:24.047449+00:00",
+      "request_sha256": "7fdd616a199c4a7c2a6eacf4ae6485a832e598b66760ebfcb9292548f50fd2cb",
+      "id": "gen-1794108264-nggk5yL2WDUOS2YZ9ioS",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 966,
+        "completion_tokens": 88,
+        "total_tokens": 1054,
+        "cost": 0.002636,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002636,
+          "upstream_inference_prompt_cost": 0.001932,
+          "upstream_inference_completions_cost": 0.000704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously long and complex subdomain under a .biz TLD, which may indicate data exfiltration or command and control, but there is no direct evidence of adversarial activity or successful exploitation. The alert is informational and only observes the DNS query, not its intent or result. No ATT&CK technique is assigned due to insufficient evidence of malicious action.",
+        "techniques": []
+      },
+      "latency_seconds": 1.488
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "a0c2957ead1ffb315d4237affae22e58a09294794389a25efb0ce617fdaa13fc",
+  "started_at": "2026-11-08T03:24:21.703901+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously long and complex subdomain under a .biz TLD, which may indicate data exfiltration or command and control, but there is no direct evidence of adversarial activity or successful exploitation. The alert is informational and only observes the DNS query, not its intent or result. No ATT&CK technique is assigned due to insufficient evidence of malicious action.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.831
+}

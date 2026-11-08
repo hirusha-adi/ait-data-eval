@@ -1,0 +1,57 @@
+{
+  "event_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
+  "alert_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:26.447448+00:00",
+      "request_sha256": "115f5abb8051c915bf28390358bc13e3d97d76f9ef4baa7dfa44eb4258fda8ee",
+      "id": "gen-1794108746-AcyhUYPBpAqkR0Xes3Yl",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 816,
+        "completion_tokens": 95,
+        "total_tokens": 911,
+        "cost": 0.002392,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002392,
+          "upstream_inference_prompt_cost": 0.001632,
+          "upstream_inference_completions_cost": 0.00076
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.362
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "fbcd0be68321bfdab8f4378c90a0707d61b4d376bbcc29a2fa3614f307a76a0e",
+  "started_at": "2026-11-08T03:32:23.824371+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.986
+}

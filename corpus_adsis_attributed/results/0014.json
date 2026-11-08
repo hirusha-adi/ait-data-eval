@@ -1,0 +1,57 @@
+{
+  "event_id": "55aad892557a95ff81b73c3f8934a23f7fc388903d76d786753cc599c67ed5ac",
+  "alert_id": "55aad892557a95ff81b73c3f8934a23f7fc388903d76d786753cc599c67ed5ac",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a session opened for user 'gmorgan' via 'su', but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:38.447449+00:00",
+      "request_sha256": "f52f3eec19ed5e894bb69ef91c2fe0c6772f2706fbcf5b04228c8b0fdf2b1e3b",
+      "id": "gen-1794108158-BV0L8oq8bD8uzqyX8N7q",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 62,
+        "total_tokens": 636,
+        "cost": 0.001644,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001644,
+          "upstream_inference_prompt_cost": 0.001148,
+          "upstream_inference_completions_cost": 0.000496
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a session opened for user 'gmorgan' via 'su', but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+        "techniques": []
+      },
+      "latency_seconds": 1.496
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "99e8cbcdaa5ac5c9bc91568e713f533e8106813616870de0e5a95c6b051a0db3",
+  "started_at": "2026-11-08T03:22:34.996142+00:00",
+  "proposal_response": {
+    "note": "This alert shows a session opened for user 'gmorgan' via 'su', but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.947
+}

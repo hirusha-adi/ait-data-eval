@@ -1,0 +1,57 @@
+{
+  "event_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
+  "alert_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS SRV query for '_https._tcp.artifacts.elastic.co' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No technique is annotated due to insufficient evidence of malicious or suspicious behavior.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:45.647450+00:00",
+      "request_sha256": "04aba77ec888c20d718301a83242e35f00fb196c53ecd477b45a6fd8f8256c34",
+      "id": "gen-1794108705-Mu4070hD33seGVPKZfw9",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 66,
+        "total_tokens": 641,
+        "cost": 0.001678,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001678,
+          "upstream_inference_prompt_cost": 0.00115,
+          "upstream_inference_completions_cost": 0.000528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS SRV query for '_https._tcp.artifacts.elastic.co' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No technique is annotated due to insufficient evidence of malicious or suspicious behavior.",
+        "techniques": []
+      },
+      "latency_seconds": 1.735
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4d05ca3d7463bc79a4c15fc222685460a3831eb8642610cb41451c323e83039c",
+  "started_at": "2026-11-08T03:31:42.245766+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS SRV query for '_https._tcp.artifacts.elastic.co' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No technique is annotated due to insufficient evidence of malicious or suspicious behavior.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.137
+}

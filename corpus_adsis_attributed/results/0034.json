@@ -1,0 +1,57 @@
+{
+  "event_id": "ec66c24c08b4369819a7e564e0305a0503ebf96b662f1fa24f85e6f47e93b02e",
+  "alert_id": "ec66c24c08b4369819a7e564e0305a0503ebf96b662f1fa24f85e6f47e93b02e",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is based on a CPU metric anomaly detected in monitoring logs. There is no evidence of adversarial activity, process execution, network activity, or explicit use of a technique. The event only reports high CPU 'nice' percentage and does not indicate any ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:36.047448+00:00",
+      "request_sha256": "eb1e3aa2966896540b6dda4d399174ab2ebc1de2961cba6b8db11d2fa7f6271a",
+      "id": "gen-1794108216-aetkblkIRLnaIwot4gJh",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 893,
+        "completion_tokens": 70,
+        "total_tokens": 963,
+        "cost": 0.002346,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002346,
+          "upstream_inference_prompt_cost": 0.001786,
+          "upstream_inference_completions_cost": 0.00056
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is based on a CPU metric anomaly detected in monitoring logs. There is no evidence of adversarial activity, process execution, network activity, or explicit use of a technique. The event only reports high CPU 'nice' percentage and does not indicate any ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.435
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "d9a0267f3e9fcbb0fd0d8138079487e7418c2bffb6c21204c0d17abc06f567df",
+  "started_at": "2026-11-08T03:23:32.713658+00:00",
+  "proposal_response": {
+    "note": "This alert is based on a CPU metric anomaly detected in monitoring logs. There is no evidence of adversarial activity, process execution, network activity, or explicit use of a technique. The event only reports high CPU 'nice' percentage and does not indicate any ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.769
+}

@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-11-08T03:34:03.102309+00:00",
+  "records": 222,
+  "receipt_replays": 222,
+  "adsis_gate_checks": 666,
+  "accepted_technique_assignments": 57,
+  "verified_evidence_spans": 69,
+  "counts": {
+    "suggested": 57,
+    "abstained": 165,
+    "failed": 0,
+    "not_run": 0
+  },
+  "request_hashes_verified": 288,
+  "source_metadata_copies": [
+    "labels.jsonl",
+    "summary.json",
+    "validation.json"
+  ],
+  "alternate_views": [
+    {
+      "path": "legitimate/events.json",
+      "records": 30
+    },
+    {
+      "path": "malicious/account_switching/events.json",
+      "records": 30
+    },
+    {
+      "path": "malicious/brute_force/events.json",
+      "records": 17
+    },
+    {
+      "path": "malicious/data_exfiltration/events.json",
+      "records": 30
+    },
+    {
+      "path": "malicious/events.json",
+      "records": 162
+    },
+    {
+      "path": "malicious/privilege_escalation/events.json",
+      "records": 30
+    },
+    {
+      "path": "malicious/reconnaissance/events.json",
+      "records": 30
+    },
+    {
+      "path": "malicious/web_attacks/events.json",
+      "records": 25
+    },
+    {
+      "path": "uncertain/events.json",
+      "records": 30
+    }
+  ],
+  "alternate_view_count": 9,
+  "actual_models": {
+    "openai/gpt-4.1": 288
+  },
+  "providers": {
+    "OpenAI": 288
+  },
+  "provider_reported_usage": {
+    "prompt_tokens": 229878,
+    "completion_tokens": 49017,
+    "total_tokens": 278895,
+    "cost": 0.851892
+  },
+  "first_request_utc": "2026-11-08T03:21:53.023283+00:00",
+  "last_request_utc": "2026-11-08T03:33:36.047446+00:00",
+  "source_tree_unchanged": true,
+  "clean_copy_byte_identical": true,
+  "network_attempts": 0,
+  "script_sha256": "7fe12a06a60c18bbbc0254f476ce9868b6c83baeb0c4958a7a279e713edcbaee",
+  "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+  "events_sha256": "d584ac48125a7281d3f6a0699c39d8830e4887895b2053d4c9e1e5a103a096c7",
+  "annotations_sha256": "281af4eb3ff056293f01ad886026f9dca51c2779c2bf3bd9d188199fab212e46",
+  "summary_sha256": "fdd2d7c6aeaaf68a0414332a1bc543dc71c8fbfaffb07fcc6d47df08bfb208e1",
+  "scope": "Artifact integrity, deterministic evidence validation and actual source-mapping helpers; not semantic accuracy or a full ADSIS pipeline run"
+}

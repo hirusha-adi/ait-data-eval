@@ -1,0 +1,57 @@
+{
+  "event_id": "ea0a468b853da10a5bd44e53e4a15b07840c893de5a86a69fd2b5f8a03af5d37",
+  "alert_id": "ea0a468b853da10a5bd44e53e4a15b07840c893de5a86a69fd2b5f8a03af5d37",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful PAM session open for user 'jhall' via /bin/su, but there is no evidence of adversarial activity, credential abuse, or suspicious process execution. The event is an isolated authentication/session event, which does not establish a MITRE ATT&CK technique by itself.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:50.447448+00:00",
+      "request_sha256": "9d4b91c6e75bc81fbe5585aec4a680ddde91ad0b568b82c178dd68282ece54f2",
+      "id": "gen-1794108170-B48EYzyC70x43QW38pX4",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 75,
+        "total_tokens": 687,
+        "cost": 0.001824,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001824,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.0006
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM session open for user 'jhall' via /bin/su, but there is no evidence of adversarial activity, credential abuse, or suspicious process execution. The event is an isolated authentication/session event, which does not establish a MITRE ATT&CK technique by itself.",
+        "techniques": []
+      },
+      "latency_seconds": 1.405
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "c84a645691425eeb0ed9ad3fb3350100da81e05221bc53bd49dff6e768e647f2",
+  "started_at": "2026-11-08T03:22:47.104942+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM session open for user 'jhall' via /bin/su, but there is no evidence of adversarial activity, credential abuse, or suspicious process execution. The event is an isolated authentication/session event, which does not establish a MITRE ATT&CK technique by itself.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.748
+}

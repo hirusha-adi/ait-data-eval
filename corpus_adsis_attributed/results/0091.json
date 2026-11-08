@@ -1,0 +1,57 @@
+{
+  "event_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
+  "alert_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:26.447450+00:00",
+      "request_sha256": "1c6ca6e33c04ef87125c251adbdf4647e2165d24c5e3016bb2851d02dcba3434",
+      "id": "gen-1794108386-3ZMyj4C5kLpmuwzE82n6",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 587,
+        "completion_tokens": 96,
+        "total_tokens": 683,
+        "cost": 0.001942,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001942,
+          "upstream_inference_prompt_cost": 0.001174,
+          "upstream_inference_completions_cost": 0.000768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.555
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "0b294ef48ba8f2726b22ab61961753860cb9d83dc2b7a293a5fad2b57a474743",
+  "started_at": "2026-11-08T03:26:23.209345+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.794
+}

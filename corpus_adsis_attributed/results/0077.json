@@ -1,0 +1,170 @@
+{
+  "event_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
+  "alert_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "note": "The alert shows a DNS query for a suspiciously long and complex subdomain containing what appears to be a filename 'customers_2018.xlsx', which may indicate data exfiltration via DNS. The event_message provides direct evidence of a DNS query with data embedded in the subdomain. However, there is no evidence of successful exfiltration or adversarial control, only that such a query was made.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:50.447446+00:00",
+      "request_sha256": "6308b481cdb05fee8aae2d25ac14e9dc6f51688c40bbe8328d6a25f951001d75",
+      "id": "gen-1794108350-o3XWbqlGgjOMEh4SfXtN",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 714,
+        "completion_tokens": 355,
+        "total_tokens": 1069,
+        "cost": 0.004268,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004268,
+          "upstream_inference_prompt_cost": 0.001428,
+          "upstream_inference_completions_cost": 0.00284
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2018.xlsx'). This pattern is often associated with data exfiltration via DNS tunneling. However, there is no evidence of command execution, process creation, or other ATT&CK techniques beyond the DNS query itself. No evidence of successful data exfiltration or other actions is present.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a suspiciously long and complex subdomain with a filename, which is indicative of potential data exfiltration over an alternative protocol such as DNS."
+          }
+        ]
+      },
+      "latency_seconds": 2.488
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:55.247449+00:00",
+      "request_sha256": "2283a4b156f21e29ba0031077c1125a00392305eb17d77ec5478829eace03159",
+      "id": "gen-1794108355-RJdklzIgzyW3qmD8XA8Y",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1146,
+        "completion_tokens": 353,
+        "total_tokens": 1499,
+        "cost": 0.005116,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005116,
+          "upstream_inference_prompt_cost": 0.002292,
+          "upstream_inference_completions_cost": 0.002824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and complex subdomain containing what appears to be a filename 'customers_2018.xlsx', which may indicate data exfiltration via DNS. The event_message provides direct evidence of a DNS query with data embedded in the subdomain. However, there is no evidence of successful exfiltration or adversarial control, only that such a query was made.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.432
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "6d005d1e2e1b05ee22f8823a63c50d9ee55d79545d9a8909ecc8f4f1ea55388e",
+  "started_at": "2026-11-08T03:25:47.137037+00:00",
+  "proposal_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2018.xlsx'). This pattern is often associated with data exfiltration via DNS tunneling. However, there is no evidence of command execution, process creation, or other ATT&CK techniques beyond the DNS query itself. No evidence of successful data exfiltration or other actions is present.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously long and complex subdomain with a filename, which is indicative of potential data exfiltration over an alternative protocol such as DNS."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a suspiciously long and complex subdomain with a filename, which is indicative of potential data exfiltration over an alternative protocol such as DNS.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain containing what appears to be a filename 'customers_2018.xlsx', which may indicate data exfiltration via DNS. The event_message provides direct evidence of a DNS query with data embedded in the subdomain. However, there is no evidence of successful exfiltration or adversarial control, only that such a query was made.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048"
+  ],
+  "latency_seconds": 10.543
+}

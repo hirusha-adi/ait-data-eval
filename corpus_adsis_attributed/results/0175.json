@@ -1,0 +1,57 @@
+{
+  "event_id": "624809118f0256a195a8f9f62383d306cfce706e9c1aca799b7a96369072a1aa",
+  "alert_id": "624809118f0256a195a8f9f62383d306cfce706e9c1aca799b7a96369072a1aa",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS TXT record query for 'current.cvd.clamav.net', which is commonly used by ClamAV for version checking. There is no evidence of adversarial activity, command execution, or suspicious process behavior. The event appears to be a benign DNS query, likely related to antivirus updates. No ATT&CK techniques are applicable based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:38.447449+00:00",
+      "request_sha256": "32ceaaa8a8c0be321deb302a12c3bbdc5aacfdb9c040f040f644e3c109fe92c1",
+      "id": "gen-1794108698-NNA1Kgp7LCNLllD0ptKA",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 90,
+        "total_tokens": 664,
+        "cost": 0.001868,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001868,
+          "upstream_inference_prompt_cost": 0.001148,
+          "upstream_inference_completions_cost": 0.00072
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS TXT record query for 'current.cvd.clamav.net', which is commonly used by ClamAV for version checking. There is no evidence of adversarial activity, command execution, or suspicious process behavior. The event appears to be a benign DNS query, likely related to antivirus updates. No ATT&CK techniques are applicable based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.541
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "9e89e7263f2aa6b60d70ec65ecd4c55cd9af8e37f16cc33c4af45ae90d11d375",
+  "started_at": "2026-11-08T03:31:36.219060+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS TXT record query for 'current.cvd.clamav.net', which is commonly used by ClamAV for version checking. There is no evidence of adversarial activity, command execution, or suspicious process behavior. The event appears to be a benign DNS query, likely related to antivirus updates. No ATT&CK techniques are applicable based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.769
+}

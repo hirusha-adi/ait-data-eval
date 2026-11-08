@@ -1,0 +1,57 @@
+{
+  "event_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
+  "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:33.647449+00:00",
+      "request_sha256": "0f9f3cc6ce81796671db3ac5c953f0c64ab4591552d49b6e8b86e36f946fcead",
+      "id": "gen-1794108753-i9f15OiDlTVEPFFGtwpV",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 87,
+        "total_tokens": 963,
+        "cost": 0.002448,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002448,
+          "upstream_inference_prompt_cost": 0.001752,
+          "upstream_inference_completions_cost": 0.000696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions.",
+        "techniques": []
+      },
+      "latency_seconds": 1.872
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "659439b20d54fba904a81562b6dd74b97fdbf8f7814791e15939baad82e781bb",
+  "started_at": "2026-11-08T03:32:30.743628+00:00",
+  "proposal_response": {
+    "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.776
+}

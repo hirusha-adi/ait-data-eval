@@ -1,0 +1,57 @@
+{
+  "event_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+  "alert_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'jward'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:16.847447+00:00",
+      "request_sha256": "7d2dbf8b9c05189cdd61d5ba7203bcd80cc0a0dd8919d56f3a85224030b092f6",
+      "id": "gen-1794108136-U7s6EqmIU6nJa8VlvJDg",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 611,
+        "completion_tokens": 64,
+        "total_tokens": 675,
+        "cost": 0.001734,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001734,
+          "upstream_inference_prompt_cost": 0.001222,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'jward'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.649
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "cf612f0f21ce28f6b6681207f3e22228f7b8a1bc4c7007d2236ce7f3a226f6d6",
+  "started_at": "2026-11-08T03:22:14.725436+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'jward'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.771
+}

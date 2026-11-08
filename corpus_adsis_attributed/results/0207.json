@@ -1,0 +1,57 @@
+{
+  "event_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
+  "alert_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a DNS reply for 'youtu.be' resolving to an IP address. The only observable action is a DNS resolution. The signature mentions 'High entropy in DNS domain', but the actual domain is a well-known legitimate service (YouTube). There is no evidence of adversarial technique or malicious activity in this isolated event. No ATT&CK technique is justified based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:57.647445+00:00",
+      "request_sha256": "f2ecce28d4ee1718c71a1fe624d53edfcc0144487a728c1f49404bb36805a4e8",
+      "id": "gen-1794108777-CJ8lIqK0mIk5uOhTJV4r",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 565,
+        "completion_tokens": 87,
+        "total_tokens": 652,
+        "cost": 0.001826,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001826,
+          "upstream_inference_prompt_cost": 0.00113,
+          "upstream_inference_completions_cost": 0.000696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS reply for 'youtu.be' resolving to an IP address. The only observable action is a DNS resolution. The signature mentions 'High entropy in DNS domain', but the actual domain is a well-known legitimate service (YouTube). There is no evidence of adversarial technique or malicious activity in this isolated event. No ATT&CK technique is justified based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 2.11
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "d2fe6dd3b6f81f4655b7caee8940564934bb452c1305cb5426d187a1dd01d03a",
+  "started_at": "2026-11-08T03:32:54.184209+00:00",
+  "proposal_response": {
+    "note": "The alert shows a DNS reply for 'youtu.be' resolving to an IP address. The only observable action is a DNS resolution. The signature mentions 'High entropy in DNS domain', but the actual domain is a well-known legitimate service (YouTube). There is no evidence of adversarial technique or malicious activity in this isolated event. No ATT&CK technique is justified based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.573
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
+  "alert_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS MX record query for 'taylorcruz.fox.org' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No ATT&CK technique is justified based on this single event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:43.247448+00:00",
+      "request_sha256": "abb1e3d889616473fc234c1fbbb4cc4bb15f7661eb5e1dd0d70e7b3dd32663f5",
+      "id": "gen-1794108703-x8ZY5BFkg7u5UXhfNWYA",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 573,
+        "completion_tokens": 65,
+        "total_tokens": 638,
+        "cost": 0.001666,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001666,
+          "upstream_inference_prompt_cost": 0.001146,
+          "upstream_inference_completions_cost": 0.00052
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS MX record query for 'taylorcruz.fox.org' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No ATT&CK technique is justified based on this single event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.815
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "6e56d19e0a0f53a492824b19f87a6bed0898744a4110a4473e4b16d90f547f1f",
+  "started_at": "2026-11-08T03:31:39.988199+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS MX record query for 'taylorcruz.fox.org' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No ATT&CK technique is justified based on this single event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.075
+}

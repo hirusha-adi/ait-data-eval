@@ -1,0 +1,57 @@
+{
+  "event_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
+  "alert_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS query for 'intranet.hurstwong.wardbeck.info' from an internal IP, as logged by dnsmasq. There is no evidence of adversarial activity, command execution, or credential use. The alert signature only notes unusual frequency, not a specific attack. No ATT&CK technique is justified based on this isolated DNS query event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:02.447449+00:00",
+      "request_sha256": "cda657ee73975f69f1cc50272018b7db023846a119794c44fd268080685c456d",
+      "id": "gen-1794108782-9blk7QoUH2Z0ZDegfHmM",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 83,
+        "total_tokens": 660,
+        "cost": 0.001818,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001818,
+          "upstream_inference_prompt_cost": 0.001154,
+          "upstream_inference_completions_cost": 0.000664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for 'intranet.hurstwong.wardbeck.info' from an internal IP, as logged by dnsmasq. There is no evidence of adversarial activity, command execution, or credential use. The alert signature only notes unusual frequency, not a specific attack. No ATT&CK technique is justified based on this isolated DNS query event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.557
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ef8ae47aacebe27b4c87c55083d288c9e5cf4b1f4db7cf9af8c2eddafde62e4c",
+  "started_at": "2026-11-08T03:32:59.757328+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for 'intranet.hurstwong.wardbeck.info' from an internal IP, as logged by dnsmasq. There is no evidence of adversarial activity, command execution, or credential use. The alert signature only notes unusual frequency, not a specific attack. No ATT&CK technique is justified based on this isolated DNS query event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.248
+}

@@ -1,0 +1,57 @@
+{
+  "event_id": "f0b982f41e158249d0a44f5ceb5ffa15f011f05c317ff2043efbcd841b9397f6",
+  "alert_id": "f0b982f41e158249d0a44f5ceb5ffa15f011f05c317ff2043efbcd841b9397f6",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a single HTTP GET request to a PHP file within a WordPress theme directory, resulting in a 500 Internal Server Error. There is no evidence of exploitation, command execution, or adversarial modification. The event alone does not establish a technique, as 500 errors can occur for many benign reasons. No further context is provided.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:40.847447+00:00",
+      "request_sha256": "441a11b53514e907aadd18e0b2403e5f8a01a957b5f02fe2014ddc71f549e359",
+      "id": "gen-1794108520-Es9BoogVmTfTAdyifh1p",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 634,
+        "completion_tokens": 83,
+        "total_tokens": 717,
+        "cost": 0.001932,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001932,
+          "upstream_inference_prompt_cost": 0.001268,
+          "upstream_inference_completions_cost": 0.000664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to a PHP file within a WordPress theme directory, resulting in a 500 Internal Server Error. There is no evidence of exploitation, command execution, or adversarial modification. The event alone does not establish a technique, as 500 errors can occur for many benign reasons. No further context is provided.",
+        "techniques": []
+      },
+      "latency_seconds": 1.57
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "9cb16dc135f8bafdb04d20bc9d2942391a4b2598500f513d3517055fca26d40e",
+  "started_at": "2026-11-08T03:28:37.676180+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request to a PHP file within a WordPress theme directory, resulting in a 500 Internal Server Error. There is no evidence of exploitation, command execution, or adversarial modification. The event alone does not establish a technique, as 500 errors can occur for many benign reasons. No further context is provided.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.742
+}

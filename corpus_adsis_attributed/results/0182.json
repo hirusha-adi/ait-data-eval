@@ -1,0 +1,57 @@
+{
+  "event_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
+  "alert_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes a Suricata IDS event where an HTTP response could not be matched to a request. There is no evidence of adversarial activity, specific commands, process execution, or explicit attack techniques. The event may indicate protocol anomalies or network issues, but not necessarily adversarial behavior. No ATT&CK technique is justified based on the available evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:55.247450+00:00",
+      "request_sha256": "a49d953bde7a6fcbe4482b074c3c3bd59a55124cd3958357df9165816ada56b9",
+      "id": "gen-1794108715-PtzFab18n42oOHJkpXHI",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 635,
+        "completion_tokens": 85,
+        "total_tokens": 720,
+        "cost": 0.00195,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00195,
+          "upstream_inference_prompt_cost": 0.00127,
+          "upstream_inference_completions_cost": 0.00068
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a Suricata IDS event where an HTTP response could not be matched to a request. There is no evidence of adversarial activity, specific commands, process execution, or explicit attack techniques. The event may indicate protocol anomalies or network issues, but not necessarily adversarial behavior. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.594
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ec1dd523b06c2ff5e65026639c0338a1ee94fcbb81c9992a2b89faeb1968e050",
+  "started_at": "2026-11-08T03:31:52.499163+00:00",
+  "proposal_response": {
+    "note": "The alert describes a Suricata IDS event where an HTTP response could not be matched to a request. There is no evidence of adversarial activity, specific commands, process execution, or explicit attack techniques. The event may indicate protocol anomalies or network issues, but not necessarily adversarial behavior. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.343
+}

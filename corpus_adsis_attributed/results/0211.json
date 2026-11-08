@@ -1,0 +1,57 @@
+{
+  "event_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
+  "alert_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows an HTTP request was denied by Apache server configuration, as indicated by the event_message. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided data.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:09.647455+00:00",
+      "request_sha256": "911f4426da3e824f5e9d76ca61059a44e2c8ba92f6cfccd9a196f98b0242353c",
+      "id": "gen-1794108789-iEgvdGEU33bK16jMxIQ7",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 609,
+        "completion_tokens": 64,
+        "total_tokens": 673,
+        "cost": 0.00173,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00173,
+          "upstream_inference_prompt_cost": 0.001218,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP request was denied by Apache server configuration, as indicated by the event_message. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided data.",
+        "techniques": []
+      },
+      "latency_seconds": 1.575
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "d484d83a78f3cf5760a3fdef67d690bd562ff2f82f10c49372077a21c5145583",
+  "started_at": "2026-11-08T03:33:06.157553+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP request was denied by Apache server configuration, as indicated by the event_message. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided data.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.065
+}

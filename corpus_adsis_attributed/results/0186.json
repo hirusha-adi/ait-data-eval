@@ -1,0 +1,57 @@
+{
+  "event_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
+  "alert_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:04.847446+00:00",
+      "request_sha256": "6a07a3624eecfc62a1801340ee1664b72835563b1831ab0913be541d1cfc4fd1",
+      "id": "gen-1794108724-QDimrjA3w4tg1ZE9EaIY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 630,
+        "completion_tokens": 87,
+        "total_tokens": 717,
+        "cost": 0.001956,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001956,
+          "upstream_inference_prompt_cost": 0.00126,
+          "upstream_inference_completions_cost": 0.000696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.574
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "93e401e18f7f44b984353a5a7d82f411fa610e2644bd61e93deaae4ed8e10121",
+  "started_at": "2026-11-08T03:32:02.172095+00:00",
+  "proposal_response": {
+    "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.249
+}

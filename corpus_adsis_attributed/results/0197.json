@@ -1,0 +1,57 @@
+{
+  "event_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
+  "alert_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS query for a domain in the .cloud TLD, which is sometimes associated with suspicious activity, but there is no evidence of command and control, exfiltration, or other adversarial behavior. The alert is informational and does not provide enough context to map to a specific ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:31.247445+00:00",
+      "request_sha256": "508e366a5f14aff23e9289770f021824dd9c199c170e99099ba75eaea118778b",
+      "id": "gen-1794108751-4Yd8DvrYsIJWgHuVeU8N",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 879,
+        "completion_tokens": 78,
+        "total_tokens": 957,
+        "cost": 0.002382,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002382,
+          "upstream_inference_prompt_cost": 0.001758,
+          "upstream_inference_completions_cost": 0.000624
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a domain in the .cloud TLD, which is sometimes associated with suspicious activity, but there is no evidence of command and control, exfiltration, or other adversarial behavior. The alert is informational and does not provide enough context to map to a specific ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.51
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4b11509257518b83f24429c8e8b8a6681aa2ea52e01826e4677cd8271c2b5193",
+  "started_at": "2026-11-08T03:32:27.809899+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a domain in the .cloud TLD, which is sometimes associated with suspicious activity, but there is no evidence of command and control, exfiltration, or other adversarial behavior. The alert is informational and does not provide enough context to map to a specific ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.948
+}

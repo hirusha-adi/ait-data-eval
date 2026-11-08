@@ -1,0 +1,148 @@
+{
+  "event_id": "4a51a6aa94dc2e12e90c4c5e09004063e4d32ab3a7213956dab9637dcbe68b6a",
+  "alert_id": "4a51a6aa94dc2e12e90c4c5e09004063e4d32ab3a7213956dab9637dcbe68b6a",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows an HTTP GET request for a PHP file with a suspicious filename and high-entropy parameters, but there is no direct evidence of execution of code or interaction with the native OS API. The event only demonstrates a web request to a potentially malicious PHP file, not the execution of that file or abuse of native APIs. There is insufficient evidence to map this to any ATT&CK technique based solely on the observable action in this alert.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:31.247447+00:00",
+      "request_sha256": "bb03f8410d27cca6af7816e7ed0aaf8dd5294bcb56bcd77234ebd898fdfcdacd",
+      "id": "gen-1794108631-SS4CfhcCebviKJfIc3VQ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 708,
+        "completion_tokens": 332,
+        "total_tokens": 1040,
+        "cost": 0.004072,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004072,
+          "upstream_inference_prompt_cost": 0.001416,
+          "upstream_inference_completions_cost": 0.002656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file with a suspicious, high-entropy name in the uploads directory, and a query string containing what appears to be base64-encoded data. The user agent is 'python-requests/2.27.1', suggesting automated access. There is no evidence of successful code execution, only a request for a potentially malicious file. No evidence of credential access, persistence, or lateral movement is present.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1106",
+            "reason": "A GET request is made to a PHP file with a suspicious name and encoded parameters, which may indicate an attempt to execute malicious code on the server."
+          }
+        ]
+      },
+      "latency_seconds": 2.579
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:36.047446+00:00",
+      "request_sha256": "282fa72cc3faabb936241902b142b635cc511a8f86bfdab117ed08d6ea752344",
+      "id": "gen-1794108636-RwpzJkjS4mREftSxD3fY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1323,
+        "completion_tokens": 96,
+        "total_tokens": 1419,
+        "cost": 0.003414,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003414,
+          "upstream_inference_prompt_cost": 0.002646,
+          "upstream_inference_completions_cost": 0.000768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file with a suspicious filename and high-entropy parameters, but there is no direct evidence of execution of code or interaction with the native OS API. The event only demonstrates a web request to a potentially malicious PHP file, not the execution of that file or abuse of native APIs. There is insufficient evidence to map this to any ATT&CK technique based solely on the observable action in this alert.",
+        "techniques": []
+      },
+      "latency_seconds": 2.387
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "43594aec23ba971d8e6644c790853f67139e7e0463586043de4c1837362f4dc9",
+  "started_at": "2026-11-08T03:30:29.561457+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file with a suspicious, high-entropy name in the uploads directory, and a query string containing what appears to be base64-encoded data. The user agent is 'python-requests/2.27.1', suggesting automated access. There is no evidence of successful code execution, only a request for a potentially malicious file. No evidence of credential access, persistence, or lateral movement is present.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1106",
+        "reason": "A GET request is made to a PHP file with a suspicious name and encoded parameters, which may indicate an attempt to execute malicious code on the server."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1106",
+      "reason": "A GET request is made to a PHP file with a suspicious name and encoded parameters, which may indicate an attempt to execute malicious code on the server.",
+      "name": "Native API"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file with a suspicious filename and high-entropy parameters, but there is no direct evidence of execution of code or interaction with the native OS API. The event only demonstrates a web request to a potentially malicious PHP file, not the execution of that file or abuse of native APIs. There is insufficient evidence to map this to any ATT&CK technique based solely on the observable action in this alert.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1106"
+  ],
+  "latency_seconds": 8.873
+}

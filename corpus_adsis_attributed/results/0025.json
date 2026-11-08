@@ -1,0 +1,136 @@
+{
+  "event_id": "58e1c6f3c48a8071ae5d88a3a1e0c1d8c80afa06dc759c63d1674faaeb10815f",
+  "alert_id": "58e1c6f3c48a8071ae5d88a3a1e0c1d8c80afa06dc759c63d1674faaeb10815f",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. However, there is no evidence of account creation—only a user switch. The candidate technique T1136 (Create Account) is not supported by the evidence. No ATT&CK technique is applicable based on the provided information.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:04.847454+00:00",
+      "request_sha256": "b69a1c8d18e2fa59dc6129d41e7f7730b4ae9bced001d70f4525db3ce6f467cd",
+      "id": "gen-1794108184-i2bBCoZVuC3t9xqCCce6",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 167,
+        "total_tokens": 731,
+        "cost": 0.002464,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002464,
+          "upstream_inference_prompt_cost": 0.001128,
+          "upstream_inference_completions_cost": 0.001336
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user, as indicated by the event_message. There is no evidence of adversarial intent, credential abuse, or further activity. No parent or child process information is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 29 15:20:51 intranet-server su[28625]: + /dev/pts/0 www-data:gmarsh"
+              }
+            ],
+            "id": "T1136",
+            "reason": "The use of 'su' to change user context to 'www-data' demonstrates account manipulation, specifically switching to another account."
+          }
+        ]
+      },
+      "latency_seconds": 1.905
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:09.647450+00:00",
+      "request_sha256": "7bdb20aaee590455cc4c26e6a5fa568f04c9c21e0e107441c565c1e5a228f09b",
+      "id": "gen-1794108189-ybBhgKSMYX6c2SyZA3au",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 825,
+        "completion_tokens": 79,
+        "total_tokens": 904,
+        "cost": 0.002282,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002282,
+          "upstream_inference_prompt_cost": 0.00165,
+          "upstream_inference_completions_cost": 0.000632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. However, there is no evidence of account creation—only a user switch. The candidate technique T1136 (Create Account) is not supported by the evidence. No ATT&CK technique is applicable based on the provided information.",
+        "techniques": []
+      },
+      "latency_seconds": 1.772
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "48dc1362183530dffa854aeb101250d97ca37ca92dba44e07875dd69336d0839",
+  "started_at": "2026-11-08T03:23:01.610540+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user, as indicated by the event_message. There is no evidence of adversarial intent, credential abuse, or further activity. No parent or child process information is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 29 15:20:51 intranet-server su[28625]: + /dev/pts/0 www-data:gmarsh"
+          }
+        ],
+        "id": "T1136",
+        "reason": "The use of 'su' to change user context to 'www-data' demonstrates account manipulation, specifically switching to another account."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 29 15:20:51 intranet-server su[28625]: + /dev/pts/0 www-data:gmarsh"
+        }
+      ],
+      "id": "T1136",
+      "reason": "The use of 'su' to change user context to 'www-data' demonstrates account manipulation, specifically switching to another account.",
+      "name": "Create Account"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. However, there is no evidence of account creation—only a user switch. The candidate technique T1136 (Create Account) is not supported by the evidence. No ATT&CK technique is applicable based on the provided information.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1136"
+  ],
+  "latency_seconds": 9.809
+}

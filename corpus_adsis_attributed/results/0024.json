@@ -1,0 +1,57 @@
+{
+  "event_id": "eacd438449dc38f924a4ce3ebd11ed33fd8c6a27f23aa29a7fd76b5df7ea476c",
+  "alert_id": "eacd438449dc38f924a4ce3ebd11ed33fd8c6a27f23aa29a7fd76b5df7ea476c",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful PAM session open via /bin/su for user 'blord', but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious action is observable from this single event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:02.447448+00:00",
+      "request_sha256": "bf9b6ae69774f7da0e4c829dd627f01efb7465de9d0d84e11e9445e58f958df4",
+      "id": "gen-1794108182-H4HNTnapgXo5KgfXU9YO",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 61,
+        "total_tokens": 673,
+        "cost": 0.001712,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001712,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000488
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM session open via /bin/su for user 'blord', but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious action is observable from this single event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.783
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "f22ac69988a1c700b403daaf9dc742678afd9bbd3132b20a0aa8e0ade020e453",
+  "started_at": "2026-11-08T03:22:59.238857+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'blord', but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious action is observable from this single event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.991
+}

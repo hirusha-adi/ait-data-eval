@@ -1,0 +1,57 @@
+{
+  "event_id": "3a2120e0e6d2586c9f310265ed0adb950772c96c205d65b9c41f6ecf23ff8528",
+  "alert_id": "3a2120e0e6d2586c9f310265ed0adb950772c96c205d65b9c41f6ecf23ff8528",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a session opened for user 'jhall' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:31.247449+00:00",
+      "request_sha256": "cb0e04d4841859c1ca35659b2eb495f17c07a2922b4d2b0c926da175511eeede",
+      "id": "gen-1794108151-qDdUIMCGQckL5veuWfq8",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 65,
+        "total_tokens": 639,
+        "cost": 0.001668,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001668,
+          "upstream_inference_prompt_cost": 0.001148,
+          "upstream_inference_completions_cost": 0.00052
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a session opened for user 'jhall' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+        "techniques": []
+      },
+      "latency_seconds": 1.34
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "39e959cf422eecb06ca3556813ffcdc6fe81ec51db16005af1fbd95537ed0fbb",
+  "started_at": "2026-11-08T03:22:27.938428+00:00",
+  "proposal_response": {
+    "note": "This alert shows a session opened for user 'jhall' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.649
+}

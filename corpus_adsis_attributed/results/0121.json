@@ -1,0 +1,170 @@
+{
+  "event_id": "3d118f2a42314fc900f7afd286fb1296318e76be8145ea0ffd03ca7a0317133a",
+  "alert_id": "3d118f2a42314fc900f7afd286fb1296318e76be8145ea0ffd03ca7a0317133a",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+        }
+      ],
+      "id": "T1595",
+      "reason": "The HTTP GET request for '/.hta_' is consistent with active scanning or probing for files, matching the definition of Active Scanning (T1595).",
+      "name": "Active Scanning"
+    }
+  ],
+  "note": "The alert shows an HTTP GET request for the unusual path '/.hta_' resulting in a 403 error. This could indicate probing for hidden or sensitive files, but there is no evidence of exploitation or successful access. The evidence supports only active scanning, not further techniques.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:07.247451+00:00",
+      "request_sha256": "c422c04def3ee2d1ba0686d51ccbc95398a9183086e45fd355633c20ecc7c82e",
+      "id": "gen-1794108487-Z7E0QML0XK2HJ7qYLjhy",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 607,
+        "completion_tokens": 255,
+        "total_tokens": 862,
+        "cost": 0.003254,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003254,
+          "upstream_inference_prompt_cost": 0.001214,
+          "upstream_inference_completions_cost": 0.00204
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request for the path '/.hta_' resulting in a 403 Forbidden response. There is no evidence of successful exploitation, command execution, or credential use. The request for a file with a '.hta' extension may indicate probing for files that could be used for initial access or execution, but the evidence is limited to a denied request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1595",
+            "reason": "The request for '/.hta_' suggests possible reconnaissance or probing for files that could be leveraged for further attacks, such as HTA files, which are sometimes used for execution. However, the request was denied (403), and there is no evidence of successful exploitation."
+          }
+        ]
+      },
+      "latency_seconds": 2.563
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:12.047455+00:00",
+      "request_sha256": "e835e29feb62d051163a9bb52edc65988f913f83771f590c3e099d0a2e45d478",
+      "id": "gen-1794108492-2EfpVgc3fPFb1IOeU0SE",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 992,
+        "completion_tokens": 214,
+        "total_tokens": 1206,
+        "cost": 0.003696,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003696,
+          "upstream_inference_prompt_cost": 0.001984,
+          "upstream_inference_completions_cost": 0.001712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for the unusual path '/.hta_' resulting in a 403 error. This could indicate probing for hidden or sensitive files, but there is no evidence of exploitation or successful access. The evidence supports only active scanning, not further techniques.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1595",
+            "reason": "The HTTP GET request for '/.hta_' is consistent with active scanning or probing for files, matching the definition of Active Scanning (T1595)."
+          }
+        ]
+      },
+      "latency_seconds": 2.186
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "1ffb27e7d7ecce54634683ac32cf3fe1d0e3231274888fa6149498375c5617d3",
+  "started_at": "2026-11-08T03:28:04.389783+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request for the path '/.hta_' resulting in a 403 Forbidden response. There is no evidence of successful exploitation, command execution, or credential use. The request for a file with a '.hta' extension may indicate probing for files that could be used for initial access or execution, but the evidence is limited to a denied request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The request for '/.hta_' suggests possible reconnaissance or probing for files that could be leveraged for further attacks, such as HTA files, which are sometimes used for execution. However, the request was denied (403), and there is no evidence of successful exploitation."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+        }
+      ],
+      "id": "T1595",
+      "reason": "The request for '/.hta_' suggests possible reconnaissance or probing for files that could be leveraged for further attacks, such as HTA files, which are sometimes used for execution. However, the request was denied (403), and there is no evidence of successful exploitation.",
+      "name": "Active Scanning"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for the unusual path '/.hta_' resulting in a 403 error. This could indicate probing for hidden or sensitive files, but there is no evidence of exploitation or successful access. The evidence supports only active scanning, not further techniques.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The HTTP GET request for '/.hta_' is consistent with active scanning or probing for files, matching the definition of Active Scanning (T1595)."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1595"
+  ],
+  "latency_seconds": 9.844
+}

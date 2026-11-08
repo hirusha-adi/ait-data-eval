@@ -1,0 +1,182 @@
+{
+  "event_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
+  "alert_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access the file containing password hashes, which is a direct example of OS Credential Dumping.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "note": "The event_message shows a user command was executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This directly supports OS Credential Dumping (T1003). The evidence is explicit in the command field of the event_message.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:43.247447+00:00",
+      "request_sha256": "34e2c52d0db625f06f1748c1e713281d81f60ba2f8722fc73385ce113cdf3cc9",
+      "id": "gen-1794108403-7oj3A1C3QcYodgrt7Qwn",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 628,
+        "completion_tokens": 283,
+        "total_tokens": 911,
+        "cost": 0.00352,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00352,
+          "upstream_inference_prompt_cost": 0.001256,
+          "upstream_inference_completions_cost": 0.002264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user command execution event from the Linux audit log. The command executed is 'cat /etc/shadow', which is an attempt to read the sensitive /etc/shadow file. There is no evidence of lateral movement, persistence, or other techniques. The event indicates a successful command execution, but does not provide context about the user or how the command was issued.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F736861646F77"
+              },
+              {
+                "field": "event_message",
+                "quote": "type=USER_CMD msg=audit(1642999086.239:2230): pid=27966 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01\""
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command 'cat /etc/shadow' (hex decoded from '636174202F6574632F736861646F77') is used to access credential material stored in /etc/shadow, matching the OS Credential Dumping technique."
+          }
+        ]
+      },
+      "latency_seconds": 2.366
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:48.047446+00:00",
+      "request_sha256": "32d14506213ffde3a770259c28290ce53917875e32001e63f69a36323e74cd7c",
+      "id": "gen-1794108408-e4FocNLQGLfGBTJ25zZN",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 881,
+        "completion_tokens": 216,
+        "total_tokens": 1097,
+        "cost": 0.00349,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00349,
+          "upstream_inference_prompt_cost": 0.001762,
+          "upstream_inference_completions_cost": 0.001728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The event_message shows a user command was executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This directly supports OS Credential Dumping (T1003). The evidence is explicit in the command field of the event_message.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F736861646F77"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access the file containing password hashes, which is a direct example of OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 2.123
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "30797d3c3451204890695a76f3093f226f2f164a34ccaefb1bff2179e8df908d",
+  "started_at": "2026-11-08T03:26:39.909991+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user command execution event from the Linux audit log. The command executed is 'cat /etc/shadow', which is an attempt to read the sensitive /etc/shadow file. There is no evidence of lateral movement, persistence, or other techniques. The event indicates a successful command execution, but does not provide context about the user or how the command was issued.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "type=USER_CMD msg=audit(1642999086.239:2230): pid=27966 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01\""
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex decoded from '636174202F6574632F736861646F77') is used to access credential material stored in /etc/shadow, matching the OS Credential Dumping technique."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        {
+          "field": "event_message",
+          "quote": "type=USER_CMD msg=audit(1642999086.239:2230): pid=27966 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01\""
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command 'cat /etc/shadow' (hex decoded from '636174202F6574632F736861646F77') is used to access credential material stored in /etc/shadow, matching the OS Credential Dumping technique.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The event_message shows a user command was executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This directly supports OS Credential Dumping (T1003). The evidence is explicit in the command field of the event_message.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access the file containing password hashes, which is a direct example of OS Credential Dumping."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1003"
+  ],
+  "latency_seconds": 10.261
+}

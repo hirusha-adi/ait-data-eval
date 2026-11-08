@@ -1,0 +1,57 @@
+{
+  "event_id": "f181a79ce1f03cc074d1e28d9d3de8999fbd490571ff6fa4ee6879396f7a7503",
+  "alert_id": "f181a79ce1f03cc074d1e28d9d3de8999fbd490571ff6fa4ee6879396f7a7503",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes a DNS unsolicited response detected by Suricata. There is no evidence of adversarial activity, command execution, process creation, or explicit use of a technique. The event only shows a DNS response that was not solicited by the recipient, which could be benign or related to misconfiguration or network noise. No ATT&CK technique is justified based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:07.247448+00:00",
+      "request_sha256": "76b7a0b6bbc33caed1b2fab1c7f9657af49993823d7c9d5bcd2ea93d6ae1caae",
+      "id": "gen-1794108667-ojrnL4FjTZnJmhH6aRsa",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 91,
+        "total_tokens": 777,
+        "cost": 0.0021,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0021,
+          "upstream_inference_prompt_cost": 0.001372,
+          "upstream_inference_completions_cost": 0.000728
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a DNS unsolicited response detected by Suricata. There is no evidence of adversarial activity, command execution, process creation, or explicit use of a technique. The event only shows a DNS response that was not solicited by the recipient, which could be benign or related to misconfiguration or network noise. No ATT&CK technique is justified based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.576
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "eeb4fff13a9cbeb272838cf886cb3af68c23d51009cca4573835033f2c810281",
+  "started_at": "2026-11-08T03:31:03.909610+00:00",
+  "proposal_response": {
+    "note": "The alert describes a DNS unsolicited response detected by Suricata. There is no evidence of adversarial activity, command execution, process creation, or explicit use of a technique. The event only shows a DNS response that was not solicited by the recipient, which could be benign or related to misconfiguration or network noise. No ATT&CK technique is justified based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.914
+}

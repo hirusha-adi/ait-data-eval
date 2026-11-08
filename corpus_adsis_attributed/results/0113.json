@@ -1,0 +1,57 @@
+{
+  "event_id": "f04d14f9a0a893e1c2bc99fa2d6498eeffe0fabcd8438f039fd459cf1efac3b3",
+  "alert_id": "f04d14f9a0a893e1c2bc99fa2d6498eeffe0fabcd8438f039fd459cf1efac3b3",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates that an SMTP connection was observed without a server welcome message, as detected by Suricata. This is a protocol anomaly but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or other adversarial actions in this single event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:40.847459+00:00",
+      "request_sha256": "57d2bfaab7c4bf7f343ea588f97f428c03a50e43fb50d28ac080fe39555986d2",
+      "id": "gen-1794108460-E9EVbAY1aScTkItlRIHw",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 83,
+        "total_tokens": 773,
+        "cost": 0.002044,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002044,
+          "upstream_inference_prompt_cost": 0.00138,
+          "upstream_inference_completions_cost": 0.000664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates that an SMTP connection was observed without a server welcome message, as detected by Suricata. This is a protocol anomaly but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or other adversarial actions in this single event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.373
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "8968847954c0926cf1ae433bcb0c477e58966e3e1d7951764ba51c06ec62d54b",
+  "started_at": "2026-11-08T03:27:37.544057+00:00",
+  "proposal_response": {
+    "note": "The alert indicates that an SMTP connection was observed without a server welcome message, as detected by Suricata. This is a protocol anomaly but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or other adversarial actions in this single event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.677
+}

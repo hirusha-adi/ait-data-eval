@@ -1,0 +1,57 @@
+{
+  "event_id": "815c72ef3434479d08544534b1e791aebf8536614c2c98a7277bb4559872fc0b",
+  "alert_id": "815c72ef3434479d08544534b1e791aebf8536614c2c98a7277bb4559872fc0b",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a potentially sensitive admin PHP file, but the error status alone does not prove exploitation or technique use.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:36.047450+00:00",
+      "request_sha256": "cd0bb0dd7458644b00d567f78a4390611e1c7b60b06ae7185df9e365c40890f1",
+      "id": "gen-1794108516-SgiU2Qgwd30zSwxhSpCi",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 631,
+        "completion_tokens": 76,
+        "total_tokens": 707,
+        "cost": 0.00187,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00187,
+          "upstream_inference_prompt_cost": 0.001262,
+          "upstream_inference_completions_cost": 0.000608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a potentially sensitive admin PHP file, but the error status alone does not prove exploitation or technique use.",
+        "techniques": []
+      },
+      "latency_seconds": 1.629
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "6995a931d686d2197a1cec796568dc045856418a83b31642bf36fd88180b2c9a",
+  "started_at": "2026-11-08T03:28:33.506550+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a potentially sensitive admin PHP file, but the error status alone does not prove exploitation or technique use.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.17
+}

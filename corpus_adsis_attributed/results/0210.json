@@ -1,0 +1,57 @@
+{
+  "event_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
+  "alert_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:07.247449+00:00",
+      "request_sha256": "8e1f3f61864ad8cc8a74e7f93e52460096f3c32e50421f07320d990fb632dc2d",
+      "id": "gen-1794108787-J2mYjE0FgdyjcGlpjYtx",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 609,
+        "completion_tokens": 74,
+        "total_tokens": 683,
+        "cost": 0.00181,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00181,
+          "upstream_inference_prompt_cost": 0.001218,
+          "upstream_inference_completions_cost": 0.000592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present.",
+        "techniques": []
+      },
+      "latency_seconds": 1.484
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "8243c3f2cdfd3a12cc8b29c1c9b3da7a44c8a55edfdf1caa6604cee75ca07900",
+  "started_at": "2026-11-08T03:33:04.005067+00:00",
+  "proposal_response": {
+    "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.726
+}

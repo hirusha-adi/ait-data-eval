@@ -1,0 +1,57 @@
+{
+  "event_id": "b84eb77e1e67dbd3e9df08712e09a6521f3a3a23361be6dafb5a9ced7a55103d",
+  "alert_id": "b84eb77e1e67dbd3e9df08712e09a6521f3a3a23361be6dafb5a9ced7a55103d",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert only shows that a sudo session was closed for user root. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:21.647446+00:00",
+      "request_sha256": "73f98facf647a445fc1a9b82387e1c11b734d987a64b7f1732e5daaf7645bc6c",
+      "id": "gen-1794108441-omfl8yvTD4yP83lJfdyi",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 563,
+        "completion_tokens": 54,
+        "total_tokens": 617,
+        "cost": 0.001558,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001558,
+          "upstream_inference_prompt_cost": 0.001126,
+          "upstream_inference_completions_cost": 0.000432
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert only shows that a sudo session was closed for user root. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information.",
+        "techniques": []
+      },
+      "latency_seconds": 1.229
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "773cd222e689ed4fa8be4407ee78cedce45f1eabe949901901d9ad53157b95d7",
+  "started_at": "2026-11-08T03:27:18.993186+00:00",
+  "proposal_response": {
+    "note": "This alert only shows that a sudo session was closed for user root. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.883
+}

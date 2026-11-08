@@ -1,0 +1,57 @@
+{
+  "event_id": "595c2b5904252fd9a8e7271b98ffad216295b85e7f558cb4a6a54b2a066caa3d",
+  "alert_id": "595c2b5904252fd9a8e7271b98ffad216295b85e7f558cb4a6a54b2a066caa3d",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful PAM session open via /bin/su for user 'kford'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is mapped due to insufficient evidence of malicious or suspicious behavior.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:52.847450+00:00",
+      "request_sha256": "b5f6b19c7f411ab34c996e611a230eb0c184d6609b4930b6fd9af195c081b2e7",
+      "id": "gen-1794108172-ibb62x8QZt9xMvWBMCDp",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 71,
+        "total_tokens": 683,
+        "cost": 0.001792,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001792,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000568
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM session open via /bin/su for user 'kford'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is mapped due to insufficient evidence of malicious or suspicious behavior.",
+        "techniques": []
+      },
+      "latency_seconds": 1.476
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "6136cf69b7cb26f57d1554c0d8ff2406870847cdc98d23264e9a41f755b8b26c",
+  "started_at": "2026-11-08T03:22:49.310732+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'kford'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is mapped due to insufficient evidence of malicious or suspicious behavior.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.013
+}

@@ -11,3 +11,6 @@ corpus_full/**/source_rows.jsonl
 corpus_full/**/events-split/*-part-*.json
 .corpus_full-building-*/
 .corpus_adsis-building-*/
+
+# Private provider settings and reproducible model annotation artifacts
+.env

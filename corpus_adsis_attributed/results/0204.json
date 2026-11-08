@@ -1,0 +1,57 @@
+{
+  "event_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
+  "alert_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a DNS TXT query for 'current.cvd.clamav.net', which is related to ClamAV antivirus signature updates. There is no evidence of adversarial activity, command execution, process manipulation, or credential access. The event is a standard DNS query, and the only anomaly is the frequency, not the content or mechanism. No ATT&CK technique is justified based on this single DNS query for a legitimate domain.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:48.047445+00:00",
+      "request_sha256": "256dc815736e8214fcd8eb5c901b9c9076b9c034b0aa7f90586f63b692ae7f6b",
+      "id": "gen-1794108768-jWNvzzlvJvIdZNVXMgiC",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 95,
+        "total_tokens": 670,
+        "cost": 0.00191,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00191,
+          "upstream_inference_prompt_cost": 0.00115,
+          "upstream_inference_completions_cost": 0.00076
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS TXT query for 'current.cvd.clamav.net', which is related to ClamAV antivirus signature updates. There is no evidence of adversarial activity, command execution, process manipulation, or credential access. The event is a standard DNS query, and the only anomaly is the frequency, not the content or mechanism. No ATT&CK technique is justified based on this single DNS query for a legitimate domain.",
+        "techniques": []
+      },
+      "latency_seconds": 1.419
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "e605186174b479cc65f05e8f979f89f90518d771149a340f29d1929cda2d5ad1",
+  "started_at": "2026-11-08T03:32:44.847685+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS TXT query for 'current.cvd.clamav.net', which is related to ClamAV antivirus signature updates. There is no evidence of adversarial activity, command execution, process manipulation, or credential access. The event is a standard DNS query, and the only anomaly is the frequency, not the content or mechanism. No ATT&CK technique is justified based on this single DNS query for a legitimate domain.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.619
+}

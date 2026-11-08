@@ -1,0 +1,57 @@
+{
+  "event_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
+  "alert_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful PAM session open via /bin/su for user 'phopkins', but there is no evidence of adversarial behavior, credential abuse, or lateral movement. The event is a generic session start and does not by itself indicate a MITRE ATT&CK technique. No explicit malicious or suspicious action is observable from the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:00.047449+00:00",
+      "request_sha256": "5a3f27df0c09f4a464c322a670353019362d931dba918fa2a11604ab9cdf5f4e",
+      "id": "gen-1794108180-uepXN6zYxy2I93kgaEuf",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 613,
+        "completion_tokens": 79,
+        "total_tokens": 692,
+        "cost": 0.001858,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001858,
+          "upstream_inference_prompt_cost": 0.001226,
+          "upstream_inference_completions_cost": 0.000632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM session open via /bin/su for user 'phopkins', but there is no evidence of adversarial behavior, credential abuse, or lateral movement. The event is a generic session start and does not by itself indicate a MITRE ATT&CK technique. No explicit malicious or suspicious action is observable from the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.563
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "9e643797353f8c0f446bc41f1ef5c64d9a33daed5e0bc541536ae9f4359e65d8",
+  "started_at": "2026-11-08T03:22:56.551876+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'phopkins', but there is no evidence of adversarial behavior, credential abuse, or lateral movement. The event is a generic session start and does not by itself indicate a MITRE ATT&CK technique. No explicit malicious or suspicious action is observable from the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.059
+}

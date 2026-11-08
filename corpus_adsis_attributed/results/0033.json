@@ -1,0 +1,57 @@
+{
+  "event_id": "7887746998740528ceab127c5b160921e5225bc36c59a3cda6e275904d3c8261",
+  "alert_id": "7887746998740528ceab127c5b160921e5225bc36c59a3cda6e275904d3c8261",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. The event_message contains only normal metric collection data (CPU percentages, host name, agent info) and a signature noting deviation from average. There is no evidence of adversarial activity, process execution, command use, or network interaction. No ATT&CK technique is justified based on the provided evidence.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:33.647452+00:00",
+      "request_sha256": "0f7b26a9edaa833832829d5a754b2147ca38239b080496394a8e512277e93221",
+      "id": "gen-1794108213-pHR6SJ4acQhmoqmchmBq",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 893,
+        "completion_tokens": 83,
+        "total_tokens": 976,
+        "cost": 0.00245,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00245,
+          "upstream_inference_prompt_cost": 0.001786,
+          "upstream_inference_completions_cost": 0.000664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. The event_message contains only normal metric collection data (CPU percentages, host name, agent info) and a signature noting deviation from average. There is no evidence of adversarial activity, process execution, command use, or network interaction. No ATT&CK technique is justified based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.671
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "b137bfc97f779c3be736a8e6be524a5a25dbce81cfa83ac86f717bfb1c7ee184",
+  "started_at": "2026-11-08T03:23:30.695556+00:00",
+  "proposal_response": {
+    "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. The event_message contains only normal metric collection data (CPU percentages, host name, agent info) and a signature noting deviation from average. There is no evidence of adversarial activity, process execution, command use, or network interaction. No ATT&CK technique is justified based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.624
+}

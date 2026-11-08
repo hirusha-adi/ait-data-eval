@@ -1,0 +1,57 @@
+{
+  "event_id": "d2225f59b20cdaa5fdb1a8114628efed6f513a4def364ca277117e7ccfb1be14",
+  "alert_id": "d2225f59b20cdaa5fdb1a8114628efed6f513a4def364ca277117e7ccfb1be14",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a service stop event for the 'ut' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No explicit adversarial technique is observable from the provided data.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:45.647448+00:00",
+      "request_sha256": "4e8ed0e0e46e77a402da614244e9bc9a3819956374e7784f06f3c9d1021e565d",
+      "id": "gen-1794108345-ryJhPLU8nUrPbkr2kjAD",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 63,
+        "total_tokens": 666,
+        "cost": 0.00171,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00171,
+          "upstream_inference_prompt_cost": 0.001206,
+          "upstream_inference_completions_cost": 0.000504
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a service stop event for the 'ut' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No explicit adversarial technique is observable from the provided data.",
+        "techniques": []
+      },
+      "latency_seconds": 1.489
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4317c8a482c19f29c4861149f5f9a82d19ed27190c669ebff54a31152ee5eba4",
+  "started_at": "2026-11-08T03:25:42.267018+00:00",
+  "proposal_response": {
+    "note": "The alert shows a service stop event for the 'ut' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No explicit adversarial technique is observable from the provided data.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.87
+}

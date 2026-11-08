@@ -1,0 +1,57 @@
+{
+  "event_id": "286d004351f62ab98b5a6ea8fdca9a8ead8bb0dbf63118657773f3cf36875a45",
+  "alert_id": "286d004351f62ab98b5a6ea8fdca9a8ead8bb0dbf63118657773f3cf36875a45",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert indicates an SMTP session where no server welcome message was observed. This is an anomaly in protocol behavior but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or data exfiltration. The event is based on protocol anomaly detection, not a confirmed attack.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:36.047448+00:00",
+      "request_sha256": "3ae0a7d907ed1a8c26d64e5b7e8673dc80876143bf20aa5a857287a08df0813b",
+      "id": "gen-1794108456-OkfXSTI5cuJUOFQ7b6Jw",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 770,
+        "completion_tokens": 87,
+        "total_tokens": 857,
+        "cost": 0.002236,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002236,
+          "upstream_inference_prompt_cost": 0.00154,
+          "upstream_inference_completions_cost": 0.000696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an SMTP session where no server welcome message was observed. This is an anomaly in protocol behavior but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or data exfiltration. The event is based on protocol anomaly detection, not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.496
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "d93d9759c180e4e679480b5b1cb5688d55fa88e401f5ee0b8f75eddc74a26339",
+  "started_at": "2026-11-08T03:27:32.650560+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an SMTP session where no server welcome message was observed. This is an anomaly in protocol behavior but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or data exfiltration. The event is based on protocol anomaly detection, not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.893
+}

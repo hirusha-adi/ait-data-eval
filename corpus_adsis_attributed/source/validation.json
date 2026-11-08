@@ -1,0 +1,293 @@
+{
+  "valid": true,
+  "error_count": 0,
+  "errors": [],
+  "unique_records": 222,
+  "classification_counts": {
+    "malicious": 162,
+    "legitimate": 30,
+    "uncertain": 30
+  },
+  "shortages": {
+    "malicious/brute_force": 13,
+    "malicious/web_attacks": 5
+  },
+  "groups": {
+    "malicious/account_switching": {
+      "available": 100,
+      "selected": 30,
+      "shortfall": 0,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 4,
+        "russellmitchell": 4,
+        "santos": 4,
+        "shaw": 4,
+        "wardbeck": 3,
+        "wheeler": 4,
+        "wilson": 4
+      },
+      "detectors": {
+        "aminer": 16,
+        "wazuh": 14
+      },
+      "native_labels": {
+        "attacker_change_user": 30
+      },
+      "distinct_message_groups": 30,
+      "reused_message_group_records": 0,
+      "all_available_included": false
+    },
+    "malicious/brute_force": {
+      "available": 17,
+      "selected": 17,
+      "shortfall": 13,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 1,
+        "russellmitchell": 2,
+        "santos": 6,
+        "shaw": 2,
+        "wardbeck": 2,
+        "wilson": 1
+      },
+      "detectors": {
+        "aminer": 11,
+        "suricata": 6
+      },
+      "native_labels": {
+        "crack_passwords": 11,
+        "online_cracking": 6
+      },
+      "distinct_message_groups": 17,
+      "reused_message_group_records": 0,
+      "all_available_included": true
+    },
+    "malicious/data_exfiltration": {
+      "available": 72934,
+      "selected": 30,
+      "shortfall": 0,
+      "scenarios": {
+        "fox": 4,
+        "harrison": 4,
+        "russellmitchell": 4,
+        "santos": 4,
+        "shaw": 2,
+        "wardbeck": 4,
+        "wheeler": 4,
+        "wilson": 4
+      },
+      "detectors": {
+        "aminer": 26,
+        "suricata": 4
+      },
+      "native_labels": {
+        "dnsteal": 30
+      },
+      "distinct_message_groups": 30,
+      "reused_message_group_records": 0,
+      "all_available_included": false
+    },
+    "malicious/privilege_escalation": {
+      "available": 183,
+      "selected": 30,
+      "shortfall": 0,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 4,
+        "russellmitchell": 4,
+        "santos": 4,
+        "shaw": 4,
+        "wardbeck": 3,
+        "wheeler": 4,
+        "wilson": 4
+      },
+      "detectors": {
+        "aminer": 13,
+        "wazuh": 17
+      },
+      "native_labels": {
+        "escalated_sudo_command": 30
+      },
+      "distinct_message_groups": 30,
+      "reused_message_group_records": 0,
+      "all_available_included": false
+    },
+    "malicious/reconnaissance": {
+      "available": 1743977,
+      "selected": 30,
+      "shortfall": 0,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 4,
+        "russellmitchell": 4,
+        "santos": 4,
+        "shaw": 4,
+        "wardbeck": 3,
+        "wheeler": 4,
+        "wilson": 4
+      },
+      "detectors": {
+        "aminer": 9,
+        "suricata": 12,
+        "wazuh": 9
+      },
+      "native_labels": {
+        "dirb": 14,
+        "service_scan": 13,
+        "wpscan": 3
+      },
+      "distinct_message_groups": 30,
+      "reused_message_group_records": 0,
+      "all_available_included": false
+    },
+    "malicious/web_attacks": {
+      "available": 25,
+      "selected": 25,
+      "shortfall": 5,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 3,
+        "russellmitchell": 3,
+        "santos": 4,
+        "shaw": 3,
+        "wardbeck": 4,
+        "wheeler": 2,
+        "wilson": 3
+      },
+      "detectors": {
+        "aminer": 25
+      },
+      "native_labels": {
+        "webshell_cmd": 25
+      },
+      "distinct_message_groups": 24,
+      "reused_message_group_records": 1,
+      "all_available_included": true
+    },
+    "legitimate": {
+      "available": 636035,
+      "selected": 30,
+      "shortfall": 0,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 4,
+        "russellmitchell": 4,
+        "santos": 4,
+        "shaw": 4,
+        "wardbeck": 3,
+        "wheeler": 4,
+        "wilson": 4
+      },
+      "detectors": {
+        "aminer": 8,
+        "suricata": 14,
+        "wazuh": 8
+      },
+      "native_labels": {},
+      "distinct_message_groups": 30,
+      "reused_message_group_records": 0,
+      "all_available_included": false
+    },
+    "uncertain": {
+      "available": 14557,
+      "selected": 30,
+      "shortfall": 0,
+      "scenarios": {
+        "fox": 3,
+        "harrison": 4,
+        "russellmitchell": 4,
+        "santos": 4,
+        "shaw": 4,
+        "wardbeck": 3,
+        "wheeler": 4,
+        "wilson": 4
+      },
+      "detectors": {
+        "aminer": 8,
+        "suricata": 14,
+        "wazuh": 8
+      },
+      "native_labels": {},
+      "distinct_message_groups": 30,
+      "reused_message_group_records": 0,
+      "all_available_included": false
+    }
+  },
+  "global_scenario_counts": {
+    "fox": 25,
+    "harrison": 28,
+    "russellmitchell": 29,
+    "santos": 34,
+    "shaw": 27,
+    "wardbeck": 25,
+    "wheeler": 26,
+    "wilson": 28
+  },
+  "global_detector_counts": {
+    "aminer": 116,
+    "suricata": 50,
+    "wazuh": 56
+  },
+  "global_native_label_counts": {
+    "attacker_change_user": 30,
+    "crack_passwords": 11,
+    "dirb": 14,
+    "dnsteal": 30,
+    "escalated_sudo_command": 30,
+    "online_cracking": 6,
+    "service_scan": 13,
+    "webshell_cmd": 25,
+    "wpscan": 3
+  },
+  "global_distinct_raw_message_groups": 221,
+  "full_category_partition_rows_streamed_for_source_membership": 2467828,
+  "selected_source_provenance_references_checked": 222,
+  "official_annotation_references_checked": 222,
+  "representative_original_rows_checked": 222,
+  "clean_input_field_count": 22,
+  "held_out_labels_exact_full_source_equality": true,
+  "all_recorded_source_and_output_sha256_match": true,
+  "elapsed_seconds": 14.518,
+  "manifest_contract_checked": "input_files_sha256 covers only sanitized event arrays; labels_file_sha256 independently covers the held-out labels sidecar",
+  "sanitized_input_files_hashed": 10,
+  "metadata_recheck_seconds": 0.001,
+  "validated_payload_file_sizes_bytes": {
+    "events.json": 260311,
+    "labels.jsonl": 428728,
+    "uncertain/events.json": 41047,
+    "legitimate/events.json": 39335,
+    "malicious/events.json": 179935,
+    "malicious/account_switching/events.json": 27250,
+    "malicious/data_exfiltration/events.json": 33912,
+    "malicious/web_attacks/events.json": 27100,
+    "malicious/reconnaissance/events.json": 33423,
+    "malicious/privilege_escalation/events.json": 27769,
+    "malicious/brute_force/events.json": 30496
+  },
+  "validated_payload_total_bytes": 1129306,
+  "checked_at_utc": "2026-11-04T15:47:58.297664+00:00",
+  "adsis_offline_compatibility": {
+    "records_checked": 222,
+    "json_array_parse_passed": true,
+    "deterministic_normalization_passed": true,
+    "source_mitre_mapping_present_count": 0,
+    "stable_alert_id_preserved_count": 222,
+    "payload_event_id_preserved_count": 222,
+    "event_message_preserved_count": 222,
+    "model_calls": 0,
+    "network_calls": 0
+  },
+  "offline_tests": {
+    "passed": 38,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -q"
+  },
+  "sampler_script_sha256": "68c48a2790d6829bea58638a31b06569eb315f7eeee7a347eae2edca47aa4a21",
+  "coverage_limitations": [
+    "dns_scan is not represented in the reconnaissance sample.",
+    "One raw message group occurs twice because all 25 web_attacks records are retained.",
+    "Brute force has 17 and web attacks 25 available records; no records were fabricated to reach 30.",
+    "No independent MITRE technique ground truth is supplied."
+  ]
+}

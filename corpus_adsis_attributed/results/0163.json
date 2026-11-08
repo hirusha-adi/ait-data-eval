@@ -1,0 +1,57 @@
+{
+  "event_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
+  "alert_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:02.447448+00:00",
+      "request_sha256": "16403521a5b10a394c31d9f676d4b8e7040b72522786887c1f4f7230771c3e67",
+      "id": "gen-1794108662-w0T1FcHbTerAVslTPs5L",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 953,
+        "completion_tokens": 80,
+        "total_tokens": 1033,
+        "cost": 0.002546,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002546,
+          "upstream_inference_prompt_cost": 0.001906,
+          "upstream_inference_completions_cost": 0.00064
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.462
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "28da190c9a45ca6b482f18b150350ea059c5bae09ab6e5222cb75cd6f532f007",
+  "started_at": "2026-11-08T03:31:00.797789+00:00",
+  "proposal_response": {
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.112
+}

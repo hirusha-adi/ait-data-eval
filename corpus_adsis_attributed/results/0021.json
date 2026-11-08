@@ -1,0 +1,57 @@
+{
+  "event_id": "663f94567118b09ce6743d70bbaa06a368869a08b19d5702ee2618e76a730884",
+  "alert_id": "663f94567118b09ce6743d70bbaa06a368869a08b19d5702ee2618e76a730884",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a successful PAM session open via /bin/su for user 'jward'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is justified from this isolated event.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:55.247447+00:00",
+      "request_sha256": "29b6607d7de8cd1c2fdfe31cb5f78ecbed147968a9944aac531da0439d9b00d6",
+      "id": "gen-1794108175-HVWH4ZzyUO8WkLXDJ9ot",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 66,
+        "total_tokens": 678,
+        "cost": 0.001752,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001752,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM session open via /bin/su for user 'jward'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is justified from this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.304
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "ce8b2fdf05ebb5ef18ef735cba9937382e9e3dc4af0edf8feccf1a4cf9c0b70c",
+  "started_at": "2026-11-08T03:22:51.852694+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'jward'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is justified from this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.699
+}

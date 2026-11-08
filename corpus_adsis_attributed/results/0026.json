@@ -1,0 +1,57 @@
+{
+  "event_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
+  "alert_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user by 'jwilkinson'. There is no evidence of adversarial activity or abuse, only a successful user switch. No ATT&CK technique is annotated because the context does not establish malicious use or abuse of credentials.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:07.247447+00:00",
+      "request_sha256": "566b7e5c6d62b24ea429be06a433389ab2f02d6e7acfbb08409a3d10d93cae28",
+      "id": "gen-1794108187-MGO0hgpJgvVkFpa24OQd",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 565,
+        "completion_tokens": 77,
+        "total_tokens": 642,
+        "cost": 0.001746,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001746,
+          "upstream_inference_prompt_cost": 0.00113,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user by 'jwilkinson'. There is no evidence of adversarial activity or abuse, only a successful user switch. No ATT&CK technique is annotated because the context does not establish malicious use or abuse of credentials.",
+        "techniques": []
+      },
+      "latency_seconds": 1.481
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "4e4c101904b66b44497e8d772b547f3d603848fba4909a75ae6e94e5d673351a",
+  "started_at": "2026-11-08T03:23:04.230265+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user by 'jwilkinson'. There is no evidence of adversarial activity or abuse, only a successful user switch. No ATT&CK technique is annotated because the context does not establish malicious use or abuse of credentials.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.498
+}

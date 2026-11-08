@@ -1,0 +1,57 @@
+{
+  "event_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+  "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:52.847448+00:00",
+      "request_sha256": "6a8518dd5d10e3743477e4e46197d7e84ea268ff015e02796ab77f816ae87e10",
+      "id": "gen-1794108772-pxpPgByblxsNoQlwOrF4",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 77,
+        "total_tokens": 758,
+        "cost": 0.001978,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001978,
+          "upstream_inference_prompt_cost": 0.001362,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry.",
+        "techniques": []
+      },
+      "latency_seconds": 1.337
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "93c9b3fdc0db0aacfde45803c7c5cb565de22b82a470007f53ed5c71f5e13746",
+  "started_at": "2026-11-08T03:32:49.466379+00:00",
+  "proposal_response": {
+    "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.718
+}

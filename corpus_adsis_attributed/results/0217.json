@@ -1,0 +1,57 @@
+{
+  "event_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
+  "alert_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert describes a Suricata detection of an invalid TLS handshake message. The evidence only shows an anomaly in the TLS protocol exchange, not a confirmed adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a specific MITRE ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:24.047449+00:00",
+      "request_sha256": "3be83b636a3f3932385dd10ddcdbf38d3ea9b42d7515709ff616d0be6fbb06ec",
+      "id": "gen-1794108804-meaauHfUIh2ZJfdsteYO",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 910,
+        "completion_tokens": 81,
+        "total_tokens": 991,
+        "cost": 0.002468,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002468,
+          "upstream_inference_prompt_cost": 0.00182,
+          "upstream_inference_completions_cost": 0.000648
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert describes a Suricata detection of an invalid TLS handshake message. The evidence only shows an anomaly in the TLS protocol exchange, not a confirmed adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a specific MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.502
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "e6be06c27f3c01e822f6dc08d000af307e65dad2384e0f478488bf0383d16ad2",
+  "started_at": "2026-11-08T03:33:20.752038+00:00",
+  "proposal_response": {
+    "note": "This alert describes a Suricata detection of an invalid TLS handshake message. The evidence only shows an anomaly in the TLS protocol exchange, not a confirmed adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a specific MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.798
+}

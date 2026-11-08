@@ -1,0 +1,57 @@
+{
+  "event_id": "103a601a821055c221104206b174dfdfaa5ddd739328d5c3c941e436ee7f9020",
+  "alert_id": "103a601a821055c221104206b174dfdfaa5ddd739328d5c3c941e436ee7f9020",
+  "status": "abstained",
+  "techniques": [],
+  "note": "This alert shows a session opened for user 'jward' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an informational log of a session start, not an attack.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:36.047447+00:00",
+      "request_sha256": "c8cb55ebca1d9deeb9a48d688a77c4c3ae650cd1b74a79cfe892477d368cf2e6",
+      "id": "gen-1794108156-0poCJtPmDbYVg1VsC3pt",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 64,
+        "total_tokens": 639,
+        "cost": 0.001662,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001662,
+          "upstream_inference_prompt_cost": 0.00115,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a session opened for user 'jward' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an informational log of a session start, not an attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.594
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "8e8bab013f9cce0b260e875dfd20991bec5b86f7ae6030ccb04901180644fb53",
+  "started_at": "2026-11-08T03:22:32.587802+00:00",
+  "proposal_response": {
+    "note": "This alert shows a session opened for user 'jward' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an informational log of a session start, not an attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.054
+}

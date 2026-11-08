@@ -1,0 +1,57 @@
+{
+  "event_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
+  "alert_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
+  "status": "abstained",
+  "techniques": [],
+  "note": "The alert shows a user 'jward' executing the 'sudo' command to run 'list' as root. There is no evidence of adversarial behavior, only that a privileged command was executed. The command 'list' is not a standard Linux command, and there is no indication of what it does. No parent process or network activity is shown. The context is insufficient to map to a specific ATT&CK technique.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:24.047450+00:00",
+      "request_sha256": "177588df9f0708326cd5d2c7083a708894cbe1ba80a884de9427403ac73a1d9a",
+      "id": "gen-1794108384-Tf28fNw8astM464pRyAF",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 589,
+        "completion_tokens": 99,
+        "total_tokens": 688,
+        "cost": 0.00197,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00197,
+          "upstream_inference_prompt_cost": 0.001178,
+          "upstream_inference_completions_cost": 0.000792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user 'jward' executing the 'sudo' command to run 'list' as root. There is no evidence of adversarial behavior, only that a privileged command was executed. The command 'list' is not a standard Linux command, and there is no indication of what it does. No parent process or network activity is shown. The context is insufficient to map to a specific ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.547
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "668f68cd815cf0e4270f6102327047d3e193833cfda5cd9f3a55e0e7b066e51e",
+  "started_at": "2026-11-08T03:26:20.515696+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user 'jward' executing the 'sudo' command to run 'list' as root. There is no evidence of adversarial behavior, only that a privileged command was executed. The command 'list' is not a standard Linux command, and there is no indication of what it does. No parent process or network activity is shown. The context is insufficient to map to a specific ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.079
+}

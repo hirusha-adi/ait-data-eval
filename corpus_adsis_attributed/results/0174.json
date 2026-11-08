@@ -1,0 +1,170 @@
+{
+  "event_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
+  "alert_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains what appears to be a file name and structured data, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a file name ('customers_2013.xlsx'), which may indicate data exfiltration via DNS. The event_message provides direct evidence of this DNS query. However, there is no direct evidence of successful exfiltration or adversarial control, only that such a query was made. No other context is available.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:31.247450+00:00",
+      "request_sha256": "bc00f1e38bcab7fd271289e4ce530f4b7cdef2be6a2c3b078e6dd8b0e95a49dc",
+      "id": "gen-1794108691-mPzndA9tfE4wDzaxbqjB",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 695,
+        "completion_tokens": 316,
+        "total_tokens": 1011,
+        "cost": 0.003918,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003918,
+          "upstream_inference_prompt_cost": 0.00139,
+          "upstream_inference_completions_cost": 0.002528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a filename (customers_2013.xlsx), which is a common indicator of potential data exfiltration via DNS tunneling. However, there is no evidence of command execution, process creation, or other ATT&CK techniques beyond the DNS query itself.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a suspiciously structured domain with a filename, suggesting possible exfiltration of data over an alternative protocol (DNS)."
+          }
+        ]
+      },
+      "latency_seconds": 2.51
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:36.047453+00:00",
+      "request_sha256": "d6480fd0e8491a0a7e6127959d7351c37ee064b252c14fb3f7558ce915c5c670",
+      "id": "gen-1794108696-72fPb7zxkK825UiChOIq",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 337,
+        "total_tokens": 1464,
+        "cost": 0.00495,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00495,
+          "upstream_inference_prompt_cost": 0.002254,
+          "upstream_inference_completions_cost": 0.002696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a file name ('customers_2013.xlsx'), which may indicate data exfiltration via DNS. The event_message provides direct evidence of this DNS query. However, there is no direct evidence of successful exfiltration or adversarial control, only that such a query was made. No other context is available.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains what appears to be a file name and structured data, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.983
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "2f64e7df67776303217e39dfc2048e6afd7f04ccee7543cdcbfc1b88e24048cd",
+  "started_at": "2026-11-08T03:31:28.194903+00:00",
+  "proposal_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a filename (customers_2013.xlsx), which is a common indicator of potential data exfiltration via DNS tunneling. However, there is no evidence of command execution, process creation, or other ATT&CK techniques beyond the DNS query itself.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously structured domain with a filename, suggesting possible exfiltration of data over an alternative protocol (DNS)."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a suspiciously structured domain with a filename, suggesting possible exfiltration of data over an alternative protocol (DNS).",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a file name ('customers_2013.xlsx'), which may indicate data exfiltration via DNS. The event_message provides direct evidence of this DNS query. However, there is no direct evidence of successful exfiltration or adversarial control, only that such a query was made. No other context is available.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains what appears to be a file name and structured data, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048"
+  ],
+  "latency_seconds": 10.836
+}

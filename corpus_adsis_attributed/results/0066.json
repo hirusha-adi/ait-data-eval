@@ -1,0 +1,171 @@
+{
+  "event_id": "a41b012286b1c8c3bf4c7f7ee30d6d5660641852015eb7a8ff297df336d868f5",
+  "alert_id": "a41b012286b1c8c3bf4c7f7ee30d6d5660641852015eb7a8ff297df336d868f5",
+  "status": "suggested",
+  "techniques": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116"
+        }
+      ],
+      "id": "T1048.003",
+      "reason": "The DNS query contains a suspiciously long and structured subdomain with a filename, indicating possible exfiltration of data over DNS, which is an unencrypted non-C2 protocol.",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol"
+    }
+  ],
+  "note": "The alert shows a DNS query for a suspiciously long and structured subdomain, which includes what appears to be a filename ('payroll_2016.xlsx'), suggesting possible data exfiltration via DNS. There is no evidence of encryption or a C2 channel, and the protocol (DNS) is natively unencrypted. The evidence supports exfiltration over an unencrypted non-C2 protocol (T1048.003).",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:16.847447+00:00",
+      "request_sha256": "203cd74c83c879e32a468a09d6e47250388de984838e70e0fb67bbcb190680d9",
+      "id": "gen-1794108316-vTucI6a89Uw2EKqSMvsp",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 295,
+        "total_tokens": 999,
+        "cost": 0.003768,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003768,
+          "upstream_inference_prompt_cost": 0.001408,
+          "upstream_inference_completions_cost": 0.00236
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a filename ('payroll_2016.xlsx') embedded in a subdomain, which may indicate data exfiltration via DNS tunneling. However, there is no evidence of command execution, process activity, or authentication. The evidence is limited to a single DNS query log entry.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116"
+              }
+            ],
+            "id": "T1048.003",
+            "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over the DNS protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.074
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:21.647451+00:00",
+      "request_sha256": "571f910bfda1a2fb741f90f71790c6b4f43428b9b088b1e55ad92961d14d3a23",
+      "id": "gen-1794108321-NltXSP8scVzmcTSuo4Ro",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1349,
+        "completion_tokens": 348,
+        "total_tokens": 1697,
+        "cost": 0.005482,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005482,
+          "upstream_inference_prompt_cost": 0.002698,
+          "upstream_inference_completions_cost": 0.002784
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and structured subdomain, which includes what appears to be a filename ('payroll_2016.xlsx'), suggesting possible data exfiltration via DNS. There is no evidence of encryption or a C2 channel, and the protocol (DNS) is natively unencrypted. The evidence supports exfiltration over an unencrypted non-C2 protocol (T1048.003).",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116"
+              }
+            ],
+            "id": "T1048.003",
+            "reason": "The DNS query contains a suspiciously long and structured subdomain with a filename, indicating possible exfiltration of data over DNS, which is an unencrypted non-C2 protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.509
+    }
+  ],
+  "review_status": "pending_human_review",
+  "is_ground_truth": false,
+  "input_sha256": "d174abdd8c5cd41ba05d38ae599ead35849f9b6f1f450fd9af78449522373d3e",
+  "started_at": "2026-11-08T03:25:14.605954+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a filename ('payroll_2016.xlsx') embedded in a subdomain, which may indicate data exfiltration via DNS tunneling. However, there is no evidence of command execution, process activity, or authentication. The evidence is limited to a single DNS query log entry.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116"
+          }
+        ],
+        "id": "T1048.003",
+        "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over the DNS protocol."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116"
+        }
+      ],
+      "id": "T1048.003",
+      "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over the DNS protocol.",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and structured subdomain, which includes what appears to be a filename ('payroll_2016.xlsx'), suggesting possible data exfiltration via DNS. There is no evidence of encryption or a C2 channel, and the protocol (DNS) is natively unencrypted. The evidence supports exfiltration over an unencrypted non-C2 protocol (T1048.003).",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116"
+          }
+        ],
+        "id": "T1048.003",
+        "reason": "The DNS query contains a suspiciously long and structured subdomain with a filename, indicating possible exfiltration of data over DNS, which is an unencrypted non-C2 protocol."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048",
+    "T1048.003"
+  ],
+  "latency_seconds": 9.551
+}
