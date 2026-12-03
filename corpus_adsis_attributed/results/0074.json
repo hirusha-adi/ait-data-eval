@@ -1,9 +1,9 @@
 {
   "event_id": "3ca200f02ad2d375f730fcbc245530a99a513994e1483d8aaeddc5573f3c84a4",
   "alert_id": "3ca200f02ad2d375f730fcbc245530a99a513994e1483d8aaeddc5573f3c84a4",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a service stop event for the unit 'autem' via systemd, as recorded in the audit log. There is no evidence of adversarial activity, only that a service was stopped. No process creation, credential access, or other ATT&CK techniques are explicitly observable from this single event.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.639
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "7b63a3fdf633071b4cc684a2856a22a56dce0f8669ae0bb6ab2be4b7b5006b1c",
   "started_at": "2026-11-08T03:25:39.782940+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.103
+  "latency_seconds": 5.103,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event for the unit 'autem' via systemd, as recorded in the audit log. There is no evidence of adversarial activity, only that a service was stopped. No process creation, credential access, or other ATT&CK techniques are explicitly observable from this single event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=autem comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

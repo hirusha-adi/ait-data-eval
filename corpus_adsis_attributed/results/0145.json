@@ -1,21 +1,55 @@
 {
   "event_id": "c806ea6bfb8fe4f7c39b76906448aa27c935b6a228e248bedb56ba7db1ef3285",
   "alert_id": "c806ea6bfb8fe4f7c39b76906448aa27c935b6a228e248bedb56ba7db1ef3285",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "GET /wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiYmxvcmQiXQ%3D%3D HTTP/1.1\" 200 506897 \"-\" \"python-requests/2.27.1\""
+          "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
         }
-      ],
-      "id": "T1190",
-      "reason": "The request targets a PHP file in a web-accessible uploads directory with a suspicious query string, consistent with attempts to exploit a public-facing application.",
-      "name": "Exploit Public-Facing Application"
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1110.002",
+      "name": "Password Cracking",
+      "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "4vd3BoYXNoY3JhY2s"
+        }
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a user agent of 'python-requests/2.27.1'. This suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful code execution or further post-exploitation activity. The context is limited to a single web request.",
+  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
   "calls": [
     {
       "attempt": 1,
@@ -118,7 +152,7 @@
       "latency_seconds": 2.835
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "ac6aacbe330e33dc5a3cb0fa513a0d6654e124868625dcc0485b76a379b06c5d",
   "started_at": "2026-11-08T03:29:33.783521+00:00",
@@ -178,5 +212,34 @@
   "review_candidates": [
     "T1190"
   ],
-  "latency_seconds": 9.9
+  "latency_seconds": 9.9,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiYmxvcmQiXQ%3D%3D HTTP/1.1\" 200 506897 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a web-accessible uploads directory with a suspicious query string, consistent with attempts to exploit a public-facing application.",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a user agent of 'python-requests/2.27.1'. This suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful code execution or further post-exploitation activity. The context is limited to a single web request."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php",
+      "wp_meta=WyIuL3dwaGFzaG",
+      "4vd3BoYXNoY3JhY2s"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ]
+  }
 }

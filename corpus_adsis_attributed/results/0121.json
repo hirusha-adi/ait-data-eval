@@ -1,21 +1,21 @@
 {
   "event_id": "3d118f2a42314fc900f7afd286fb1296318e76be8145ea0ffd03ca7a0317133a",
   "alert_id": "3d118f2a42314fc900f7afd286fb1296318e76be8145ea0ffd03ca7a0317133a",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          "quote": "GET /.hta_ HTTP/1.1"
         }
-      ],
-      "id": "T1595",
-      "reason": "The HTTP GET request for '/.hta_' is consistent with active scanning or probing for files, matching the definition of Active Scanning (T1595).",
-      "name": "Active Scanning"
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request for the unusual path '/.hta_' resulting in a 403 error. This could indicate probing for hidden or sensitive files, but there is no evidence of exploitation or successful access. The evidence supports only active scanning, not further techniques.",
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +114,7 @@
       "latency_seconds": 2.186
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "1ffb27e7d7ecce54634683ac32cf3fe1d0e3231274888fa6149498375c5617d3",
   "started_at": "2026-11-08T03:28:04.389783+00:00",
@@ -166,5 +166,32 @@
   "review_candidates": [
     "T1595"
   ],
-  "latency_seconds": 9.844
+  "latency_seconds": 9.844,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:22:02 +0000] \"GET /.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The HTTP GET request for '/.hta_' is consistent with active scanning or probing for files, matching the definition of Active Scanning (T1595).",
+        "name": "Active Scanning"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for the unusual path '/.hta_' resulting in a 403 error. This could indicate probing for hidden or sensitive files, but there is no evidence of exploitation or successful access. The evidence supports only active scanning, not further techniques."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /.hta_ HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

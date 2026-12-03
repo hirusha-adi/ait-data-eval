@@ -1,21 +1,29 @@
 {
   "event_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
   "alert_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+          "quote": "query[A]"
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2017.xlsx"
         }
-      ],
-      "id": "T1048",
-      "reason": "The DNS query contains a suspiciously structured subdomain with what appears to be a filename and email, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
-      "name": "Exfiltration Over Alternative Protocol"
+      ]
     }
   ],
-  "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2017.xlsx') and an email-like string. This pattern is consistent with data exfiltration over DNS, as described in T1048. There is no evidence of other techniques or context about the broader activity.",
+  "note": "This background candidate records the same full DNS name at the same timestamp as the cited DNSteal event on another resolver. The AIT partition is preserved.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +122,7 @@
       "latency_seconds": 2.571
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "e84d753bb7654b2375f7c85b27aa045cdc08c8da5fe29eff71a3baadac51ec50",
   "started_at": "2026-11-08T03:31:25.455115+00:00",
@@ -166,5 +174,39 @@
   "review_candidates": [
     "T1048"
   ],
-  "latency_seconds": 10.764
+  "latency_seconds": 10.764,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously structured subdomain with what appears to be a filename and email, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2017.xlsx') and an email-like string. This pattern is consistent with data exfiltration over DNS, as described in T1048. There is no evidence of other techniques or context about the broader activity."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "query[A]",
+      "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu",
+      "customers_2017.xlsx"
+    ],
+    "ait_event_labels": [],
+    "corroboration": [
+      {
+        "event_id": "28fc1bdbdb4237922b2881ce5a474dc96f458d444641b1c74f9152a201f30e1e",
+        "shared_quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info",
+        "same_timestamp": true
+      }
+    ]
+  }
 }

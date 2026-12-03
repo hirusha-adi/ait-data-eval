@@ -1,9 +1,25 @@
 {
   "event_id": "ea0a468b853da10a5bd44e53e4a15b07840c893de5a86a69fd2b5f8a03af5d37",
   "alert_id": "ea0a468b853da10a5bd44e53e4a15b07840c893de5a86a69fd2b5f8a03af5d37",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful PAM session open for user 'jhall' via /bin/su, but there is no evidence of adversarial activity, credential abuse, or suspicious process execution. The event is an isolated authentication/session event, which does not establish a MITRE ATT&CK technique by itself.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:session_open acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.405
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "c84a645691425eeb0ed9ad3fb3350100da81e05221bc53bd49dff6e768e647f2",
   "started_at": "2026-11-08T03:22:47.104942+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.748
+  "latency_seconds": 4.748,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM session open for user 'jhall' via /bin/su, but there is no evidence of adversarial activity, credential abuse, or suspicious process execution. The event is an isolated authentication/session event, which does not establish a MITRE ATT&CK technique by itself."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

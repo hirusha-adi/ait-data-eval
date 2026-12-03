@@ -1,21 +1,55 @@
 {
   "event_id": "e8f46adf745181c98ee8393908cb5470526f4efe3e024cb442f87471fa53d9c6",
   "alert_id": "e8f46adf745181c98ee8393908cb5470526f4efe3e024cb442f87471fa53d9c6",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "10.132.56.81 - - [23/Jan/2022:12:12:36 +0000] \"GET /wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php?wp_meta=WyJjYXQiLCAiL2V0Yy9yZXNvbHYuY29uZiJd HTTP/1.1\" 200 507494 \"-\" \"python-requests/2.27.1\""
+          "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL2"
         }
-      ],
-      "id": "T1190",
-      "reason": "A suspicious PHP file in a public uploads directory was accessed using an automated tool, which may indicate an attempt to exploit a public-facing application.",
-      "name": "Exploit Public-Facing Application"
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL2"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1016",
+      "name": "System Network Configuration Discovery",
+      "reason": "The decoded request reads the system resolver configuration, exposing local DNS settings.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL2"
+        },
+        {
+          "field": "event_message",
+          "quote": "9yZXNvbHYuY29uZiJ"
+        }
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a non-browser user agent ('python-requests/2.27.1'). This suggests possible exploitation of a public-facing web application, such as attempting to access or execute a potentially malicious PHP file. However, there is no direct evidence of successful exploitation or code execution, only that the file was requested and the server responded with a 200 status code. No evidence of other techniques is present. Context such as the origin of the request or the actual contents of the PHP file is missing.",
+  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
   "calls": [
     {
       "attempt": 1,
@@ -118,7 +152,7 @@
       "latency_seconds": 2.341
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "135a12fe9400696925d007c503458bf695217963e989d3baf61f9eb16dd47a63",
   "started_at": "2026-11-08T03:30:12.353554+00:00",
@@ -178,5 +212,34 @@
   "review_candidates": [
     "T1190"
   ],
-  "latency_seconds": 9.236
+  "latency_seconds": 9.236,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81 - - [23/Jan/2022:12:12:36 +0000] \"GET /wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php?wp_meta=WyJjYXQiLCAiL2V0Yy9yZXNvbHYuY29uZiJd HTTP/1.1\" 200 507494 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "A suspicious PHP file in a public uploads directory was accessed using an automated tool, which may indicate an attempt to exploit a public-facing application.",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a non-browser user agent ('python-requests/2.27.1'). This suggests possible exploitation of a public-facing web application, such as attempting to access or execute a potentially malicious PHP file. However, there is no direct evidence of successful exploitation or code execution, only that the file was requested and the server responded with a 200 status code. No evidence of other techniques is present. Context such as the origin of the request or the actual contents of the PHP file is missing."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php",
+      "wp_meta=WyJjYXQiLCAiL2",
+      "9yZXNvbHYuY29uZiJ"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ]
+  }
 }

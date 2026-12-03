@@ -1,21 +1,21 @@
 {
   "event_id": "929d9b1b014b3781b310ec15df2c8bebcd372eaf0387d21dbffc8965baa17079",
   "alert_id": "929d9b1b014b3781b310ec15df2c8bebcd372eaf0387d21dbffc8965baa17079",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          "quote": "GET /xmlrpc.php HTTP/1.1"
         }
-      ],
-      "id": "T1595",
-      "reason": "The event_message shows a direct HTTP GET request to /xmlrpc.php, which is consistent with active scanning for web application features or vulnerabilities.",
-      "name": "Active Scanning"
+      ]
     }
   ],
-  "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common target for reconnaissance or vulnerability scanning, but there is no evidence of exploitation or further activity. The event_message provides the only observable action. There is insufficient context to determine intent or success beyond the observed scan-like request.",
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +114,7 @@
       "latency_seconds": 1.995
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "5ad62eaa02be785cd7a22a0038f5e3239e5190c0a2fa0032c747ffb0fca61b87",
   "started_at": "2026-11-08T03:28:14.233519+00:00",
@@ -166,5 +166,32 @@
   "review_candidates": [
     "T1595"
   ],
-  "latency_seconds": 9.409
+  "latency_seconds": 9.409,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81 - - [23/Jan/2022:12:12:02 +0000] \"GET /xmlrpc.php HTTP/1.1\" 405 225 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The event_message shows a direct HTTP GET request to /xmlrpc.php, which is consistent with active scanning for web application features or vulnerabilities.",
+        "name": "Active Scanning"
+      }
+    ],
+    "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common target for reconnaissance or vulnerability scanning, but there is no evidence of exploitation or further activity. The event_message provides the only observable action. There is insufficient context to determine intent or success beyond the observed scan-like request."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /xmlrpc.php HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

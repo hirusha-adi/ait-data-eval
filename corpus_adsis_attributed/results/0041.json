@@ -1,9 +1,9 @@
 {
   "event_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
   "alert_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence.",
+  "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.555
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "50dffc11e26bda6e628d115856129bcce00cffe7b03ccd8f4893d72871879664",
   "started_at": "2026-11-08T03:23:49.520837+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.882
+  "latency_seconds": 4.882,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "\"dataset\":\"system.cpu\""
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ]
+  }
 }

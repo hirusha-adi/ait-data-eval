@@ -1,9 +1,25 @@
 {
   "event_id": "97d7dbe70f99bd9d15ba89adf2920c66726975e5a608ef0b7cf014b05a5fe20a",
   "alert_id": "97d7dbe70f99bd9d15ba89adf2920c66726975e5a608ef0b7cf014b05a5fe20a",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful authentication using /bin/su for the account 'phopkins'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is annotated due to insufficient evidence of malicious or adversarial behavior.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.31
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "b3beb132463cb93cda0f0bdaa06f49872c5e125eeaf44408f7ef4fb250fdd310",
   "started_at": "2026-11-08T03:22:18.496595+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.461
+  "latency_seconds": 4.461,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful authentication using /bin/su for the account 'phopkins'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is annotated due to insufficient evidence of malicious or adversarial behavior."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

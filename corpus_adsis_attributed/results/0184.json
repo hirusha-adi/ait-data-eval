@@ -1,9 +1,9 @@
 {
   "event_id": "a13177625209a889bcc520da3fa53b89b0a621b4de9b8409c537287b975ab259",
   "alert_id": "a13177625209a889bcc520da3fa53b89b0a621b4de9b8409c537287b975ab259",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes outbound network traffic from a host to an external IP address on port 80, flagged due to the use of a GNU/Linux APT User-Agent, which is commonly associated with package management operations. There is no evidence of adversarial activity, exploitation, or modification of mechanisms. The event appears to be a benign package management operation, as also indicated by the classification 'Not Suspicious Traffic.' No ATT&CK techniques are applicable based on the provided evidence.",
+  "note": "The detector reports a package-management user agent. It supplies no indication that an attacker requested a tool transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 2.124
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "d976b7d48ae6b5ba75f9d7caac2741dc62a129c4c7661d0c6ed3c31c60b46a79",
   "started_at": "2026-11-08T03:31:56.842009+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.33
+  "latency_seconds": 5.33,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes outbound network traffic from a host to an external IP address on port 80, flagged due to the use of a GNU/Linux APT User-Agent, which is commonly associated with package management operations. There is no evidence of adversarial activity, exploitation, or modification of mechanisms. The event appears to be a benign package management operation, as also indicated by the classification 'Not Suspicious Traffic.' No ATT&CK techniques are applicable based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+    ],
+    "ait_event_labels": []
+  }
 }

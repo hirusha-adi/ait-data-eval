@@ -185,13 +185,56 @@ class AttributionTests(unittest.TestCase):
             self.assertEqual(result["status"], "abstained")
             self.assertEqual(result["techniques"], [])
             self.assertFalse(result["is_ground_truth"])
-            self.assertEqual(result["review_status"], "pending_human_review")
+            self.assertEqual(result["review_status"], "model_only")
 
     def test_no_candidates_abstains_without_unnecessary_reviewer_call(self):
         client = FakeClient([response()])
         result = attribute.annotate(event(), catalog(), client)
         self.assertEqual(result["status"], "abstained")
         self.assertEqual(len(client.requests), 1)
+
+    def test_offline_rebuild_uses_reviewed_decisions_and_checks_their_evidence(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, events, catalog_path = self.make_source(root)
+            labels = [{"event_id": e["event_id"], "additional_fields": {"event_labels": [], "scenario": "test"}}
+                      for e in events]
+            (source / "labels.jsonl").write_text("".join(json.dumps(r) + "\n" for r in labels))
+            bundle = json.loads(catalog_path.read_bytes())
+            bundle["objects"].append({"type": "relationship", "relationship_type": "subtechnique-of",
+                                      "source_ref": "attack-pattern--T1059.004", "target_ref": "attack-pattern--T1059"})
+            attribute.write_json(catalog_path, bundle)
+            output = root / "reviewed"
+            client = FakeClient([response(suggestion()), response(suggestion()), response()])
+            self.assertEqual(self.run_main(source, output, catalog_path, client), 0)
+            for i, status in enumerate(("insufficient_evidence", "supported"), 1):
+                path = output / "results" / f"{i:04d}.json"
+                row = json.loads(path.read_bytes())
+                row["model_assessment"] = {k: row[k] for k in ("status", "note", "techniques")}
+                row.update({"review_status": "evidence_reviewed", "status": status, "note": "Fixture decision",
+                            "techniques": [] if i == 1 else [suggestion() | {"name": "Unix Shell"}],
+                            "evidence_review": {"reviewer": "fixture AI", "reviewed_on": "2026-12-03",
+                                                "observations": ["whoami"], "ait_event_labels": []}})
+                attribute.write_json(path, row)
+            args = ["--source", str(source), "--output", str(output), "--catalog", str(catalog_path), "--rebuild-reviewed"]
+            with patch.object(attribute, "read_key", side_effect=AssertionError("offline rebuild requested credentials")), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(attribute.main(args), 0)
+                snapshot = attribute.file_hashes(output)
+                self.assertEqual(attribute.main(args), 0)
+                self.assertEqual(attribute.file_hashes(output), snapshot)
+                exported = json.loads((output / "events.json").read_bytes())
+                self.assertEqual([e["mitre_techniques"] for e in exported], [[], ["T1059.004"]])
+                self.assertEqual(exported[1]["mitre_label_provenance"]["reviewer"], "fixture AI")
+                self.assertEqual(json.loads((output / "malicious/example/events.json").read_bytes()), exported[:1])
+                check = json.loads((output / "verification.json").read_bytes())
+                self.assertEqual(check["subtechnique_parents"], {"T1059.004": "T1059"})
+                self.assertEqual(check["review_outcomes"], {"supported": 1, "insufficient_evidence": 1})
+                row["techniques"][0]["evidence"][0]["quote"] = "absent from the alert"
+                attribute.write_json(path, row)
+                with self.assertRaisesRegex(ValueError, "evidence quote"):
+                    attribute.main(args)
+                self.assertEqual(attribute.file_hashes(output)["events.json"], snapshot["events.json"])
 
     def test_export_preserves_original_fields_clean_copy_references_and_views(self):
         with tempfile.TemporaryDirectory() as temp:

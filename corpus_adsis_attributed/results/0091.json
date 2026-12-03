@@ -1,9 +1,9 @@
 {
   "event_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
   "alert_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event.",
+  "note": "The user requested a listing of sudo permissions. This entry shows neither the output of the listing nor an elevated command being run.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.555
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "0b294ef48ba8f2726b22ab61961753860cb9d83dc2b7a293a5fad2b57a474743",
   "started_at": "2026-11-08T03:26:23.209345+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.794
+  "latency_seconds": 4.794,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "USER=root ; COMMAND=list"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

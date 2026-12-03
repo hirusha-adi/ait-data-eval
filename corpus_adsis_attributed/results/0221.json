@@ -1,9 +1,9 @@
 {
   "event_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
   "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on port 443, but provides no evidence of adversarial activity or specific ATT&CK technique. The event_message describes a protocol anomaly, but does not indicate exploitation, credential access, or other malicious behavior. No command, process, parent_process, uri_path, or url is present. The evidence is insufficient to map to a MITRE ATT&CK technique.",
+  "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.69
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "afd593b31aacd662c9d824dad461c668f5a461e579837b069083b3e60a4c9bac",
   "started_at": "2026-11-08T03:33:30.400016+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.938
+  "latency_seconds": 4.938,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on port 443, but provides no evidence of adversarial activity or specific ATT&CK technique. The event_message describes a protocol anomaly, but does not indicate exploitation, credential access, or other malicious behavior. No command, process, parent_process, uri_path, or url is present. The evidence is insufficient to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid record/traffic"
+    ],
+    "ait_event_labels": []
+  }
 }

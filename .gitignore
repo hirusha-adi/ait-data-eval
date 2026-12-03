@@ -14,3 +14,4 @@ corpus_full/**/events-split/*-part-*.json
 
 # Private provider settings and reproducible model annotation artifacts
 .env
+corpus_adsis_attributed/.run.lock

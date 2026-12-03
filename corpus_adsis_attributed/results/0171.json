@@ -1,9 +1,9 @@
 {
   "event_id": "09d5b1fdfcfac4cb992faf82b349bea02c0a6e8428e08e13e4165d9fc05114ef",
   "alert_id": "09d5b1fdfcfac4cb992faf82b349bea02c0a6e8428e08e13e4165d9fc05114ef",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a DNS query for 'motd.ubuntu.com' from an internal IP. There is no evidence of adversarial activity, exploitation, or suspicious behavior. The event is a standard DNS query log entry.",
+  "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.407
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "125d9cf10d73634bc2dd9349cc3965749a8bf381570fc33ab9e6faac77e4bcba",
   "started_at": "2026-11-08T03:31:20.668525+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.787
+  "latency_seconds": 4.787,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a DNS query for 'motd.ubuntu.com' from an internal IP. There is no evidence of adversarial activity, exploitation, or suspicious behavior. The event is a standard DNS query log entry."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "query[A] motd.ubuntu.com from 10.70.35.55"
+    ],
+    "ait_event_labels": []
+  }
 }

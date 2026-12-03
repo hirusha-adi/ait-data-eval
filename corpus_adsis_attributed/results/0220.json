@@ -1,9 +1,9 @@
 {
   "event_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
   "alert_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert reports a Suricata signature for an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique.",
+  "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 2.027
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "26debef4e3449da854e7382c329c69331480a92fd5951ab0bc64676c414af156",
   "started_at": "2026-11-08T03:33:28.142413+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.132
+  "latency_seconds": 5.132,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata signature for an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid handshake message"
+    ],
+    "ait_event_labels": []
+  }
 }

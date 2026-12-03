@@ -1,9 +1,9 @@
 {
   "event_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
   "alert_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a DNS reply for 'youtu.be' resolving to an IP address. The only observable action is a DNS resolution. The signature mentions 'High entropy in DNS domain', but the actual domain is a well-known legitimate service (YouTube). There is no evidence of adversarial technique or malicious activity in this isolated event. No ATT&CK technique is justified based on the provided evidence.",
+  "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 2.11
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "d2fe6dd3b6f81f4655b7caee8940564934bb452c1305cb5426d187a1dd01d03a",
   "started_at": "2026-11-08T03:32:54.184209+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.573
+  "latency_seconds": 5.573,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a DNS reply for 'youtu.be' resolving to an IP address. The only observable action is a DNS resolution. The signature mentions 'High entropy in DNS domain', but the actual domain is a well-known legitimate service (YouTube). There is no evidence of adversarial technique or malicious activity in this isolated event. No ATT&CK technique is justified based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "reply youtu.be is 172.217.20.14"
+    ],
+    "ait_event_labels": []
+  }
 }

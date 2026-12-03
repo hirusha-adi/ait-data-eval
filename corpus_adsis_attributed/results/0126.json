@@ -1,9 +1,21 @@
 {
   "event_id": "2a4b104c861e008dbfd20da9ff1818b156afdcfa876d8be0733c33f4e8c841d2",
   "alert_id": "2a4b104c861e008dbfd20da9ff1818b156afdcfa876d8be0733c33f4e8c841d2",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically an attempt to access '/var/www/intranet.smith.russellmitchell.com/.htaccess_'. There is no evidence of successful access, exploitation, or adversarial modification. The event only indicates a denied access attempt to a potentially sensitive file. No ATT&CK technique is annotated because the evidence is insufficient to attribute this to a specific adversarial technique.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+        }
+      ]
+    }
+  ],
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.617
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "3b8d4a1dc9dcf546f2f2e4b34cfa3519a18d4c04b0c24b65cf51db28612cb7a0",
   "started_at": "2026-11-08T03:28:25.406628+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.058
+  "latency_seconds": 5.058,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically an attempt to access '/var/www/intranet.smith.russellmitchell.com/.htaccess_'. There is no evidence of successful access, exploitation, or adversarial modification. The event only indicates a denied access attempt to a potentially sensitive file. No ATT&CK technique is annotated because the evidence is insufficient to attribute this to a specific adversarial technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

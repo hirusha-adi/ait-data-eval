@@ -1,9 +1,9 @@
 {
   "event_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
   "alert_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity.",
+  "note": "The audit row shows a kernel utility running as root. It omits the module, its purpose and how the process obtained privileges.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.754
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "4fce0effa4eca42f7795d55eaf37b234a76d8077284361d6dbd5a809cb6052e1",
   "started_at": "2026-11-08T03:25:54.299654+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.102
+  "latency_seconds": 5.102,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "comm=\"modprobe\" exe=\"/bin/kmod\""
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

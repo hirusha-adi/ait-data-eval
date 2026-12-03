@@ -1,9 +1,9 @@
 {
   "event_id": "3afedc7818aed2077a7e149bcaabbe7bc10a1bc8d9d55e1962f95db12c33b8df",
   "alert_id": "3afedc7818aed2077a7e149bcaabbe7bc10a1bc8d9d55e1962f95db12c33b8df",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. There is no evidence of adversarial activity, execution, persistence, or lateral movement. The alert only contains telemetry data and a signature indicating an out-of-range CPU value, but no observable malicious action or mechanism.",
+  "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.473
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "8a235ad03a4e9dbccae2c7c2605eb44cb1ae672998b028564e423f3a41171acd",
   "started_at": "2026-11-08T03:23:44.851076+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.67
+  "latency_seconds": 4.67,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. There is no evidence of adversarial activity, execution, persistence, or lateral movement. The alert only contains telemetry data and a signature indicating an out-of-range CPU value, but no observable malicious action or mechanism."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "\"dataset\":\"system.cpu\""
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ]
+  }
 }

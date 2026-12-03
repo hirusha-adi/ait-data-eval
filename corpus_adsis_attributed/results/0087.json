@@ -1,9 +1,9 @@
 {
   "event_id": "9ae15192be2d55eb32650d92222a3535396696cd3f72652034f0191cb0cdf0b7",
   "alert_id": "9ae15192be2d55eb32650d92222a3535396696cd3f72652034f0191cb0cdf0b7",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a user 'jwilkinson' executing the 'sudo' command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is 'list', which is not a standard Linux command, and there is no indication of what it does. No ATT&CK technique can be confidently assigned based on this isolated event.",
+  "note": "The user requested a listing of sudo permissions. This entry shows neither the output of the listing nor an elevated command being run.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.385
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "f077d2e4f62fa71e7e13e5c2a36602715449a50fb080d1a85d67827d32899a34",
   "started_at": "2026-11-08T03:26:13.441017+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.792
+  "latency_seconds": 4.792,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'jwilkinson' executing the 'sudo' command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is 'list', which is not a standard Linux command, and there is no indication of what it does. No ATT&CK technique can be confidently assigned based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "USER=root ; COMMAND=list"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

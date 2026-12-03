@@ -1,9 +1,9 @@
 {
   "event_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
   "alert_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. This is a generic protocol decoding issue and does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of a specific attack, exploitation, or adversarial action in the provided data.",
+  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.462
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "1a90f8a70dc49f35afe487e8f1d924ee4006eccb6518d5917f7acb3c32f32c08",
   "started_at": "2026-11-08T03:32:11.251274+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.658
+  "latency_seconds": 4.658,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. This is a generic protocol decoding issue and does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of a specific attack, exploitation, or adversarial action in the provided data."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "f181a79ce1f03cc074d1e28d9d3de8999fbd490571ff6fa4ee6879396f7a7503",
   "alert_id": "f181a79ce1f03cc074d1e28d9d3de8999fbd490571ff6fa4ee6879396f7a7503",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes a DNS unsolicited response detected by Suricata. There is no evidence of adversarial activity, command execution, process creation, or explicit use of a technique. The event only shows a DNS response that was not solicited by the recipient, which could be benign or related to misconfiguration or network noise. No ATT&CK technique is justified based on the provided evidence.",
+  "note": "The DNS decoder saw a response without a matched request. The record supplies no malicious query or activity to attribute.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.576
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "eeb4fff13a9cbeb272838cf886cb3af68c23d51009cca4573835033f2c810281",
   "started_at": "2026-11-08T03:31:03.909610+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.914
+  "latency_seconds": 4.914,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a DNS unsolicited response detected by Suricata. There is no evidence of adversarial activity, command execution, process creation, or explicit use of a technique. The event only shows a DNS response that was not solicited by the recipient, which could be benign or related to misconfiguration or network noise. No ATT&CK technique is justified based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA DNS Unsolicited response"
+    ],
+    "ait_event_labels": []
+  }
 }

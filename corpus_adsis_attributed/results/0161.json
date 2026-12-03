@@ -1,9 +1,55 @@
 {
   "event_id": "96a30959e6ab987aead07c859f143a4f86961196894f453745ed71a314d2de7c",
   "alert_id": "96a30959e6ab987aead07c859f143a4f86961196894f453745ed71a314d2de7c",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious high-entropy filename and query string, using a non-browser user agent (python-requests/2.27.1). This is consistent with an attempt to exploit a public-facing web application, but there is no evidence of successful exploitation or post-exploitation activity. The context does not confirm compromise or further actions.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1213.006",
+      "name": "Databases",
+      "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "ICogZnJvbSB3cF91c2"
+        }
+      ]
+    }
+  ],
+  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
   "calls": [
     {
       "attempt": 1,
@@ -110,7 +156,7 @@
       "latency_seconds": 3.15
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "d5b89546eb40c88e80e8ebcb06e4e883758831ae7e48e638b251f6dbb861d006",
   "started_at": "2026-11-08T03:30:50.877792+00:00",
@@ -192,5 +238,22 @@
   "review_candidates": [
     "T1190"
   ],
-  "latency_seconds": 9.92
+  "latency_seconds": 9.92,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious high-entropy filename and query string, using a non-browser user agent (python-requests/2.27.1). This is consistent with an attempt to exploit a public-facing web application, but there is no evidence of successful exploitation or post-exploitation activity. The context does not confirm compromise or further actions."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php",
+      "wp_meta=WyJteXNxbCIsIC",
+      "ICogZnJvbSB3cF91c2"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ]
+  }
 }

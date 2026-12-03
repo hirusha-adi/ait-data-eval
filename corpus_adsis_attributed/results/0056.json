@@ -1,9 +1,9 @@
 {
   "event_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
   "alert_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a systemd service start event for a unit named 'hic'. There is no evidence of adversarial activity, only that a service was started by systemd. No process, command, or parent process details indicate malicious or suspicious behavior. No ATT&CK technique is justified based on this isolated event.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.518
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "60d2311108fae87c20befbb505dbc3d2ceba8fbcdfa778ceae3e567562fc1c46",
   "started_at": "2026-11-08T03:24:38.666220+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.699
+  "latency_seconds": 3.699,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a systemd service start event for a unit named 'hic'. There is no evidence of adversarial activity, only that a service was started by systemd. No process, command, or parent process details indicate malicious or suspicious behavior. No ATT&CK technique is justified based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_START",
+      "unit=hic comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

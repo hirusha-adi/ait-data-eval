@@ -1,9 +1,9 @@
 {
   "event_id": "1e3b0b5abe4e6e52b8be6fc4e06b7ba2ca3a6cd88eddc3daf807b8282171d602",
   "alert_id": "1e3b0b5abe4e6e52b8be6fc4e06b7ba2ca3a6cd88eddc3daf807b8282171d602",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert only shows that a sudo session was opened for user root. There is no evidence of adversarial activity, abuse, or technique use. No command, parent process, or remote context is provided. This could be normal administrative activity.",
+  "note": "The PAM record marks a root sudo session boundary. The originating user's request and the command are absent.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.312
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "1a6c4807becf1f0d4316a483caf00bcab69729a8fce498a79ca89ab19c608f89",
   "started_at": "2026-11-08T03:26:59.820646+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.939
+  "latency_seconds": 3.939,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert only shows that a sudo session was opened for user root. There is no evidence of adversarial activity, abuse, or technique use. No command, parent process, or remote context is provided. This could be normal administrative activity."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "pam_unix(sudo:session): session opened for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

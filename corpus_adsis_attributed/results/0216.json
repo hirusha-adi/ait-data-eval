@@ -1,9 +1,9 @@
 {
   "event_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
   "alert_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes a Suricata detection of an 'invalid record type' in a TLS session, but does not provide evidence of adversarial activity or a specific ATT&CK technique. There is no indication of exploitation, credential access, or command execution. The event could be caused by benign misconfiguration or non-malicious protocol error.",
+  "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.632
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "ee8738171e6a473e725cf7123beffb35b70ed840e3fc969d91345a868d41c737",
   "started_at": "2026-11-08T03:33:18.515728+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.764
+  "latency_seconds": 4.764,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a Suricata detection of an 'invalid record type' in a TLS session, but does not provide evidence of adversarial activity or a specific ATT&CK technique. There is no indication of exploitation, credential access, or command execution. The event could be caused by benign misconfiguration or non-malicious protocol error."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2230002:1] SURICATA TLS invalid record type"
+    ],
+    "ait_event_labels": []
+  }
 }

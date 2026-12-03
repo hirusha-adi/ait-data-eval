@@ -1,9 +1,9 @@
 {
   "event_id": "46aa4ee5ee07458bb1ab8fac2560a039b746d5a7cc1b6dfbbe11cf6936c1483e",
   "alert_id": "46aa4ee5ee07458bb1ab8fac2560a039b746d5a7cc1b6dfbbe11cf6936c1483e",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of successful exploitation, credential access, or command execution. The context is insufficient to map to a MITRE ATT&CK technique.",
+  "note": "A TLS decoder reported a malformed header during AIT's service scan. The handshake anomaly cannot distinguish a scanner from another protocol mismatch.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.756
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "9aa3e65802a97e6686a4412d84f84815c04bc0d0e28218b04dbbb5b17dba2e46",
   "started_at": "2026-11-08T03:28:54.395748+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 2.608
+  "latency_seconds": 2.608,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial activity or a specific ATT&CK technique. There is no evidence of successful exploitation, credential access, or command execution. The context is insufficient to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid SSLv2 header"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  }
 }

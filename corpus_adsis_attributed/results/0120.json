@@ -1,21 +1,21 @@
 {
   "event_id": "aa1b772215e43d57925f3a74145e9965196d36adcd9f414f6a59c41a9122c479",
   "alert_id": "aa1b772215e43d57925f3a74145e9965196d36adcd9f414f6a59c41a9122c479",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "10.237.1.238 - - [08/Feb/2022:07:51:34 +0000] \"GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
         }
-      ],
-      "id": "T1595",
-      "reason": "The event shows a direct HTTP GET request for a potentially sensitive or hidden file, which is consistent with active scanning or probing for files or vulnerabilities on a web server.",
-      "name": "Active Scanning"
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request for a suspicious file path (\"/wp-content/themes/go/dist/images/.hta_\") that resulted in a 403 Forbidden response. The event message is the only evidence, and it does not confirm exploitation or modification, only a probing request. There is no evidence of successful compromise or further activity. The context is limited to a single web request, which may indicate scanning or probing for files, but not more specific techniques.",
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +114,7 @@
       "latency_seconds": 2.302
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "deb93a6b4a0de78ff49dbce93bd9f89d5f1e1aaa004ccf649ddc8a4ad4572ed6",
   "started_at": "2026-11-08T03:28:02.047007+00:00",
@@ -166,5 +166,32 @@
   "review_candidates": [
     "T1595"
   ],
-  "latency_seconds": 9.903
+  "latency_seconds": 9.903,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.237.1.238 - - [08/Feb/2022:07:51:34 +0000] \"GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The event shows a direct HTTP GET request for a potentially sensitive or hidden file, which is consistent with active scanning or probing for files or vulnerabilities on a web server.",
+        "name": "Active Scanning"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for a suspicious file path (\"/wp-content/themes/go/dist/images/.hta_\") that resulted in a 403 Forbidden response. The event message is the only evidence, and it does not confirm exploitation or modification, only a probing request. There is no evidence of successful compromise or further activity. The context is limited to a single web request, which may indicate scanning or probing for files, but not more specific techniques."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

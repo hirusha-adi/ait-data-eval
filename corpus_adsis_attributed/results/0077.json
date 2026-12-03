@@ -1,21 +1,29 @@
 {
   "event_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
   "alert_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+          "quote": "query[A]"
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKB"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2018.xlsx"
         }
-      ],
-      "id": "T1048",
-      "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
-      "name": "Exfiltration Over Alternative Protocol"
+      ]
     }
   ],
-  "note": "The alert shows a DNS query for a suspiciously long and complex subdomain containing what appears to be a filename 'customers_2018.xlsx', which may indicate data exfiltration via DNS. The event_message provides direct evidence of a DNS query with data embedded in the subdomain. However, there is no evidence of successful exfiltration or adversarial control, only that such a query was made.",
+  "note": "The alert records the file-bearing DNS query in AIT's DNSteal episode. File delivery to the final recipient is outside this observation.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +122,7 @@
       "latency_seconds": 2.432
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "6d005d1e2e1b05ee22f8823a63c50d9ee55d79545d9a8909ecc8f4f1ea55388e",
   "started_at": "2026-11-08T03:25:47.137037+00:00",
@@ -166,5 +174,34 @@
   "review_candidates": [
     "T1048"
   ],
-  "latency_seconds": 10.543
+  "latency_seconds": 10.543,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain containing what appears to be a filename 'customers_2018.xlsx', which may indicate data exfiltration via DNS. The event_message provides direct evidence of a DNS query with data embedded in the subdomain. However, there is no evidence of successful exfiltration or adversarial control, only that such a query was made."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "query[A]",
+      "3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKB",
+      "customers_2018.xlsx"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

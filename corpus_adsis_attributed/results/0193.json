@@ -1,9 +1,9 @@
 {
   "event_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
   "alert_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes a Suricata detection of 'TLS invalid record/traffic' involving a connection to pb.ladsp.com over TCP port 37720. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or other ATT&CK techniques. No technique is proposed due to insufficient context.",
+  "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 2.177
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "e7e0d5f85c06e3b3ebbfd03d86110f9ca6e6d7dd6683d0cd44b950c420e44d3d",
   "started_at": "2026-11-08T03:32:18.705500+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.119
+  "latency_seconds": 5.119,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a Suricata detection of 'TLS invalid record/traffic' involving a connection to pb.ladsp.com over TCP port 37720. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or other ATT&CK techniques. No technique is proposed due to insufficient context."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid record/traffic"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
   "alert_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a user 'gmarsh' executing a sudo command for the first time, but the command executed is simply 'list'. There is no evidence of adversarial or suspicious activity, privilege escalation, or credential abuse based solely on this event. The use of sudo alone does not indicate malicious behavior without further context.",
+  "note": "The user requested a listing of sudo permissions. This entry shows neither the output of the listing nor an elevated command being run.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.374
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "764155311842a1d44f6e74a51b6c335bd6154daf879fa4a2f59d11bd9cf3b1f4",
   "started_at": "2026-11-08T03:26:10.952332+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.87
+  "latency_seconds": 4.87,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'gmarsh' executing a sudo command for the first time, but the command executed is simply 'list'. There is no evidence of adversarial or suspicious activity, privilege escalation, or credential abuse based solely on this event. The use of sudo alone does not indicate malicious behavior without further context."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "USER=root ; COMMAND=list"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

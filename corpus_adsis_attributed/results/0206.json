@@ -1,21 +1,51 @@
 {
   "event_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
   "alert_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\""
+          "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJiYXNoIiwgIi"
         }
-      ],
-      "id": "T1190",
-      "reason": "The event message shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious query string and an automated user agent, indicating a likely attempt to exploit a public-facing application.",
-      "name": "Exploit Public-Facing Application"
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJiYXNoIiwgIi"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1059.004",
+      "name": "Unix Shell",
+      "reason": "The decoded request invokes a Unix shell. The related event uses the identical web-shell endpoint in the same scenario. The log does not establish a successful callback.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJiYXNoIiwgIi"
+        }
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. The event message suggests a possible attempt to exploit a public-facing web application (WordPress uploads directory). However, there is no direct evidence of successful exploitation or code execution, only an attempt. No other techniques are supported by the evidence provided.",
+  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success. The same endpoint appears in the cited AIT-labeled web-shell event.",
   "calls": [
     {
       "attempt": 1,
@@ -118,7 +148,7 @@
       "latency_seconds": 3.504
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "f62482c59130d8b3a7885dbb370b520e3b0819fcf63ea7a150daac89f7b16b0a",
   "started_at": "2026-11-08T03:32:53.847067+00:00",
@@ -178,5 +208,37 @@
   "review_candidates": [
     "T1190"
   ],
-  "latency_seconds": 9.704
+  "latency_seconds": 9.704,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The event message shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious query string and an automated user agent, indicating a likely attempt to exploit a public-facing application.",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. The event message suggests a possible attempt to exploit a public-facing web application (WordPress uploads directory). However, there is no direct evidence of successful exploitation or code execution, only an attempt. No other techniques are supported by the evidence provided."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php",
+      "wp_meta=WyJiYXNoIiwgIi"
+    ],
+    "ait_event_labels": [],
+    "corroboration": [
+      {
+        "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+        "shared_quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+      }
+    ]
+  }
 }

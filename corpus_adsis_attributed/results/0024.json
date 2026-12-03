@@ -1,9 +1,25 @@
 {
   "event_id": "eacd438449dc38f924a4ce3ebd11ed33fd8c6a27f23aa29a7fd76b5df7ea476c",
   "alert_id": "eacd438449dc38f924a4ce3ebd11ed33fd8c6a27f23aa29a7fd76b5df7ea476c",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful PAM session open via /bin/su for user 'blord', but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious action is observable from this single event.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:session_open acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.783
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "f22ac69988a1c700b403daaf9dc742678afd9bbd3132b20a0aa8e0ade020e453",
   "started_at": "2026-11-08T03:22:59.238857+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.991
+  "latency_seconds": 4.991,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'blord', but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious action is observable from this single event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

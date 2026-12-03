@@ -1,9 +1,9 @@
 {
   "event_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
   "alert_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly.",
+  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.421
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "d71ca6646b14cd48e2f1833d73bca774a3646817040ce76c072115a36e9fc276",
   "started_at": "2026-11-08T03:31:16.370328+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.298
+  "latency_seconds": 4.298,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA HTTP invalid response chunk len"
+    ],
+    "ait_event_labels": []
+  }
 }

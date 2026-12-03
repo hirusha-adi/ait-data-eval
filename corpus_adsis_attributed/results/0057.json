@@ -1,9 +1,9 @@
 {
   "event_id": "c4e03355e3b9cf613483adf28be0ff35f5419f257e59aa15195d3bf45acfea69",
   "alert_id": "c4e03355e3b9cf613483adf28be0ff35f5419f257e59aa15195d3bf45acfea69",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a service stop event initiated by systemd, but there is no evidence of adversarial activity or abuse. The event_message only indicates a service stop with 'res=success' and does not specify which service was stopped or any suspicious context. No ATT&CK technique can be confidently assigned based on this isolated event.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.635
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "3b0498e36b79992da08487b9053ef1b351a4a22ea102f444c80320aadacb6aaa",
   "started_at": "2026-11-08T03:24:42.365431+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.917
+  "latency_seconds": 4.917,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event initiated by systemd, but there is no evidence of adversarial activity or abuse. The event_message only indicates a service stop with 'res=success' and does not specify which service was stopped or any suspicious context. No ATT&CK technique can be confidently assigned based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=yet comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

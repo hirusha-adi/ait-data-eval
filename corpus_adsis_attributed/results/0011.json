@@ -1,9 +1,21 @@
 {
   "event_id": "3a2120e0e6d2586c9f310265ed0adb950772c96c205d65b9c41f6ecf23ff8528",
   "alert_id": "3a2120e0e6d2586c9f310265ed0adb950772c96c205d65b9c41f6ecf23ff8528",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a session opened for user 'jhall' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[27950]: pam_unix(su:session): session opened for user jhall by (uid=33)"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.34
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "39e959cf422eecb06ca3556813ffcdc6fe81ec51db16005af1fbd95537ed0fbb",
   "started_at": "2026-11-08T03:22:27.938428+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.649
+  "latency_seconds": 4.649,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a session opened for user 'jhall' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[27950]: pam_unix(su:session): session opened for user jhall by (uid=33)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

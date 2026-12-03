@@ -1,9 +1,21 @@
 {
   "event_id": "ea3eb31cbf34291078fe7198ca113c08063e21ec5bfca5c51fede17436f05e70",
   "alert_id": "ea3eb31cbf34291078fe7198ca113c08063e21ec5bfca5c51fede17436f05e70",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a successful UID change using 'su' from a terminal session, but does not indicate adversarial activity or abuse. No evidence of credential access, privilege escalation, or lateral movement is present. The event could be legitimate administrative activity. No ATT&CK technique is annotated due to insufficient adversarial context.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[27950]: + /dev/pts/1 www-data:jhall"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 2.258
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "b0a5627e127f0ec7c26fe33402ac046193718b25b3e75905a1c4d7fd163a186f",
   "started_at": "2026-11-08T03:23:08.728704+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.577
+  "latency_seconds": 5.577,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' from a terminal session, but does not indicate adversarial activity or abuse. No evidence of credential access, privilege escalation, or lateral movement is present. The event could be legitimate administrative activity. No ATT&CK technique is annotated due to insufficient adversarial context."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[27950]: + /dev/pts/1 www-data:jhall"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

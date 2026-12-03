@@ -1,9 +1,9 @@
 {
   "event_id": "3cf466d1b80bb3072d1937abb7855c7ebb3938c53c4c59964a51e85bd8186055",
   "alert_id": "3cf466d1b80bb3072d1937abb7855c7ebb3938c53c4c59964a51e85bd8186055",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a successful PAM set credentials operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond the normal use of sudo for credential management. No ATT&CK technique is mapped due to insufficient evidence of malicious or adversarial behavior.",
+  "note": "PAM disposed of credentials for an existing sudo operation. This lifecycle record does not identify the invoking user or the privileged command.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.458
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "bebfa6a0441a3120988d37b7d3932533a52996c3191061ed158298c6e80e8975",
   "started_at": "2026-11-08T03:26:03.801448+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.904
+  "latency_seconds": 4.904,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM set credentials operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond the normal use of sudo for credential management. No ATT&CK technique is mapped due to insufficient evidence of malicious or adversarial behavior."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=CRED_DISP",
+      "acct=\"root\" exe=\"/usr/bin/sudo\""
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

@@ -1,9 +1,25 @@
 {
   "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
   "alert_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful authentication using /bin/su for the account 'gmorgan'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is annotated due to insufficient evidence.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.378
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "93df609ec4d1d0d320492212ca6e440c2394788fd23a3dce2d17d60ccac2ce29",
   "started_at": "2026-11-08T03:22:16.162068+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.463
+  "latency_seconds": 4.463,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful authentication using /bin/su for the account 'gmorgan'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is annotated due to insufficient evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

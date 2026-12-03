@@ -1,9 +1,21 @@
 {
   "event_id": "2eb51a67b19e657fa7f0e4c4310189967924b5a377ee662e711a977d76cde789",
   "alert_id": "2eb51a67b19e657fa7f0e4c4310189967924b5a377ee662e711a977d76cde789",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a session opened for user 'jwilkinson' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session opening. No ATT&CK technique is mapped due to insufficient context.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[6084]: pam_unix(su:session): session opened for user jwilkinson by (uid=33)"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.356
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "4602484ba9f50bb14e417695a02a6803acb6dd447409377b485479b8390dbc67",
   "started_at": "2026-11-08T03:22:25.425921+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.778
+  "latency_seconds": 4.778,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a session opened for user 'jwilkinson' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session opening. No ATT&CK technique is mapped due to insufficient context."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[6084]: pam_unix(su:session): session opened for user jwilkinson by (uid=33)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

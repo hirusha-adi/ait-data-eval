@@ -1,21 +1,29 @@
 {
   "event_id": "3bbba547fa4626ef1a3dfc99225d4f53942850d8339f911fa724826874d83294",
   "alert_id": "3bbba547fa4626ef1a3dfc99225d4f53942850d8339f911fa724826874d83294",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          "quote": "query[A]"
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsW"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2018.xlsx"
         }
-      ],
-      "id": "T1048",
-      "reason": "The DNS query contains a filename and a long, structured subdomain, which is indicative of data exfiltration over DNS, matching the definition of Exfiltration Over Alternative Protocol.",
-      "name": "Exfiltration Over Alternative Protocol"
+      ]
     }
   ],
-  "note": "The event shows a DNS query for a suspiciously long and structured subdomain containing what appears to be a filename ('customers_2018.xlsx'), which is a common indicator of data exfiltration over DNS. The event_message provides direct evidence of this DNS query. There is no evidence of other techniques or context about the broader activity.",
+  "note": "The alert records the file-bearing DNS query in AIT's DNSteal episode. File delivery to the final recipient is outside this observation.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +122,7 @@
       "latency_seconds": 2.619
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "8e9a32486e0162985b9e46705581ef6372ed2b06fa2a6276d9fdf1e52d663209",
   "started_at": "2026-11-08T03:24:28.561924+00:00",
@@ -166,5 +174,34 @@
   "review_candidates": [
     "T1048"
   ],
-  "latency_seconds": 10.104
+  "latency_seconds": 10.104,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a filename and a long, structured subdomain, which is indicative of data exfiltration over DNS, matching the definition of Exfiltration Over Alternative Protocol.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The event shows a DNS query for a suspiciously long and structured subdomain containing what appears to be a filename ('customers_2018.xlsx'), which is a common indicator of data exfiltration over DNS. The event_message provides direct evidence of this DNS query. There is no evidence of other techniques or context about the broader activity."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "query[A]",
+      "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsW",
+      "customers_2018.xlsx"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

@@ -1,9 +1,21 @@
 {
   "event_id": "e0b16f351638adb684d693a5fd5ee55221635e96076361197c54fd50b340b43e",
   "alert_id": "e0b16f351638adb684d693a5fd5ee55221635e96076361197c54fd50b340b43e",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a successful UID change using 'su' on a Linux system: 'su[6892]: + /dev/pts/2 www-data:kford'. While this is a form of session/context switch, the candidate technique T1134 is defined for Windows access token manipulation, specifically involving Windows tokens and APIs. There is no evidence of adversarial manipulation or abuse, only a successful user context switch via a standard Linux command. The evidence does not meet the ATT&CK definition for T1134, which is Windows-specific and requires malicious manipulation.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[6892]: + /dev/pts/2 www-data:kford"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -91,7 +103,7 @@
       "latency_seconds": 1.656
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "164b03433d87502e56040a99e42bc59941935908691449d62173a0c19f45a2af",
   "started_at": "2026-11-08T03:23:11.420006+00:00",
@@ -132,5 +144,20 @@
   "review_candidates": [
     "T1134"
   ],
-  "latency_seconds": 9.484
+  "latency_seconds": 9.484,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' on a Linux system: 'su[6892]: + /dev/pts/2 www-data:kford'. While this is a form of session/context switch, the candidate technique T1134 is defined for Windows access token manipulation, specifically involving Windows tokens and APIs. There is no evidence of adversarial manipulation or abuse, only a successful user context switch via a standard Linux command. The evidence does not meet the ATT&CK definition for T1134, which is Windows-specific and requires malicious manipulation."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[6892]: + /dev/pts/2 www-data:kford"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

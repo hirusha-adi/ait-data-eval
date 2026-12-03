@@ -1,9 +1,25 @@
 {
   "event_id": "711f2cda68797b710c344e5dc73eb23546541a785fda56d1c9d018e43fda686d",
   "alert_id": "711f2cda68797b710c344e5dc73eb23546541a785fda56d1c9d018e43fda686d",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful authentication event using 'su' for the account 'jhall'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:authentication acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 2.678
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "27fcaa0d59c718bbf5318ab21b9333125ad935c42e2ca23f5cd203f45be85a39",
   "started_at": "2026-11-08T03:22:12.047307+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 2.678
+  "latency_seconds": 2.678,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful authentication event using 'su' for the account 'jhall'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:authentication acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

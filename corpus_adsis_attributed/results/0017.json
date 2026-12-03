@@ -1,9 +1,9 @@
 {
   "event_id": "d87f25d334de9be9b41ff70b4c012a507028aecb6a7d0d213f66a1b0e332bb7e",
   "alert_id": "d87f25d334de9be9b41ff70b4c012a507028aecb6a7d0d213f66a1b0e332bb7e",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a successful PAM session open for user 'gmarsh' via systemd, as recorded in the audit logs. There is no evidence of adversarial activity, credential abuse, or any specific ATT&CK technique. The event is a generic session start and does not indicate malicious behavior on its own.",
+  "note": "AIT associates this event with an account change. This record only shows systemd opening the user's session and omits the initiating account or authentication action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.457
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "585c4535d8fbf2bf5a26f0f684597c23b0e09fc9c1f33b06d2d7c1752e3144b9",
   "started_at": "2026-11-08T03:22:42.183624+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.921
+  "latency_seconds": 4.921,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM session open for user 'gmarsh' via systemd, as recorded in the audit logs. There is no evidence of adversarial activity, credential abuse, or any specific ATT&CK technique. The event is a generic session start and does not indicate malicious behavior on its own."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

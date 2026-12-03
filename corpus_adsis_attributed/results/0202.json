@@ -1,9 +1,9 @@
 {
   "event_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
   "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence.",
+  "note": "The request polls the application's notification endpoint. The access log shows no malicious operation.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.6
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "746f85971b8002819f8b2501b03d3ddfeac8ae8454a7f628b38009debe59d43c",
   "started_at": "2026-11-08T03:32:39.903773+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.944
+  "latency_seconds": 4.944,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+    ],
+    "ait_event_labels": []
+  }
 }

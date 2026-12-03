@@ -1,9 +1,21 @@
 {
   "event_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
   "alert_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user by 'jwilkinson'. There is no evidence of adversarial activity or abuse, only a successful user switch. No ATT&CK technique is annotated because the context does not establish malicious use or abuse of credentials.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.481
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "4e4c101904b66b44497e8d772b547f3d603848fba4909a75ae6e94e5d673351a",
   "started_at": "2026-11-08T03:23:04.230265+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.498
+  "latency_seconds": 4.498,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user by 'jwilkinson'. There is no evidence of adversarial activity or abuse, only a successful user switch. No ATT&CK technique is annotated because the context does not establish malicious use or abuse of credentials."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

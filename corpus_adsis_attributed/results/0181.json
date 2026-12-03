@@ -1,9 +1,9 @@
 {
   "event_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
   "alert_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone.",
+  "note": "The detector reports a package-management user agent. It supplies no indication that an attacker requested a tool transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.504
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "c4c5d58994146c56a554a080ade3c421ad3d12ec3cba84a029d21c2660372080",
   "started_at": "2026-11-08T03:31:49.558535+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.794
+  "latency_seconds": 4.794,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+    ],
+    "ait_event_labels": []
+  }
 }

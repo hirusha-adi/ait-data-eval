@@ -1,9 +1,25 @@
 {
   "event_id": "231d591cae7957423a128df0cb04b4a67d51362030769b430b982f7cb25bc135",
   "alert_id": "231d591cae7957423a128df0cb04b4a67d51362030769b430b982f7cb25bc135",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful session open via PAM for user 'jwilkinson' using '/bin/su'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious behavior is indicated by the event_message alone.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:session_open acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.263
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "639be62c09cbcc33bc67e459e32750cb495eb8dd0075910b739e87e11977a147",
   "started_at": "2026-11-08T03:22:44.637857+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.673
+  "latency_seconds": 4.673,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful session open via PAM for user 'jwilkinson' using '/bin/su'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard session start. No explicit malicious or suspicious behavior is indicated by the event_message alone."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

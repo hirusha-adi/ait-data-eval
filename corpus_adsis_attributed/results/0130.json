@@ -1,9 +1,21 @@
 {
   "event_id": "f0b982f41e158249d0a44f5ceb5ffa15f011f05c317ff2043efbcd841b9397f6",
   "alert_id": "f0b982f41e158249d0a44f5ceb5ffa15f011f05c317ff2043efbcd841b9397f6",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a single HTTP GET request to a PHP file within a WordPress theme directory, resulting in a 500 Internal Server Error. There is no evidence of exploitation, command execution, or adversarial modification. The event alone does not establish a technique, as 500 errors can occur for many benign reasons. No further context is provided.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+        }
+      ]
+    }
+  ],
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.57
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "9cb16dc135f8bafdb04d20bc9d2942391a4b2598500f513d3517055fca26d40e",
   "started_at": "2026-11-08T03:28:37.676180+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.742
+  "latency_seconds": 4.742,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a single HTTP GET request to a PHP file within a WordPress theme directory, resulting in a 500 Internal Server Error. There is no evidence of exploitation, command execution, or adversarial modification. The event alone does not establish a technique, as 500 errors can occur for many benign reasons. No further context is provided."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /wp-content/themes/go/index.php HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

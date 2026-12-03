@@ -1,9 +1,21 @@
 {
   "event_id": "225e54f904b226ce4b266b8eedeebe260569b2608f3a001b03ceec50ce124ab6",
   "alert_id": "225e54f904b226ce4b266b8eedeebe260569b2608f3a001b03ceec50ce124ab6",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a single HTTP GET request for the path '/~lp' resulting in a 404 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request could be benign or a scan, but there is insufficient context to map this to a specific ATT&CK technique.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /~lp HTTP/1.1"
+        }
+      ]
+    }
+  ],
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.359
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "711469ef32c342097a243ef62e99dba032890986cac48f7f7e0424e4ec969da8",
   "started_at": "2026-11-08T03:28:21.706867+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.7
+  "latency_seconds": 3.7,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a single HTTP GET request for the path '/~lp' resulting in a 404 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request could be benign or a scan, but there is insufficient context to map this to a specific ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /~lp HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

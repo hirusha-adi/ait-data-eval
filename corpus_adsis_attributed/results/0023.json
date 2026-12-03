@@ -1,9 +1,25 @@
 {
   "event_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
   "alert_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful PAM session open via /bin/su for user 'phopkins', but there is no evidence of adversarial behavior, credential abuse, or lateral movement. The event is a generic session start and does not by itself indicate a MITRE ATT&CK technique. No explicit malicious or suspicious action is observable from the provided evidence.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.563
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "9e643797353f8c0f446bc41f1ef5c64d9a33daed5e0bc541536ae9f4359e65d8",
   "started_at": "2026-11-08T03:22:56.551876+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.059
+  "latency_seconds": 5.059,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'phopkins', but there is no evidence of adversarial behavior, credential abuse, or lateral movement. The event is a generic session start and does not by itself indicate a MITRE ATT&CK technique. No explicit malicious or suspicious action is observable from the provided evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

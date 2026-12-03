@@ -1,9 +1,9 @@
 {
   "event_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
   "alert_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The event shows an internal dummy connection from Apache itself (\"Apache/2.4.29 (Ubuntu) OpenSSL/1.1.1 (internal dummy connection)\") using the OPTIONS method to '*', which is a normal Apache health check. There is no evidence of adversarial activity or MITRE ATT&CK technique in this isolated log entry.",
+  "note": "Apache identifies its own loopback request as an internal dummy connection.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.759
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "b654d607bc338117c1a654703af0557a404bb02e27d5b29aabef96813f283f8e",
   "started_at": "2026-11-08T03:32:37.881727+00:00",
@@ -53,5 +53,19 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.725
+  "latency_seconds": 4.725,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The event shows an internal dummy connection from Apache itself (\"Apache/2.4.29 (Ubuntu) OpenSSL/1.1.1 (internal dummy connection)\") using the OPTIONS method to '*', which is a normal Apache health check. There is no evidence of adversarial activity or MITRE ATT&CK technique in this isolated log entry."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "OPTIONS * HTTP/1.0",
+      "internal dummy connection"
+    ],
+    "ait_event_labels": []
+  }
 }

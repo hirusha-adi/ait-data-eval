@@ -1,9 +1,9 @@
 {
   "event_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
   "alert_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert indicates that Suricata detected a TLS certificate with an invalid DER encoding during a TLS session. The event message does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. It only reports an anomaly in the certificate format, which could be due to misconfiguration or non-malicious causes. There is no evidence of credential access, command execution, or network exploitation.",
+  "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.62
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "3414767b719d4b09777e156a83c0354d8b833d14ec01336a3cbd313d71bb1689",
   "started_at": "2026-11-08T03:31:13.511671+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.956
+  "latency_seconds": 4.956,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert indicates that Suricata detected a TLS certificate with an invalid DER encoding during a TLS session. The event message does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. It only reports an anomaly in the certificate format, which could be due to misconfiguration or non-malicious causes. There is no evidence of credential access, command execution, or network exploitation."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS certificate invalid der"
+    ],
+    "ait_event_labels": []
+  }
 }

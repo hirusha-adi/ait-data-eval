@@ -1,9 +1,9 @@
 {
   "event_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
   "alert_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes a Suricata IDS event where an HTTP response could not be matched to a request. There is no evidence of adversarial activity, specific commands, process execution, or explicit attack techniques. The event may indicate protocol anomalies or network issues, but not necessarily adversarial behavior. No ATT&CK technique is justified based on the available evidence.",
+  "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.594
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "ec1dd523b06c2ff5e65026639c0338a1ee94fcbb81c9992a2b89faeb1968e050",
   "started_at": "2026-11-08T03:31:52.499163+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.343
+  "latency_seconds": 4.343,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a Suricata IDS event where an HTTP response could not be matched to a request. There is no evidence of adversarial activity, specific commands, process execution, or explicit attack techniques. The event may indicate protocol anomalies or network issues, but not necessarily adversarial behavior. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2221010:1] SURICATA HTTP unable to match response to request"
+    ],
+    "ait_event_labels": []
+  }
 }

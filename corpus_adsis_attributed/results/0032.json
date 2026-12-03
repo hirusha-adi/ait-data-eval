@@ -1,9 +1,9 @@
 {
   "event_id": "3b4e5caf9bddde92b29100e399967ee91e90d2a42cdc9305147389c5725896ec",
   "alert_id": "3b4e5caf9bddde92b29100e399967ee91e90d2a42cdc9305147389c5725896ec",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert is based on a CPU metric deviation detected by monitoring logs. There is no evidence of adversarial activity, process execution, command usage, network activity, or explicit malicious behavior. The event only reports a system metric anomaly, which is insufficient to map to any ATT&CK technique.",
+  "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.466
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "dcf0a180d0aa3f339e2f5ab322b38416f405d7c8370589e6c440c298ce9053f1",
   "started_at": "2026-11-08T03:23:27.922037+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.792
+  "latency_seconds": 4.792,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is based on a CPU metric deviation detected by monitoring logs. There is no evidence of adversarial activity, process execution, command usage, network activity, or explicit malicious behavior. The event only reports a system metric anomaly, which is insufficient to map to any ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "\"dataset\":\"system.cpu\""
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ]
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
   "alert_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack.",
+  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.462
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "28da190c9a45ca6b482f18b150350ea059c5bae09ab6e5222cb75cd6f532f007",
   "started_at": "2026-11-08T03:31:00.797789+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.112
+  "latency_seconds": 3.112,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA HTTP invalid response chunk len"
+    ],
+    "ait_event_labels": []
+  }
 }

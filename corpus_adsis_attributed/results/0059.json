@@ -1,9 +1,9 @@
 {
   "event_id": "9c3a7ebb576ee709afc4c64678d3b0c727e889364ea1e0dadf96afbf2fea75fa",
   "alert_id": "9c3a7ebb576ee709afc4c64678d3b0c727e889364ea1e0dadf96afbf2fea75fa",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a service stop event for the 'magnam' unit via systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.705
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "83c3c5b48159355914988e1c2733eec536f1fd82ada30c015e3d678c582c50e6",
   "started_at": "2026-11-08T03:24:47.282355+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.87
+  "latency_seconds": 4.87,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event for the 'magnam' unit via systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=magnam comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

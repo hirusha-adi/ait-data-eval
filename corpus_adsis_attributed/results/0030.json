@@ -1,9 +1,21 @@
 {
   "event_id": "cea2da6af0afd2fc91783ee31c79d06c0eb1a068d6e36d18b6234fe632438c27",
   "alert_id": "cea2da6af0afd2fc91783ee31c79d06c0eb1a068d6e36d18b6234fe632438c27",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. There is no evidence of account creation; the action is a user switching to an existing account, not creating a new one. No technique is supported by the evidence.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[20749]: + /dev/pts/1 www-data:gmorgan"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -91,7 +103,7 @@
       "latency_seconds": 1.848
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "a51ce975354206c2f69e06e9b0083aa96b11e5f38b1adfce5fc0122b04fc7b61",
   "started_at": "2026-11-08T03:23:20.903815+00:00",
@@ -132,5 +144,20 @@
   "review_candidates": [
     "T1136"
   ],
-  "latency_seconds": 9.792
+  "latency_seconds": 9.792,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. There is no evidence of account creation; the action is a user switching to an existing account, not creating a new one. No technique is supported by the evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[20749]: + /dev/pts/1 www-data:gmorgan"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

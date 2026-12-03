@@ -1,9 +1,9 @@
 {
   "event_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
   "alert_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a user 'jward' executing the 'sudo' command to run 'list' as root. There is no evidence of adversarial behavior, only that a privileged command was executed. The command 'list' is not a standard Linux command, and there is no indication of what it does. No parent process or network activity is shown. The context is insufficient to map to a specific ATT&CK technique.",
+  "note": "The user requested a listing of sudo permissions. This entry shows neither the output of the listing nor an elevated command being run.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.547
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "668f68cd815cf0e4270f6102327047d3e193833cfda5cd9f3a55e0e7b066e51e",
   "started_at": "2026-11-08T03:26:20.515696+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.079
+  "latency_seconds": 5.079,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'jward' executing the 'sudo' command to run 'list' as root. There is no evidence of adversarial behavior, only that a privileged command was executed. The command 'list' is not a standard Linux command, and there is no indication of what it does. No parent process or network activity is shown. The context is insufficient to map to a specific ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "USER=root ; COMMAND=list"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

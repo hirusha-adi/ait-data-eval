@@ -1,9 +1,9 @@
 {
   "event_id": "7887746998740528ceab127c5b160921e5225bc36c59a3cda6e275904d3c8261",
   "alert_id": "7887746998740528ceab127c5b160921e5225bc36c59a3cda6e275904d3c8261",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. The event_message contains only normal metric collection data (CPU percentages, host name, agent info) and a signature noting deviation from average. There is no evidence of adversarial activity, process execution, command use, or network interaction. No ATT&CK technique is justified based on the provided evidence.",
+  "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.671
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "b137bfc97f779c3be736a8e6be524a5a25dbce81cfa83ac86f717bfb1c7ee184",
   "started_at": "2026-11-08T03:23:30.695556+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.624
+  "latency_seconds": 4.624,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. The event_message contains only normal metric collection data (CPU percentages, host name, agent info) and a signature noting deviation from average. There is no evidence of adversarial activity, process execution, command use, or network interaction. No ATT&CK technique is justified based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "\"dataset\":\"system.cpu\""
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ]
+  }
 }

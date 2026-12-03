@@ -1,9 +1,9 @@
 {
   "event_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
   "alert_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on a connection to port 443 with SNI 'content.uplynk.com'. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, command execution, credential access, or other ATT&CK techniques. The alert category is 'Generic Protocol Command Decode', which is too broad for precise mapping.",
+  "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.552
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "cc6c520f7c4ac4765ff64f796a62ab5214ee8bf7629054ab70e1d4cc097055ab",
   "started_at": "2026-11-08T03:33:25.549580+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.85
+  "latency_seconds": 4.85,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on a connection to port 443 with SNI 'content.uplynk.com'. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, command execution, credential access, or other ATT&CK techniques. The alert category is 'Generic Protocol Command Decode', which is too broad for precise mapping."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid record/traffic"
+    ],
+    "ait_event_labels": []
+  }
 }

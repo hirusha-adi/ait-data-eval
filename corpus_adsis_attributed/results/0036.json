@@ -1,9 +1,9 @@
 {
   "event_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
   "alert_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event is a generic protocol anomaly and does not by itself indicate a tactic or technique.",
+  "note": "Suricata saw an unmatched HTTP response during AIT's cracking step. The request and any account, password or cracking action are missing.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.296
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "da2fb2b2d75f44e51e898536bb37f0f116aebd4dbaa70fa4e8cf76c3e1c35c5d",
   "started_at": "2026-11-08T03:23:37.483091+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.66
+  "latency_seconds": 4.66,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event is a generic protocol anomaly and does not by itself indicate a tactic or technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/libhtp::request_uri_not_seen",
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "ait_event_labels": [
+      "online_cracking"
+    ]
+  }
 }

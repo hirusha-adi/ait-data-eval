@@ -24,10 +24,10 @@
     "alert_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -56,10 +56,10 @@
     "alert_id": "5724374143391fbf760a8819f83440e6f09ce894ca7117a0c8839d5f06085611",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -88,10 +88,10 @@
     "alert_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -120,10 +120,10 @@
     "alert_id": "07ef4f8a9b2d4903ba2f563ee4b9ba8d5dba478fa82470f77af9071accc0b553",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -152,10 +152,10 @@
     "alert_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -184,10 +184,10 @@
     "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -216,10 +216,10 @@
     "alert_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -248,10 +248,10 @@
     "alert_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -280,10 +280,10 @@
     "alert_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -312,10 +312,10 @@
     "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -343,13 +343,15 @@
     "event_message": "172.19.131.174 - - [24/Jan/2022:04:37:25 +0000] \"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xOTIuMTY4LjIzMC4xMjIvNDcxMjQ7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506741 \"-\" \"python-requests/2.27.1\"",
     "alert_id": "42734f9c55595e478e0522debf815f2362e9765c92aa29e3f2cbd4e7cfa10cc3",
     "mitre_techniques": [
-      "T1190"
+      "T1505.003",
+      "T1071.001",
+      "T1059.004"
     ],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "suggested",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "supported",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -378,10 +380,10 @@
     "alert_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -410,10 +412,10 @@
     "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -441,13 +443,15 @@
     "event_message": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\"",
     "alert_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
     "mitre_techniques": [
-      "T1190"
+      "T1505.003",
+      "T1071.001",
+      "T1059.004"
     ],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "suggested",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "supported",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -476,10 +480,10 @@
     "alert_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -508,10 +512,10 @@
     "alert_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -540,10 +544,10 @@
     "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -572,10 +576,10 @@
     "alert_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -604,10 +608,10 @@
     "alert_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -634,12 +638,14 @@
     "severity": "low",
     "event_message": "[Sun Jan 30 07:39:18.879251 2022] [authz_core:error] [pid 5266] [client 10.38.243.125:56730] AH01630: client denied by server configuration: /var/www/html/nmaplowercheck1643528358",
     "alert_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
-    "mitre_techniques": [],
+    "mitre_techniques": [
+      "T1046"
+    ],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "supported",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -668,10 +674,10 @@
     "alert_id": "40a5206732a2561698f9b4c79bde215ee516e688c1bc8760b7a3c254352cfd53",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -700,10 +706,10 @@
     "alert_id": "8392a467e0d505df4d299a8503aed2bbd8603e50f7d39fa94732f05f1f8ca731",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -732,10 +738,10 @@
     "alert_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -764,10 +770,10 @@
     "alert_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -796,10 +802,10 @@
     "alert_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -828,10 +834,10 @@
     "alert_id": "ac5b234c65d24352fb93904a9ac635d72ee2e4eff3fccb80fb36817dddd3bc7f",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -860,10 +866,10 @@
     "alert_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -892,10 +898,10 @@
     "alert_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -924,10 +930,10 @@
     "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   },
@@ -956,10 +962,10 @@
     "alert_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
     "mitre_techniques": [],
     "mitre_label_provenance": {
-      "source": "openrouter_model_suggestion",
-      "model": "openai/gpt-4.1",
-      "status": "abstained",
-      "review_status": "pending_human_review",
+      "source": "ai_evidence_review",
+      "reviewer": "OpenAI Codex",
+      "status": "insufficient_evidence",
+      "review_status": "evidence_reviewed",
       "is_ground_truth": false
     }
   }

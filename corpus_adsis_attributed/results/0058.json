@@ -1,9 +1,9 @@
 {
   "event_id": "ef4938349f5a7a35a993154d0211e2b3156844ce6c6998e75624f54ef60a4163",
   "alert_id": "ef4938349f5a7a35a993154d0211e2b3156844ce6c6998e75624f54ef60a4163",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a successful stop of a service (unit=put) by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or modification—only that a service was stopped. No ATT&CK technique is justified based on this isolated event.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.678
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "06223f1d3dbe13121ac13f954720b7391dcd0a622c85ca6b294fd8318b04e81a",
   "started_at": "2026-11-08T03:24:45.697142+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.029
+  "latency_seconds": 4.029,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful stop of a service (unit=put) by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or modification—only that a service was stopped. No ATT&CK technique is justified based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=put comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

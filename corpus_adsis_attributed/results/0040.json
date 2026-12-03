@@ -1,9 +1,9 @@
 {
   "event_id": "5cde40f815e459f04a5f5f2f25bf1d02d6906115f26e9fe6f45a55a96e58dc54",
   "alert_id": "5cde40f815e459f04a5f5f2f25bf1d02d6906115f26e9fe6f45a55a96e58dc54",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert is a monitoring log entry reporting CPU metrics from a host. The event_message contains only system performance data (CPU usage, etc.) collected by Metricbeat. There is no evidence of adversarial activity, suspicious process execution, or any ATT&CK-relevant technique. The signature refers to a deviation in CPU value, but this alone does not indicate malicious behavior or a specific ATT&CK technique.",
+  "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.417
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "2db2e787a8c183a735356d180ba7e92320aff81469ea99981bb56e4f03171aff",
   "started_at": "2026-11-08T03:23:47.013362+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.851
+  "latency_seconds": 4.851,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is a monitoring log entry reporting CPU metrics from a host. The event_message contains only system performance data (CPU usage, etc.) collected by Metricbeat. There is no evidence of adversarial activity, suspicious process execution, or any ATT&CK-relevant technique. The signature refers to a deviation in CPU value, but this alone does not indicate malicious behavior or a specific ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "\"dataset\":\"system.cpu\""
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ]
+  }
 }

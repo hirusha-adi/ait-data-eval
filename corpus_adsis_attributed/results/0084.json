@@ -1,9 +1,9 @@
 {
   "event_id": "319d949aa68e0cfa25051fca9b9bd58358ba8ecb2e6a651f6ca359f66fbc1b8a",
   "alert_id": "319d949aa68e0cfa25051fca9b9bd58358ba8ecb2e6a651f6ca359f66fbc1b8a",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert only indicates that a sudo session for user root was closed. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information.",
+  "note": "The PAM record marks a root sudo session boundary. The originating user's request and the command are absent.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.305
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "15f545242372200f294b111a86a49d477eca9da71fb6ce853ac859f62b47dee8",
   "started_at": "2026-11-08T03:26:06.241698+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.711
+  "latency_seconds": 4.711,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert only indicates that a sudo session for user root was closed. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "pam_unix(sudo:session): session closed for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

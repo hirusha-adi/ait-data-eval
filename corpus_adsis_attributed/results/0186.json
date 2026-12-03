@@ -1,9 +1,9 @@
 {
   "event_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
   "alert_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique.",
+  "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.574
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "93e401e18f7f44b984353a5a7d82f411fa610e2644bd61e93deaae4ed8e10121",
   "started_at": "2026-11-08T03:32:02.172095+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.249
+  "latency_seconds": 4.249,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2230003:1] SURICATA TLS invalid handshake message"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
   "alert_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows an HTTP request was denied by Apache server configuration, as indicated by the event_message. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided data.",
+  "note": "The server denied access to a path. This record has no specific scanner marker, attack event label or payload to identify a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.575
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "d484d83a78f3cf5760a3fdef67d690bd562ff2f82f10c49372077a21c5145583",
   "started_at": "2026-11-08T03:33:06.157553+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.065
+  "latency_seconds": 5.065,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP request was denied by Apache server configuration, as indicated by the event_message. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided data."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "client denied by server configuration: /var/www/html/sdk"
+    ],
+    "ait_event_labels": []
+  }
 }

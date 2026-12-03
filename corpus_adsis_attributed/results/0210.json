@@ -1,9 +1,9 @@
 {
   "event_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
   "alert_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present.",
+  "note": "The server denied access to a path. This record has no specific scanner marker, attack event label or payload to identify a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.484
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "8243c3f2cdfd3a12cc8b29c1c9b3da7a44c8a55edfdf1caa6604cee75ca07900",
   "started_at": "2026-11-08T03:33:04.005067+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.726
+  "latency_seconds": 4.726,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "client denied by server configuration: /var/www/html/"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "301d29c4d2acb1d65dcdf5cef23b81260dfedd39e6459849ba8aac731fed5d43",
   "alert_id": "301d29c4d2acb1d65dcdf5cef23b81260dfedd39e6459849ba8aac731fed5d43",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert only shows a session opened for user 'phopkins' via PAM on systemd, with no evidence of adversarial activity, technique, or mechanism. There is no indication of credential abuse, lateral movement, or privilege escalation. The event could be a normal user login.",
+  "note": "AIT associates this event with an account change. This record only shows systemd opening the user's session and omits the initiating account or authentication action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.336
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "2eabac231bce66ad0446168f750e7b5ed5b85176d447a90b56f5ae75f45deeaa",
   "started_at": "2026-11-08T03:22:37.641497+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.542
+  "latency_seconds": 4.542,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert only shows a session opened for user 'phopkins' via PAM on systemd, with no evidence of adversarial activity, technique, or mechanism. There is no indication of credential abuse, lateral movement, or privilege escalation. The event could be a normal user login."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "pam_unix(systemd-user:session): session opened for user phopkins by (uid=0)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

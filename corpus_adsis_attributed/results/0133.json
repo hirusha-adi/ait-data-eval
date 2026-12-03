@@ -1,9 +1,9 @@
 {
   "event_id": "20b374ff7270e6a170a659bb69a69d65434e7a962e1b2cdf6bc3cd28135f7025",
   "alert_id": "20b374ff7270e6a170a659bb69a69d65434e7a962e1b2cdf6bc3cd28135f7025",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial use or exploitation. There is no evidence of credential access, command execution, or other ATT&CK techniques. The context is insufficient to map to a specific ATT&CK technique.",
+  "note": "A TLS decoder reported a malformed header during AIT's service scan. The handshake anomaly cannot distinguish a scanner from another protocol mismatch.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.548
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "12a6d227ca960248b7531f92bb4fa4b755712aa69b3bcf762e3120eb311d4138",
   "started_at": "2026-11-08T03:28:52.012030+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 2.384
+  "latency_seconds": 2.384,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection, as flagged by Suricata. This suggests a protocol anomaly but does not by itself demonstrate adversarial use or exploitation. There is no evidence of credential access, command execution, or other ATT&CK techniques. The context is insufficient to map to a specific ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid SSLv2 header"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  }
 }

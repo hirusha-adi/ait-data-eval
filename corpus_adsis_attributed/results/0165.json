@@ -1,9 +1,9 @@
 {
   "event_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
   "alert_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, or adversarial activity. The event is informational and does not by itself indicate adversarial use of DNS for command and control or exfiltration. No ATT&CK technique is justified based on this isolated DNS query.",
+  "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.587
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "2d8ea7b8b5a247faef29257c2bb94b6c6905eb0bc6868b0c1d17327198cee580",
   "started_at": "2026-11-08T03:31:07.647566+00:00",
@@ -53,5 +53,19 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.587
+  "latency_seconds": 3.587,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, or adversarial activity. The event is informational and does not by itself indicate adversarial use of DNS for command and control or exfiltration. No ATT&CK technique is justified based on this isolated DNS query."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "real.rotation.guce.aws.oath.cloud",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ],
+    "ait_event_labels": []
+  }
 }

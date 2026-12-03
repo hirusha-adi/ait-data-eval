@@ -1,9 +1,9 @@
 {
   "event_id": "925a40af0b9d3f5d8ed732f1e49b2e78987ff4192e0d53fb52690a5b6bfd1c8c",
   "alert_id": "925a40af0b9d3f5d8ed732f1e49b2e78987ff4192e0d53fb52690a5b6bfd1c8c",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates detection of 'SURICATA TLS invalid record/traffic', which suggests malformed or non-standard TLS traffic. However, there is no evidence of a specific adversarial technique or successful exploitation. No process, command, or explicit adversarial action is provided. The context is insufficient to map to a precise MITRE ATT&CK technique.",
+  "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.532
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "96ed81f1464bdae8b096ef7b902db53342261ea7f9308464cd5ae4a6f347c8c0",
   "started_at": "2026-11-08T03:31:54.352133+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.827
+  "latency_seconds": 4.827,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates detection of 'SURICATA TLS invalid record/traffic', which suggests malformed or non-standard TLS traffic. However, there is no evidence of a specific adversarial technique or successful exploitation. No process, command, or explicit adversarial action is provided. The context is insufficient to map to a precise MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2230010:1] SURICATA TLS invalid record/traffic"
+    ],
+    "ait_event_labels": []
+  }
 }

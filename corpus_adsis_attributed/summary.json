@@ -1,18 +1,16 @@
 {
-  "created_at": "2026-11-08T03:33:37.830030+00:00",
+  "created_at": "2026-12-03",
   "total_records": 222,
   "processed_records": 222,
   "counts": {
-    "suggested": 57,
-    "abstained": 165,
-    "failed": 0,
-    "not_run": 0
+    "supported": 98,
+    "insufficient_evidence": 124
   },
   "suggested_technique_count": 57,
   "all_records_processed": true,
   "independent_mitre_accuracy": null,
   "mitre_ground_truth_available": false,
-  "labels_are": "unverified_model_suggestions",
+  "labels_are": "ai_evidence_reviewed",
   "api_requests": 288,
   "provider_reported_usage": {
     "prompt_tokens": 229878,
@@ -59,15 +57,39 @@
   },
   "output_hashes": {
     "events.clean.json": "bfc4a7746c9de9e4ae5d1bce5dcc17f18fbf84d1a2a0a6127b8e4260c9c105aa",
-    "events.json": "d584ac48125a7281d3f6a0699c39d8830e4887895b2053d4c9e1e5a103a096c7",
-    "legitimate/events.json": "fafcf4c8b2c719efdf395c284272ff3b291591542186f68e5d5a57dbcf285c16",
-    "malicious/account_switching/events.json": "8e535825b8b16ab67f4ab4a6f058d824363041104c344b74c5614bb0775db80d",
-    "malicious/brute_force/events.json": "aa28281db58489645880c807fef4ead1da446392ef5d43f3c310f28b48f430dd",
-    "malicious/data_exfiltration/events.json": "20355197d92286e074e4f81231f069db11a76f89eaf529d6e5bde94ca58f41d2",
-    "malicious/events.json": "838297bf0fb3077931a88ef571c0bb60d51d1dbd7902487267e6e2a9cd89ec58",
-    "malicious/privilege_escalation/events.json": "bd5cfb1f5befc1d67be20ac24a9dcd23b584db24bf0dd70d8b489a43315897d8",
-    "malicious/reconnaissance/events.json": "1ac44f39305c3ff15d0c2d6bfe02c38ade0d44261cb066c01d03eb794d01f815",
-    "malicious/web_attacks/events.json": "9d075ca3d6e062830d6c6c22909bdbe87c0ba5960bb2569c7555f6a6206a39de",
-    "uncertain/events.json": "94b4fb74daa590f71cf59bc3a78662469984a80af0837dcde2b55ee5a2e2d0b2"
-  }
+    "events.json": "2b4ca06bc30e4f615b82e36e60ddb0f96a62f3df44f88b1e82f1f915703125a3",
+    "legitimate/events.json": "8be27455c20f1b888a5afd42ae7a1504a2e1499256b45d09d3f4c8e371669bf0",
+    "malicious/account_switching/events.json": "0ff03080ab5f2d72bbb03d55b393fbe4073f116906faa22aa5ff7649ade8eb1c",
+    "malicious/brute_force/events.json": "c24a860d0721437fd3eb984c8ffbf75f5f1edba1871a7a1d00bfb7b2d6290a83",
+    "malicious/data_exfiltration/events.json": "d4ff5b7f718b0dca62e3c3fb3c74bc26d0ffce66dae8e50ca7d30ded3a67d9e2",
+    "malicious/events.json": "a353b931cd6050d6dc26200b6cb2180602cacffd15f458c1920ff6049381ca86",
+    "malicious/privilege_escalation/events.json": "cc1e30a6cf7d109a35654ea5561ff688b6bcb0e3661a8cd25f944a1a09e40579",
+    "malicious/reconnaissance/events.json": "090fa59b1627d7a1eb188b4624b4299e175af1c0e16f458a85d56084d2e1bb2c",
+    "malicious/web_attacks/events.json": "31d18ffecd146a50d24d204ded6cf3f7d713c8199ceeafb58c9a97edbc015348",
+    "uncertain/events.json": "6a41a8f170fa7e1d3f7e94f04013d488f38cb0a99d0c2d0e92b0e7bd2bbcfce7"
+  },
+  "model_counts": {
+    "abstained": 165,
+    "suggested": 57
+  },
+  "supported_technique_count": 155,
+  "technique_counts": {
+    "T1003.008": 7,
+    "T1016": 1,
+    "T1046": 2,
+    "T1048.003": 18,
+    "T1059.004": 2,
+    "T1071.001": 27,
+    "T1078.003": 25,
+    "T1087.001": 2,
+    "T1105": 7,
+    "T1110.002": 7,
+    "T1213.006": 9,
+    "T1505.003": 27,
+    "T1548.003": 3,
+    "T1552.001": 1,
+    "T1595.002": 3,
+    "T1595.003": 14
+  },
+  "records_with_a_subtechnique": 96
 }

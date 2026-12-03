@@ -1,9 +1,9 @@
 {
   "event_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
   "alert_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates that Suricata was unable to match an HTTP response to a request, which may suggest protocol anomalies or misconfigurations, but there is no direct evidence of adversarial activity or a specific ATT&CK technique. No observable action or mechanism in this alert alone is sufficient to map to a MITRE ATT&CK technique.",
+  "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.462
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "10e05152ffb2bfac1bbcd7f96e88d918a9fc84330eb7ac96ae83efbfe5bf8654",
   "started_at": "2026-11-08T03:31:59.179531+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.73
+  "latency_seconds": 4.73,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates that Suricata was unable to match an HTTP response to a request, which may suggest protocol anomalies or misconfigurations, but there is no direct evidence of adversarial activity or a specific ATT&CK technique. No observable action or mechanism in this alert alone is sufficient to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "[1:2221010:1] SURICATA HTTP unable to match response to request"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,9 +1,55 @@
 {
   "event_id": "dd3106446a7ae19545fe58d931e46d92c48297a03df8c7a225a4721b5c5ce7bb",
   "alert_id": "dd3106446a7ae19545fe58d931e46d92c48297a03df8c7a225a4721b5c5ce7bb",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and high entropy, which may indicate an attempt to access or execute a potentially malicious file. However, there is no direct evidence of successful exploitation or execution, only an access attempt. The context is limited to a single web request; there is no confirmation of compromise or further activity.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1213.006",
+      "name": "Databases",
+      "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "ICogZnJvbSB3cF91c2"
+        }
+      ]
+    }
+  ],
+  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
   "calls": [
     {
       "attempt": 1,
@@ -110,7 +156,7 @@
       "latency_seconds": 2.802
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "2c9c48e3c82b6989144824b890fd6c4abc0cebbbacd5637a8526ae201ddfd715",
   "started_at": "2026-11-08T03:29:14.584432+00:00",
@@ -192,5 +238,22 @@
   "review_candidates": [
     "T1190"
   ],
-  "latency_seconds": 9.865
+  "latency_seconds": 9.865,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and high entropy, which may indicate an attempt to access or execute a potentially malicious file. However, there is no direct evidence of successful exploitation or execution, only an access attempt. The context is limited to a single web request; there is no confirmation of compromise or further activity."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php",
+      "wp_meta=WyJteXNxbCIsIC",
+      "ICogZnJvbSB3cF91c2"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ]
+  }
 }

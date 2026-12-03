@@ -1,9 +1,21 @@
 {
   "event_id": "831eb896ce153fcbf28788c3c865d7f7f20dd448a49878e898164f4baa60a8ea",
   "alert_id": "831eb896ce153fcbf28788c3c865d7f7f20dd448a49878e898164f4baa60a8ea",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically for the file '/var/www/intranet.thomasmurray.shaw.info/.hta'. There is no evidence of a successful or attempted adversarial technique beyond a denied access. No explicit attack mechanism or technique is observable from this single denied request. No further context is available to infer adversarial activity.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
+        }
+      ]
+    }
+  ],
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.564
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "3852cbf2e5193a263ca05b734bb84fd692e83946da036537b5ace114a350793f",
   "started_at": "2026-11-08T03:28:50.170059+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 1.842
+  "latency_seconds": 1.842,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically for the file '/var/www/intranet.thomasmurray.shaw.info/.hta'. There is no evidence of a successful or attempted adversarial technique beyond a denied access. No explicit attack mechanism or technique is observable from this single denied request. No further context is available to infer adversarial activity."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

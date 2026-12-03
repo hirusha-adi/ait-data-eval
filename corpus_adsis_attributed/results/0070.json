@@ -1,9 +1,9 @@
 {
   "event_id": "f06a7c45a2115c18691219d6b939874d972be34fcf74ebb1c74e3582f33ea433",
   "alert_id": "f06a7c45a2115c18691219d6b939874d972be34fcf74ebb1c74e3582f33ea433",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a systemd service start event from the audit log, but does not specify the service name or any adversarial action. There is no evidence of adversarial technique or abuse; this could be a normal system operation. No ATT&CK technique is justified based on the available evidence.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.541
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "bb7e30d1aa03ca3ea9c3b4ff39893eaccd34bed105ea37b89338479687aae7b2",
   "started_at": "2026-11-08T03:25:31.635494+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.553
+  "latency_seconds": 3.553,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a systemd service start event from the audit log, but does not specify the service name or any adversarial action. There is no evidence of adversarial technique or abuse; this could be a normal system operation. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_START",
+      "unit=officia comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

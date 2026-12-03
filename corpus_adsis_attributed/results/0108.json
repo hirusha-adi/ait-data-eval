@@ -1,9 +1,21 @@
 {
   "event_id": "c23ef80088854a015465fde6b2995d1741e49333c7320ffe777f0c9e47928066",
   "alert_id": "c23ef80088854a015465fde6b2995d1741e49333c7320ffe777f0c9e47928066",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common endpoint in WordPress but the context does not indicate whether this is a benign or malicious request. The 405 status code indicates the method is not allowed, but this alone does not prove exploitation or adversarial activity. No evidence of credential access, execution, or lateral movement is present. No process or command information is available.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /xmlrpc.php HTTP/1.1"
+        }
+      ]
+    }
+  ],
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +55,7 @@
       "latency_seconds": 1.668
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "70c85d1eb804a278a346bcd6d15082e011bf0954b784cd4ba42ae7ee7d0c035e",
   "started_at": "2026-11-08T03:27:25.312312+00:00",
@@ -53,5 +65,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.203
+  "latency_seconds": 5.203,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common endpoint in WordPress but the context does not indicate whether this is a benign or malicious request. The 405 status code indicates the method is not allowed, but this alone does not prove exploitation or adversarial activity. No evidence of credential access, execution, or lateral movement is present. No process or command information is available."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /xmlrpc.php HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

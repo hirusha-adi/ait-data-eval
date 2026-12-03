@@ -1,9 +1,21 @@
 {
   "event_id": "58e1c6f3c48a8071ae5d88a3a1e0c1d8c80afa06dc759c63d1674faaeb10815f",
   "alert_id": "58e1c6f3c48a8071ae5d88a3a1e0c1d8c80afa06dc759c63d1674faaeb10815f",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. However, there is no evidence of account creation—only a user switch. The candidate technique T1136 (Create Account) is not supported by the evidence. No ATT&CK technique is applicable based on the provided information.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[28625]: + /dev/pts/0 www-data:gmarsh"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -91,7 +103,7 @@
       "latency_seconds": 1.772
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "48dc1362183530dffa854aeb101250d97ca37ca92dba44e07875dd69336d0839",
   "started_at": "2026-11-08T03:23:01.610540+00:00",
@@ -132,5 +144,20 @@
   "review_candidates": [
     "T1136"
   ],
-  "latency_seconds": 9.809
+  "latency_seconds": 9.809,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. However, there is no evidence of account creation—only a user switch. The candidate technique T1136 (Create Account) is not supported by the evidence. No ATT&CK technique is applicable based on the provided information."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[28625]: + /dev/pts/0 www-data:gmarsh"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
   "alert_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack.",
+  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.362
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "fbcd0be68321bfdab8f4378c90a0707d61b4d376bbcc29a2fa3614f307a76a0e",
   "started_at": "2026-11-08T03:32:23.824371+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.986
+  "latency_seconds": 3.986,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA HTTP unable to match response to request"
+    ],
+    "ait_event_labels": []
+  }
 }

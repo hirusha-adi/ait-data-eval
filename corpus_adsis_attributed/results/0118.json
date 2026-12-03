@@ -1,21 +1,21 @@
 {
   "event_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
   "alert_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          "quote": "GET /.htpasswd_ HTTP/1.1"
         }
-      ],
-      "id": "T1087",
-      "reason": "The request for \".htpasswd_\" suggests an attempt to discover account information, matching the Account Discovery technique.",
-      "name": "Account Discovery"
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided.",
+  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +114,7 @@
       "latency_seconds": 1.999
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "51db07bfaa921e7347bdcd5c9d058ab88e1d6adf22a972b4971670dc9f3d6f0d",
   "started_at": "2026-11-08T03:27:51.834239+00:00",
@@ -166,5 +166,32 @@
   "review_candidates": [
     "T1087"
   ],
-  "latency_seconds": 10.213
+  "latency_seconds": 10.213,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1087",
+        "reason": "The request for \".htpasswd_\" suggests an attempt to discover account information, matching the Account Discovery technique.",
+        "name": "Account Discovery"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "GET /.htpasswd_ HTTP/1.1"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
   "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert describes the start of a ClamAV update process, as indicated by the event message. There is no evidence of adversarial activity or any MITRE ATT&CK technique being used. The event appears to be a routine antivirus update.",
+  "note": "The message records a scheduled antivirus update. It contains no indication of security-tool impairment.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.31
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "86df4ea727ddc2b7b9b5e3e8b3b4c461b5b17fb9d360c734e2f362059168aec9",
   "started_at": "2026-11-08T03:33:03.551444+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 2.606
+  "latency_seconds": 2.606,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert describes the start of a ClamAV update process, as indicated by the event message. There is no evidence of adversarial activity or any MITRE ATT&CK technique being used. The event appears to be a routine antivirus update."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "ClamAV update process started"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
   "alert_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert reports a Suricata signature for 'TLS invalid record/traffic' involving a connection to cfl.dropboxstatic.com over port 443. The evidence only shows anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique.",
+  "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.456
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "4e9124b56bef6a7cd42b8b2d5b21318f3528372b15d6cb5cbaf37b72c588ca9d",
   "started_at": "2026-11-08T03:32:35.519704+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.384
+  "latency_seconds": 4.384,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata signature for 'TLS invalid record/traffic' involving a connection to cfl.dropboxstatic.com over port 443. The evidence only shows anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid record/traffic"
+    ],
+    "ait_event_labels": []
+  }
 }

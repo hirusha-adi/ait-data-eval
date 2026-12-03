@@ -1,21 +1,29 @@
 {
   "event_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
   "alert_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+          "quote": "query[A]"
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx"
         }
-      ],
-      "id": "T1048",
-      "reason": "The DNS query contains what appears to be a file name and structured data, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
-      "name": "Exfiltration Over Alternative Protocol"
+      ]
     }
   ],
-  "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a file name ('customers_2013.xlsx'), which may indicate data exfiltration via DNS. The event_message provides direct evidence of this DNS query. However, there is no direct evidence of successful exfiltration or adversarial control, only that such a query was made. No other context is available.",
+  "note": "This background candidate records the same full DNS name at the same timestamp as the cited DNSteal event on another resolver. The AIT partition is preserved.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +122,7 @@
       "latency_seconds": 2.983
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "2f64e7df67776303217e39dfc2048e6afd7f04ccee7543cdcbfc1b88e24048cd",
   "started_at": "2026-11-08T03:31:28.194903+00:00",
@@ -166,5 +174,39 @@
   "review_candidates": [
     "T1048"
   ],
-  "latency_seconds": 10.836
+  "latency_seconds": 10.836,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains what appears to be a file name and structured data, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a file name ('customers_2013.xlsx'), which may indicate data exfiltration via DNS. The event_message provides direct evidence of this DNS query. However, there is no direct evidence of successful exfiltration or adversarial control, only that such a query was made. No other context is available."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "query[A]",
+      "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0",
+      "customers_2013.xlsx"
+    ],
+    "ait_event_labels": [],
+    "corroboration": [
+      {
+        "event_id": "e50f448d01aa8ac15aceadd52f3745e9c13ea70b09dce1a4e5c3012e28ffde79",
+        "shared_quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info",
+        "same_timestamp": true
+      }
+    ]
+  }
 }

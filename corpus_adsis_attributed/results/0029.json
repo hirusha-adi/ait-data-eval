@@ -1,9 +1,21 @@
 {
   "event_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
   "alert_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
-  "status": "abstained",
-  "techniques": [],
-  "note": "The alert shows a successful UID change using 'su' to the 'www-data' user by 'jward', as indicated by the event_message: 'su[28321]: + /dev/pts/0 www-data:jward'. However, there is no evidence in this single event that the credentials used were compromised or abused, nor is there context to establish adversarial use. This could be legitimate administrative activity. No ATT&CK technique is supported based on the observable evidence alone.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -91,7 +103,7 @@
       "latency_seconds": 1.69
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "6ab0d8f001047b9285fb65c1aa2e1ce4f9f50a20ed51ce59966898c18e5ca910",
   "started_at": "2026-11-08T03:23:14.305233+00:00",
@@ -132,5 +144,20 @@
   "review_candidates": [
     "T1078"
   ],
-  "latency_seconds": 9.033
+  "latency_seconds": 9.033,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user by 'jward', as indicated by the event_message: 'su[28321]: + /dev/pts/0 www-data:jward'. However, there is no evidence in this single event that the credentials used were compromised or abused, nor is there context to establish adversarial use. This could be legitimate administrative activity. No ATT&CK technique is supported based on the observable evidence alone."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "su[28321]: + /dev/pts/0 www-data:jward"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

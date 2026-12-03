@@ -1,21 +1,55 @@
 {
   "event_id": "294b1f32277b21fd4d5a2569d3a852a202eadc6fc87e799c2eadccb584ea49a5",
   "alert_id": "294b1f32277b21fd4d5a2569d3a852a202eadc6fc87e799c2eadccb584ea49a5",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "10.38.243.125 - - [30/Jan/2022:07:56:52 +0000] \"GET /wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php?wp_meta=WyJjYXQiLCAiL3Zhci93d3cvaW50cmFuZXQuZmxvcmVzLndoZWVsZXIuYml6L3dwLWNvbmZpZy5waHAiXQ%3D%3D HTTP/1.1\" 200 509013 \"-\" \"python-requests/2.27.1\""
+          "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL3"
         }
-      ],
+      ]
+    },
+    {
       "id": "T1071.001",
-      "reason": "The event message shows an HTTP GET request to a PHP file with a suspicious query string, using a Python requests user agent, which is consistent with the use of web protocols for communication.",
-      "name": "Web Protocols"
+      "name": "Web Protocols",
+      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL3"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1552.001",
+      "name": "Credentials In Files",
+      "reason": "The requested file is the WordPress configuration. AIT documents this file as the source of the database credential in this scenario.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL3"
+        },
+        {
+          "field": "event_message",
+          "quote": "LndoZWVsZXIuYml6L"
+        }
+      ]
     }
   ],
-  "note": "The alert shows an HTTP GET request for a PHP file with a high-entropy query string, using a Python requests user agent. This is evidence of web protocol usage, but there is no direct evidence of command-and-control or adversarial communication. The context does not confirm malicious intent or successful exploitation, only that a web protocol was used in a potentially suspicious way.",
+  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
   "calls": [
     {
       "attempt": 1,
@@ -118,7 +152,7 @@
       "latency_seconds": 2.266
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "5491680e07e5825d8b02779db1e4639d9e4bf9383e6ce625e2253544e08e174e",
   "started_at": "2026-11-08T03:29:54.353074+00:00",
@@ -179,5 +213,34 @@
     "T1071",
     "T1071.001"
   ],
-  "latency_seconds": 7.96
+  "latency_seconds": 7.96,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125 - - [30/Jan/2022:07:56:52 +0000] \"GET /wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php?wp_meta=WyJjYXQiLCAiL3Zhci93d3cvaW50cmFuZXQuZmxvcmVzLndoZWVsZXIuYml6L3dwLWNvbmZpZy5waHAiXQ%3D%3D HTTP/1.1\" 200 509013 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1071.001",
+        "reason": "The event message shows an HTTP GET request to a PHP file with a suspicious query string, using a Python requests user agent, which is consistent with the use of web protocols for communication.",
+        "name": "Web Protocols"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for a PHP file with a high-entropy query string, using a Python requests user agent. This is evidence of web protocol usage, but there is no direct evidence of command-and-control or adversarial communication. The context does not confirm malicious intent or successful exploitation, only that a web protocol was used in a potentially suspicious way."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php",
+      "wp_meta=WyJjYXQiLCAiL3",
+      "LndoZWVsZXIuYml6L"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ]
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
   "alert_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.347
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "89430420f6e91822af249a1f7b5c122fb1f94e44747c7823426deb5cebb37a06",
   "started_at": "2026-11-08T03:24:06.391142+00:00",
@@ -53,5 +53,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.603
+  "latency_seconds": 4.603,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=hic comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

@@ -1,9 +1,9 @@
 {
   "event_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
   "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry.",
+  "note": "The webmail client submitted a message. Its content, recipient and intent are unknown.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.337
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "93c9b3fdc0db0aacfde45803c7c5cb565de22b82a470007f53ed5c71f5e13746",
   "started_at": "2026-11-08T03:32:49.466379+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.718
+  "latency_seconds": 4.718,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "POST /services/ajax.php/imp/sendMessage"
+    ],
+    "ait_event_labels": []
+  }
 }

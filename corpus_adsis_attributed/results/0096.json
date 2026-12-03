@@ -1,21 +1,21 @@
 {
   "event_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
   "alert_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1003.008",
+      "name": "/etc/passwd and /etc/shadow",
+      "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "cmd=636174202F6574632F736861646F77"
         }
-      ],
-      "id": "T1003",
-      "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access the file containing password hashes, which is a direct example of OS Credential Dumping.",
-      "name": "OS Credential Dumping"
+      ]
     }
   ],
-  "note": "The event_message shows a user command was executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This directly supports OS Credential Dumping (T1003). The evidence is explicit in the command field of the event_message.",
+  "note": "The command target identifies the action. The record does not contain the command's output.",
   "calls": [
     {
       "attempt": 1,
@@ -118,7 +118,7 @@
       "latency_seconds": 2.123
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "30797d3c3451204890695a76f3093f226f2f164a34ccaefb1bff2179e8df908d",
   "started_at": "2026-11-08T03:26:39.909991+00:00",
@@ -178,5 +178,32 @@
   "review_candidates": [
     "T1003"
   ],
-  "latency_seconds": 10.261
+  "latency_seconds": 10.261,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex-encoded as 636174202F6574632F736861646F77) is used to access the file containing password hashes, which is a direct example of OS Credential Dumping.",
+        "name": "OS Credential Dumping"
+      }
+    ],
+    "note": "The event_message shows a user command was executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This directly supports OS Credential Dumping (T1003). The evidence is explicit in the command field of the event_message."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "cmd=636174202F6574632F736861646F77"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  }
 }

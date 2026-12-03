@@ -1,9 +1,25 @@
 {
   "event_id": "595c2b5904252fd9a8e7271b98ffad216295b85e7f558cb4a6a54b2a066caa3d",
   "alert_id": "595c2b5904252fd9a8e7271b98ffad216295b85e7f558cb4a6a54b2a066caa3d",
-  "status": "abstained",
-  "techniques": [],
-  "note": "This alert shows a successful PAM session open via /bin/su for user 'kford'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is mapped due to insufficient evidence of malicious or suspicious behavior.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:session_open acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        }
+      ]
+    }
+  ],
+  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +59,7 @@
       "latency_seconds": 1.476
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "6136cf69b7cb26f57d1554c0d8ff2406870847cdc98d23264e9a41f755b8b26c",
   "started_at": "2026-11-08T03:22:49.310732+00:00",
@@ -53,5 +69,21 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.013
+  "latency_seconds": 5.013,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM session open via /bin/su for user 'kford'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is mapped due to insufficient evidence of malicious or suspicious behavior."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'",
+      "uid=33"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

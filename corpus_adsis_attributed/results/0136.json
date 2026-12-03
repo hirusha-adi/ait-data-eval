@@ -1,9 +1,9 @@
 {
   "event_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
   "alert_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack.",
+  "note": "A TLS decoder reported a malformed header during AIT's service scan. The handshake anomaly cannot distinguish a scanner from another protocol mismatch.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.555
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "2eaa19c161f613ac112d9faa085e679ac4c93bfbd12655a1f24b1aa0b0a0d5e4",
   "started_at": "2026-11-08T03:28:57.003321+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.6
+  "latency_seconds": 4.6,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "SURICATA TLS invalid SSLv2 header"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  }
 }

@@ -1,25 +1,25 @@
 {
   "event_id": "ff84c76c3da6626b9e6b7395ee3e657aca3579d0b91211eafc146e84030770da",
   "alert_id": "ff84c76c3da6626b9e6b7395ee3e657aca3579d0b91211eafc146e84030770da",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1595.002",
+      "name": "Vulnerability Scanning",
+      "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "\"HEAD /wp-config.bak HTTP/1.1\" 404 146 \"https://intranet.smith.santos.com\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+          "quote": "HEAD /wp-config.bak HTTP/1.1"
         },
         {
-          "field": "uri_path",
-          "quote": "/wp-config.bak"
+          "field": "event_message",
+          "quote": "WPScan v3.8.20"
         }
-      ],
-      "id": "T1595",
-      "reason": "The use of WPScan to probe for a backup configuration file is direct evidence of active scanning for information on a public-facing application.",
-      "name": "Active Scanning"
+      ]
     }
   ],
-  "note": "The alert shows a HEAD request to '/wp-config.bak' from a user agent identifying as 'WPScan', a known WordPress security scanner. This is consistent with active scanning for sensitive backup files. The 404 status indicates the file was not found, but the scanning attempt itself is observable. There is no evidence of exploitation or access beyond scanning.",
+  "note": "The request documents a vulnerability probe. The 404 response supplies no evidence of a successful exploit.",
   "calls": [
     {
       "attempt": 1,
@@ -126,7 +126,7 @@
       "latency_seconds": 13.008
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "12f3ceb19fa9d2f5243d2a4cdfcfbe6f951459b5ec7b4798af35d8be4e8e586c",
   "started_at": "2026-11-08T03:28:35.300665+00:00",
@@ -190,5 +190,37 @@
   "review_candidates": [
     "T1595"
   ],
-  "latency_seconds": 20.955
+  "latency_seconds": 20.955,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"HEAD /wp-config.bak HTTP/1.1\" 404 146 \"https://intranet.smith.santos.com\" \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\""
+          },
+          {
+            "field": "uri_path",
+            "quote": "/wp-config.bak"
+          }
+        ],
+        "id": "T1595",
+        "reason": "The use of WPScan to probe for a backup configuration file is direct evidence of active scanning for information on a public-facing application.",
+        "name": "Active Scanning"
+      }
+    ],
+    "note": "The alert shows a HEAD request to '/wp-config.bak' from a user agent identifying as 'WPScan', a known WordPress security scanner. This is consistent with active scanning for sensitive backup files. The 404 status indicates the file was not found, but the scanning attempt itself is observable. There is no evidence of exploitation or access beyond scanning."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "HEAD /wp-config.bak HTTP/1.1",
+      "WPScan v3.8.20"
+    ],
+    "ait_event_labels": [
+      "wpscan"
+    ]
+  }
 }

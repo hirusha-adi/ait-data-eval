@@ -1,9 +1,9 @@
 {
   "event_id": "d36673ca4658c60726b60a2891d0d110216b39db74089ddfd5848ae5d69e973e",
   "alert_id": "d36673ca4658c60726b60a2891d0d110216b39db74089ddfd5848ae5d69e973e",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is applicable based on the provided information.",
+  "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.398
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "0510bae9499722edd58189d7e5c7b9a958a7a6fe783bb5a08aa50679ef580a5f",
   "started_at": "2026-11-08T03:31:39.030529+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 3.215
+  "latency_seconds": 3.215,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is applicable based on the provided information."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "query[PTR] 50.131.21.172.in-addr.arpa from 172.21.131.50"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -1,21 +1,29 @@
 {
   "event_id": "65b869f3a80a9c5bfe1186b49e328f793f8ee236e5efc6010fc1e3e5ce27d868",
   "alert_id": "65b869f3a80a9c5bfe1186b49e328f793f8ee236e5efc6010fc1e3e5ce27d868",
-  "status": "suggested",
+  "status": "supported",
   "techniques": [
     {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Jan 19 00:00:05 dnsmasq[14755]: forwarded 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com to 192.168.127.254"
+          "quote": "forwarded "
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKB"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2018.xlsx"
         }
-      ],
-      "id": "T1048",
-      "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible data exfiltration over DNS, which matches Exfiltration Over Alternative Protocol.",
-      "name": "Exfiltration Over Alternative Protocol"
+      ]
     }
   ],
-  "note": "The event shows a DNS query being forwarded for a suspiciously long and obfuscated subdomain that includes what appears to be a filename 'customers_2018.xlsx.db-99.brown.com'. This pattern is consistent with data exfiltration over DNS, which matches T1048. There is no evidence of other techniques or context about the source or intent.",
+  "note": "The alert records the file-bearing DNS query in AIT's DNSteal episode. File delivery to the final recipient is outside this observation.",
   "calls": [
     {
       "attempt": 1,
@@ -114,7 +122,7 @@
       "latency_seconds": 2.449
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "e52cbc74adca32c0e0d45c640b0fb0c48990dd3a0336e39adfc1e82e92791345",
   "started_at": "2026-11-08T03:24:36.094609+00:00",
@@ -166,5 +174,34 @@
   "review_candidates": [
     "T1048"
   ],
-  "latency_seconds": 9.602
+  "latency_seconds": 9.602,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 19 00:00:05 dnsmasq[14755]: forwarded 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com to 192.168.127.254"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously encoded string and a filename, suggesting possible data exfiltration over DNS, which matches Exfiltration Over Alternative Protocol.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The event shows a DNS query being forwarded for a suspiciously long and obfuscated subdomain that includes what appears to be a filename 'customers_2018.xlsx.db-99.brown.com'. This pattern is consistent with data exfiltration over DNS, which matches T1048. There is no evidence of other techniques or context about the source or intent."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "forwarded ",
+      "3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKB",
+      "customers_2018.xlsx"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  }
 }

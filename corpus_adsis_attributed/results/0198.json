@@ -1,9 +1,9 @@
 {
   "event_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
   "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions.",
+  "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.872
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "659439b20d54fba904a81562b6dd74b97fdbf8f7814791e15939baad82e781bb",
   "started_at": "2026-11-08T03:32:30.743628+00:00",
@@ -53,5 +53,19 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.776
+  "latency_seconds": 4.776,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "overlay-track.sailthru.cloud",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ],
+    "ait_event_labels": []
+  }
 }

@@ -38,23 +38,38 @@ examples: **222 unique records**. Uncertain examples are for review and abstenti
 testing; they do not have a verified binary label. This sample has no independent
 MITRE technique ground truth.
 
-## Optional model MITRE annotations
+## Reviewed MITRE ATT&CK annotations
 
-[`scripts/sample_adsis_attribute.py`](scripts/sample_adsis_attribute.py) creates a
-separate `corpus_adsis_attributed/` export using OpenRouter. It reads the222 clean
-events once, proposes techniques, then checks supported candidates against active
-ATT&CK definitions in a separate model review. Both passes require exact evidence
-quotes. Unsupported cases can remain unannotated; there is no target label count
+Open the [reviewed sample](corpus_adsis_attributed/README.md) for per-alert mappings.
+On 3 December 2026, OpenAI Codex reviewed all 222 alerts against the log evidence,
+AIT's event labels and scenario description, and Enterprise ATT&CK v19.2.
+The evidence supports 155 assignments across 98 alerts. The other 124 have an
+empty `mitre_techniques` array and a recorded reason.
+
+The DNS exfiltration example supports **T1048.003**. Seven web-shell requests
+explicitly request password cracking and support **T1110.002**. The 17 alerts
+grouped under `brute_force` contain CPU metrics or unmatched HTTP responses,
+which do not identify the cracking method. [DNS evidence](corpus_adsis_attributed/results/0066.json) · [Password-cracking evidence](corpus_adsis_attributed/results/0140.json)
+
+### Reproduce the export
+
+The original OpenRouter run proposed techniques from the clean event alone and
+checked candidates against ATT&CK definitions. Its receipts retain the original
+provider outputs. The offline rebuild validates the saved evidence reviews and
+recreates the combined file, category views, annotations, summary and verification report.
 
 ```bash
 # Offline input/catalog check, no key or requests needed
 python3 scripts/sample_adsis_attribute.py --dry-run
 
-# OPENROUTER_API_KEY may also be set privately in the environment
-python3 scripts/sample_adsis_attribute.py --env-file ../ADSIS/.env
+# Replay the 222 reviewed receipts locally
+python3 scripts/sample_adsis_attribute.py --rebuild-reviewed
+
+# A separate model-only run, if needed
+python3 scripts/sample_adsis_attribute.py --output /tmp/ait-model-run --env-file ../ADSIS/.env
 
 # Resume pending events only, with the same source, script, catalog and settings
-python3 scripts/sample_adsis_attribute.py --env-file ../ADSIS/.env --resume
+python3 scripts/sample_adsis_attribute.py --output /tmp/ait-model-run --env-file ../ADSIS/.env --resume
 ```
 
 Defaults are `openai/gpt-4.1`, temperature0, two workers,25 requests per minute,
@@ -72,26 +87,11 @@ on Linux/macOS. Its [OpenRouter structured output contract](https://openrouter.a
 requires a compatible model/provider. No key is embedded in the script, manifests
 or logs. Only the requested key is read from `--env-file`
 
-The attributed `events.json` preserves all source fields and IDs, adding
-`mitre_techniques` and model provenance. `events.clean.json` retains the original
-clean inputs. `annotations.jsonl` stores accepted/rejected suggestions, evidence,
-errors, latency and request metadata. Original labels stay unchanged under
-`source/`; category arrays remain alternate views of the same events. Neither
-reference labels nor category paths enter model prompts
-
-**These are unverified model suggestions, not ground truth or measured accuracy.**
-Human review is still needed. ADSIS skips its mapper when `mitre_techniques` is
-nonempty, so the attributed file is for testing pre-annotated ingestion. Use the
-clean copy when evaluating ADSIS mapping. An abstention is not a negative label.
-Keep the sidecars out of ADSIS inputs, and limit HTTP batch requests to50 records
-
-The 8 November 2026 export processed all222 events with57 model suggestions,
-165 abstentions and no failures. It made288 OpenRouter requests using GPT-4.1.
-The original corpus and clean copy passed byte/hash checks. All222 saved results
-replayed,69 evidence quotes matched source text, and666 ADSIS source-mapping
-checks passed. The offline repository suite passed56 tests. These checks cover
-artifact integrity and input handling, not semantic label accuracy or a full
-ADSIS analysis run. See the generated `summary.json` and `verification.json`
+ADSIS skips its mapper when an event has a nonempty `mitre_techniques` array.
+Use `events.clean.json` when testing the mapper, keep the evidence and reference
+files outside its inputs, and limit HTTP batches to 50 records. The reviewed
+mappings are project annotations. AIT supplies attack-event labels and scenario
+documentation but no independent per-alert MITRE answer key.
 
 ## Labels and evaluation limits
 

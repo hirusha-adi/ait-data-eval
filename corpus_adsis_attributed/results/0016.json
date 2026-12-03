@@ -1,9 +1,9 @@
 {
   "event_id": "ff86a3cae79e85c7aa7cb81b244c016229a60c5162593bf07f2656a4690f6ee9",
   "alert_id": "ff86a3cae79e85c7aa7cb81b244c016229a60c5162593bf07f2656a4690f6ee9",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This alert only shows a session opened for user 'blord' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login.",
+  "note": "AIT associates this event with an account change. This record only shows systemd opening the user's session and omits the initiating account or authentication action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 1.39
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "4f5dac20cbe620bd05b4dc9fe80f0a14773ee5c8e1258d416138a6fb8dfb1f97",
   "started_at": "2026-11-08T03:22:39.943509+00:00",
@@ -53,5 +53,20 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 4.694
+  "latency_seconds": 4.694,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert only shows a session opened for user 'blord' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  }
 }

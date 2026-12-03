@@ -1,9 +1,9 @@
 {
   "event_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
   "alert_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
-  "status": "abstained",
+  "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The alert describes a single TCP connection to port 445, flagged by a Suricata signature as 'Unusual Port 445 traffic Potential Scan or Infection.' However, there is no direct evidence of scanning (such as multiple connection attempts or a pattern of activity), exploitation, or lateral movement. The event is a single allowed connection, and the signature alone is not sufficient to infer a specific ATT&CK technique. No explicit adversarial technique is observable from this isolated event.",
+  "note": "A single SMB-port alert describes potential scanning. It lacks repeated probing, a scanner marker or an observed service-discovery action.",
   "calls": [
     {
       "attempt": 1,
@@ -43,7 +43,7 @@
       "latency_seconds": 2.455
     }
   ],
-  "review_status": "pending_human_review",
+  "review_status": "evidence_reviewed",
   "is_ground_truth": false,
   "input_sha256": "15c1fe5da080dc257196191eb95b0ce4b35f2569e8698edeaa199c9f4c5de66a",
   "started_at": "2026-11-08T03:32:03.909274+00:00",
@@ -53,5 +53,18 @@
   },
   "proposals": [],
   "proposal_validation_rejections": [],
-  "latency_seconds": 5.793
+  "latency_seconds": 5.793,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a single TCP connection to port 445, flagged by a Suricata signature as 'Unusual Port 445 traffic Potential Scan or Infection.' However, there is no direct evidence of scanning (such as multiple connection attempts or a pattern of activity), exploitation, or lateral movement. The event is a single allowed connection, and the signature alone is not sufficient to infer a specific ATT&CK technique. No explicit adversarial technique is observable from this isolated event."
+  },
+  "evidence_review": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-03",
+    "observations": [
+      "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection"
+    ],
+    "ait_event_labels": []
+  }
 }
