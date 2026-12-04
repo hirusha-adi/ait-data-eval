@@ -2,7 +2,6 @@
   "event_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
   "alert_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -32,7 +31,8 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -63,7 +63,7 @@
       ]
     }
   ],
-  "note": "The command target identifies the action. The record does not contain the command's output.",
+  "note": "The command reads the local account listing. This event does not show access to a password hash. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
   "calls": [
     {
       "attempt": 1,
@@ -170,8 +170,6 @@
       "latency_seconds": 2.145
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "b08fb9e37e61e3ec4274973d3b18c0e6380fbcc0ea3bf441eb40b4028164b295",
   "started_at": "2026-11-08T03:27:08.576441+00:00",
   "proposal_response": {
@@ -257,13 +255,13 @@
     "note": "The alert shows the use of 'sudo' to run 'cat /etc/passwd', which reads the system's user account information. While /etc/passwd contains usernames and other account details, it does not contain password hashes on modern systems (those are in /etc/shadow). The evidence supports access to credential-related data, but not direct dumping of password hashes. The context does not confirm malicious intent or further credential access."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "USER=root ; COMMAND=/bin/cat /etc/passwd"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

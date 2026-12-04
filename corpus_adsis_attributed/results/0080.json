@@ -2,7 +2,6 @@
   "event_id": "71f9a56c15d4ffad938aab5f50ee7fddfe73096b937b360262955c8569bd0667",
   "alert_id": "71f9a56c15d4ffad938aab5f50ee7fddfe73096b937b360262955c8569bd0667",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
@@ -22,11 +21,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 27966. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "PAM disposed of credentials for an existing sudo operation. This lifecycle record does not identify the invoking user or the privileged command.",
+  "note": "Audit records sudo disposing of root credentials for PID 27966. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
   "calls": [
     {
       "attempt": 1,
@@ -66,8 +83,6 @@
       "latency_seconds": 1.34
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "7e480a126bf1d18f85e491a5a67ba75249424dc4bb97e7dbb27a4dd64fdfcd98",
   "started_at": "2026-11-08T03:25:57.679654+00:00",
   "proposal_response": {
@@ -83,14 +98,14 @@
     "note": "This alert shows a PAM setcred operation via sudo for the root account, but there is no evidence of adversarial activity or abuse. The event alone does not establish credential access, privilege escalation, or lateral movement. No explicit malicious action or technique is observable from this isolated credential disposition event."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "type=CRED_DISP",
       "acct=\"root\" exe=\"/usr/bin/sudo\""
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

@@ -2,7 +2,6 @@
   "event_id": "2eb51a67b19e657fa7f0e4c4310189967924b5a377ee662e711a977d76cde789",
   "alert_id": "2eb51a67b19e657fa7f0e4c4310189967924b5a377ee662e711a977d76cde789",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -17,14 +16,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "reason": "The su session opens for the local account jwilkinson from UID 33 on the wilson intranet server during AIT's account-switch event.",
       "evidence": [
         {
           "field": "event_message",
@@ -33,7 +33,7 @@
       ]
     }
   ],
-  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
+  "note": "The su session opens for the local account jwilkinson from UID 33 on the wilson intranet server during AIT's account-switch event.",
   "calls": [
     {
       "attempt": 1,
@@ -73,8 +73,6 @@
       "latency_seconds": 1.356
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "4602484ba9f50bb14e417695a02a6803acb6dd447409377b485479b8390dbc67",
   "started_at": "2026-11-08T03:22:25.425921+00:00",
   "proposal_response": {
@@ -90,13 +88,13 @@
     "note": "This alert shows a session opened for user 'jwilkinson' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique beyond a standard session opening. No ATT&CK technique is mapped due to insufficient context."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "su[6084]: pam_unix(su:session): session opened for user jwilkinson by (uid=33)"
     ],
     "ait_event_labels": [
       "attacker_change_user"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

@@ -2,7 +2,6 @@
   "event_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
   "alert_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -20,8 +19,24 @@
             "quote": "GET /HNAP1"
           }
         ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /HNAP1"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -39,9 +54,24 @@
           "quote": "GET /HNAP1"
         }
       ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        },
+        {
+          "field": "event_message",
+          "quote": "GET /HNAP1"
+        }
+      ]
     }
   ],
-  "note": "The request contains an identifiable scanner marker in the internal service-scan episode. It establishes probing, not discovery of a vulnerability.",
+  "note": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
   "calls": [
     {
       "attempt": 1,
@@ -148,8 +178,6 @@
       "latency_seconds": 2.259
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "42a46769515473f3f569e157ff619df599a3252b75767b6f5eea228d286a9430",
   "started_at": "2026-11-08T03:28:23.642968+00:00",
   "proposal_response": {
@@ -235,14 +263,14 @@
     "note": "The alert shows a web request to '/HNAP1' with a user agent indicating the Nmap Scripting Engine, which is commonly used for active scanning. The event message provides direct evidence of a scan attempt. There is no evidence of exploitation or other techniques."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "Nmap Scripting Engine",
       "GET /HNAP1"
     ],
     "ait_event_labels": [
       "service_scan"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

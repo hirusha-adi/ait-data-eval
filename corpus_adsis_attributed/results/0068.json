@@ -2,7 +2,6 @@
   "event_id": "a7b15bc2868160115f601887caeface632c16aad390a96b07612673b6473bf7f",
   "alert_id": "a7b15bc2868160115f601887caeface632c16aad390a96b07612673b6473bf7f",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -24,8 +23,24 @@
             "quote": "VasquezWangAndFox.docx"
           }
         ]
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for VasquezWangAndFox.docx carries fragment 44 in 3 data labels of 61 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.44-."
+          },
+          {
+            "field": "event_message",
+            "quote": "VasquezWangAndFox.docx"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -47,9 +62,24 @@
           "quote": "VasquezWangAndFox.docx"
         }
       ]
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The DNS name for VasquezWangAndFox.docx carries fragment 44 in 3 data labels of 61 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.44-."
+        },
+        {
+          "field": "event_message",
+          "quote": "VasquezWangAndFox.docx"
+        }
+      ]
     }
   ],
-  "note": "The alert records the file-bearing DNS query in AIT's DNSteal episode. File delivery to the final recipient is outside this observation.",
+  "note": "The DNS record carries a numbered fragment of VasquezWangAndFox.docx. The 3 equal-length data labels show how the file was divided for transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -148,8 +178,6 @@
       "latency_seconds": 2.788
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "cd93511b58deeb80a433382b0eaf7dbc22c2f3b296d743a77e043991fe580e08",
   "started_at": "2026-11-08T03:25:20.784134+00:00",
   "proposal_response": {
@@ -220,8 +248,7 @@
     "note": "The alert shows a DNS query for a long, suspicious-looking subdomain ending in .biz, which may indicate data encoded in the DNS request. However, there is no direct evidence of command-and-control or tunneling activity, only that a DNS query was made. The alert signature and event_message alone do not confirm adversarial use of DNS for C2."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "\"rrtype\":\"A\"",
       "3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAik",
@@ -229,6 +256,7 @@
     ],
     "ait_event_labels": [
       "dnsteal"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

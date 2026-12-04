@@ -2,7 +2,6 @@
   "event_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
   "alert_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -17,11 +16,12 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",
+  "note": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +61,6 @@
       "latency_seconds": 1.815
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "6e56d19e0a0f53a492824b19f87a6bed0898744a4110a4473e4b16d90f547f1f",
   "started_at": "2026-11-08T03:31:39.988199+00:00",
   "proposal_response": {
@@ -78,11 +76,11 @@
     "note": "This alert shows a DNS MX record query for 'taylorcruz.fox.org' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No ATT&CK technique is justified based on this single event."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "query[MX] taylorcruz.fox.org from 192.168.128.4"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

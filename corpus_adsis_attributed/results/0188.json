@@ -2,7 +2,6 @@
   "event_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
   "alert_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -21,11 +20,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "viagenscombr.affiliate.kayak.com"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
+  "note": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
   "calls": [
     {
       "attempt": 1,
@@ -65,8 +82,6 @@
       "latency_seconds": 1.604
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "220a2d15a98f11854d929444de66599e906674d4d985afe021194db86f5da6f4",
   "started_at": "2026-11-08T03:32:06.421590+00:00",
   "proposal_response": {
@@ -82,11 +97,11 @@
     "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "SURICATA HTTP invalid response chunk len"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

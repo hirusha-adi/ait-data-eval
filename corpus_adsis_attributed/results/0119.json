@@ -2,7 +2,6 @@
   "event_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
   "alert_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -17,14 +16,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "reason": "AIT labels the request for /wp-includes/images/smilies/.htpasswd as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
@@ -33,7 +33,7 @@
       ]
     }
   ],
-  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
+  "note": "AIT labels the request for /wp-includes/images/smilies/.htpasswd as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
   "calls": [
     {
       "attempt": 1,
@@ -132,8 +132,6 @@
       "latency_seconds": 1.942
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "ad538a4b082956525422b6f18aa6917e2d67e04884165fc0a07116d80ae01f85",
   "started_at": "2026-11-08T03:27:54.889784+00:00",
   "proposal_response": {
@@ -203,13 +201,13 @@
     "note": "The alert shows an HTTP GET request for the file \"/wp-includes/images/smilies/.htpasswd\" which is commonly associated with attempts to access sensitive files that may contain account information. The request was denied with a 403 status code. There is evidence of an attempt to access a file that could be used for account discovery, but no evidence of successful access or further malicious activity. No command, process, or authentication context is provided."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
     ],
     "ait_event_labels": [
       "dirb"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

@@ -2,7 +2,6 @@
   "event_id": "c4e03355e3b9cf613483adf28be0ff35f5419f257e59aa15195d3bf45acfea69",
   "alert_id": "c4e03355e3b9cf613483adf28be0ff35f5419f257e59aa15195d3bf45acfea69",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "dnsteal",
@@ -22,11 +21,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The wilson file share records a service stop for yet. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=yet comm=\"systemd\""
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",
+  "note": "The wilson file share records a service stop for yet. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
   "calls": [
     {
       "attempt": 1,
@@ -66,8 +83,6 @@
       "latency_seconds": 1.635
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "3b0498e36b79992da08487b9053ef1b351a4a22ea102f444c80320aadacb6aaa",
   "started_at": "2026-11-08T03:24:42.365431+00:00",
   "proposal_response": {
@@ -83,14 +98,14 @@
     "note": "The alert shows a service stop event initiated by systemd, but there is no evidence of adversarial activity or abuse. The event_message only indicates a service stop with 'res=success' and does not specify which service was stopped or any suspicious context. No ATT&CK technique can be confidently assigned based on this isolated event."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "type=SERVICE_STOP",
       "unit=yet comm=\"systemd\""
     ],
     "ait_event_labels": [
       "dnsteal"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

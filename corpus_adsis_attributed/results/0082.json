@@ -2,7 +2,6 @@
   "event_id": "a90c9a684f6697321fcdd2197d0e24830b7582702e7ff3136416c18e7355a46f",
   "alert_id": "a90c9a684f6697321fcdd2197d0e24830b7582702e7ff3136416c18e7355a46f",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
@@ -22,11 +21,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 28346. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "PAM disposed of credentials for an existing sudo operation. This lifecycle record does not identify the invoking user or the privileged command.",
+  "note": "Audit records sudo disposing of root credentials for PID 28346. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
   "calls": [
     {
       "attempt": 1,
@@ -66,8 +83,6 @@
       "latency_seconds": 1.394
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "6597c6aee776e3880874c3663ff5399678c1ebdacb8a5df1c17d6570c6ff744f",
   "started_at": "2026-11-08T03:26:01.388031+00:00",
   "proposal_response": {
@@ -83,14 +98,14 @@
     "note": "This alert shows a successful PAM set credentials operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond normal credential management. No ATT&CK technique is annotated due to insufficient context."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "type=CRED_DISP",
       "acct=\"root\" exe=\"/usr/bin/sudo\""
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

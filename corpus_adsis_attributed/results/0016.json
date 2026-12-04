@@ -2,7 +2,6 @@
   "event_id": "ff86a3cae79e85c7aa7cb81b244c016229a60c5162593bf07f2656a4690f6ee9",
   "alert_id": "ff86a3cae79e85c7aa7cb81b244c016229a60c5162593bf07f2656a4690f6ee9",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "attacker_change_user",
@@ -18,11 +17,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "On the wardbeck intranet server, systemd opens the session for blord. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
+          }
+        ],
+        "related_event": {
+          "event_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
+          "quote": "acct=\"blord\" exe=\"/bin/su\""
+        }
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "AIT associates this event with an account change. This record only shows systemd opening the user's session and omits the initiating account or authentication action.",
+  "note": "On the wardbeck intranet server, systemd opens the session for blord. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
   "calls": [
     {
       "attempt": 1,
@@ -62,8 +79,6 @@
       "latency_seconds": 1.39
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "4f5dac20cbe620bd05b4dc9fe80f0a14773ee5c8e1258d416138a6fb8dfb1f97",
   "started_at": "2026-11-08T03:22:39.943509+00:00",
   "proposal_response": {
@@ -79,13 +94,13 @@
     "note": "This alert only shows a session opened for user 'blord' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
     ],
     "ait_event_labels": [
       "attacker_change_user"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

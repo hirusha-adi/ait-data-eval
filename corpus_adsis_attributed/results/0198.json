@@ -2,7 +2,6 @@
   "event_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
   "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -21,11 +20,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observed lookup for overlay-track.sailthru.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "overlay-track.sailthru.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",
+  "note": "The observed lookup for overlay-track.sailthru.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
   "calls": [
     {
       "attempt": 1,
@@ -65,8 +82,6 @@
       "latency_seconds": 1.872
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "659439b20d54fba904a81562b6dd74b97fdbf8f7814791e15939baad82e781bb",
   "started_at": "2026-11-08T03:32:30.743628+00:00",
   "proposal_response": {
@@ -82,12 +97,12 @@
     "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "overlay-track.sailthru.cloud",
       "ET INFO Observed DNS Query to .cloud TLD"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

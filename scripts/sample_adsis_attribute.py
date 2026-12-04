@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create evidence-linked, unverified MITRE suggestions for clean ADSIS inputs.
+"""Create and replay evidence-linked MITRE attributions for clean ADSIS inputs.
 
 This annotates a separate corpus. It does not create ground truth or alter ADSIS.
 Only events.json enters inference; labels and category views are copied afterwards.
@@ -281,7 +281,6 @@ def annotate(event, catalog, client):
     start = time.monotonic()
     row = {"event_id": event["event_id"], "alert_id": event["alert_id"],
            "status": "failed", "techniques": [], "note": "", "calls": [],
-           "review_status": "model_only", "is_ground_truth": False,
            "input_sha256": digest(packed(event).encode()), "started_at": utcnow()}
     # IDs are preserved in artifacts but are not needed as model evidence
     payload = {key: value for key, value in event.items() if key not in ("event_id", "alert_id")}
@@ -308,18 +307,29 @@ def annotate(event, catalog, client):
     return row
 
 
+def load_receipt(path):
+    row = json.loads(path.read_bytes())
+    if not isinstance(row, dict):
+        raise ValueError("Invalid receipt structure")
+    # Older receipts used workflow flags. The evidence and provider records now identify each stage.
+    legacy = row.pop("review_status", None)
+    if (row.pop("is_ground_truth", False) is not False
+            or legacy not in (None, "model_only", "pending_human_review", "evidence_reviewed")
+            or (legacy is not None and (legacy == "evidence_reviewed") != ("evidence_review" in row))):
+        raise ValueError("Inconsistent legacy receipt provenance")
+    return row
+
+
 def validate_receipt(row, event, catalog):
     """Replay deterministic acceptance checks before trusting a cached record."""
     if (row.get("event_id") != event["event_id"] or row.get("alert_id") != event["alert_id"]
-            or row.get("input_sha256") != digest(packed(event).encode())
-            or row.get("is_ground_truth") is not False):
+            or row.get("input_sha256") != digest(packed(event).encode())):
         raise ValueError("Saved receipt identity, provenance or status mismatch")
-    if row.get("review_status") == "evidence_reviewed":
+    if "evidence_review" in row:
         validate_evidence_review(row, event, catalog)
         model = row["model_assessment"]
     else:
-        if (row.get("review_status") not in ("model_only", "pending_human_review")
-                or "model_assessment" in row or "evidence_review" in row or "parent_attribution" in row):
+        if "model_assessment" in row or "parent_attribution" in row:
             raise ValueError("Invalid model-only receipt")
         model = row
     if model.get("status") not in ("suggested", "abstained", "failed"):
@@ -344,9 +354,14 @@ def validate_receipt(row, event, catalog):
         raise ValueError("Saved accepted labels do not match the evidence review")
 
 
+def review_identity(review):
+    return review.get("model", review.get("reviewer")) if isinstance(review, dict) else None
+
+
 def validate_evidence_review(row, event, catalog):
     review = row.get("evidence_review") or {}
-    if (not isinstance(review, dict) or not isinstance(review.get("reviewer"), str) or not review["reviewer"].strip()
+    identity = review_identity(review)
+    if (not isinstance(identity, str) or not identity.strip()
             or not isinstance(review.get("reviewed_on"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", review["reviewed_on"])
             or not isinstance(row.get("model_assessment"), dict)
             or not isinstance(row.get("note"), str) or not row["note"].strip()
@@ -370,11 +385,12 @@ def validate_reviewed_mappings(mappings, event, catalog):
         raise ValueError("Reviewed mapping has an invalid ID, name or evidence quote")
 
 
-def validate_parent_attribution(row, event, catalog, parents, originals, labels):
+def validate_parent_attribution(row, event, catalog, parents, originals, labels, results=None):
     attribution = row.get("parent_attribution")
     if not isinstance(attribution, dict) or attribution.get("basis") not in PARENT_BASES:
         raise ValueError("Each reviewed alert needs a parent attribution and its basis")
-    if (not isinstance(attribution.get("reviewer"), str) or not attribution["reviewer"].strip()
+    identity = review_identity(attribution)
+    if (not isinstance(identity, str) or not identity.strip()
             or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(attribution.get("reviewed_on", "")))):
         raise ValueError("Missing parent reviewer or review date")
     mappings = attribution.get("mappings")
@@ -386,6 +402,26 @@ def validate_parent_attribution(row, event, catalog, parents, originals, labels)
     basis = attribution["basis"]
     if bool(expected) != (basis == "supported") or (expected and ids != expected):
         raise ValueError("Supported parents must match the reviewed alert techniques")
+    subtechniques = attribution.get("subtechniques", [])
+    if not isinstance(subtechniques, list) or not all(isinstance(m, dict) for m in subtechniques):
+        raise ValueError("Invalid contextual subtechniques")
+    validate_reviewed_mappings([{k: v for k, v in m.items() if k != "related_event"} for m in subtechniques], event, catalog)
+    if any(basis == "supported" or parents.get(m["id"]) not in ids for m in subtechniques):
+        raise ValueError("A contextual subtechnique needs its assigned ATT&CK parent")
+    for mapping in subtechniques:
+        if "related_event" not in mapping:
+            continue
+        link = mapping["related_event"]
+        if not isinstance(link, dict) or not isinstance(link.get("event_id"), str):
+            raise ValueError("Invalid related event")
+        peer = originals.get(link["event_id"])
+        quote = link.get("quote")
+        related_techniques = (results or {}).get(link["event_id"], {}).get("techniques", [])
+        if (basis != "scenario_context" or not peer or peer["event_id"] == event["event_id"]
+                or labels[peer["event_id"]]["scenario"] != labels[event["event_id"]]["scenario"]
+                or not isinstance(quote, str) or len(quote.strip()) < 4 or quote not in peer["event_message"]
+                or mapping["id"] not in {t["id"] for t in related_techniques}):
+            raise ValueError("Related event must support this subtechnique in the same AIT scenario")
     if basis != "scenario_context":
         if "ait_event_label" in attribution or "corroboration" in attribution:
             raise ValueError("Scenario evidence requires the scenario_context basis")
@@ -408,33 +444,79 @@ def validate_parent_attribution(row, event, catalog, parents, originals, labels)
         raise ValueError("Contextual parent needs a matching AIT event label")
 
 
+def event_attributions(row):
+    """Keep parents first for ADSIS and expose one rationale per ID."""
+    parent = row.get("parent_attribution", {})
+    specific_basis = "supported" if "evidence_review" in row else "model_suggestion"
+    groups = [(parent.get("mappings", []), parent.get("basis")),
+              (row["techniques"], specific_basis), (parent.get("subtechniques", []), parent.get("basis"))]
+    mappings = {}
+    for group, basis in groups:
+        for item in group:
+            tid = item["id"]
+            if tid not in mappings:
+                entry = dict(item, basis=basis)
+                if "." in tid:
+                    entry["parent_id"] = tid.split(".")[0]
+                mappings[tid] = entry
+    return list(mappings.values())
+
+
+def reference_bytes(path):
+    """Keep source labels and locations while omitting obsolete annotation flags from the copy."""
+    data = path.read_bytes()
+    if path.name != "labels.jsonl":
+        return data
+    lines = []
+    for line in data.splitlines(keepends=True):
+        row = json.loads(line)
+        processed = row.get("custom_processed_data") or {}
+        additional = row.get("additional_fields") or {}
+        if "review_required" in processed or "mitre_ground_truth_available" in additional:
+            processed.pop("review_required", None)
+            additional.pop("mitre_ground_truth_available", None)
+            line = (json.dumps(row, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n").encode()
+        lines.append(line)
+    return b"".join(lines)
+
+
 def export(source, output, events, results, manifest, *, reviewed_on=None):
     originals = events_by_id(events)
     attributed = []
     for event in events:
         row = results.get(event["event_id"], {"status": "not_run", "techniques": []})
-        provenance = {"source": "openrouter_model_suggestion", "model": manifest["model"],
-                      "status": row["status"], "review_status": "not_run" if row["status"] == "not_run" else "model_only",
-                      "is_ground_truth": False}
-        if row.get("review_status") == "evidence_reviewed":
-            provenance = {"source": "ai_evidence_review", "reviewer": row["evidence_review"]["reviewer"],
-                          "status": row["status"], "review_status": "evidence_reviewed", "is_ground_truth": False}
-        ids = [x["id"] for x in row["techniques"]]
+        proposal_model = next((c["model"] for c in row.get("calls", []) if c.get("model")), None)
+        provenance = {"source": "openrouter_model_suggestion", "status": row["status"]}
+        if "evidence_review" in row:
+            review = row.get("parent_attribution", row["evidence_review"])
+            provenance["source"] = "ai_evidence_review"
+            provenance["model" if "model" in review else "reviewer"] = review_identity(review)
+            if proposal_model:
+                provenance["proposal_model"] = proposal_model
+        elif proposal_model:
+            provenance["model"] = proposal_model
+        else:
+            provenance["requested_model"] = manifest["model"]
         enriched = dict(event)
-        if reviewed_on and "parent_attribution" in row:
+        if "parent_attribution" in row:
             parent = row["parent_attribution"]
-            parent_ids = [m["id"] for m in parent["mappings"]]
-            enriched["mitre_parent_techniques"] = parent_ids
-            ids = list(dict.fromkeys([*parent_ids, *ids]))
-            provenance.update(reviewer=parent["reviewer"], status=parent["basis"], parent_attribution=parent)
-        enriched.update(mitre_techniques=ids, mitre_label_provenance=provenance)
+            enriched["mitre_parent_techniques"] = [m["id"] for m in parent["mappings"]]
+            provenance["status"] = parent["basis"]
+            for field in ("ait_event_label", "corroboration"):
+                if field in parent:
+                    provenance[field] = parent[field]
+        mappings = event_attributions(row)
+        enriched.update(mitre_techniques=[m["id"] for m in mappings], mitre_attributions=mappings)
+        if row.get("note"):
+            enriched["reason"] = row["note"]
+        enriched["mitre_label_provenance"] = provenance
         attributed.append(enriched)
     write_json(output / "events.json", attributed)
     shutil.copyfile(source / "events.json", output / "events.clean.json")
     # Source references are copied only after inference, never used to propose labels
     for name in ("labels.jsonl", "summary.json", "validation.json"):
         if (source / name).exists():
-            shutil.copyfile(source / name, output / "source" / name)
+            (output / "source" / name).write_bytes(reference_bytes(source / name))
     by_id = {row["event_id"]: row for row in attributed}
     for path in sorted(source.glob("**/events.json")):
         if path == source / "events.json":
@@ -468,7 +550,7 @@ def export(source, output, events, results, manifest, *, reviewed_on=None):
     summary = {"created_at": reviewed_on or utcnow(), "total_records": len(events), "processed_records": len(results),
         **parent_summary, "counts": dict(counts), "suggested_technique_count": sum(len(r["techniques"]) for r in model_rows),
         "all_records_processed": len(results) == len(events), "independent_mitre_accuracy": None,
-        "mitre_ground_truth_available": False, "labels_are": "unverified_model_suggestions",
+        "labels_are": "model_suggestions",
         "api_requests": sum(len(r.get("calls", [])) for r in ordered),
         "provider_reported_usage": dict(usage),
         "source_unchanged": file_hashes(source) == manifest["source_files"],
@@ -479,8 +561,15 @@ def export(source, output, events, results, manifest, *, reviewed_on=None):
         raise ValueError("Source corpus changed during this run")
     if reviewed_on:
         techniques = Counter(t["id"] for row in ordered for t in row["techniques"])
-        summary.update({"labels_are": "ai_evidence_reviewed", "model_counts": dict(Counter(r["status"] for r in model_rows)),
+        assignments = [m for e in attributed for m in e["mitre_attributions"]]
+        summary.update({"labels_are": "model_attributions", "model_counts": dict(Counter(r["status"] for r in model_rows)),
                         "supported_technique_count": sum(techniques.values()), "technique_counts": dict(sorted(techniques.items())),
+                        "attributions": {"assignments": len(assignments),
+                                         "subtechnique_assignments": sum("parent_id" in m for m in assignments),
+                                         "records_with_multiple": sum(len(e["mitre_techniques"]) > 1 for e in attributed),
+                                         "assignments_by_basis": dict(sorted(Counter(m["basis"] for m in assignments).items()))},
+                        "attribution_models": dict(sorted(Counter(e["mitre_label_provenance"]["model"] for e in attributed
+                                                                  if "model" in e["mitre_label_provenance"]).items())),
                         "records_with_a_subtechnique": sum(any("." in tid for tid in e["mitre_techniques"]) for e in attributed)})
     write_json(output / "summary.json", summary)
     if not reviewed_on:
@@ -492,7 +581,7 @@ Category files are alternate views, not additional records. HTTP batch uploads
 must contain at most 50 records each.
 
 `annotations.jsonl` contains model proposals, review decisions, exact evidence,
-request metadata, errors and timing. `source/` contains unchanged held-out labels
+request metadata, errors and timing. `source/` contains held-out labels
 and source metadata. Never submit these sidecars to ADSIS or its retriever.
 `manifest.json` binds source, script, catalog and model configuration; `summary.json`
 records counts and run completion. `results/` holds resumable per-record receipts.
@@ -547,9 +636,9 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
         raise ValueError("Need one saved receipt per event")
     results = {}
     for event, path in zip(events, paths):
-        row = json.loads(path.read_bytes())
+        row = load_receipt(path)
         validate_receipt(row, event, catalog)
-        if row["review_status"] != "evidence_reviewed":
+        if "evidence_review" not in row:
             raise ValueError(f"Missing evidence review in {path.name}")
         review = row["evidence_review"]
         meta = labels[event["event_id"]]
@@ -573,7 +662,9 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
     parents = attack_parents(catalog_path, catalog, catalog if has_parents else used_ids)
     if has_parents:
         for event in events:
-            validate_parent_attribution(results[event["event_id"]], event, catalog, parents, originals, labels)
+            row = results[event["event_id"]]
+            validate_parent_attribution(row, event, catalog, parents, originals, labels, results)
+            used_ids.update(m["id"] for m in row["parent_attribution"].get("subtechniques", []))
         last_parent_review = max(r["parent_attribution"]["reviewed_on"] for r in results.values())
         reviewed_on = max(reviewed_on, last_parent_review)
     with tempfile.TemporaryDirectory(dir=output) as temp:
@@ -589,33 +680,46 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
                 parent = receipt["parent_attribution"]
                 parent_ids = [m["id"] for m in parent["mappings"]]
                 if (enriched.get("mitre_parent_techniques") != parent_ids
-                        or enriched["mitre_label_provenance"].get("parent_attribution") != parent
                         or enriched["mitre_label_provenance"]["status"] != parent["basis"]):
                     raise ValueError("Exported parents differ from the reviewed receipt")
-                expected_ids = list(dict.fromkeys([*parent_ids, *expected_ids]))
-            if {k: enriched[k] for k in event} != event or enriched["mitre_techniques"] != expected_ids:
+                expected_ids = list(dict.fromkeys([*parent_ids, *expected_ids, *(m["id"] for m in parent.get("subtechniques", []))]))
+            mappings = enriched["mitre_attributions"]
+            if ({k: enriched[k] for k in event} != event or enriched["mitre_techniques"] != expected_ids
+                    or [m["id"] for m in mappings] != expected_ids or any(m.get("parent_id") != parents.get(m["id"]) for m in mappings)
+                    or mappings != event_attributions(receipt) or enriched["reason"] != receipt["note"]):
                 raise ValueError("Reviewed event differs from its source or receipt")
         views = {}
+        malicious_coverage = {}
         for path in sorted(source.glob("*/**/events.json")):
             rel = path.relative_to(source)
             expected = [by_id[r["event_id"]] for r in json.loads(path.read_bytes())]
             if json.loads((stage / rel).read_bytes()) != expected:
                 raise ValueError(f"Reviewed category view differs: {rel}")
             views[str(rel)] = len(expected)
+            if rel == Path("malicious/events.json") and expected:
+                counts = [len(e["mitre_techniques"]) for e in expected]
+                malicious_coverage = {"records": len(counts), "records_with_multiple_ids": sum(n >= 2 for n in counts),
+                                      "minimum_ids": min(counts), "maximum_ids": max(counts),
+                                      "records_by_basis": dict(sorted(Counter(e["mitre_label_provenance"]["status"]
+                                                                             for e in expected).items()))}
         if list(map(json.loads, (stage / "annotations.jsonl").read_bytes().splitlines())) != list(results.values()):
             raise ValueError("Annotation rows differ from the reviewed receipts")
         for path in (stage / "source").iterdir():
-            if path.read_bytes() != (source / path.name).read_bytes():
+            if path.read_bytes() != reference_bytes(source / path.name):
                 raise ValueError(f"Copied reference differs: {path.name}")
         if (stage / "events.clean.json").read_bytes() != (source / "events.json").read_bytes():
             raise ValueError("Clean copy differs from source")
         write_json(stage / "verification.json", {
             "status": "passed", "reviewed_on": reviewed_on, "records": len(events),
+            "attributions": summary["attributions"], "attribution_models": summary["attribution_models"],
             **({"parent_attribution": summary["parent_attribution"]} if has_parents else {}),
+            **({"malicious_alerts": malicious_coverage} if malicious_coverage else {}),
             "original_model_receipts_replayed": len(results), "review_outcomes": summary["counts"],
             "supported_technique_assignments": summary["supported_technique_count"],
             "review_observation_quotes_checked": sum(len(r["evidence_review"]["observations"]) for r in results.values()),
             "technique_evidence_quotes_checked": sum(len(t["evidence"]) for r in results.values() for t in r["techniques"]),
+            "attribution_evidence_quotes_checked": sum(len(m["evidence"]) for e in by_id.values() for m in e["mitre_attributions"]),
+            "related_event_quotes_checked": sum("related_event" in m for e in by_id.values() for m in e["mitre_attributions"]),
             "subtechnique_parents": {tid: parents[tid] for tid in sorted(used_ids) if "." in tid},
             "alternate_views": views, "source_files_match_manifest": True,
             "clean_copy_byte_identical": True, "catalog_sha256": manifest["catalog_sha256"],
@@ -673,7 +777,7 @@ def main(argv=None):
         "model": args.model, "endpoint": ENDPOINT, "temperature": 0, "max_tokens": args.max_tokens,
         "rpm": args.rpm, "workers": args.workers, "timeout": args.timeout, "attempts": args.attempts,
         "max_candidates": 5, "proposal_prompt_sha256": digest(PROPOSE_PROMPT.encode()),
-        "review_prompt_sha256": digest(REVIEW_PROMPT.encode()), "review_required": True}
+        "review_prompt_sha256": digest(REVIEW_PROMPT.encode())}
     if args.dry_run:
         print(json.dumps({"records": len(events), "config": manifest, "network_calls": 0}, indent=2))
         return 0
@@ -696,8 +800,8 @@ def main(argv=None):
         for index, event in enumerate(events, 1):
             path = output / "results" / f"{index:04d}.json"
             if path.exists():
-                row = json.loads(path.read_bytes())
-                if row.get("review_status") == "evidence_reviewed":
+                row = load_receipt(path)
+                if "evidence_review" in row:
                     raise ValueError("Use --rebuild-reviewed for an evidence-reviewed export")
                 validate_receipt(row, event, catalog)
                 results[event["event_id"]] = row

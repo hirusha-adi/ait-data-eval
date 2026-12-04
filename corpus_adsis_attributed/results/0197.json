@@ -2,7 +2,6 @@
   "event_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
   "alert_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -21,11 +20,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observed lookup for c2shb.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "c2shb.one-mobile-prod.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",
+  "note": "The observed lookup for c2shb.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
   "calls": [
     {
       "attempt": 1,
@@ -65,8 +82,6 @@
       "latency_seconds": 1.51
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "4b11509257518b83f24429c8e8b8a6681aa2ea52e01826e4677cd8271c2b5193",
   "started_at": "2026-11-08T03:32:27.809899+00:00",
   "proposal_response": {
@@ -82,12 +97,12 @@
     "note": "This alert shows a DNS query for a domain in the .cloud TLD, which is sometimes associated with suspicious activity, but there is no evidence of command and control, exfiltration, or other adversarial behavior. The alert is informational and does not provide enough context to map to a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "c2shb.one-mobile-prod.aws.oath.cloud",
       "ET INFO Observed DNS Query to .cloud TLD"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

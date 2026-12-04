@@ -2,7 +2,6 @@
   "event_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
   "alert_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -17,14 +16,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "reason": "AIT labels the request for /.htpasswd_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
@@ -33,7 +33,7 @@
       ]
     }
   ],
-  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
+  "note": "AIT labels the request for /.htpasswd_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
   "calls": [
     {
       "attempt": 1,
@@ -132,8 +132,6 @@
       "latency_seconds": 1.999
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "51db07bfaa921e7347bdcd5c9d058ab88e1d6adf22a972b4971670dc9f3d6f0d",
   "started_at": "2026-11-08T03:27:51.834239+00:00",
   "proposal_response": {
@@ -203,13 +201,13 @@
     "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "GET /.htpasswd_ HTTP/1.1"
     ],
     "ait_event_labels": [
       "dirb"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

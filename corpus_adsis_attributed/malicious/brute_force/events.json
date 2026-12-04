@@ -26,33 +26,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the shaw intranet server 2065.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "de29e4ef04f8a4c864a5907df9e7d07499256a98546249c01e7751431985f1ee",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the shaw intranet server 2065.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -82,33 +100,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the wilson intranet server 526.1 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "7cc54971e1cdd2d8ed0e9ab0bdd24f3689966fcdbf61d741eb39abf32867810c",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the wilson intranet server 526.1 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -138,33 +174,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the russellmitchell intranet server 889.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "bb179e3806df187866cd1bfbcd033853dfaa55a32df052663807de4be0c30207",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the russellmitchell intranet server 889.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -194,33 +248,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the harrison intranet server 70.1 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "b0159158f171db9c7fd37f5c19de035f9cfe311bee77e81952dd1293e611a07d",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the harrison intranet server 70.1 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -250,37 +322,55 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at inet-firewall precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "This unmatched HTTP response at inet-firewall precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "online_cracking",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/libhtp::request_uri_not_seen"
-              },
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "online_cracking"
     }
   },
   {
@@ -310,37 +400,55 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at inet-firewall precedes the fox intranet server's recorded hash-cracking request by 4.2 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "related_event": {
+          "event_id": "9c068ec63d7987e7691d10656eb20d96af02e8b046248f73913bc0d41ed397e2",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "This unmatched HTTP response at inet-firewall precedes the fox intranet server's recorded hash-cracking request by 4.2 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "online_cracking",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/libhtp::request_uri_not_seen"
-              },
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "online_cracking"
     }
   },
   {
@@ -370,33 +478,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the wardbeck intranet server 1805.2 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "c806ea6bfb8fe4f7c39b76906448aa27c935b6a228e248bedb56ba7db1ef3285",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the wardbeck intranet server 1805.2 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -426,33 +552,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the shaw intranet server 85.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "de29e4ef04f8a4c864a5907df9e7d07499256a98546249c01e7751431985f1ee",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the shaw intranet server 85.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -482,33 +626,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the russellmitchell intranet server 79.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "bb179e3806df187866cd1bfbcd033853dfaa55a32df052663807de4be0c30207",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the russellmitchell intranet server 79.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -538,33 +700,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the santos intranet server 1183.5 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the santos intranet server 1183.5 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -594,33 +774,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the fox intranet server 1243.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "9c068ec63d7987e7691d10656eb20d96af02e8b046248f73913bc0d41ed397e2",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the fox intranet server 1243.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -650,33 +848,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the wardbeck intranet server 50.2 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "c806ea6bfb8fe4f7c39b76906448aa27c935b6a228e248bedb56ba7db1ef3285",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the wardbeck intranet server 50.2 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -706,37 +922,55 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at inet-firewall precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "This unmatched HTTP response at inet-firewall precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "online_cracking",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/libhtp::request_uri_not_seen"
-              },
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "online_cracking"
     }
   },
   {
@@ -766,37 +1000,55 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at intranet_server precedes the fox intranet server's recorded hash-cracking request by 4.2 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "related_event": {
+          "event_id": "9c068ec63d7987e7691d10656eb20d96af02e8b046248f73913bc0d41ed397e2",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "This unmatched HTTP response at intranet_server precedes the fox intranet server's recorded hash-cracking request by 4.2 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "online_cracking",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/libhtp::request_uri_not_seen"
-              },
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "online_cracking"
     }
   },
   {
@@ -826,33 +1078,51 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the santos intranet server 58.5 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "The CPU sample measures the santos intranet server 58.5 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "crack_passwords",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "\"dataset\":\"system.cpu\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "crack_passwords"
     }
   },
   {
@@ -882,37 +1152,55 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at intranet_server precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "This unmatched HTTP response at intranet_server precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "online_cracking",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/libhtp::request_uri_not_seen"
-              },
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "online_cracking"
     }
   },
   {
@@ -942,37 +1230,55 @@
       "T1110"
     ],
     "mitre_techniques": [
-      "T1110"
+      "T1110",
+      "T1110.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at intranet_server precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1110"
+      }
+    ],
+    "reason": "This unmatched HTTP response at intranet_server precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "online_cracking",
-        "mappings": [
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/libhtp::request_uri_not_seen"
-              },
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "online_cracking"
     }
   }
 ]

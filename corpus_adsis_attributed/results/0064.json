@@ -2,7 +2,6 @@
   "event_id": "fb601e2aa475929743cc399ec4ce89394802aa01b06afd34aa5f2bd2e704a1f4",
   "alert_id": "fb601e2aa475929743cc399ec4ce89394802aa01b06afd34aa5f2bd2e704a1f4",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -24,8 +23,24 @@
             "quote": "customers_2014.xlsx"
           }
         ]
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for customers_2014.xlsx carries fragment 221 in 3 data labels of 49 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.221-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2014.xlsx"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -47,9 +62,24 @@
           "quote": "customers_2014.xlsx"
         }
       ]
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The DNS name for customers_2014.xlsx carries fragment 221 in 3 data labels of 49 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.221-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2014.xlsx"
+        }
+      ]
     }
   ],
-  "note": "The alert records the file-bearing DNS query in AIT's DNSteal episode. File delivery to the final recipient is outside this observation.",
+  "note": "The DNS record carries a numbered fragment of customers_2014.xlsx. The 3 equal-length data labels show how the file was divided for transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -148,8 +178,6 @@
       "latency_seconds": 2.558
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "940e809efc6d34e52967327793ddf7c36dbe2e466f33dca18c98fadcfdfb743a",
   "started_at": "2026-11-08T03:25:03.886721+00:00",
   "proposal_response": {
@@ -219,8 +247,7 @@
     "note": "The event_message shows a DNS query for a domain that includes what appears to be a filename ('customers_2014.xlsx'), which may indicate data exfiltration via DNS. There is no evidence of command execution, process activity, or other protocol use. The context is limited to a single DNS query log entry."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "query[A]",
       "3x6-.221-.lVUpzhuJEZEeYHMXdhcifCEc",
@@ -228,6 +255,7 @@
     ],
     "ait_event_labels": [
       "dnsteal"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

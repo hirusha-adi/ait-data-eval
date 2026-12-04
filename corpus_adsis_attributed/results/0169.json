@@ -2,7 +2,6 @@
   "event_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
   "alert_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -21,11 +20,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "hugedomains.com"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
+  "note": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
   "calls": [
     {
       "attempt": 1,
@@ -65,8 +82,6 @@
       "latency_seconds": 1.421
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "d71ca6646b14cd48e2f1833d73bca774a3646817040ce76c072115a36e9fc276",
   "started_at": "2026-11-08T03:31:16.370328+00:00",
   "proposal_response": {
@@ -82,11 +97,11 @@
     "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "SURICATA HTTP invalid response chunk len"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

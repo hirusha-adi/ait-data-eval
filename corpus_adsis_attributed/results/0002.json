@@ -2,7 +2,6 @@
   "event_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
   "alert_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -21,14 +20,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "reason": "The local su process authenticates jwilkinson successfully from UID 33 on the wilson intranet server. AIT identifies this as the attacker's account switch.",
       "evidence": [
         {
           "field": "event_message",
@@ -41,7 +41,7 @@
       ]
     }
   ],
-  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
+  "note": "The local su process authenticates jwilkinson successfully from UID 33 on the wilson intranet server. AIT identifies this as the attacker's account switch.",
   "calls": [
     {
       "attempt": 1,
@@ -81,8 +81,6 @@
       "latency_seconds": 1.43
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "962367677eb2b48e7feec3e3b12fb64f73bbd52dca32eb3a8da604c7b020f2e6",
   "started_at": "2026-11-08T03:21:53.023974+00:00",
   "proposal_response": {
@@ -98,14 +96,14 @@
     "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
       "uid=33"
     ],
     "ait_event_labels": [
       "attacker_change_user"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

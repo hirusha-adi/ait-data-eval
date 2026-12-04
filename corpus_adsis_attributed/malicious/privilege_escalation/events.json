@@ -26,37 +26,51 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 28649. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "Audit records sudo disposing of root credentials for PID 28649. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "type=CRED_DISP"
-              },
-              {
-                "field": "event_message",
-                "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -86,33 +100,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The system call records a kernel utility already running as root. It omits how that process obtained privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The kernel audit records modprobe already running as root. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the firewall rules as root at 11:48:50 UTC (wilson_wazuh.json, line 581365).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The kernel audit records modprobe already running as root. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the firewall rules as root at 11:48:50 UTC (wilson_wazuh.json, line 581365).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The system call records a kernel utility already running as root. It omits how that process obtained privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -142,37 +166,51 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 27966. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "Audit records sudo disposing of root credentials for PID 27966. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "type=CRED_DISP"
-              },
-              {
-                "field": "event_message",
-                "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -202,37 +240,51 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 6907. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "Audit records sudo disposing of root credentials for PID 6907. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "type=CRED_DISP"
-              },
-              {
-                "field": "event_message",
-                "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -262,37 +314,51 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 28346. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "Audit records sudo disposing of root credentials for PID 28346. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "type=CRED_DISP"
-              },
-              {
-                "field": "event_message",
-                "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -322,37 +388,51 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 20772. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "Audit records sudo disposing of root credentials for PID 20772. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "type=CRED_DISP"
-              },
-              {
-                "field": "event_message",
-                "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -382,33 +462,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 13:14:43 UTC (fox_wazuh.json, line 447154).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 13:14:43 UTC (fox_wazuh.json, line 447154).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -438,37 +528,51 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo disposing of root credentials for PID 28734. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 12:55:19 UTC (wardbeck_wazuh.json, line 80393).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "Audit records sudo disposing of root credentials for PID 28734. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 12:55:19 UTC (wardbeck_wazuh.json, line 80393).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "type=CRED_DISP"
-              },
-              {
-                "field": "event_message",
-                "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -498,33 +602,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records gmarsh listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The sudo log records gmarsh listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=list"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -554,33 +668,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records jwilkinson listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The sudo log records jwilkinson listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=list"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -610,33 +734,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -666,33 +800,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records kford listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The sudo log records kford listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=list"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -722,33 +866,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records jward listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The sudo log records jward listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=list"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -778,33 +932,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records gmorgan listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The sudo log records gmorgan listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=list"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -840,45 +1004,72 @@
       "T1003.008",
       "T1548.003"
     ],
-    "mitre_label_provenance": {
-      "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
-      "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
           {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "COMMAND=/bin/cat /etc/shadow"
-              }
-            ]
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
           },
           {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
-              },
-              {
-                "field": "event_message",
-                "quote": "sudo:"
-              }
-            ]
+            "field": "event_message",
+            "quote": "sudo:"
           }
-        ]
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
       }
+    ],
+    "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "supported",
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -908,33 +1099,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records blord listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 12:55:15 UTC (wardbeck_wazuh.json, line 80388).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The sudo log records blord listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 12:55:15 UTC (wardbeck_wazuh.json, line 80388).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=list"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -961,36 +1162,81 @@
     "event_message": "type=USER_CMD msg=audit(1643469669.480:2952): pid=28652 uid=1001 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.thomasmurray.shaw.info/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/0 res=success'",
     "alert_id": "e304c59a201276513f536f3e0f531304d9bf0160ad78e53836c24f5237e8e9b4",
     "mitre_parent_techniques": [
-      "T1003"
+      "T1003",
+      "T1548"
     ],
     "mitre_techniques": [
       "T1003",
-      "T1003.008"
+      "T1548",
+      "T1003.008",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (shaw_wazuh.json, line 50082).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/0"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (shaw_wazuh.json, line 50082).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/0"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (shaw_wazuh.json, line 50082).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "cmd=636174202F6574632F736861646F77"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1020,33 +1266,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -1073,36 +1329,81 @@
     "event_message": "type=USER_CMD msg=audit(1642999086.239:2230): pid=27966 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success'",
     "alert_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
     "mitre_parent_techniques": [
-      "T1003"
+      "T1003",
+      "T1548"
     ],
     "mitre_techniques": [
       "T1003",
-      "T1003.008"
+      "T1548",
+      "T1003.008",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (russellmitchell_wazuh.json, line 33191).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (russellmitchell_wazuh.json, line 33191).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (russellmitchell_wazuh.json, line 33191).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "cmd=636174202F6574632F736861646F77"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1129,36 +1430,81 @@
     "event_message": "type=USER_CMD msg=audit(1643565133.767:3103): pid=6909 uid=1003 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01\" cmd=636174202F6574632F706173737764 terminal=pts/2 res=success'",
     "alert_id": "b7573ec16d64c13caa92246f935f2f17d6d7957d6caae389cb5a71f6bbb2ce26",
     "mitre_parent_techniques": [
-      "T1087"
+      "T1087",
+      "T1548"
     ],
     "mitre_techniques": [
       "T1087",
-      "T1087.001"
+      "T1548",
+      "T1087.001",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (wheeler_wazuh.json, line 598662).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1087.001",
+        "name": "Local Account",
+        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1087"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The audited /etc/passwd read matches a sudo command logged as root on the same host, terminal pts/2, working directory and second (wheeler_wazuh.json, line 598662).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The audited /etc/passwd read matches a sudo command logged as root on the same host, terminal pts/2, working directory and second (wheeler_wazuh.json, line 598662).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1087",
-            "name": "Account Discovery",
-            "reason": "The command reads the local account listing. This event does not show access to a password hash.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "cmd=636174202F6574632F706173737764"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1185,36 +1531,81 @@
     "event_message": "type=USER_CMD msg=audit(1644309417.304:2919): pid=28346 uid=1001 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.mannsmith.harrison.com/wp-content/uploads/2022/02\" cmd=636174202F6574632F736861646F77 terminal=pts/0 res=success'",
     "alert_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
     "mitre_parent_techniques": [
-      "T1003"
+      "T1003",
+      "T1548"
     ],
     "mitre_techniques": [
       "T1003",
-      "T1003.008"
+      "T1548",
+      "T1003.008",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (harrison_wazuh.json, line 570693).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/0"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (harrison_wazuh.json, line 570693).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/0"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (harrison_wazuh.json, line 570693).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "cmd=636174202F6574632F736861646F77"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1241,36 +1632,81 @@
     "event_message": "type=USER_CMD msg=audit(1642420709.056:2283): pid=20772 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.santos.com/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success'",
     "alert_id": "af1c7939193f1722e454534ff023a8cf305393666024261de445cfa1723dd0aa",
     "mitre_parent_techniques": [
-      "T1003"
+      "T1003",
+      "T1548"
     ],
     "mitre_techniques": [
       "T1003",
-      "T1003.008"
+      "T1548",
+      "T1003.008",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (santos_wazuh.json, line 116672).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (santos_wazuh.json, line 116672).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (santos_wazuh.json, line 116672).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "cmd=636174202F6574632F736861646F77"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1300,33 +1736,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record opens a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being opened. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 13:14:49 UTC (fox_wazuh.json, line 447155).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being opened. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 13:14:49 UTC (fox_wazuh.json, line 447155).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record opens a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session opened for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -1353,36 +1799,81 @@
     "event_message": "type=USER_CMD msg=audit(1642942515.991:2985): pid=28732 uid=1001 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.hurstwong.wardbeck.info/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success'",
     "alert_id": "79f906b09a9b647816d8382e0b77d6d7e87b260c72df23e8347187bb09ddd3d6",
     "mitre_parent_techniques": [
-      "T1003"
+      "T1003",
+      "T1548"
     ],
     "mitre_techniques": [
       "T1003",
-      "T1003.008"
+      "T1548",
+      "T1003.008",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (wardbeck_wazuh.json, line 80388).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (wardbeck_wazuh.json, line 80388).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (wardbeck_wazuh.json, line 80388).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "cmd=636174202F6574632F736861646F77"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1412,33 +1903,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 15:21:09 UTC (shaw_wazuh.json, line 50082).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 15:21:09 UTC (shaw_wazuh.json, line 50082).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -1474,45 +1975,72 @@
       "T1087.001",
       "T1548.003"
     ],
-    "mitre_label_provenance": {
-      "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
-      "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
+    "mitre_attributions": [
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "evidence": [
           {
-            "id": "T1087",
-            "name": "Account Discovery",
-            "reason": "The command reads the local account listing. This event does not show access to a password hash.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "COMMAND=/bin/cat /etc/passwd"
-              }
-            ]
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/passwd"
           },
           {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=/bin/cat /etc/passwd"
-              },
-              {
-                "field": "event_message",
-                "quote": "sudo:"
-              }
-            ]
+            "field": "event_message",
+            "quote": "sudo:"
           }
-        ]
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1087.001",
+        "name": "Local Account",
+        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1087"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/passwd"
+          },
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
       }
+    ],
+    "reason": "The command reads the local account listing. This event does not show access to a password hash. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "supported",
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1548,45 +2076,72 @@
       "T1003.008",
       "T1548.003"
     ],
-    "mitre_label_provenance": {
-      "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
-      "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
+    "mitre_attributions": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
           {
-            "id": "T1003",
-            "name": "OS Credential Dumping",
-            "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "COMMAND=/bin/cat /etc/shadow"
-              }
-            ]
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
           },
           {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
-              },
-              {
-                "field": "event_message",
-                "quote": "sudo:"
-              }
-            ]
+            "field": "event_message",
+            "quote": "sudo:"
           }
-        ]
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1003"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1548"
       }
+    ],
+    "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "supported",
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1616,33 +2171,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -1672,33 +2237,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -1728,33 +2303,43 @@
       "T1548"
     ],
     "mitre_techniques": [
-      "T1548"
+      "T1548",
+      "T1548.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 11:58:54 UTC (santos_wazuh.json, line 116683).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1548"
+      }
+    ],
+    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 11:58:54 UTC (santos_wazuh.json, line 116683).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "escalated_sudo_command",
-        "mappings": [
-          {
-            "id": "T1548",
-            "name": "Abuse Elevation Control Mechanism",
-            "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(sudo:session): session closed for user root"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "escalated_sudo_command"
     }
   }
 ]

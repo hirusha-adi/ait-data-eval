@@ -26,36 +26,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "viagenscombr.affiliate.kayak.com"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "viagenscombr.affiliate.kayak.com"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP invalid response chunk len"
-              },
-              {
-                "field": "event_message",
-                "quote": "viagenscombr.affiliate.kayak.com"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -85,32 +99,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA DNS Unsolicited response"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -140,36 +164,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "real.rotation.guce.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "real.rotation.guce.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "real.rotation.guce.aws.oath.cloud"
-              },
-              {
-                "field": "event_message",
-                "quote": "ET INFO Observed DNS Query to .cloud TLD"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -199,36 +237,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud"
-              },
-              {
-                "field": "event_message",
-                "quote": "ET INFO Observed DNS Query to .cloud TLD"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -258,32 +310,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA DNS Unsolicited response"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -315,34 +377,30 @@
     "mitre_techniques": [
       "T1071"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS certificate invalid der"
+          },
+          {
+            "field": "event_message",
+            "quote": "euasync01.admantx.com"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA TLS certificate invalid der"
-              },
-              {
-                "field": "event_message",
-                "quote": "euasync01.admantx.com"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -372,36 +430,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "hugedomains.com"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "hugedomains.com"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP invalid response chunk len"
-              },
-              {
-                "field": "event_message",
-                "quote": "hugedomains.com"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -431,36 +503,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "prod-tp.sumo.mozit.cloud"
-              },
-              {
-                "field": "event_message",
-                "quote": "ET INFO Observed DNS Query to .cloud TLD"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -490,32 +576,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS is observable, with no indication of a control channel.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] motd.ubuntu.com from 10.70.35.55"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] motd.ubuntu.com from 10.70.35.55"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS is observable, with no indication of a control channel.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[A] motd.ubuntu.com from 10.70.35.55"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -547,30 +643,26 @@
     "mitre_techniques": [
       "T1018"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1018",
-            "name": "Remote System Discovery",
-            "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -597,44 +689,79 @@
     "event_message": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4",
     "alert_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
     "mitre_parent_techniques": [
-      "T1048"
+      "T1048",
+      "T1030"
     ],
     "mitre_techniques": [
       "T1048",
+      "T1030",
       "T1048.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A]"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for customers_2017.xlsx carries fragment 596 in 4 data labels of 35 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A]"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1048"
+      }
+    ],
+    "reason": "The DNS record carries a numbered fragment of customers_2017.xlsx. The 4 equal-length data labels show how the file was divided for transfer.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1048",
-            "name": "Exfiltration Over Alternative Protocol",
-            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[A]"
-              },
-              {
-                "field": "event_message",
-                "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
-              },
-              {
-                "field": "event_message",
-                "quote": "customers_2017.xlsx"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -661,44 +788,79 @@
     "event_message": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4",
     "alert_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
     "mitre_parent_techniques": [
-      "T1048"
+      "T1048",
+      "T1030"
     ],
     "mitre_techniques": [
       "T1048",
+      "T1030",
       "T1048.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A]"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for customers_2013.xlsx carries fragment 212 in 3 data labels of 52 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.212-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A]"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1048"
+      }
+    ],
+    "reason": "The DNS record carries a numbered fragment of customers_2013.xlsx. The 3 equal-length data labels show how the file was divided for transfer.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1048",
-            "name": "Exfiltration Over Alternative Protocol",
-            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[A]"
-              },
-              {
-                "field": "event_message",
-                "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
-              },
-              {
-                "field": "event_message",
-                "quote": "customers_2013.xlsx"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -728,32 +890,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TXT lookup checks the ClamAV update domain. The DNS exchange provides protocol context only and supplies no evidence of commands.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[TXT] current.cvd.clamav.net from 172.28.192.4"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[TXT] current.cvd.clamav.net from 172.28.192.4"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The TXT lookup checks the ClamAV update domain. The DNS exchange provides protocol context only and supplies no evidence of commands.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[TXT] current.cvd.clamav.net from 172.28.192.4"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -785,30 +957,26 @@
     "mitre_techniques": [
       "T1018"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[PTR] 50.131.21.172.in-addr.arpa from 172.21.131.50"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1018",
-            "name": "Remote System Discovery",
-            "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[PTR] 50.131.21.172.in-addr.arpa from 172.21.131.50"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -840,30 +1008,26 @@
     "mitre_techniques": [
       "T1046"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[MX] taylorcruz.fox.org from 192.168.128.4"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[MX] taylorcruz.fox.org from 192.168.128.4"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -895,30 +1059,26 @@
     "mitre_techniques": [
       "T1046"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The SRV query requests the advertised HTTPS service endpoint for the Elastic artifacts domain. It offers a service-discovery comparison without evidence of scanning.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[SRV] _https._tcp.artifacts.elastic.co from 192.168.96.4"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The SRV query requests the advertised HTTPS service endpoint for the Elastic artifacts domain. It offers a service-discovery comparison without evidence of scanning.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The SRV query requests the advertised HTTPS service endpoint for the Elastic artifacts domain. It offers a service-discovery comparison without evidence of scanning.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "query[SRV] _https._tcp.artifacts.elastic.co from 192.168.96.4"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -950,30 +1110,26 @@
     "mitre_techniques": [
       "T1071"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1005,30 +1161,26 @@
     "mitre_techniques": [
       "T1071"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1060,30 +1212,26 @@
     "mitre_techniques": [
       "T1105"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1113,32 +1261,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1170,30 +1328,26 @@
     "mitre_techniques": [
       "T1071"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2230010:1] SURICATA TLS invalid record/traffic"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2230010:1] SURICATA TLS invalid record/traffic"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1225,30 +1379,26 @@
     "mitre_techniques": [
       "T1105"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1278,32 +1428,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1335,30 +1495,26 @@
     "mitre_techniques": [
       "T1071"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1390,30 +1546,26 @@
     "mitre_techniques": [
       "T1046"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata flagged a possible scan after a connection to SMB port 445. This single connection does not show enumeration across ports or hosts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "Suricata flagged a possible scan after a connection to SMB port 445. This single connection does not show enumeration across ports or hosts.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "Suricata flagged a possible scan after a connection to SMB port 445. This single connection does not show enumeration across ports or hosts.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1443,36 +1595,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "viagenscombr.affiliate.kayak.com"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "viagenscombr.affiliate.kayak.com"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP invalid response chunk len"
-              },
-              {
-                "field": "event_message",
-                "quote": "viagenscombr.affiliate.kayak.com"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1502,32 +1668,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1557,32 +1733,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP unable to match response to request"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1612,36 +1798,50 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "hugedomains.com"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "hugedomains.com"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA HTTP invalid response chunk len"
-              },
-              {
-                "field": "event_message",
-                "quote": "hugedomains.com"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1671,32 +1871,42 @@
       "T1071"
     ],
     "mitre_techniques": [
-      "T1071"
+      "T1071",
+      "T1071.004"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "telemetry_candidate",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "telemetry_candidate",
-        "mappings": [
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA DNS Unsolicited response"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   }
 ]

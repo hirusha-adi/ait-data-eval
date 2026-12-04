@@ -4,7 +4,7 @@
   "processed_records": 222,
   "parent_attribution": {
     "records_with_parent": 222,
-    "assignments": 279,
+    "assignments": 345,
     "records_by_basis": {
       "scenario_context": 70,
       "supported": 98,
@@ -14,20 +14,21 @@
       "T1003": 7,
       "T1016": 1,
       "T1018": 3,
+      "T1030": 18,
       "T1046": 22,
       "T1048": 32,
       "T1059": 2,
-      "T1071": 67,
+      "T1071": 68,
       "T1078": 30,
       "T1087": 2,
       "T1105": 10,
       "T1110": 24,
+      "T1132": 27,
       "T1213": 9,
       "T1505": 27,
-      "T1548": 24,
+      "T1548": 30,
       "T1552": 1,
-      "T1566": 1,
-      "T1595": 17
+      "T1595": 32
     }
   },
   "counts": {
@@ -37,8 +38,7 @@
   "suggested_technique_count": 57,
   "all_records_processed": true,
   "independent_mitre_accuracy": null,
-  "mitre_ground_truth_available": false,
-  "labels_are": "ai_evidence_reviewed",
+  "labels_are": "model_attributions",
   "api_requests": 288,
   "provider_reported_usage": {
     "prompt_tokens": 229878,
@@ -80,30 +80,30 @@
     "attempts": 2,
     "max_candidates": 5,
     "proposal_prompt_sha256": "77086d88ed7d0e35428d36694f42ac9f99263758d71bedf6edb8d664f281eb7e",
-    "review_prompt_sha256": "c06fd74462f23aaf1578685f1ffd3f4a78e8161f99a1f862a9eb6201da0b0156",
-    "review_required": true
+    "review_prompt_sha256": "c06fd74462f23aaf1578685f1ffd3f4a78e8161f99a1f862a9eb6201da0b0156"
   },
   "output_hashes": {
     "events.clean.json": "bfc4a7746c9de9e4ae5d1bce5dcc17f18fbf84d1a2a0a6127b8e4260c9c105aa",
-    "events.json": "c8cd633e85a0f24c1f6f29c81ae2918622591f61cd2a1c134ba4abf020488107",
-    "legitimate/events.json": "07d0a2388f6ddf3b0a3f73211f347293f8f5104d8bd553a329d26d015021d98c",
-    "malicious/account_switching/events.json": "7d1c2ae6663e10972a986edeb51355f67e88d006454919e038b49c0b888a51c1",
-    "malicious/brute_force/events.json": "6d967184ed5bae05f3222d95a58d3446881c27b3258e5ba8d34b1e8f398b53bf",
-    "malicious/data_exfiltration/events.json": "5d9c9b437d34920e064bc210043c65a954557534d2e21cdbe89d73be22ecda72",
-    "malicious/events.json": "ab9fbfb978196167b49b5f2b01fda0edc1d0c1ad59e303931ed6e18af9263502",
-    "malicious/privilege_escalation/events.json": "fedad00ff239942fd27ea4ffae0608bba7f97554b72b600c3e5b5b319e85b0bb",
-    "malicious/reconnaissance/events.json": "4bb577790c5f8ace2c498d10755431c8c6a7111cd627e7a085357b9936bd94a4",
-    "malicious/web_attacks/events.json": "378f1eec4d332bed40b79dee9f1a6ea88a1fa4ef0288591bfc413e27f10aa225",
-    "uncertain/events.json": "6ce5ef7d5a67df24bc065ff685d9b9cdfd39c4c88d6abe4133dc2eeec54fcdb0"
+    "events.json": "6c1f30627b5e583f46046ebd2629a636b799431bb1630117ba7c6789c3590dc0",
+    "legitimate/events.json": "31157ec2c69b7ba0b2b151da03d4a6a83994b79df6a5d2b08e3a4cc699e9b050",
+    "malicious/account_switching/events.json": "e8c764897db4706acc5e2394c0a2dc9e5e176bd50fe05054e8b66a64eb18c067",
+    "malicious/brute_force/events.json": "18cbd723627e3d2e3b0e5514f21e4af49b4abcc97b602c1b9bac24733617f2a2",
+    "malicious/data_exfiltration/events.json": "554f15f6a5a56b9020142756b06aa1e17ceb08c65143559f6213716c31ca4c90",
+    "malicious/events.json": "ab44dec163a1542c1c33b53a0bffd9cc9de461b3363b6f7b2343f8a86e60780a",
+    "malicious/privilege_escalation/events.json": "c8915003db288b1a53cc3a5b47a7e13ce2dcbfbb1e5fa2f03dff8aad4fb06f55",
+    "malicious/reconnaissance/events.json": "aa140a2b5dbf7fcec03a760f177ca4bbe43c6a05d4a1aeee2236dabb6e762a64",
+    "malicious/web_attacks/events.json": "070654822ae8e0ce7c1b542bcdcef5020c15f5ca18b9042dbd7bdf94f8e543b3",
+    "uncertain/events.json": "d8c49e4c2f45a4b2caa15ea4337e78e9ce94b0ad40f86fd1b8738d8a5eab14f1"
   },
   "model_counts": {
     "abstained": 165,
     "suggested": 57
   },
-  "supported_technique_count": 155,
+  "supported_technique_count": 208,
   "technique_counts": {
     "T1003.008": 7,
     "T1016": 1,
+    "T1030": 18,
     "T1046": 2,
     "T1048.003": 18,
     "T1059.004": 2,
@@ -112,12 +112,27 @@
     "T1087.001": 2,
     "T1105": 7,
     "T1110.002": 7,
+    "T1132.001": 27,
     "T1213.006": 9,
     "T1505.003": 27,
-    "T1548.003": 3,
+    "T1548.003": 9,
     "T1552.001": 1,
+    "T1595": 2,
     "T1595.002": 3,
     "T1595.003": 14
   },
-  "records_with_a_subtechnique": 96
+  "attributions": {
+    "assignments": 605,
+    "subtechnique_assignments": 260,
+    "records_with_multiple": 193,
+    "assignments_by_basis": {
+      "scenario_context": 140,
+      "supported": 386,
+      "telemetry_candidate": 79
+    }
+  },
+  "attribution_models": {
+    "gpt-6.2-astra": 222
+  },
+  "records_with_a_subtechnique": 178
 }

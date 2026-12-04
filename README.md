@@ -40,18 +40,19 @@ MITRE technique ground truth.
 
 ## Reviewed MITRE ATT&CK annotations
 
-All 222 attributed alerts carry a top-level ATT&CK ID in `mitre_parent_techniques`
-and in the `mitre_techniques` array read by ADSIS. On 4 December 2026, OpenAI
-Codex reviewed all 222 against their logs, AIT's event labels and Enterprise
-ATT&CK v19.2. The parent assignments are evidence-supported for 98 alerts,
-based on scenario context for 70, and telemetry candidates for 54. Each alert
-includes its basis, reason and exact evidence. [Reviewed sample](corpus_adsis_attributed/README.md)
+Open the attributed malicious sample to inspect the 162 alerts. Each carries
+two to eight Enterprise ATT&CK IDs. In each event, `reason` summarizes the
+decision and `mitre_attributions` gives the name, reason and exact log excerpts
+for every ID. A child also has a `parent_id`. All 222 sampled alerts include at
+least one parent. The final attribution model was `gpt-6.2-astra`. The original
+OpenRouter proposals used `openai/gpt-4.1`. [Malicious alerts](corpus_adsis_attributed/malicious/events.json) · [Field guide and counts](corpus_adsis_attributed/README.md)
 
-The DNS exfiltration example supports **T1048.003**. Seven web-shell requests
-explicitly request password cracking and support **T1110.002**. All 17 alerts
-grouped under `brute_force` now carry parent **T1110** from AIT's cracking labels.
-The CPU metrics and unmatched HTTP responses leave the specific method open.
-[DNS evidence](corpus_adsis_attributed/results/0066.json) · [Password-cracking evidence](corpus_adsis_attributed/results/0140.json) · [Brute-force alerts](corpus_adsis_attributed/malicious/brute_force/events.json)
+All 17 brute-force alerts have **T1110** and **T1110.002**. Each links to a
+web-shell request in the same scenario that identifies the hash-cracking
+operation. The CPU sample or HTTP anomaly gets its child attribution from that
+context. The DNS example shows a different case where the file name, fragment
+number and equal-length data labels are visible in the alert itself.
+[Brute-force alerts](corpus_adsis_attributed/malicious/brute_force/events.json) · [Hash-cracking request](corpus_adsis_attributed/results/0140.json) · [DNS evidence](corpus_adsis_attributed/results/0066.json)
 
 ### Reproduce the export
 

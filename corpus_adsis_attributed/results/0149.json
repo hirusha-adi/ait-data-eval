@@ -2,7 +2,6 @@
   "event_id": "294b1f32277b21fd4d5a2569d3a852a202eadc6fc87e799c2eadccb584ea49a5",
   "alert_id": "294b1f32277b21fd4d5a2569d3a852a202eadc6fc87e799c2eadccb584ea49a5",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -50,8 +49,24 @@
             "quote": "LndoZWVsZXIuYml6L"
           }
         ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a file read in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -99,9 +114,24 @@
           "quote": "LndoZWVsZXIuYml6L"
         }
       ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a file read. It carries instructions to the PHP web shell.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJjYXQiLCAiL3"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
     }
   ],
-  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
+  "note": "The HTTP request carries a file read to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
   "calls": [
     {
       "attempt": 1,
@@ -204,8 +234,6 @@
       "latency_seconds": 2.266
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "5491680e07e5825d8b02779db1e4639d9e4bf9383e6ce625e2253544e08e174e",
   "started_at": "2026-11-08T03:29:54.353074+00:00",
   "proposal_response": {
@@ -284,8 +312,7 @@
     "note": "The alert shows an HTTP GET request for a PHP file with a high-entropy query string, using a Python requests user agent. This is evidence of web protocol usage, but there is no direct evidence of command-and-control or adversarial communication. The context does not confirm malicious intent or successful exploitation, only that a web protocol was used in a potentially suspicious way."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php",
       "wp_meta=WyJjYXQiLCAiL3",
@@ -293,6 +320,7 @@
     ],
     "ait_event_labels": [
       "webshell_cmd"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

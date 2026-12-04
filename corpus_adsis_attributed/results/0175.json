@@ -2,7 +2,6 @@
   "event_id": "624809118f0256a195a8f9f62383d306cfce706e9c1aca799b7a96369072a1aa",
   "alert_id": "624809118f0256a195a8f9f62383d306cfce706e9c1aca799b7a96369072a1aa",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -17,11 +16,25 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[TXT] current.cvd.clamav.net from 172.28.192.4"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",
+  "note": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +74,6 @@
       "latency_seconds": 1.541
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "9e89e7263f2aa6b60d70ec65ecd4c55cd9af8e37f16cc33c4af45ae90d11d375",
   "started_at": "2026-11-08T03:31:36.219060+00:00",
   "proposal_response": {
@@ -78,11 +89,11 @@
     "note": "This alert shows a DNS TXT record query for 'current.cvd.clamav.net', which is commonly used by ClamAV for version checking. There is no evidence of adversarial activity, command execution, or suspicious process behavior. The event appears to be a benign DNS query, likely related to antivirus updates. No ATT&CK techniques are applicable based on the provided evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "query[TXT] current.cvd.clamav.net from 172.28.192.4"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

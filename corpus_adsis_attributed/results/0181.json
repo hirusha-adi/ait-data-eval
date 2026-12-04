@@ -2,7 +2,6 @@
   "event_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
   "alert_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -17,11 +16,12 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The detector reports a package-management user agent. It supplies no indication that an attacker requested a tool transfer.",
+  "note": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +61,6 @@
       "latency_seconds": 1.504
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "c4c5d58994146c56a554a080ade3c421ad3d12ec3cba84a029d21c2660372080",
   "started_at": "2026-11-08T03:31:49.558535+00:00",
   "proposal_response": {
@@ -78,11 +76,11 @@
     "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

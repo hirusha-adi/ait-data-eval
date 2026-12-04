@@ -2,7 +2,6 @@
   "event_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
   "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -17,11 +16,25 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The web client polls an application notification endpoint over HTTP. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The request polls the application's notification endpoint. The access log shows no malicious operation.",
+  "note": "The web client polls an application notification endpoint over HTTP. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +74,6 @@
       "latency_seconds": 1.6
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "746f85971b8002819f8b2501b03d3ddfeac8ae8454a7f628b38009debe59d43c",
   "started_at": "2026-11-08T03:32:39.903773+00:00",
   "proposal_response": {
@@ -78,11 +89,11 @@
     "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

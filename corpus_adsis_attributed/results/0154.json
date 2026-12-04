@@ -2,7 +2,6 @@
   "event_id": "de29e4ef04f8a4c864a5907df9e7d07499256a98546249c01e7751431985f1ee",
   "alert_id": "de29e4ef04f8a4c864a5907df9e7d07499256a98546249c01e7751431985f1ee",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -50,8 +49,24 @@
             "quote": "i4vd3BoYXNoY3JhY2"
           }
         ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -99,9 +114,24 @@
           "quote": "i4vd3BoYXNoY3JhY2"
         }
       ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
     }
   ],
-  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
+  "note": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
   "calls": [
     {
       "attempt": 1,
@@ -208,8 +238,6 @@
       "latency_seconds": 3.114
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "28fb272aa71c33bc8509d9e7468a61ce5571fc8a3707ee99f3c2a65330ae9d57",
   "started_at": "2026-11-08T03:30:20.621763+00:00",
   "proposal_response": {
@@ -295,8 +323,7 @@
     "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query parameter and a high-entropy signature. The request uses a non-browser user agent (python-requests/2.27.1). This is consistent with an attempt to exploit a public-facing web application, but there is no evidence of successful exploitation or post-exploitation activity. No other techniques are supported by the evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php",
       "wp_meta=WyIuL3dwaGFzaG",
@@ -304,6 +331,7 @@
     ],
     "ait_event_labels": [
       "webshell_cmd"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

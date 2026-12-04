@@ -46,7 +46,7 @@ class FakeClient:
 
     def call(self, system, payload, schema, traces):
         self.requests.append(copy.deepcopy({"system": system, "payload": payload, "schema": schema}))
-        traces.append({"attempt": 1, "fixture": True})
+        traces.append({"attempt": 1, "model": "fixture/provider-model", "fixture": True})
         value = next(self.responses)
         if isinstance(value, Exception):
             raise value
@@ -184,8 +184,8 @@ class AttributionTests(unittest.TestCase):
             result = attribute.annotate(event(), catalog(), client)
             self.assertEqual(result["status"], "abstained")
             self.assertEqual(result["techniques"], [])
-            self.assertFalse(result["is_ground_truth"])
-            self.assertEqual(result["review_status"], "model_only")
+            self.assertNotIn("is_ground_truth", result)
+            self.assertNotIn("review_status", result)
 
     def test_no_candidates_abstains_without_unnecessary_reviewer_call(self):
         client = FakeClient([response()])
@@ -211,9 +211,9 @@ class AttributionTests(unittest.TestCase):
                 path = output / "results" / f"{i:04d}.json"
                 row = json.loads(path.read_bytes())
                 row["model_assessment"] = {k: row[k] for k in ("status", "note", "techniques")}
-                row.update({"review_status": "evidence_reviewed", "status": status, "note": "Fixture decision",
+                row.update({"status": status, "note": "Fixture decision",
                             "techniques": [] if i == 1 else [suggestion() | {"name": "Unix Shell"}],
-                            "evidence_review": {"reviewer": "fixture AI", "reviewed_on": "2026-12-03",
+                            "evidence_review": {"model": "fixture-review-model", "reviewed_on": "2026-12-03",
                                                 "observations": ["whoami"], "ait_event_labels": []}})
                 attribute.write_json(path, row)
             args = ["--source", str(source), "--output", str(output), "--catalog", str(catalog_path), "--rebuild-reviewed"]
@@ -225,7 +225,8 @@ class AttributionTests(unittest.TestCase):
                 self.assertEqual(attribute.file_hashes(output), snapshot)
                 exported = json.loads((output / "events.json").read_bytes())
                 self.assertEqual([e["mitre_techniques"] for e in exported], [[], ["T1059.004"]])
-                self.assertEqual(exported[1]["mitre_label_provenance"]["reviewer"], "fixture AI")
+                self.assertEqual(exported[1]["mitre_label_provenance"]["model"], "fixture-review-model")
+                self.assertEqual(exported[1]["mitre_label_provenance"]["proposal_model"], "fixture/provider-model")
                 self.assertEqual(json.loads((output / "malicious/example/events.json").read_bytes()), exported[:1])
                 check = json.loads((output / "verification.json").read_bytes())
                 self.assertEqual(check["subtechnique_parents"], {"T1059.004": "T1059"})
@@ -234,9 +235,11 @@ class AttributionTests(unittest.TestCase):
                     path = output / "results" / f"{i:04d}.json"
                     row = json.loads(path.read_bytes())
                     row["parent_attribution"] = {
-                        "reviewer": "fixture AI", "reviewed_on": "2026-12-04", "basis": basis,
+                        "model": "fixture-review-model", "reviewed_on": "2026-12-04", "basis": basis,
                         "mappings": [suggestion("T1059") | {"name": catalog()["T1059"]["name"]}],
                     }
+                    if i == 1:
+                        row["parent_attribution"]["subtechniques"] = [suggestion() | {"name": "Unix Shell"}]
                     attribute.write_json(path, row)
                 self.assertEqual(attribute.main(args), 0)
                 snapshot = attribute.file_hashes(output)
@@ -244,13 +247,22 @@ class AttributionTests(unittest.TestCase):
                 self.assertEqual(attribute.file_hashes(output), snapshot)
                 exported = json.loads((output / "events.json").read_bytes())
                 self.assertEqual([e["mitre_parent_techniques"] for e in exported], [["T1059"], ["T1059"]])
-                self.assertEqual([e["mitre_techniques"] for e in exported], [["T1059"], ["T1059", "T1059.004"]])
+                self.assertEqual([e["mitre_techniques"] for e in exported], [["T1059", "T1059.004"]] * 2)
+                for e, basis in zip(exported, ("telemetry_candidate", "supported")):
+                    self.assertEqual(e["reason"], "Fixture decision")
+                    self.assertEqual([m["id"] for m in e["mitre_attributions"]], e["mitre_techniques"])
+                    child = e["mitre_attributions"][1]
+                    self.assertEqual(child, suggestion() | {"name": "Unix Shell", "parent_id": "T1059", "basis": basis})
+                    self.assertNotIn("review_status", e["mitre_label_provenance"])
+                    self.assertNotIn("is_ground_truth", e["mitre_label_provenance"])
                 self.assertEqual(exported[0]["mitre_label_provenance"]["status"], "telemetry_candidate")
                 self.assertEqual(json.loads((output / "malicious/example/events.json").read_bytes()), exported[:1])
                 summary = json.loads((output / "summary.json").read_bytes())
                 self.assertEqual(summary["supported_technique_count"], 1)
                 self.assertEqual(summary["parent_attribution"]["records_with_parent"], 2)
                 self.assertEqual(summary["parent_attribution"]["records_by_basis"], {"supported": 1, "telemetry_candidate": 1})
+                coverage = json.loads((output / "verification.json").read_bytes())["malicious_alerts"]
+                self.assertEqual((coverage["records_with_multiple_ids"], coverage["minimum_ids"], coverage["maximum_ids"]), (2, 2, 2))
                 attribute.write_json(path, {k: v for k, v in row.items() if k != "parent_attribution"})
                 with self.assertRaisesRegex(ValueError, "needs a parent"):
                     attribute.main(args)
@@ -288,6 +300,42 @@ class AttributionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "match the reviewed"):
             validate(supported | {"mappings": [suggestion("T1082") | {"name": catalog()["T1082"]["name"]}]}, [suggestion()])
 
+    def test_contextual_child_requires_its_parent_and_a_valid_link_to_a_supporting_alert(self):
+        source, peer = event(1), event(2)
+        originals = attribute.events_by_id([source, peer])
+        labels = {key: {"scenario": "test", "event_labels": ["activity"]} for key in originals}
+        child = suggestion() | {"name": "Unix Shell"}
+        parent = {"model": "fixture-model", "reviewed_on": "2026-12-04", "basis": "scenario_context",
+                  "ait_event_label": "activity", "mappings": [suggestion("T1059") | {"name": catalog()["T1059"]["name"]}]}
+        results = {peer["event_id"]: {"techniques": [child]}}
+        link = {"event_id": peer["event_id"], "quote": "whoami"}
+        def validate(p=parent, related=link):
+            attribution = p | {"subtechniques": [child | {"related_event": related}]}
+            attribute.validate_parent_attribution({"techniques": [], "parent_attribution": attribution},
+                source, catalog(), {"T1059.004": "T1059"}, originals, labels, results)
+        validate()
+        with self.assertRaisesRegex(ValueError, "assigned ATT&CK parent"):
+            validate(parent | {"mappings": [suggestion("T1082") | {"name": catalog()["T1082"]["name"]}]})
+        for value in (link | {"quote": "missing quote"}, link | {"event_id": source["event_id"]}):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "Related event"):
+                validate(related=value)
+        labels[peer["event_id"]]["scenario"] = "other"
+        with self.assertRaisesRegex(ValueError, "Related event"):
+            validate()
+        labels[peer["event_id"]]["scenario"] = "test"
+        results[peer["event_id"]]["techniques"] = []
+        with self.assertRaisesRegex(ValueError, "Related event"):
+            validate()
+
+    def test_old_receipts_remain_readable_without_reexporting_workflow_flags(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "receipt.json"
+            attribute.write_json(path, {"review_status": "evidence_reviewed", "is_ground_truth": False, "evidence_review": {}})
+            self.assertEqual(attribute.load_receipt(path), {"evidence_review": {}})
+            attribute.write_json(path, {"review_status": "evidence_reviewed", "is_ground_truth": False})
+            with self.assertRaisesRegex(ValueError, "provenance"):
+                attribute.load_receipt(path)
+
     def test_export_preserves_original_fields_clean_copy_references_and_views(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -301,8 +349,9 @@ class AttributionTests(unittest.TestCase):
             generated = json.loads((output / "events.json").read_text())
             for original, enriched in zip(events, generated):
                 self.assertEqual({key: enriched[key] for key in original}, original)
-                self.assertEqual(set(enriched) - set(original), {"mitre_techniques", "mitre_label_provenance"})
-                self.assertFalse(enriched["mitre_label_provenance"]["is_ground_truth"])
+                self.assertEqual(set(enriched) - set(original), {"mitre_techniques", "mitre_attributions", "reason", "mitre_label_provenance"})
+                self.assertEqual(enriched["mitre_label_provenance"]["model"], "fixture/provider-model")
+                self.assertNotIn("is_ground_truth", enriched["mitre_label_provenance"])
             self.assertEqual(generated[0]["mitre_techniques"], ["T1059.004"])
             self.assertEqual(generated[1]["mitre_techniques"], [])
             for name in ("labels.jsonl", "summary.json", "validation.json"):
@@ -312,6 +361,17 @@ class AttributionTests(unittest.TestCase):
             self.assertEqual(summary["counts"], {"suggested": 1, "abstained": 1, "failed": 0, "not_run": 0})
             self.assertIsNone(summary["independent_mitre_accuracy"])
             self.assertNotIn("HELD_OUT_ONLY", json.dumps(client.requests))
+
+    def test_attributed_source_copy_keeps_labels_and_locations_without_workflow_flags(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "labels.jsonl"
+            original = {"event_id": "e", "additional_fields": {"event_labels": ["activity"], "original_line": 17,
+                        "mitre_ground_truth_available": False}, "custom_processed_data": {"parent_techniques": [], "review_required": True}}
+            path.write_text(json.dumps(original) + "\n")
+            self.assertEqual(json.loads(attribute.reference_bytes(path)),
+                {"event_id": "e", "additional_fields": {"event_labels": ["activity"], "original_line": 17},
+                 "custom_processed_data": {"parent_techniques": []}})
+            self.assertEqual(json.loads(path.read_bytes()), original)
 
     def test_failed_and_unattempted_records_remain_explicit_in_partial_export(self):
         with tempfile.TemporaryDirectory() as temp:

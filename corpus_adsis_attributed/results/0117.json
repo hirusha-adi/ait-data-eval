@@ -2,7 +2,6 @@
   "event_id": "f34eaa37e104331345dbde4c2da04a75b61d9e8ba9a4397a1622476cc52e2327",
   "alert_id": "f34eaa37e104331345dbde4c2da04a75b61d9e8ba9a4397a1622476cc52e2327",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -17,14 +16,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "reason": "AIT labels the request for /wp-admin/js/ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
@@ -33,7 +33,7 @@
       ]
     }
   ],
-  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
+  "note": "AIT labels the request for /wp-admin/js/ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
   "calls": [
     {
       "attempt": 1,
@@ -73,8 +73,6 @@
       "latency_seconds": 1.387
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "0ae3eea8c64afaa2a9ff24e6575ff339c542d8a14c91c7d13282403888026945",
   "started_at": "2026-11-08T03:27:47.132396+00:00",
   "proposal_response": {
@@ -90,13 +88,13 @@
     "note": "The alert shows a single HTTP GET request to \"/wp-admin/js/\" resulting in a 403 Forbidden response. There is no evidence of successful access, exploitation, or adversarial activity. The event could be a benign or automated request. No MITRE ATT&CK technique is justified based on this isolated log entry."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "GET /wp-admin/js/ HTTP/1.1"
     ],
     "ait_event_labels": [
       "dirb"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

@@ -29,34 +29,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates gmarsh successfully from UID 33 on the shaw intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates gmarsh successfully from UID 33 on the shaw intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -89,34 +102,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates jwilkinson successfully from UID 33 on the wilson intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates jwilkinson successfully from UID 33 on the wilson intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -149,34 +175,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates jhall successfully from UID 33 on the russellmitchell intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates jhall successfully from UID 33 on the russellmitchell intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -209,34 +248,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates kford successfully from UID 33 on the wheeler intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates kford successfully from UID 33 on the wheeler intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -269,34 +321,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates jward successfully from UID 33 on the harrison intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates jward successfully from UID 33 on the harrison intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -329,34 +394,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates gmorgan successfully from UID 33 on the santos intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates gmorgan successfully from UID 33 on the santos intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -389,34 +467,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates phopkins successfully from UID 33 on the fox intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates phopkins successfully from UID 33 on the fox intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -449,34 +540,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su process authenticates blord successfully from UID 33 on the wardbeck intranet server. AIT identifies this as the attacker's account switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The local su process authenticates blord successfully from UID 33 on the wardbeck intranet server. AIT identifies this as the attacker's account switch.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:authentication acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -506,33 +610,47 @@
       "T1078"
     ],
     "mitre_techniques": [
-      "T1078"
+      "T1078",
+      "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user gmarsh by (uid=0)"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "On the shaw intranet server, systemd opens the session for gmarsh. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user gmarsh by (uid=0)"
+          }
+        ],
+        "related_event": {
+          "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+          "quote": "acct=\"gmarsh\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "On the shaw intranet server, systemd opens the session for gmarsh. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "attacker_change_user",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(systemd-user:session): session opened for user gmarsh by (uid=0)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "attacker_change_user"
     }
   },
   {
@@ -565,30 +683,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6084]: pam_unix(su:session): session opened for user jwilkinson by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account jwilkinson from UID 33 on the wilson intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6084]: pam_unix(su:session): session opened for user jwilkinson by (uid=33)"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account jwilkinson from UID 33 on the wilson intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[6084]: pam_unix(su:session): session opened for user jwilkinson by (uid=33)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -621,30 +748,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[27950]: pam_unix(su:session): session opened for user jhall by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account jhall from UID 33 on the russellmitchell intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[27950]: pam_unix(su:session): session opened for user jhall by (uid=33)"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account jhall from UID 33 on the russellmitchell intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[27950]: pam_unix(su:session): session opened for user jhall by (uid=33)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -677,30 +813,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account kford from UID 33 on the wheeler intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account kford from UID 33 on the wheeler intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -733,30 +878,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -789,30 +943,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account gmorgan from UID 33 on the santos intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account gmorgan from UID 33 on the santos intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -842,33 +1005,47 @@
       "T1078"
     ],
     "mitre_techniques": [
-      "T1078"
+      "T1078",
+      "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user phopkins by (uid=0)"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "On the fox intranet server, systemd opens the session for phopkins. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user phopkins by (uid=0)"
+          }
+        ],
+        "related_event": {
+          "event_id": "97d7dbe70f99bd9d15ba89adf2920c66726975e5a608ef0b7cf014b05a5fe20a",
+          "quote": "acct=\"phopkins\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "On the fox intranet server, systemd opens the session for phopkins. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "attacker_change_user",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(systemd-user:session): session opened for user phopkins by (uid=0)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "attacker_change_user"
     }
   },
   {
@@ -898,33 +1075,47 @@
       "T1078"
     ],
     "mitre_techniques": [
-      "T1078"
+      "T1078",
+      "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "On the wardbeck intranet server, systemd opens the session for blord. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
+          }
+        ],
+        "related_event": {
+          "event_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
+          "quote": "acct=\"blord\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "On the wardbeck intranet server, systemd opens the session for blord. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "attacker_change_user",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "attacker_change_user"
     }
   },
   {
@@ -954,33 +1145,47 @@
       "T1078"
     ],
     "mitre_techniques": [
-      "T1078"
+      "T1078",
+      "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "On the shaw intranet server, systemd opens the session for gmarsh. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          }
+        ],
+        "related_event": {
+          "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+          "quote": "acct=\"gmarsh\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "On the shaw intranet server, systemd opens the session for gmarsh. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "attacker_change_user",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "attacker_change_user"
     }
   },
   {
@@ -1013,34 +1218,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account jwilkinson from UID 33 on the wilson intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account jwilkinson from UID 33 on the wilson intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1073,34 +1291,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account jhall from UID 33 on the russellmitchell intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account jhall from UID 33 on the russellmitchell intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"jhall\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1133,34 +1364,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account kford from UID 33 on the wheeler intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account kford from UID 33 on the wheeler intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1193,34 +1437,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1250,33 +1507,47 @@
       "T1078"
     ],
     "mitre_techniques": [
-      "T1078"
+      "T1078",
+      "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "On the santos intranet server, systemd opens the session for gmorgan. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          }
+        ],
+        "related_event": {
+          "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
+          "quote": "acct=\"gmorgan\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "On the santos intranet server, systemd opens the session for gmorgan. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "attacker_change_user",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "attacker_change_user"
     }
   },
   {
@@ -1309,34 +1580,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account phopkins from UID 33 on the fox intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account phopkins from UID 33 on the fox intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1369,34 +1653,47 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The su session opens for the local account blord from UID 33 on the wardbeck intranet server during AIT's account-switch event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The su session opens for the local account blord from UID 33 on the wardbeck intranet server during AIT's account-switch event.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "msg='op=PAM:session_open acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
-              },
-              {
-                "field": "event_message",
-                "quote": "uid=33"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1429,30 +1726,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28625]: + /dev/pts/0 www-data:gmarsh"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful su entry on the shaw intranet server names www-data as the source account and gmarsh as the local account it switches to.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28625]: + /dev/pts/0 www-data:gmarsh"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The successful su entry on the shaw intranet server names www-data as the source account and gmarsh as the local account it switches to.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[28625]: + /dev/pts/0 www-data:gmarsh"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1485,30 +1791,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful su entry on the wilson intranet server names www-data as the source account and jwilkinson as the local account it switches to.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The successful su entry on the wilson intranet server names www-data as the source account and jwilkinson as the local account it switches to.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[6084]: + /dev/pts/1 www-data:jwilkinson"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1541,30 +1856,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[27950]: + /dev/pts/1 www-data:jhall"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful su entry on the russellmitchell intranet server names www-data as the source account and jhall as the local account it switches to.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[27950]: + /dev/pts/1 www-data:jhall"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The successful su entry on the russellmitchell intranet server names www-data as the source account and jhall as the local account it switches to.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[27950]: + /dev/pts/1 www-data:jhall"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1597,30 +1921,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6892]: + /dev/pts/2 www-data:kford"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful su entry on the wheeler intranet server names www-data as the source account and kford as the local account it switches to.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[6892]: + /dev/pts/2 www-data:kford"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The successful su entry on the wheeler intranet server names www-data as the source account and kford as the local account it switches to.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[6892]: + /dev/pts/2 www-data:kford"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1653,30 +1986,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful su entry on the harrison intranet server names www-data as the source account and jward as the local account it switches to.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The successful su entry on the harrison intranet server names www-data as the source account and jward as the local account it switches to.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[28321]: + /dev/pts/0 www-data:jward"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1709,30 +2051,39 @@
       "T1078",
       "T1078.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[20749]: + /dev/pts/1 www-data:gmorgan"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful su entry on the santos intranet server names www-data as the source account and gmorgan as the local account it switches to.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[20749]: + /dev/pts/1 www-data:gmorgan"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
+      }
+    ],
+    "reason": "The successful su entry on the santos intranet server names www-data as the source account and gmorgan as the local account it switches to.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1078",
-            "name": "Valid Accounts",
-            "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "su[20749]: + /dev/pts/1 www-data:gmorgan"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   }
 ]

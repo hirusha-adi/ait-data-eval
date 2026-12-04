@@ -2,9 +2,22 @@
   "status": "passed",
   "reviewed_on": "2026-12-04",
   "records": 222,
+  "attributions": {
+    "assignments": 605,
+    "subtechnique_assignments": 260,
+    "records_with_multiple": 193,
+    "assignments_by_basis": {
+      "scenario_context": 140,
+      "supported": 386,
+      "telemetry_candidate": 79
+    }
+  },
+  "attribution_models": {
+    "gpt-6.2-astra": 222
+  },
   "parent_attribution": {
     "records_with_parent": 222,
-    "assignments": 279,
+    "assignments": 345,
     "records_by_basis": {
       "scenario_context": 70,
       "supported": 98,
@@ -14,20 +27,31 @@
       "T1003": 7,
       "T1016": 1,
       "T1018": 3,
+      "T1030": 18,
       "T1046": 22,
       "T1048": 32,
       "T1059": 2,
-      "T1071": 67,
+      "T1071": 68,
       "T1078": 30,
       "T1087": 2,
       "T1105": 10,
       "T1110": 24,
+      "T1132": 27,
       "T1213": 9,
       "T1505": 27,
-      "T1548": 24,
+      "T1548": 30,
       "T1552": 1,
-      "T1566": 1,
-      "T1595": 17
+      "T1595": 32
+    }
+  },
+  "malicious_alerts": {
+    "records": 162,
+    "records_with_multiple_ids": 162,
+    "minimum_ids": 2,
+    "maximum_ids": 8,
+    "records_by_basis": {
+      "scenario_context": 69,
+      "supported": 93
     }
   },
   "original_model_receipts_replayed": 222,
@@ -35,17 +59,21 @@
     "supported": 98,
     "insufficient_evidence": 124
   },
-  "supported_technique_assignments": 155,
+  "supported_technique_assignments": 208,
   "review_observation_quotes_checked": 361,
-  "technique_evidence_quotes_checked": 291,
+  "technique_evidence_quotes_checked": 396,
+  "attribution_evidence_quotes_checked": 1051,
+  "related_event_quotes_checked": 22,
   "subtechnique_parents": {
     "T1003.008": "T1003",
     "T1048.003": "T1048",
     "T1059.004": "T1059",
     "T1071.001": "T1071",
+    "T1071.004": "T1071",
     "T1078.003": "T1078",
     "T1087.001": "T1087",
     "T1110.002": "T1110",
+    "T1132.001": "T1132",
     "T1213.006": "T1213",
     "T1505.003": "T1505",
     "T1548.003": "T1548",
@@ -67,8 +95,8 @@
   "source_files_match_manifest": true,
   "clean_copy_byte_identical": true,
   "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
-  "events_sha256": "c8cd633e85a0f24c1f6f29c81ae2918622591f61cd2a1c134ba4abf020488107",
-  "annotations_sha256": "51d0786903a8a310b15e4cc10d34169c3c0ec14a4631d5beacb04aa0789da724",
-  "summary_sha256": "8cfa160352b8c801885863e50b84afd24692d67a44e230e5c61766bad3f22b45",
+  "events_sha256": "6c1f30627b5e583f46046ebd2629a636b799431bb1630117ba7c6789c3590dc0",
+  "annotations_sha256": "86c07e565e28a0b58588eda3082e0c8f867befdf6dee23747ad09784e517c74d",
+  "summary_sha256": "431a2e3403ac6ec643fe296e7ef1b26aac40b398035d43297f04f3d4a28677e4",
   "scope": "Source identities, original model outputs, evidence quotes, catalog relationships and reviewed export consistency."
 }

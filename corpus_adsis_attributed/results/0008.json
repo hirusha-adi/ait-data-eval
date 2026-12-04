@@ -2,7 +2,6 @@
   "event_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
   "alert_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -21,14 +20,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "reason": "The local su process authenticates blord successfully from UID 33 on the wardbeck intranet server. AIT identifies this as the attacker's account switch.",
       "evidence": [
         {
           "field": "event_message",
@@ -41,7 +41,7 @@
       ]
     }
   ],
-  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
+  "note": "The local su process authenticates blord successfully from UID 33 on the wardbeck intranet server. AIT identifies this as the attacker's account switch.",
   "calls": [
     {
       "attempt": 1,
@@ -81,8 +81,6 @@
       "latency_seconds": 1.378
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "24a09225dc566d25c61d853de368505cbc549b96853dbecf0811e5976e7aa1f3",
   "started_at": "2026-11-08T03:22:20.625504+00:00",
   "proposal_response": {
@@ -98,14 +96,14 @@
     "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'blord'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is mapped because the evidence does not indicate malicious or suspicious behavior, only a successful authentication."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "msg='op=PAM:authentication acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
       "uid=33"
     ],
     "ait_event_labels": [
       "attacker_change_user"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

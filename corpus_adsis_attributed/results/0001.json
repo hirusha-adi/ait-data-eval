@@ -2,7 +2,6 @@
   "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
   "alert_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -21,14 +20,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "reason": "The local su process authenticates gmarsh successfully from UID 33 on the shaw intranet server. AIT identifies this as the attacker's account switch.",
       "evidence": [
         {
           "field": "event_message",
@@ -41,7 +41,7 @@
       ]
     }
   ],
-  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
+  "note": "The local su process authenticates gmarsh successfully from UID 33 on the shaw intranet server. AIT identifies this as the attacker's account switch.",
   "calls": [
     {
       "attempt": 1,
@@ -81,8 +81,6 @@
       "latency_seconds": 1.622
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "c05804e9e593b79e90cbd3463f3ae659bb258821c87b2ac41a861fd8b0cc4b71",
   "started_at": "2026-11-08T03:21:53.023234+00:00",
   "proposal_response": {
@@ -98,14 +96,14 @@
     "note": "This alert shows a successful authentication using /bin/su for the account 'gmarsh' as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
       "uid=33"
     ],
     "ait_event_labels": [
       "attacker_change_user"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

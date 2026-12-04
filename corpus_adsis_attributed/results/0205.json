@@ -2,18 +2,31 @@
   "event_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
   "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
       {
-        "id": "T1566",
-        "name": "Phishing",
-        "reason": "The webmail request submits a message. Email delivery is a possible phishing channel. The log gives no message content, recipient, lure or malicious link.",
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The webmail access log records an application request to submit a message. It establishes the protocol and endpoint only.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "POST /services/ajax.php/imp/sendMessage"
+            "quote": "POST /services/ajax.php/imp/sendMessage HTTP/1.1"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The sendMessage request uses HTTP/1.1. The alert supplies no evidence about message content or adversary control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "POST /services/ajax.php/imp/sendMessage HTTP/1.1"
           }
         ]
       }
@@ -21,7 +34,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The webmail client submitted a message. Its content, recipient and intent are unknown.",
+  "note": "The webmail client submits a message over HTTP/1.1. The protocol is observable, while the content and purpose of the message are unknown.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +74,6 @@
       "latency_seconds": 1.337
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "93c9b3fdc0db0aacfde45803c7c5cb565de22b82a470007f53ed5c71f5e13746",
   "started_at": "2026-11-08T03:32:49.466379+00:00",
   "proposal_response": {
@@ -78,11 +89,11 @@
     "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "POST /services/ajax.php/imp/sendMessage"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

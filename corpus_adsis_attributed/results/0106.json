@@ -2,7 +2,6 @@
   "event_id": "5a21546df99bbe851fe601435307185917bbf8fb8655d5806426418f9d2af1a5",
   "alert_id": "5a21546df99bbe851fe601435307185917bbf8fb8655d5806426418f9d2af1a5",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
@@ -18,11 +17,25 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The PAM record marks a root sudo session boundary. The originating user's request and the command are absent.",
+  "note": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
   "calls": [
     {
       "attempt": 1,
@@ -62,8 +75,6 @@
       "latency_seconds": 1.265
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "2d22b8946eeb86830f08feb2576528d8fe500f3d01726396d9aeac43f4669165",
   "started_at": "2026-11-08T03:27:20.996648+00:00",
   "proposal_response": {
@@ -79,13 +90,13 @@
     "note": "This alert only indicates that a sudo session was closed for user root. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "pam_unix(sudo:session): session closed for user root"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

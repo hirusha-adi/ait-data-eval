@@ -2,7 +2,6 @@
   "event_id": "f09e1712c8a9f3dc267a57a37f07abd140fa00f7ba49207ec71aaf97708d54b9",
   "alert_id": "f09e1712c8a9f3dc267a57a37f07abd140fa00f7ba49207ec71aaf97708d54b9",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "service_scan",
@@ -17,12 +16,24 @@
             "quote": "SURICATA TLS invalid SSLv2 header"
           }
         ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "A TLS decoder reported a malformed header during AIT's service scan. The handshake anomaly cannot distinguish a scanner from another protocol mismatch.",
+  "note": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
   "calls": [
     {
       "attempt": 1,
@@ -62,8 +73,6 @@
       "latency_seconds": 2.128
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "5ea74348f25eb6d142dae075b9372785adf6e3e960271bf16693d94699e20486",
   "started_at": "2026-11-08T03:28:56.255226+00:00",
   "proposal_response": {
@@ -79,13 +88,13 @@
     "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 session, which may suggest protocol misuse or malformed traffic. However, there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique based solely on this protocol anomaly. No observable action directly maps to a MITRE ATT&CK technique without further context."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "SURICATA TLS invalid SSLv2 header"
     ],
     "ait_event_labels": [
       "service_scan"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

@@ -2,7 +2,6 @@
   "event_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
   "alert_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -21,11 +20,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",
+  "note": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
   "calls": [
     {
       "attempt": 1,
@@ -65,8 +82,6 @@
       "latency_seconds": 1.464
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "59777d98574a453724ea7d26fa381fed637d80132cfddf1e22c443ad8b8d19cf",
   "started_at": "2026-11-08T03:31:08.823827+00:00",
   "proposal_response": {
@@ -82,12 +97,12 @@
     "note": "This alert only shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, credential use, or any adversarial action. The alert signature is informational and does not indicate malicious activity by itself. No ATT&CK technique is justified based on the observable evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud",
       "ET INFO Observed DNS Query to .cloud TLD"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

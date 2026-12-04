@@ -2,7 +2,6 @@
   "event_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
   "alert_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -17,11 +16,25 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The DNS decoder saw a response without a matched request. The record supplies no malicious query or activity to attribute.",
+  "note": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +74,6 @@
       "latency_seconds": 1.923
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "cfd28109b3772caabd6c27d007f2ebe3eb7df0934aa81c86cedfb52d35b6a364",
   "started_at": "2026-11-08T03:31:11.234233+00:00",
   "proposal_response": {
@@ -78,11 +89,11 @@
     "note": "The alert describes a DNS unsolicited response from 10.237.0.1:53 to 10.237.2.255:38393. There is no evidence of adversarial activity, command execution, or credential use. The event only shows a network anomaly (unsolicited DNS response), which could be benign or misconfiguration. No ATT&CK technique is justified based on the observable evidence."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "SURICATA DNS Unsolicited response"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

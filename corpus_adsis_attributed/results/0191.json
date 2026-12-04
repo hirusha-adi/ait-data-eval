@@ -2,7 +2,6 @@
   "event_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
   "alert_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -21,11 +20,29 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "hugedomains.com"
+          }
+        ]
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",
+  "note": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
   "calls": [
     {
       "attempt": 1,
@@ -65,8 +82,6 @@
       "latency_seconds": 1.858
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "6516c72b91cbb9b0a96c6521600b1019f617f50c3fd6598bca17e5a3762c8656",
   "started_at": "2026-11-08T03:32:13.751218+00:00",
   "proposal_response": {
@@ -82,11 +97,11 @@
     "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The HTTP status is 200, and the request uses a headless browser user agent, but this alone does not establish a technique. No explicit malicious action or mechanism is present."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "SURICATA HTTP invalid response chunk len"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

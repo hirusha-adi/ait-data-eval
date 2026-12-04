@@ -25,74 +25,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -121,73 +206,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -216,74 +369,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "4vd3BoYXNoY3JhY2s"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -312,74 +550,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -408,73 +731,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -503,73 +894,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -598,73 +1057,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -693,74 +1220,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "4vd3BoYXNoY3JhY2s"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -789,73 +1401,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -884,74 +1564,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "4vd3BoYXNoY3JhY2s"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -980,73 +1745,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1075,74 +1908,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1552"
+      "T1552",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1552",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1552.001"
+      "T1552.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1552",
+        "name": "Unsecured Credentials",
+        "reason": "The requested file is the WordPress configuration. AIT documents this file as the source of the database credential in this scenario.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "LndoZWVsZXIuYml6L"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a file read in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1552.001",
+        "name": "Credentials In Files",
+        "reason": "The requested file is the WordPress configuration. AIT documents this file as the source of the database credential in this scenario.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "LndoZWVsZXIuYml6L"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1552"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a file read. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL3"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a file read to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJjYXQiLCAiL3"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJjYXQiLCAiL3"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1552",
-            "name": "Unsecured Credentials",
-            "reason": "The requested file is the WordPress configuration. AIT documents this file as the source of the database credential in this scenario.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJjYXQiLCAiL3"
-              },
-              {
-                "field": "event_message",
-                "quote": "LndoZWVsZXIuYml6L"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1171,74 +2089,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1267,74 +2270,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1363,74 +2451,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "d3BoYXNoY3JhY2stM"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "d3BoYXNoY3JhY2stM"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "d3BoYXNoY3JhY2stM"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1459,73 +2632,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1016"
+      "T1016",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1016",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1016",
+        "name": "System Network Configuration Discovery",
+        "reason": "The decoded request reads the system resolver configuration, exposing local DNS settings.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "9yZXNvbHYuY29uZiJ"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a file read in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a file read. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a file read to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJjYXQiLCAiL2"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJjYXQiLCAiL2"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1016",
-            "name": "System Network Configuration Discovery",
-            "reason": "The decoded request reads the system resolver configuration, exposing local DNS settings.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJjYXQiLCAiL2"
-              },
-              {
-                "field": "event_message",
-                "quote": "9yZXNvbHYuY29uZiJ"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1554,74 +2795,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "i4vd3BoYXNoY3JhY2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "i4vd3BoYXNoY3JhY2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "i4vd3BoYXNoY3JhY2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1650,74 +2976,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1746,74 +3157,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1842,74 +3338,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "4vd3BoYXNoY3JhY2s"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1938,74 +3519,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -2034,73 +3700,141 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1105"
+      "T1105",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1105",
+      "T1132",
       "T1505.003",
-      "T1071.001"
+      "T1071.001",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1105",
-            "name": "Ingress Tool Transfer",
-            "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJ3Z2V0IiwgIm"
-              },
-              {
-                "field": "event_message",
-                "quote": "NoY3JhY2svYXJjaGl"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -2129,74 +3863,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1110"
+      "T1110",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1110",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1110.002"
+      "T1110.002",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "Ii4vd3BoYXNoY3JhY"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a password-hash cracking job in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "Ii4vd3BoYXNoY3JhY"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1110"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a password-hash cracking job. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a password-hash cracking job to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1110",
-            "name": "Brute Force",
-            "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyIuL3dwaGFzaG"
-              },
-              {
-                "field": "event_message",
-                "quote": "Ii4vd3BoYXNoY3JhY"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -2225,74 +4044,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -2321,74 +4225,159 @@
     "mitre_parent_techniques": [
       "T1505",
       "T1071",
-      "T1213"
+      "T1213",
+      "T1132"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1213",
+      "T1132",
       "T1505.003",
       "T1071.001",
-      "T1213.006"
+      "T1213.006",
+      "T1132.001"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1505"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1071"
+      },
+      {
+        "id": "T1213.006",
+        "name": "Databases",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1213"
+      },
+      {
+        "id": "T1132.001",
+        "name": "Standard Encoding",
+        "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1132"
+      }
+    ],
+    "reason": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1505",
-            "name": "Server Software Component",
-            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
-              },
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              }
-            ]
-          },
-          {
-            "id": "T1071",
-            "name": "Application Layer Protocol",
-            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "HTTP/1.1"
-              }
-            ]
-          },
-          {
-            "id": "T1213",
-            "name": "Data from Information Repositories",
-            "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "wp_meta=WyJteXNxbCIsIC"
-              },
-              {
-                "field": "event_message",
-                "quote": "ICogZnJvbSB3cF91c2"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   }
 ]

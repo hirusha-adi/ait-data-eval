@@ -2,7 +2,6 @@
   "event_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
   "alert_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "telemetry_candidate",
     "mappings": [
@@ -17,11 +16,12 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The server denied access to a path. This record has no specific scanner marker, attack event label or payload to identify a technique.",
+  "note": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
   "calls": [
     {
       "attempt": 1,
@@ -61,8 +61,6 @@
       "latency_seconds": 1.504
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "42c1cb70a718d0d425632b7f79d7e7057394585615685d1f9f0627baa14d21ff",
   "started_at": "2026-11-08T03:33:15.850826+00:00",
   "proposal_response": {
@@ -78,11 +76,11 @@
     "note": "The alert shows an HTTP client was denied access to a directory by Apache server configuration. There is no evidence of a successful or attempted adversarial technique, exploitation, or credential abuse. The event could be a benign access attempt or a misconfiguration. No explicit adversarial action or mechanism is present."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "client denied by server configuration: /var/www/html/"
     ],
-    "ait_event_labels": []
+    "ait_event_labels": [],
+    "model": "gpt-6.2-astra"
   }
 }

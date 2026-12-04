@@ -2,7 +2,6 @@
   "event_id": "ec66c24c08b4369819a7e564e0305a0503ebf96b662f1fa24f85e6f47e93b02e",
   "alert_id": "ec66c24c08b4369819a7e564e0305a0503ebf96b662f1fa24f85e6f47e93b02e",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "crack_passwords",
@@ -18,11 +17,33 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6.2-astra",
+    "subtechniques": [
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the harrison intranet server 70.1 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "b0159158f171db9c7fd37f5c19de035f9cfe311bee77e81952dd1293e611a07d",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",
+  "note": "The CPU sample measures the harrison intranet server 70.1 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
   "calls": [
     {
       "attempt": 1,
@@ -62,8 +83,6 @@
       "latency_seconds": 1.435
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "d9a0267f3e9fcbb0fd0d8138079487e7418c2bffb6c21204c0d17abc06f567df",
   "started_at": "2026-11-08T03:23:32.713658+00:00",
   "proposal_response": {
@@ -79,13 +98,13 @@
     "note": "This alert is based on a CPU metric anomaly detected in monitoring logs. There is no evidence of adversarial activity, process execution, network activity, or explicit use of a technique. The event only reports high CPU 'nice' percentage and does not indicate any ATT&CK technique."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "\"dataset\":\"system.cpu\""
     ],
     "ait_event_labels": [
       "crack_passwords"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

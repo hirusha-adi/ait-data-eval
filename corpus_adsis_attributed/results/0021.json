@@ -2,7 +2,6 @@
   "event_id": "663f94567118b09ce6743d70bbaa06a368869a08b19d5702ee2618e76a730884",
   "alert_id": "663f94567118b09ce6743d70bbaa06a368869a08b19d5702ee2618e76a730884",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -21,14 +20,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+      "reason": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
       "evidence": [
         {
           "field": "event_message",
@@ -41,7 +41,7 @@
       ]
     }
   ],
-  "note": "The actor's use of an existing local account is supported by the alert and the AIT event label.",
+  "note": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
   "calls": [
     {
       "attempt": 1,
@@ -81,8 +81,6 @@
       "latency_seconds": 1.304
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "ce8b2fdf05ebb5ef18ef735cba9937382e9e3dc4af0edf8feccf1a4cf9c0b70c",
   "started_at": "2026-11-08T03:22:51.852694+00:00",
   "proposal_response": {
@@ -98,14 +96,14 @@
     "note": "This alert shows a successful PAM session open via /bin/su for user 'jward'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is justified from this isolated event."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "msg='op=PAM:session_open acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
       "uid=33"
     ],
     "ait_event_labels": [
       "attacker_change_user"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

@@ -2,7 +2,6 @@
   "event_id": "d40a975a981f62dc6837307d1004393544743f00e9e93ebef12033d3d44197c1",
   "alert_id": "d40a975a981f62dc6837307d1004393544743f00e9e93ebef12033d3d44197c1",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -17,14 +16,15 @@
           }
         ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+      "reason": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
@@ -33,7 +33,7 @@
       ]
     }
   ],
-  "note": "The per-event Dirb label supplies the scan method for this individual path probe.",
+  "note": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
   "calls": [
     {
       "attempt": 1,
@@ -73,8 +73,6 @@
       "latency_seconds": 1.653
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "ef0a945853c85371b6fcfaf042a42d1535ca568079cfada1f2d24815ccbf3c5b",
   "started_at": "2026-11-08T03:28:30.464521+00:00",
   "proposal_response": {
@@ -90,13 +88,13 @@
     "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a WordPress admin PHP file, which could be indicative of reconnaissance or probing, but the evidence is insufficient to confidently assign a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "GET /wp-admin/includes/admin.php HTTP/1.1"
     ],
     "ait_event_labels": [
       "dirb"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

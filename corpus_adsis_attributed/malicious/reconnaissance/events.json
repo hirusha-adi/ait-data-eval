@@ -29,30 +29,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /xmlrpc.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /xmlrpc.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /xmlrpc.php HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -79,36 +88,46 @@
     "event_message": "{\"metadata\":{\"flowints\":{\"smtp\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"0\",\"app_proto\":\"smtp\",\"in_iface\":\"ens3\",\"src_ip\":\"10.182.193.181\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"120164520489231.000000\",\"dest_ip\":\"10.182.193.78\",\"proto\":\"TCP\",\"dest_port\":\"38122\",\"flow\":{\"pkts_toserver\":\"3\",\"start\":\"2022-02-07T10:59:26.651535+0000\",\"bytes_toclient\":\"140\",\"bytes_toserver\":\"212\",\"pkts_toclient\":\"2\"},\"timestamp\":\"2022-02-07T10:59:26.653514+0000\"}",
     "alert_id": "15be1507a6e73b95c770682ed5dc124fc44eaca2a2bc46da2cb39d8580e90b65",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -135,36 +154,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.19.130.4\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1858042104344012.000000\",\"dest_ip\":\"172.19.131.174\",\"proto\":\"TCP\",\"tx_id\":\"0\",\"dest_port\":\"53440\",\"timestamp\":\"2022-01-24T03:57:15.160874+0000\"}",
     "alert_id": "ea2a77056631a8070b040aba09e7e596d373c7f549815ea679d798c6d45d7918",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -191,36 +220,46 @@
     "event_message": "{\"metadata\":{\"flowints\":{\"smtp\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"0\",\"app_proto\":\"smtp\",\"in_iface\":\"ens3\",\"src_ip\":\"172.27.180.4\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1605943043535047.000000\",\"dest_ip\":\"172.27.181.218\",\"proto\":\"TCP\",\"dest_port\":\"40564\",\"flow\":{\"pkts_toserver\":\"3\",\"start\":\"2022-01-30T07:39:15.897223+0000\",\"bytes_toclient\":\"140\",\"bytes_toserver\":\"212\",\"pkts_toclient\":\"2\"},\"timestamp\":\"2022-01-30T07:39:15.898490+0000\"}",
     "alert_id": "286d004351f62ab98b5a6ea8fdca9a8ead8bb0dbf63118657773f3cf36875a45",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -247,36 +286,46 @@
     "event_message": "{\"metadata\":{\"flowints\":{\"smtp\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"0\",\"app_proto\":\"smtp\",\"in_iface\":\"ens3\",\"src_ip\":\"172.28.192.4\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2133467438481861.000000\",\"dest_ip\":\"172.28.192.242\",\"proto\":\"TCP\",\"dest_port\":\"43810\",\"flow\":{\"pkts_toserver\":\"3\",\"start\":\"2022-02-08T07:16:31.688581+0000\",\"bytes_toclient\":\"140\",\"bytes_toserver\":\"212\",\"pkts_toclient\":\"2\"},\"timestamp\":\"2022-02-08T07:16:31.699480+0000\"}",
     "alert_id": "13001201af4441748faf9eed06e7c93b101be16cea6f45cf4f42455af15385a9",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -303,36 +352,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.21.131.50\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"878691542866974.000000\",\"dest_ip\":\"172.21.128.119\",\"proto\":\"TCP\",\"tx_id\":\"0\",\"dest_port\":\"34318\",\"timestamp\":\"2022-01-17T11:21:43.696785+0000\"}",
     "alert_id": "f04d14f9a0a893e1c2bc99fa2d6498eeffe0fabcd8438f039fd459cf1efac3b3",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -359,36 +418,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.17.131.81\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1919329345368850.000000\",\"dest_ip\":\"192.168.130.77\",\"proto\":\"TCP\",\"tx_id\":\"0\",\"dest_port\":\"45606\",\"timestamp\":\"2022-01-18T12:17:26.686274+0000\"}",
     "alert_id": "01fb9824e57eae2a15b55d46a0b9d21f3c352b8e2d8996b1ebf129b74cd5403f",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -415,36 +484,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"10.132.56.171\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2220006\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA SMTP no server welcome message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"477951575519463.000000\",\"dest_ip\":\"10.132.56.81\",\"proto\":\"TCP\",\"tx_id\":\"0\",\"dest_port\":\"41302\",\"timestamp\":\"2022-01-23T12:11:12.193987+0000\"}",
     "alert_id": "6e4a1dadc67901e99e0b800ea6001905c84f3f16d65b3702749e04572c436b8b",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA SMTP no server welcome message"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -477,34 +556,47 @@
       "T1595",
       "T1595.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config-sample.php.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.002",
+        "name": "Vulnerability Scanning",
+        "reason": "WPScan sends a HEAD request for /wp-config-sample.php.bak while checking the WordPress installation for exposed backup files.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config-sample.php.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "WPScan sends a HEAD request for /wp-config-sample.php.bak while checking the WordPress installation for exposed backup files.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "HEAD /wp-config-sample.php.bak HTTP/1.1"
-              },
-              {
-                "field": "event_message",
-                "quote": "WPScan v3.8.20"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -537,30 +629,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/js/ HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-admin/js/ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/js/ HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-admin/js/ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-admin/js/ HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -593,30 +694,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.htpasswd_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /.htpasswd_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.htpasswd_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /.htpasswd_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /.htpasswd_ HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -649,30 +759,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-includes/images/smilies/.htpasswd as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-includes/images/smilies/.htpasswd as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -705,30 +824,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-content/themes/go/dist/images/.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-content/themes/go/dist/images/.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -761,30 +889,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.hta_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.hta_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /.hta_ HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -817,30 +954,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-content/themes/go/dist/images/.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-content/themes/go/dist/images/.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -873,30 +1019,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /xmlrpc.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /xmlrpc.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /xmlrpc.php HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -929,30 +1084,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /~lp HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /~lp as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /~lp HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /~lp as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /~lp HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -979,39 +1143,53 @@
     "event_message": "10.182.193.78 - - [07/Feb/2022:10:59:33 +0000] \"GET /HNAP1 HTTP/1.1\" 404 3277 \"-\" \"Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)\"",
     "alert_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /HNAP1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /HNAP1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "reason": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "Nmap Scripting Engine"
-              },
-              {
-                "field": "event_message",
-                "quote": "GET /HNAP1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1044,30 +1222,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /var/www/intranet.smith.russellmitchell.com/.htaccess_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /var/www/intranet.smith.russellmitchell.com/.htaccess_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1100,30 +1287,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1156,30 +1352,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1212,34 +1417,47 @@
       "T1595",
       "T1595.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.002",
+        "name": "Vulnerability Scanning",
+        "reason": "WPScan sends a HEAD request for /wp-config.bak while checking the WordPress installation for exposed backup files.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "WPScan sends a HEAD request for /wp-config.bak while checking the WordPress installation for exposed backup files.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "HEAD /wp-config.bak HTTP/1.1"
-              },
-              {
-                "field": "event_message",
-                "quote": "WPScan v3.8.20"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1272,30 +1490,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /wp-content/themes/go/index.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /wp-content/themes/go/index.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1328,34 +1555,47 @@
       "T1595",
       "T1595.002"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.php.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.002",
+        "name": "Vulnerability Scanning",
+        "reason": "WPScan sends a HEAD request for /wp-config.php.bak while checking the WordPress installation for exposed backup files.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.php.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "WPScan sends a HEAD request for /wp-config.php.bak while checking the WordPress installation for exposed backup files.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "HEAD /wp-config.php.bak HTTP/1.1"
-              },
-              {
-                "field": "event_message",
-                "quote": "WPScan v3.8.20"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1388,30 +1628,39 @@
       "T1595",
       "T1595.003"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "AIT labels the request for /var/www/intranet.thomasmurray.shaw.info/.hta as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1595"
+      }
+    ],
+    "reason": "AIT labels the request for /var/www/intranet.thomasmurray.shaw.info/.hta as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "supported",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "supported",
-        "mappings": [
-          {
-            "id": "T1595",
-            "name": "Active Scanning",
-            "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1"
     }
   },
   {
@@ -1438,36 +1687,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"10.182.193.181\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230000\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid SSLv2 header\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1846054178851112.000000\",\"dest_ip\":\"192.168.226.71\",\"proto\":\"TCP\",\"tls\":{\"version\":\"TLS 1.2\"},\"tx_id\":\"0\",\"dest_port\":\"38784\",\"timestamp\":\"2022-02-07T10:59:29.226643+0000\"}",
     "alert_id": "20b374ff7270e6a170a659bb69a69d65434e7a962e1b2cdf6bc3cd28135f7025",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA TLS invalid SSLv2 header"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -1494,36 +1753,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.19.131.174\",\"src_port\":\"53460\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230000\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid SSLv2 header\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1121994231584933.000000\",\"dest_ip\":\"172.19.130.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"TLS 1.2\"},\"tx_id\":\"0\",\"dest_port\":\"587\",\"timestamp\":\"2022-01-24T03:57:17.978453+0000\"}",
     "alert_id": "46aa4ee5ee07458bb1ab8fac2560a039b746d5a7cc1b6dfbbe11cf6936c1483e",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA TLS invalid SSLv2 header"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -1550,36 +1819,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"10.38.242.195\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230000\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid SSLv2 header\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2002508111578909.000000\",\"dest_ip\":\"172.27.181.218\",\"proto\":\"TCP\",\"tls\":{\"version\":\"TLS 1.2\"},\"tx_id\":\"0\",\"dest_port\":\"40584\",\"timestamp\":\"2022-01-30T07:39:18.711607+0000\"}",
     "alert_id": "f09e1712c8a9f3dc267a57a37f07abd140fa00f7ba49207ec71aaf97708d54b9",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA TLS invalid SSLv2 header"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -1606,36 +1885,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.28.192.242\",\"src_port\":\"43820\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230000\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid SSLv2 header\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"686331895411562.000000\",\"dest_ip\":\"10.237.2.255\",\"proto\":\"TCP\",\"tls\":{\"version\":\"TLS 1.2\"},\"tx_id\":\"0\",\"dest_port\":\"587\",\"timestamp\":\"2022-02-08T07:16:34.652516+0000\"}",
     "alert_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA TLS invalid SSLv2 header"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   },
   {
@@ -1662,36 +1951,46 @@
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.21.131.50\",\"src_port\":\"587\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230000\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid SSLv2 header\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1107503778255946.000000\",\"dest_ip\":\"172.21.128.119\",\"proto\":\"TCP\",\"tls\":{\"version\":\"TLS 1.2\"},\"tx_id\":\"0\",\"dest_port\":\"34328\",\"timestamp\":\"2022-01-17T11:21:46.496814+0000\"}",
     "alert_id": "7ca0a3746c0355b7b22af4c768722db6c3341972963a009c47ea34da2a203fad",
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1595"
     ],
+    "mitre_attributions": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "reviewer": "OpenAI Codex",
       "status": "scenario_context",
-      "review_status": "evidence_reviewed",
-      "is_ground_truth": false,
-      "parent_attribution": {
-        "reviewer": "OpenAI Codex",
-        "reviewed_on": "2026-12-04",
-        "basis": "scenario_context",
-        "ait_event_label": "service_scan",
-        "mappings": [
-          {
-            "id": "T1046",
-            "name": "Network Service Discovery",
-            "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
-            "evidence": [
-              {
-                "field": "event_message",
-                "quote": "SURICATA TLS invalid SSLv2 header"
-              }
-            ]
-          }
-        ]
-      }
+      "model": "gpt-6.2-astra",
+      "proposal_model": "openai/gpt-4.1",
+      "ait_event_label": "service_scan"
     }
   }
 ]

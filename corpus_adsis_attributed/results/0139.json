@@ -2,7 +2,6 @@
   "event_id": "fa03ad3564681227fdd9eec3bbf24bb773f5ac1f34f01d2dae8692839b4cdd02",
   "alert_id": "fa03ad3564681227fdd9eec3bbf24bb773f5ac1f34f01d2dae8692839b4cdd02",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "supported",
     "mappings": [
@@ -50,8 +49,24 @@
             "quote": "NoY3JhY2svYXJjaGl"
           }
         ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "supported",
   "techniques": [
@@ -99,9 +114,24 @@
           "quote": "NoY3JhY2svYXJjaGl"
         }
       ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
     }
   ],
-  "note": "URL and Base64 decoding of the captured parameter identifies the requested command. HTTP status records the web response and does not establish command success.",
+  "note": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
   "calls": [
     {
       "attempt": 1,
@@ -204,8 +234,6 @@
       "latency_seconds": 2.537
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "6e472213bcec882a4e6fc46b20e5cd40ba624fc9c8bebdcb1120bf81c5afd3ef",
   "started_at": "2026-11-08T03:29:04.473075+00:00",
   "proposal_response": {
@@ -283,8 +311,7 @@
     "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The context is limited to a single web request."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php",
       "wp_meta=WyJ3Z2V0IiwgIm",
@@ -292,6 +319,7 @@
     ],
     "ait_event_labels": [
       "webshell_cmd"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }

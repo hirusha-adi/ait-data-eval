@@ -2,7 +2,6 @@
   "event_id": "13001201af4441748faf9eed06e7c93b101be16cea6f45cf4f42455af15385a9",
   "alert_id": "13001201af4441748faf9eed06e7c93b101be16cea6f45cf4f42455af15385a9",
   "parent_attribution": {
-    "reviewer": "OpenAI Codex",
     "reviewed_on": "2026-12-04",
     "basis": "scenario_context",
     "ait_event_label": "service_scan",
@@ -17,12 +16,24 @@
             "quote": "SURICATA SMTP no server welcome message"
           }
         ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ]
       }
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Suricata observed a missing SMTP greeting. AIT associates this alert with service scanning, but this exchange cannot identify a scan method or MITRE child.",
+  "note": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
   "calls": [
     {
       "attempt": 1,
@@ -62,8 +73,6 @@
       "latency_seconds": 1.779
     }
   ],
-  "review_status": "evidence_reviewed",
-  "is_ground_truth": false,
   "input_sha256": "1928f6de52d70c97fee2d8e2fef6a789887b897a397ace1a371d5564046252dd",
   "started_at": "2026-11-08T03:27:35.013198+00:00",
   "proposal_response": {
@@ -79,13 +88,13 @@
     "note": "The alert indicates an SMTP protocol anomaly: 'no server welcome message' was detected by Suricata. This is a protocol irregularity, not direct evidence of adversarial activity. There is no evidence of command execution, credential access, or other ATT&CK techniques. The alert does not provide enough context to map to a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewer": "OpenAI Codex",
-    "reviewed_on": "2026-12-03",
+    "reviewed_on": "2026-12-04",
     "observations": [
       "SURICATA SMTP no server welcome message"
     ],
     "ait_event_labels": [
       "service_scan"
-    ]
+    ],
+    "model": "gpt-6.2-astra"
   }
 }
