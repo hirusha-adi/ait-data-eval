@@ -1,6 +1,28 @@
 {
   "event_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
   "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.mannsmith.harrison.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.mannsmith.harrison.com"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",

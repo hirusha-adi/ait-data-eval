@@ -1,6 +1,24 @@
 {
   "event_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
   "alert_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/html/"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The server denied access to a path. This record has no specific scanner marker, attack event label or payload to identify a technique.",

@@ -1,6 +1,58 @@
 {
   "event_id": "ed217048b6180ef43b7ab20bd919ed0894e6b2817311c689d801f4cebda7be82",
   "alert_id": "ed217048b6180ef43b7ab20bd919ed0894e6b2817311c689d801f4cebda7be82",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

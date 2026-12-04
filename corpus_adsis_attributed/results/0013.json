@@ -1,6 +1,24 @@
 {
   "event_id": "103a601a821055c221104206b174dfdfaa5ddd739328d5c3c941e436ee7f9020",
   "alert_id": "103a601a821055c221104206b174dfdfaa5ddd739328d5c3c941e436ee7f9020",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

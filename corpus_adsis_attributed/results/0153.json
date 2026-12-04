@@ -1,6 +1,58 @@
 {
   "event_id": "e8f46adf745181c98ee8393908cb5470526f4efe3e024cb442f87471fa53d9c6",
   "alert_id": "e8f46adf745181c98ee8393908cb5470526f4efe3e024cb442f87471fa53d9c6",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/hzclekfpog-1642939939.1495.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
+      },
+      {
+        "id": "T1016",
+        "name": "System Network Configuration Discovery",
+        "reason": "The decoded request reads the system resolver configuration, exposing local DNS settings.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJjYXQiLCAiL2"
+          },
+          {
+            "field": "event_message",
+            "quote": "9yZXNvbHYuY29uZiJ"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

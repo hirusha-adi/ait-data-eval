@@ -1,6 +1,28 @@
 {
   "event_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
   "alert_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly for g2.gumgum.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "g2.gumgum.com"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",

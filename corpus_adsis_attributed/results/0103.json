@@ -1,6 +1,39 @@
 {
   "event_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
   "alert_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ]
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/passwd"
+          },
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

@@ -22,13 +22,37 @@
     "severity": "unknown",
     "event_message": "{\"tags\":[\"beats_input_raw_event\"],\"host\":{\"name\":\"intranet-server\",\"cpu\":{\"pct\":1}},\"event\":{\"module\":\"system\",\"duration\":1004750,\"dataset\":\"system.cpu\"},\"metricset\":{\"name\":\"cpu\",\"period\":45000},\"service\":{\"type\":\"system\"},\"@timestamp\":\"2022-01-29T15:14:53.304Z\",\"system\":{\"cpu\":{\"total\":{\"pct\":1,\"norm\":{\"pct\":1}},\"user\":{\"pct\":0.0242,\"norm\":{\"pct\":0.0242}},\"iowait\":{\"pct\":0,\"norm\":{\"pct\":0}},\"idle\":{\"pct\":0,\"norm\":{\"pct\":0}},\"system\":{\"pct\":0.034,\"norm\":{\"pct\":0.034}},\"nice\":{\"pct\":0.9409,\"norm\":{\"pct\":0.9409}},\"cores\":1,\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}},\"softirq\":{\"pct\":2.0E-4,\"norm\":{\"pct\":2.0E-4}},\"steal\":{\"pct\":7.0E-4,\"norm\":{\"pct\":7.0E-4}}}},\"agent\":{\"ephemeral_id\":\"60467123-ae3b-4339-bc93-ff506807789c\",\"type\":\"metricbeat\",\"version\":\"7.13.2\",\"id\":\"fe2b129b-2792-44df-b7e6-ed5439c2b628\",\"hostname\":\"intranet-server\",\"name\":\"intranet-server\"},\"@version\":\"1\",\"ecs\":{\"version\":\"1.9.0\"}}",
     "alert_id": "28437f6260236485dfc6794248989c48eb9744cfeb62ea19c1d31b19fb67401b",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -54,13 +78,37 @@
     "severity": "unknown",
     "event_message": "{\"@timestamp\":\"2022-02-07T11:29:49.086Z\",\"host\":{\"name\":\"intranet-server\",\"cpu\":{\"pct\":1}},\"event\":{\"dataset\":\"system.cpu\",\"module\":\"system\",\"duration\":1353680},\"agent\":{\"id\":\"da99bcc3-c6bc-4a35-b6b1-b0240157675f\",\"type\":\"metricbeat\",\"version\":\"7.13.2\",\"ephemeral_id\":\"9aa22b27-798d-490c-9789-25bfb578d74b\",\"name\":\"intranet-server\",\"hostname\":\"intranet-server\"},\"metricset\":{\"name\":\"cpu\",\"period\":45000},\"@version\":\"1\",\"tags\":[\"beats_input_raw_event\"],\"service\":{\"type\":\"system\"},\"system\":{\"cpu\":{\"steal\":{\"norm\":{\"pct\":2.0E-4},\"pct\":2.0E-4},\"iowait\":{\"norm\":{\"pct\":0},\"pct\":0},\"cores\":1,\"idle\":{\"norm\":{\"pct\":0},\"pct\":0},\"softirq\":{\"norm\":{\"pct\":0.0029},\"pct\":0.0029},\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"user\":{\"norm\":{\"pct\":0.0136},\"pct\":0.0136},\"irq\":{\"norm\":{\"pct\":0},\"pct\":0},\"system\":{\"norm\":{\"pct\":0.0222},\"pct\":0.0222},\"nice\":{\"norm\":{\"pct\":0.9611},\"pct\":0.9611}}},\"ecs\":{\"version\":\"1.9.0\"}}",
     "alert_id": "3b4e5caf9bddde92b29100e399967ee91e90d2a42cdc9305147389c5725896ec",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -86,13 +134,37 @@
     "severity": "unknown",
     "event_message": "{\"service\":{\"type\":\"system\"},\"agent\":{\"hostname\":\"intranet-server\",\"name\":\"intranet-server\",\"id\":\"d8e6f857-ec88-4cf5-bc5e-7b72a6fd1e33\",\"ephemeral_id\":\"c6b20ae2-38c0-4ada-8be2-2d607fddf7e9\",\"version\":\"7.13.2\",\"type\":\"metricbeat\"},\"event\":{\"module\":\"system\",\"dataset\":\"system.cpu\",\"duration\":218629},\"@version\":\"1\",\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"},\"ecs\":{\"version\":\"1.9.0\"},\"@timestamp\":\"2022-01-24T04:14:37.284Z\",\"tags\":[\"beats_input_raw_event\"],\"system\":{\"cpu\":{\"iowait\":{\"pct\":0,\"norm\":{\"pct\":0}},\"steal\":{\"norm\":{\"pct\":0},\"pct\":0},\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}},\"softirq\":{\"pct\":0.0018,\"norm\":{\"pct\":0.0018}},\"user\":{\"pct\":0.0176,\"norm\":{\"pct\":0.0176}},\"nice\":{\"pct\":0.9611,\"norm\":{\"pct\":0.9611}},\"cores\":1,\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"idle\":{\"pct\":0,\"norm\":{\"pct\":0}},\"system\":{\"pct\":0.0196,\"norm\":{\"pct\":0.0196}}}}}",
     "alert_id": "7887746998740528ceab127c5b160921e5225bc36c59a3cda6e275904d3c8261",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -118,13 +190,37 @@
     "severity": "unknown",
     "event_message": "{\"ecs\":{\"version\":\"1.9.0\"},\"@timestamp\":\"2022-02-08T07:58:16.130Z\",\"system\":{\"cpu\":{\"nice\":{\"pct\":0.9284,\"norm\":{\"pct\":0.9284}},\"idle\":{\"pct\":0,\"norm\":{\"pct\":0}},\"steal\":{\"pct\":0.0018,\"norm\":{\"pct\":0.0018}},\"system\":{\"pct\":0.0385,\"norm\":{\"pct\":0.0385}},\"user\":{\"pct\":0.0305,\"norm\":{\"pct\":0.0305}},\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}},\"softirq\":{\"pct\":9.0E-4,\"norm\":{\"pct\":9.0E-4}},\"total\":{\"pct\":1,\"norm\":{\"pct\":1}},\"cores\":1,\"iowait\":{\"pct\":0,\"norm\":{\"pct\":0}}}},\"host\":{\"name\":\"intranet-server\",\"cpu\":{\"pct\":1}},\"event\":{\"module\":\"system\",\"duration\":556001,\"dataset\":\"system.cpu\"},\"tags\":[\"beats_input_raw_event\"],\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"service\":{\"type\":\"system\"},\"agent\":{\"id\":\"5678ad34-b8df-4530-b464-514bae7f8c23\",\"hostname\":\"intranet-server\",\"name\":\"intranet-server\",\"version\":\"7.13.2\",\"type\":\"metricbeat\",\"ephemeral_id\":\"a46565ab-4cd1-4805-9d31-9e7b3aff2b8a\"},\"@version\":\"1\"}",
     "alert_id": "ec66c24c08b4369819a7e564e0305a0503ebf96b662f1fa24f85e6f47e93b02e",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -150,13 +246,41 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.2.216\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2203938073291969.000000\",\"dest_ip\":\"10.229.0.4\",\"proto\":\"TCP\",\"http\":{\"length\":\"363896\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"44636\",\"flow\":{\"pkts_toserver\":\"37\",\"start\":\"2022-01-17T11:24:39.470209+0000\",\"bytes_toclient\":\"5996\",\"bytes_toserver\":\"2600\",\"pkts_toclient\":\"6\"},\"timestamp\":\"2022-01-17T11:24:39.481555+0000\"}",
     "alert_id": "bad821a7c6ee6cfddb952061f8e42850c3aa2db12337b6b0fe0032bbb3280abc",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "online_cracking",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/libhtp::request_uri_not_seen"
+              },
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -182,13 +306,41 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"192.168.130.77\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"16070507915046.000000\",\"dest_ip\":\"192.168.128.4\",\"proto\":\"TCP\",\"http\":{\"length\":\"1397\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"55754\",\"flow\":{\"pkts_toserver\":\"46\",\"start\":\"2022-01-18T12:39:06.747302+0000\",\"bytes_toclient\":\"4532\",\"bytes_toserver\":\"3196\",\"pkts_toclient\":\"5\"},\"timestamp\":\"2022-01-18T12:39:06.764807+0000\"}",
     "alert_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "online_cracking",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/libhtp::request_uri_not_seen"
+              },
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -214,13 +366,37 @@
     "severity": "unknown",
     "event_message": "{\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"},\"service\":{\"type\":\"system\"},\"ecs\":{\"version\":\"1.9.0\"},\"tags\":[\"beats_input_raw_event\"],\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"system\":{\"cpu\":{\"softirq\":{\"norm\":{\"pct\":4.0E-4},\"pct\":4.0E-4},\"nice\":{\"norm\":{\"pct\":0.9356},\"pct\":0.9356},\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"steal\":{\"norm\":{\"pct\":9.0E-4},\"pct\":9.0E-4},\"irq\":{\"norm\":{\"pct\":0},\"pct\":0},\"system\":{\"norm\":{\"pct\":0.0369},\"pct\":0.0369},\"cores\":1,\"user\":{\"norm\":{\"pct\":0.0262},\"pct\":0.0262},\"idle\":{\"norm\":{\"pct\":0},\"pct\":0},\"iowait\":{\"norm\":{\"pct\":0},\"pct\":0}}},\"agent\":{\"id\":\"83d108ba-251b-4694-b7ca-ae2ddaac1a04\",\"name\":\"intranet-server\",\"type\":\"metricbeat\",\"version\":\"7.13.2\",\"hostname\":\"intranet-server\",\"ephemeral_id\":\"67a782c7-f416-40af-b2e4-df57d6d9ea9f\"},\"event\":{\"module\":\"system\",\"dataset\":\"system.cpu\",\"duration\":475484},\"@timestamp\":\"2022-01-23T12:44:19.170Z\",\"@version\":\"1\"}",
     "alert_id": "818b48fb2feae0464d4fc7471d9c5afa36f4c8284f321b46ac29b63c3b972499",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -246,13 +422,37 @@
     "severity": "unknown",
     "event_message": "{\"tags\":[\"beats_input_raw_event\"],\"service\":{\"type\":\"system\"},\"host\":{\"name\":\"intranet-server\",\"cpu\":{\"pct\":1}},\"event\":{\"module\":\"system\",\"dataset\":\"system.cpu\",\"duration\":596549},\"system\":{\"cpu\":{\"total\":{\"pct\":1,\"norm\":{\"pct\":1}},\"user\":{\"pct\":0.028,\"norm\":{\"pct\":0.028}},\"iowait\":{\"pct\":0,\"norm\":{\"pct\":0}},\"idle\":{\"pct\":0,\"norm\":{\"pct\":0}},\"system\":{\"pct\":0.0398,\"norm\":{\"pct\":0.0398}},\"nice\":{\"pct\":0.93,\"norm\":{\"pct\":0.93}},\"cores\":1,\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}},\"softirq\":{\"pct\":7.0E-4,\"norm\":{\"pct\":7.0E-4}},\"steal\":{\"pct\":0.0016,\"norm\":{\"pct\":0.0016}}}},\"@timestamp\":\"2022-01-29T14:41:53.304Z\",\"metricset\":{\"name\":\"cpu\",\"period\":45000},\"agent\":{\"ephemeral_id\":\"60467123-ae3b-4339-bc93-ff506807789c\",\"type\":\"metricbeat\",\"version\":\"7.13.2\",\"id\":\"fe2b129b-2792-44df-b7e6-ed5439c2b628\",\"hostname\":\"intranet-server\",\"name\":\"intranet-server\"},\"@version\":\"1\",\"ecs\":{\"version\":\"1.9.0\"}}",
     "alert_id": "fe6a5a99d7431cae426b3346c366dc2f4fc8bd430e41ae60da4c8430a746300e",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -278,13 +478,37 @@
     "severity": "unknown",
     "event_message": "{\"service\":{\"type\":\"system\"},\"agent\":{\"hostname\":\"intranet-server\",\"name\":\"intranet-server\",\"id\":\"d8e6f857-ec88-4cf5-bc5e-7b72a6fd1e33\",\"ephemeral_id\":\"c6b20ae2-38c0-4ada-8be2-2d607fddf7e9\",\"version\":\"7.13.2\",\"type\":\"metricbeat\"},\"event\":{\"module\":\"system\",\"dataset\":\"system.cpu\",\"duration\":245697},\"@version\":\"1\",\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"},\"ecs\":{\"version\":\"1.9.0\"},\"@timestamp\":\"2022-01-24T04:01:07.284Z\",\"tags\":[\"beats_input_raw_event\"],\"system\":{\"cpu\":{\"iowait\":{\"pct\":0,\"norm\":{\"pct\":0}},\"steal\":{\"pct\":0,\"norm\":{\"pct\":0}},\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}},\"cores\":1,\"softirq\":{\"norm\":{\"pct\":7.0E-4},\"pct\":7.0E-4},\"nice\":{\"pct\":0.964,\"norm\":{\"pct\":0.964}},\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"user\":{\"pct\":0.0189,\"norm\":{\"pct\":0.0189}},\"idle\":{\"norm\":{\"pct\":0},\"pct\":0},\"system\":{\"pct\":0.0164,\"norm\":{\"pct\":0.0164}}}}}",
     "alert_id": "3afedc7818aed2077a7e149bcaabbe7bc10a1bc8d9d55e1962f95db12c33b8df",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -310,13 +534,37 @@
     "severity": "unknown",
     "event_message": "{\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"agent\":{\"id\":\"ab5616c7-58c0-4480-a883-359041057b74\",\"hostname\":\"intranet-server\",\"type\":\"metricbeat\",\"ephemeral_id\":\"c1899c21-6022-4ee2-9f06-2248c8a823cf\",\"version\":\"7.13.2\",\"name\":\"intranet-server\"},\"tags\":[\"beats_input_raw_event\"],\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"},\"@version\":\"1\",\"system\":{\"cpu\":{\"cores\":1,\"steal\":{\"norm\":{\"pct\":0},\"pct\":0},\"idle\":{\"norm\":{\"pct\":0},\"pct\":0},\"iowait\":{\"norm\":{\"pct\":0},\"pct\":0},\"user\":{\"norm\":{\"pct\":0.0185},\"pct\":0.0185},\"nice\":{\"norm\":{\"pct\":0.9591},\"pct\":0.9591},\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"irq\":{\"norm\":{\"pct\":0},\"pct\":0},\"system\":{\"norm\":{\"pct\":0.0222},\"pct\":0.0222},\"softirq\":{\"norm\":{\"pct\":2.0E-4},\"pct\":2.0E-4}}},\"@timestamp\":\"2022-01-17T11:44:28.504Z\",\"service\":{\"type\":\"system\"},\"event\":{\"duration\":586280,\"module\":\"system\",\"dataset\":\"system.cpu\"},\"ecs\":{\"version\":\"1.9.0\"}}",
     "alert_id": "5cde40f815e459f04a5f5f2f25bf1d02d6906115f26e9fe6f45a55a96e58dc54",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -342,13 +590,37 @@
     "severity": "unknown",
     "event_message": "{\"@timestamp\":\"2022-01-18T12:59:54.321Z\",\"service\":{\"type\":\"system\"},\"tags\":[\"beats_input_raw_event\"],\"@version\":\"1\",\"agent\":{\"type\":\"metricbeat\",\"hostname\":\"intranet-server\",\"version\":\"7.13.2\",\"id\":\"a0c41e4e-ff4a-481f-adda-21fc96889b28\",\"name\":\"intranet-server\",\"ephemeral_id\":\"ae20c47b-0a81-4e05-a749-cbe0dacd5e36\"},\"system\":{\"cpu\":{\"softirq\":{\"pct\":4.0E-4,\"norm\":{\"pct\":4.0E-4}},\"iowait\":{\"pct\":0,\"norm\":{\"pct\":0}},\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}},\"cores\":1,\"idle\":{\"pct\":0,\"norm\":{\"pct\":0}},\"system\":{\"pct\":0.0362,\"norm\":{\"pct\":0.0362}},\"steal\":{\"pct\":9.0E-4,\"norm\":{\"pct\":9.0E-4}},\"total\":{\"pct\":1,\"norm\":{\"pct\":1}},\"user\":{\"pct\":0.0262,\"norm\":{\"pct\":0.0262}},\"irq\":{\"pct\":0,\"norm\":{\"pct\":0}}}},\"metricset\":{\"name\":\"cpu\",\"period\":45000},\"event\":{\"duration\":365552,\"dataset\":\"system.cpu\",\"module\":\"system\"},\"ecs\":{\"version\":\"1.9.0\"},\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"}}",
     "alert_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -374,13 +646,37 @@
     "severity": "unknown",
     "event_message": "{\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"},\"service\":{\"type\":\"system\"},\"ecs\":{\"version\":\"1.9.0\"},\"tags\":[\"beats_input_raw_event\"],\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"system\":{\"cpu\":{\"softirq\":{\"norm\":{\"pct\":0.0027},\"pct\":0.0027},\"nice\":{\"norm\":{\"pct\":0.9378},\"pct\":0.9378},\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"steal\":{\"norm\":{\"pct\":2.0E-4},\"pct\":2.0E-4},\"irq\":{\"norm\":{\"pct\":0},\"pct\":0},\"cores\":1,\"idle\":{\"norm\":{\"pct\":0},\"pct\":0},\"system\":{\"norm\":{\"pct\":0.0336},\"pct\":0.0336},\"user\":{\"norm\":{\"pct\":0.0258},\"pct\":0.0258},\"iowait\":{\"norm\":{\"pct\":0},\"pct\":0}}},\"agent\":{\"id\":\"83d108ba-251b-4694-b7ca-ae2ddaac1a04\",\"name\":\"intranet-server\",\"type\":\"metricbeat\",\"version\":\"7.13.2\",\"hostname\":\"intranet-server\",\"ephemeral_id\":\"67a782c7-f416-40af-b2e4-df57d6d9ea9f\"},\"event\":{\"module\":\"system\",\"dataset\":\"system.cpu\",\"duration\":639276},\"@timestamp\":\"2022-01-23T12:15:04.182Z\",\"@version\":\"1\"}",
     "alert_id": "f5d140d452cdcbae102dfb347e953d26bd264f4e2f8ee7fcb0acf9f4782b9707",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -406,13 +702,41 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"2\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.2.216\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2203938073291969.000000\",\"dest_ip\":\"10.229.0.4\",\"proto\":\"TCP\",\"http\":{\"length\":\"785842\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"44636\",\"flow\":{\"pkts_toserver\":\"66\",\"start\":\"2022-01-17T11:24:39.470209+0000\",\"bytes_toclient\":\"8924\",\"bytes_toserver\":\"4514\",\"pkts_toclient\":\"8\"},\"timestamp\":\"2022-01-17T11:24:39.494747+0000\"}",
     "alert_id": "f290cf22a73ce5b87a660df181e896baf81eb99e423114414b838c548a0c3f94",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "online_cracking",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/libhtp::request_uri_not_seen"
+              },
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -438,13 +762,41 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"192.168.130.77\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1946026947273983.000000\",\"dest_ip\":\"10.35.35.206\",\"proto\":\"TCP\",\"http\":{\"length\":\"1397\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"55754\",\"flow\":{\"pkts_toserver\":\"46\",\"start\":\"2022-01-18T12:39:06.746751+0000\",\"bytes_toclient\":\"4532\",\"bytes_toserver\":\"3196\",\"pkts_toclient\":\"5\"},\"timestamp\":\"2022-01-18T12:39:06.764682+0000\"}",
     "alert_id": "e16c7d6e6b0759bb1d0cf164222f04c578c6f9ba02e216224f350e0cf1807b35",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "online_cracking",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/libhtp::request_uri_not_seen"
+              },
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -470,13 +822,37 @@
     "severity": "unknown",
     "event_message": "{\"metricset\":{\"period\":45000,\"name\":\"cpu\"},\"agent\":{\"id\":\"ab5616c7-58c0-4480-a883-359041057b74\",\"hostname\":\"intranet-server\",\"type\":\"metricbeat\",\"ephemeral_id\":\"c1899c21-6022-4ee2-9f06-2248c8a823cf\",\"version\":\"7.13.2\",\"name\":\"intranet-server\"},\"tags\":[\"beats_input_raw_event\"],\"host\":{\"cpu\":{\"pct\":1},\"name\":\"intranet-server\"},\"@version\":\"1\",\"system\":{\"cpu\":{\"cores\":1,\"steal\":{\"norm\":{\"pct\":0},\"pct\":0},\"idle\":{\"norm\":{\"pct\":0},\"pct\":0},\"iowait\":{\"norm\":{\"pct\":0},\"pct\":0},\"user\":{\"norm\":{\"pct\":0.0158},\"pct\":0.0158},\"nice\":{\"norm\":{\"pct\":0.9587},\"pct\":0.9587},\"total\":{\"norm\":{\"pct\":1},\"pct\":1},\"irq\":{\"norm\":{\"pct\":0},\"pct\":0},\"system\":{\"norm\":{\"pct\":0.0244},\"pct\":0.0244},\"softirq\":{\"norm\":{\"pct\":0.0011},\"pct\":0.0011}}},\"@timestamp\":\"2022-01-17T11:25:43.504Z\",\"service\":{\"type\":\"system\"},\"event\":{\"duration\":259708,\"module\":\"system\",\"dataset\":\"system.cpu\"},\"ecs\":{\"version\":\"1.9.0\"}}",
     "alert_id": "e8096f5459d5559ecac31d6a805aa806b5f48616f81ffcb181fa114114d82d8d",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "crack_passwords",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"dataset\":\"system.cpu\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -502,13 +878,41 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.2.216\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1814861280913956.000000\",\"dest_ip\":\"192.168.104.155\",\"proto\":\"TCP\",\"http\":{\"length\":\"363896\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"44636\",\"flow\":{\"pkts_toserver\":\"38\",\"start\":\"2022-01-17T11:24:39.469540+0000\",\"bytes_toclient\":\"5996\",\"bytes_toserver\":\"2666\",\"pkts_toclient\":\"6\"},\"timestamp\":\"2022-01-17T11:24:39.481507+0000\"}",
     "alert_id": "9ae03b77fa27fa664f207926b65862d0145ca916108ed4c50e031768ab157fbc",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "online_cracking",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/libhtp::request_uri_not_seen"
+              },
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -534,13 +938,41 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"2\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.2.216\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1814861280913956.000000\",\"dest_ip\":\"192.168.104.155\",\"proto\":\"TCP\",\"http\":{\"length\":\"785842\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"44636\",\"flow\":{\"pkts_toserver\":\"66\",\"start\":\"2022-01-17T11:24:39.469540+0000\",\"bytes_toclient\":\"8924\",\"bytes_toserver\":\"4514\",\"pkts_toclient\":\"8\"},\"timestamp\":\"2022-01-17T11:24:39.494698+0000\"}",
     "alert_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1110"
+    ],
+    "mitre_techniques": [
+      "T1110"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "online_cracking",
+        "mappings": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/libhtp::request_uri_not_seen"
+              },
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   }
 ]

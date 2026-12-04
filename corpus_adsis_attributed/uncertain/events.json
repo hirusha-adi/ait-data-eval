@@ -22,13 +22,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"52.68.40.210\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"335401828633498.000000\",\"dest_ip\":\"10.70.32.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"pb.ladsp.com\"},\"dest_port\":\"37720\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-01-29T14:44:42.936858+0000\",\"bytes_toclient\":\"464\",\"bytes_toserver\":\"1237\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-29T14:44:43.839989+0000\"}",
     "alert_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for pb.ladsp.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "pb.ladsp.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -54,13 +81,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.182.193.181\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1713106359622435.000000\",\"dest_ip\":\"10.182.194.5\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.hallbrown.wilson.com\"},\"dest_port\":\"50376\",\"flow\":{\"pkts_toserver\":\"5\",\"start\":\"2022-02-06T10:50:47.662307+0000\",\"bytes_toclient\":\"496\",\"bytes_toserver\":\"981\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-02-06T10:50:47.678267+0000\"}",
     "alert_id": "5724374143391fbf760a8819f83440e6f09ce894ca7117a0c8839d5f06085611",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.hallbrown.wilson.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "mail.dmz.hallbrown.wilson.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -86,13 +140,36 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"10.143.2.4\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"688866105226206.000000\",\"dest_ip\":\"172.19.131.174\",\"proto\":\"TCP\",\"http\":{\"length\":\"1358346\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"38630\",\"flow\":{\"pkts_toserver\":\"18\",\"start\":\"2022-01-24T03:56:47.586718+0000\",\"bytes_toclient\":\"15429\",\"bytes_toserver\":\"1214\",\"pkts_toclient\":\"14\"},\"timestamp\":\"2022-01-24T04:00:28.654726+0000\"}",
     "alert_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown. The cracking time window alone does not tie this connection to a login attempt.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA HTTP unable to match response to request"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -118,13 +195,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"54.199.182.128\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"305856431976294.000000\",\"dest_ip\":\"172.27.180.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"i.smartnews-ads.com\"},\"dest_port\":\"36938\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-01-30T07:36:26.388966+0000\",\"bytes_toclient\":\"464\",\"bytes_toserver\":\"1237\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-30T07:36:27.351026+0000\"}",
     "alert_id": "07ef4f8a9b2d4903ba2f563ee4b9ba8d5dba478fa82470f77af9071accc0b553",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for i.smartnews-ads.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "i.smartnews-ads.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -150,13 +254,40 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"c2shb.one-mobile-prod.aws.oath.cloud\",\"id\":52209,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"172.28.192.4\",\"src_port\":\"49961\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"563128894590305.000000\",\"dest_ip\":\"172.28.255.254\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-02-08T08:28:41.953697+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"107\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-02-08T08:28:41.953697+0000\"}",
     "alert_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The observed lookup for c2shb.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "c2shb.one-mobile-prod.aws.oath.cloud"
+              },
+              {
+                "field": "event_message",
+                "quote": "ET INFO Observed DNS Query to .cloud TLD"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -182,13 +313,40 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"overlay-track.sailthru.cloud\",\"id\":23712,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.0.4\",\"src_port\":\"43487\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1139299539076439.000000\",\"dest_ip\":\"10.229.255.254\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-17T11:51:45.509271+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"88\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-17T11:51:45.509271+0000\"}",
     "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The observed lookup for overlay-track.sailthru.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "overlay-track.sailthru.cloud"
+              },
+              {
+                "field": "event_message",
+                "quote": "ET INFO Observed DNS Query to .cloud TLD"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -214,13 +372,40 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"prod-tp.sumo.mozit.cloud\",\"id\":6495,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"AAAA\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"172.17.130.196\",\"src_port\":\"35954\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1024567433801382.000000\",\"dest_ip\":\"172.17.128.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-17T09:08:00.700070+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"95\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-17T09:08:00.700070+0000\"}",
     "alert_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "prod-tp.sumo.mozit.cloud"
+              },
+              {
+                "field": "event_message",
+                "quote": "ET INFO Observed DNS Query to .cloud TLD"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -246,13 +431,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.132.56.81\",\"src_port\":\"42142\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1727033346391364.000000\",\"dest_ip\":\"104.16.100.29\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"cfl.dropboxstatic.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"8\",\"start\":\"2022-01-23T12:25:04.294212+0000\",\"bytes_toclient\":\"609\",\"bytes_toserver\":\"1058\",\"pkts_toclient\":\"5\"},\"timestamp\":\"2022-01-23T12:25:04.353064+0000\"}",
     "alert_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for cfl.dropboxstatic.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "cfl.dropboxstatic.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -278,13 +490,40 @@
     "severity": "unknown",
     "event_message": "::1 - - [29/Jan/2022:15:20:15 +0000] \"OPTIONS * HTTP/1.0\" 200 110 \"-\" \"Apache/2.4.29 (Ubuntu) OpenSSL/1.1.1 (internal dummy connection)\"",
     "alert_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "Apache identifies this loopback HTTP OPTIONS request as an internal dummy connection. HTTP is the only connection to this parent. The log itself describes local server activity.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "OPTIONS * HTTP/1.0"
+              },
+              {
+                "field": "event_message",
+                "quote": "internal dummy connection"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -310,13 +549,36 @@
     "severity": "unknown",
     "event_message": "cloud.dmz.hallbrown.wilson.com:443 10.182.194.5 - - [07/Feb/2022:11:00:11 +0000] \"GET /ocs/v2.php/apps/notifications/api/v1/notifications?format=json HTTP/1.1\" 200 3876 \"-\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/97.0.4692.71 Safari/537.36\"",
     "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The web client polls an application notification endpoint over HTTP. The protocol is observable, with no command content or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -342,7 +604,15 @@
     "severity": "unknown",
     "event_message": "172.19.131.174 - - [24/Jan/2022:04:37:25 +0000] \"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xOTIuMTY4LjIzMC4xMjIvNDcxMjQ7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506741 \"-\" \"python-requests/2.27.1\"",
     "alert_id": "42734f9c55595e478e0522debf815f2362e9765c92aa29e3f2cbd4e7cfa10cc3",
+    "mitre_parent_techniques": [
+      "T1505",
+      "T1071",
+      "T1059"
+    ],
     "mitre_techniques": [
+      "T1505",
+      "T1071",
+      "T1059",
       "T1505.003",
       "T1071.001",
       "T1059.004"
@@ -352,7 +622,55 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1505",
+            "name": "Server Software Component",
+            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+              },
+              {
+                "field": "event_message",
+                "quote": "wp_meta=WyJiYXNoIiwgIi"
+              }
+            ]
+          },
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "wp_meta=WyJiYXNoIiwgIi"
+              },
+              {
+                "field": "event_message",
+                "quote": "HTTP/1.1"
+              }
+            ]
+          },
+          {
+            "id": "T1059",
+            "name": "Command and Scripting Interpreter",
+            "reason": "The decoded request invokes a Unix shell. The related event uses the identical web-shell endpoint in the same scenario. The log does not establish a successful callback.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "wp_meta=WyJiYXNoIiwgIi"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -378,13 +696,36 @@
     "severity": "unknown",
     "event_message": "Jan 29 05:50:12 dnsmasq[12225]: query[TXT] current.cvd.clamav.net from 172.27.182.4",
     "alert_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TXT lookup checks the ClamAV update domain. The DNS exchange provides protocol context only and supplies no evidence of commands.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[TXT] current.cvd.clamav.net from 172.27.182.4"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -410,13 +751,36 @@
     "severity": "unknown",
     "event_message": "172.28.195.222 - - [08/Feb/2022:08:00:37 +0000] \"POST /services/ajax.php/imp/sendMessage HTTP/1.1\" 200 669 \"https://mailserver.smith.harrison.com/imp/dynamic.php?page=compose&type=new&token=PsR5lrYPm2Rc-qQ_DLH7-Vv&uniq=1644307126823\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/97.0.4692.71 Safari/537.36\"",
     "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1566"
+    ],
+    "mitre_techniques": [
+      "T1566"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1566",
+            "name": "Phishing",
+            "reason": "The webmail request submits a message. Email delivery is a possible phishing channel. The log gives no message content, recipient, lure or malicious link.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "POST /services/ajax.php/imp/sendMessage"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -442,7 +806,15 @@
     "severity": "unknown",
     "event_message": "172.21.128.119 - - [17/Jan/2022:11:58:04 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2O2V4ZWMgMTk2PD4vZGV2L3RjcC8xMC4yMjkuMi4yMTYvMTY0ODY7IHNoIDwmMTk2ID4mMTk2IDI%2BJjE5NiciLCAiJiJd HTTP/1.1\" 200 506723 \"-\" \"python-requests/2.27.1\"",
     "alert_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
+    "mitre_parent_techniques": [
+      "T1505",
+      "T1071",
+      "T1059"
+    ],
     "mitre_techniques": [
+      "T1505",
+      "T1071",
+      "T1059",
       "T1505.003",
       "T1071.001",
       "T1059.004"
@@ -452,7 +824,55 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1505",
+            "name": "Server Software Component",
+            "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+              },
+              {
+                "field": "event_message",
+                "quote": "wp_meta=WyJiYXNoIiwgIi"
+              }
+            ]
+          },
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "wp_meta=WyJiYXNoIiwgIi"
+              },
+              {
+                "field": "event_message",
+                "quote": "HTTP/1.1"
+              }
+            ]
+          },
+          {
+            "id": "T1059",
+            "name": "Command and Scripting Interpreter",
+            "reason": "The decoded request invokes a Unix shell. The related event uses the identical web-shell endpoint in the same scenario. The log does not establish a successful callback.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "wp_meta=WyJiYXNoIiwgIi"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -478,13 +898,36 @@
     "severity": "unknown",
     "event_message": "Jan 17 09:26:34 dnsmasq[14522]: reply youtu.be is 172.217.20.14",
     "alert_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The resolver returned an address for youtu.be. Only DNS resolution is visible, with no command content or identifiable transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "reply youtu.be is 172.217.20.14"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -510,13 +953,36 @@
     "severity": "unknown",
     "event_message": "Jan 20 22:31:12 dnsmasq[14755]: query[A] intranet.hurstwong.wardbeck.info from 172.21.240.147",
     "alert_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1018"
+    ],
+    "mitre_techniques": [
+      "T1018"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1018",
+            "name": "Remote System Discovery",
+            "reason": "An internal client resolves a named intranet host. This is relevant to remote system discovery, although an ordinary application can make the same lookup.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A] intranet.hurstwong.wardbeck.info from 172.21.240.147"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -542,13 +1008,36 @@
     "severity": "informational",
     "event_message": "Jan 28 22:07:18 collinsbecker-mail freshclam[28558]: Fri Jan 28 22:07:18 2022 -> ClamAV update process started at Fri Jan 28 22:07:18 2022",
     "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1105"
+    ],
+    "mitre_techniques": [
+      "T1105"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1105",
+            "name": "Ingress Tool Transfer",
+            "reason": "FreshClam starts its signature updater, a client that normally retrieves files. This row records only the start of the update. It supplies no evidence of a transferred adversary tool.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "ClamAV update process started"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -574,13 +1063,36 @@
     "severity": "low",
     "event_message": "[Mon Feb 07 10:59:33.900578 2022] [authz_core:error] [pid 8077] [client 192.168.226.71:51764] AH01630: client denied by server configuration: /var/www/html/",
     "alert_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1046"
+    ],
+    "mitre_techniques": [
+      "T1046"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1046",
+            "name": "Network Service Discovery",
+            "reason": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "client denied by server configuration: /var/www/html/"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -606,13 +1118,36 @@
     "severity": "low",
     "event_message": "[Mon Jan 24 03:57:18.182701 2022] [authz_core:error] [pid 20182] [client 172.19.131.174:48100] AH01630: client denied by server configuration: /var/www/html/sdk",
     "alert_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1046"
+    ],
+    "mitre_techniques": [
+      "T1046"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1046",
+            "name": "Network Service Discovery",
+            "reason": "The web server denied access to /var/www/html/sdk during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "client denied by server configuration: /var/www/html/sdk"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -638,6 +1173,9 @@
     "severity": "low",
     "event_message": "[Sun Jan 30 07:39:18.879251 2022] [authz_core:error] [pid 5266] [client 10.38.243.125:56730] AH01630: client denied by server configuration: /var/www/html/nmaplowercheck1643528358",
     "alert_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
+    "mitre_parent_techniques": [
+      "T1046"
+    ],
     "mitre_techniques": [
       "T1046"
     ],
@@ -646,7 +1184,25 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1046",
+            "name": "Network Service Discovery",
+            "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "nmaplowercheck1643528358"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -672,13 +1228,36 @@
     "severity": "low",
     "event_message": "[Tue Feb 08 07:16:34.958685 2022] [authz_core:error] [pid 25621] [client 172.28.192.242:57494] AH01630: client denied by server configuration: /var/www/html/",
     "alert_id": "40a5206732a2561698f9b4c79bde215ee516e688c1bc8760b7a3c254352cfd53",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1046"
+    ],
+    "mitre_techniques": [
+      "T1046"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1046",
+            "name": "Network Service Discovery",
+            "reason": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "client denied by server configuration: /var/www/html/"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -704,13 +1283,51 @@
     "severity": "medium",
     "event_message": "01/17/2022-11:21:43.696785  [**] [1:2220006:1] SURICATA SMTP no server welcome message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.21.131.50:587 -> 172.21.128.119:34318",
     "alert_id": "8392a467e0d505df4d299a8503aed2bbd8603e50f7d39fa94732f05f1f8ca731",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1046"
+    ],
+    "mitre_techniques": [
+      "T1046"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "service_scan",
+        "corroboration": {
+          "event_id": "f04d14f9a0a893e1c2bc99fa2d6498eeffe0fabcd8438f039fd459cf1efac3b3",
+          "shared_quotes": [
+            "SURICATA SMTP no server welcome message",
+            "172.21.131.50",
+            "587",
+            "172.21.128.119",
+            "34318"
+          ]
+        },
+        "mappings": [
+          {
+            "id": "T1046",
+            "name": "Network Service Discovery",
+            "reason": "This Wazuh record repeats the same Suricata SMTP alert as AIT-labeled record 0113. The timestamp, endpoints, ports and signature match. The service_scan label supplies Network Service Discovery.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA SMTP no server welcome message"
+              },
+              {
+                "field": "event_message",
+                "quote": "172.21.131.50:587 -> 172.21.128.119:34318"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -736,13 +1353,36 @@
     "severity": "low",
     "event_message": "[Tue Jan 18 12:17:29.873799 2022] [authz_core:error] [pid 25202] [client 172.17.130.196:44820] AH01630: client denied by server configuration: /var/www/html/",
     "alert_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1046"
+    ],
+    "mitre_techniques": [
+      "T1046"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1046",
+            "name": "Network Service Discovery",
+            "reason": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "client denied by server configuration: /var/www/html/"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -768,13 +1408,36 @@
     "severity": "medium",
     "event_message": "01/23/2022-12:12:33.375606  [**] [1:2230002:1] SURICATA TLS invalid record type [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.132.56.171:465 -> 10.132.56.81:60254",
     "alert_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 465. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "[1:2230002:1] SURICATA TLS invalid record type"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -800,13 +1463,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.70.32.4\",\"src_port\":\"45516\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230003\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid handshake message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"838793470632223.000000\",\"dest_ip\":\"54.73.165.101\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-16-5-51-43-13-28-21,29-23-24-25-256-257,0\",\"hash\":\"a75de44db3e351bbd8d38b64c41f444e\"},\"sni\":\"g2.gumgum.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"7\",\"start\":\"2022-01-29T14:44:43.287007+0000\",\"bytes_toclient\":\"392\",\"bytes_toserver\":\"1303\",\"pkts_toclient\":\"4\"},\"timestamp\":\"2022-01-29T14:44:43.454989+0000\"}",
     "alert_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for g2.gumgum.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid handshake message"
+              },
+              {
+                "field": "event_message",
+                "quote": "g2.gumgum.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -832,13 +1522,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.182.194.5\",\"src_port\":\"51808\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230003\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid handshake message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"250906336157935.000000\",\"dest_ip\":\"10.182.193.181\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.hallbrown.wilson.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-02-06T11:20:41.909551+0000\",\"bytes_toclient\":\"496\",\"bytes_toserver\":\"2054\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-02-06T11:20:41.927128+0000\"}",
     "alert_id": "ac5b234c65d24352fb93904a9ac635d72ee2e4eff3fccb80fb36817dddd3bc7f",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.hallbrown.wilson.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid handshake message"
+              },
+              {
+                "field": "event_message",
+                "quote": "mail.dmz.hallbrown.wilson.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -864,13 +1581,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"172.19.131.174\",\"src_port\":\"37924\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1854935114265561.000000\",\"dest_ip\":\"20.50.105.246\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-13-18-51-45-43-27-17513-21,29-23-24,0\",\"hash\":\"cd08e31494f9531f560d64c695473da9\"},\"sni\":\"content.uplynk.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"11\",\"start\":\"2022-01-24T14:49:53.275417+0000\",\"bytes_toclient\":\"806\",\"bytes_toserver\":\"1855\",\"pkts_toclient\":\"7\"},\"timestamp\":\"2022-01-24T14:49:53.362562+0000\"}",
     "alert_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for content.uplynk.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "content.uplynk.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -896,13 +1640,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.38.242.195\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230003\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid handshake message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2237990465896250.000000\",\"dest_ip\":\"10.38.243.24\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.flores.wheeler.biz\"},\"dest_port\":\"59244\",\"flow\":{\"pkts_toserver\":\"5\",\"start\":\"2022-01-30T07:48:10.393018+0000\",\"bytes_toclient\":\"496\",\"bytes_toserver\":\"981\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-30T07:48:10.410789+0000\"}",
     "alert_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.flores.wheeler.biz on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid handshake message"
+              },
+              {
+                "field": "event_message",
+                "quote": "mail.dmz.flores.wheeler.biz"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -928,13 +1699,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.237.0.166\",\"src_port\":\"56144\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1428433704375935.000000\",\"dest_ip\":\"10.237.2.255\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.mannsmith.harrison.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-02-08T08:02:16.710271+0000\",\"bytes_toclient\":\"562\",\"bytes_toserver\":\"1887\",\"pkts_toclient\":\"4\"},\"timestamp\":\"2022-02-08T08:02:16.797619+0000\"}",
     "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.mannsmith.harrison.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "mail.dmz.mannsmith.harrison.com"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -960,13 +1758,40 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"185.54.150.85\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2169967006187685.000000\",\"dest_ip\":\"10.229.0.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"a.gedidigital.it\"},\"dest_port\":\"51256\",\"flow\":{\"pkts_toserver\":\"5\",\"start\":\"2022-01-17T11:18:44.721061+0000\",\"bytes_toclient\":\"202\",\"bytes_toserver\":\"977\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-17T11:18:44.796976+0000\"}",
     "alert_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "telemetry_candidate",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "telemetry_candidate",
+        "mappings": [
+          {
+            "id": "T1071",
+            "name": "Application Layer Protocol",
+            "reason": "The TLS decoder reports a protocol anomaly for a.gedidigital.it on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "SURICATA TLS invalid record/traffic"
+              },
+              {
+                "field": "event_message",
+                "quote": "a.gedidigital.it"
+              }
+            ]
+          }
+        ]
+      }
     }
   }
 ]

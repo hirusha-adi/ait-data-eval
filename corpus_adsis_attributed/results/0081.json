@@ -1,6 +1,29 @@
 {
   "event_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
   "alert_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "PAM disposed of credentials for an existing sudo operation. This lifecycle record does not identify the invoking user or the privileged command.",

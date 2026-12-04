@@ -1,6 +1,25 @@
 {
   "event_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
   "alert_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "crack_passwords",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The CPU sample falls in AIT's password-cracking step. Aggregate CPU utilization cannot identify a cracking process, hash input or authentication attempt.",

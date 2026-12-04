@@ -1,6 +1,58 @@
 {
   "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
   "alert_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "Ii4vd3BoYXNoY3JhY"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

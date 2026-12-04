@@ -1,6 +1,39 @@
 {
   "event_id": "612b147ffda9f7a45d0c99f1292fa798264eb54cb38e9c67f6d58f5a04a3e339",
   "alert_id": "612b147ffda9f7a45d0c99f1292fa798264eb54cb38e9c67f6d58f5a04a3e339",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ]
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

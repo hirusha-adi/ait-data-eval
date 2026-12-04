@@ -1,6 +1,24 @@
 {
   "event_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
   "alert_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",

@@ -1,6 +1,28 @@
 {
   "event_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
   "alert_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "viagenscombr.affiliate.kayak.com"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",

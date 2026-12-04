@@ -1,6 +1,24 @@
 {
   "event_id": "2a4b104c861e008dbfd20da9ff1818b156afdcfa876d8be0733c33f4e8c841d2",
   "alert_id": "2a4b104c861e008dbfd20da9ff1818b156afdcfa876d8be0733c33f4e8c841d2",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

@@ -1,6 +1,58 @@
 {
   "event_id": "9c18eb92c8e4b92455b2e3d041c4fdb04e611e4b82d10af5d1aa64815c71fb3d",
   "alert_id": "9c18eb92c8e4b92455b2e3d041c4fdb04e611e4b82d10af5d1aa64815c71fb3d",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1"
+          }
+        ]
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

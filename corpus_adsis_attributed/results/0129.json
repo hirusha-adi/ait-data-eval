@@ -1,6 +1,28 @@
 {
   "event_id": "ff84c76c3da6626b9e6b7395ee3e657aca3579d0b91211eafc146e84030770da",
   "alert_id": "ff84c76c3da6626b9e6b7395ee3e657aca3579d0b91211eafc146e84030770da",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

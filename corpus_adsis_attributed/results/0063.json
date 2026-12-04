@@ -1,6 +1,29 @@
 {
   "event_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
   "alert_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the stop of systemd unit officia to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=officia comm=\"systemd\""
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",

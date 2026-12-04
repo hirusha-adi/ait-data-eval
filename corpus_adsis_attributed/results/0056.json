@@ -1,6 +1,29 @@
 {
   "event_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
   "alert_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the start of systemd unit hic to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=hic comm=\"systemd\""
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",

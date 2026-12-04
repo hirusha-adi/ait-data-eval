@@ -1,6 +1,24 @@
 {
   "event_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
   "alert_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

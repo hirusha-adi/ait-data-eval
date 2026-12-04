@@ -1,6 +1,25 @@
 {
   "event_id": "ff86a3cae79e85c7aa7cb81b244c016229a60c5162593bf07f2656a4690f6ee9",
   "alert_id": "ff86a3cae79e85c7aa7cb81b244c016229a60c5162593bf07f2656a4690f6ee9",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "attacker_change_user",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session): session opened for user blord by (uid=0)"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "AIT associates this event with an account change. This record only shows systemd opening the user's session and omits the initiating account or authentication action.",

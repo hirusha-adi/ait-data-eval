@@ -1,6 +1,28 @@
 {
   "event_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
   "alert_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS certificate invalid der"
+          },
+          {
+            "field": "event_message",
+            "quote": "euasync01.admantx.com"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",

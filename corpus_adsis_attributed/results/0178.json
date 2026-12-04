@@ -1,6 +1,24 @@
 {
   "event_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
   "alert_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The SRV query requests the advertised HTTPS service endpoint for the Elastic artifacts domain. It offers a service-discovery comparison without evidence of scanning.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[SRV] _https._tcp.artifacts.elastic.co from 192.168.96.4"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",

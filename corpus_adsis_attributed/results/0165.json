@@ -1,6 +1,28 @@
 {
   "event_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
   "alert_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "real.rotation.guce.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",

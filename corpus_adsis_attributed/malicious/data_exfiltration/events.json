@@ -22,13 +22,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1643404081.491:934): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=hic comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit hic to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=hic comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -54,7 +82,11 @@
     "severity": "unknown",
     "event_message": "Feb  3 00:00:04 dnsmasq[14481]: query[A] 3x6-.363-.Na*/DS7KNL4ACGVRofHFn1X1I7DWMglFWvXAh2y1SuCafgQ5-.fz9AbXZG2TUy1GhAKbmKR2PycHfVJKPOU5/cXI2vyZW6h8l7-.YK0Pd5GYz4AzqzngtZArCnV3kRBsXW8tDItQrKJM4AuAUz6t-.customers_2017.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com from 172.26.240.200",
     "alert_id": "5e90094252186c76df4f0707a198f1cc56ad5cf32b04fda958b0a01f178cc910",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -62,7 +94,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.363-.Na*/DS7KNL4ACGVRofHFn1X1"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2017.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -88,7 +146,11 @@
     "severity": "unknown",
     "event_message": "Jan 21 00:00:09 dnsmasq[3468]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103",
     "alert_id": "28fc1bdbdb4237922b2881ce5a474dc96f458d444641b1c74f9152a201f30e1e",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -96,7 +158,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2017.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -122,7 +210,11 @@
     "severity": "unknown",
     "event_message": "Jan 26 00:00:07 dnsmasq[14167]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116",
     "alert_id": "e50f448d01aa8ac15aceadd52f3745e9c13ea70b09dce1a4e5c3012e28ffde79",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -130,7 +222,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2013.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -156,7 +274,11 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"3x6-.487-.*IwjtiZuq0ejwG/QmIsDxPUk3f82Bl5DYCAAdkU0Zh526nlFAOwpALBbAsC/PX-.X50gNk12mmTFlrImEzSjQNdoFwt5TKhX/RQCb49keOS44rDka*FQYUnA8p/nAb-.payroll_2016.xlsx.db-21.greer.biz\",\"id\":46883,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"192.168.131.109\",\"src_port\":\"54142\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027863\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .biz TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"123242459275480.000000\",\"dest_ip\":\"192.168.128.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-02-05T16:00:01.237784+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"231\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-02-05T16:00:01.237784+0000\"}",
     "alert_id": "c08b08be71ec6207583b6613f51727076a8e95bc0a8e7c4fc1095ce4933f8913",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -164,7 +286,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrtype\":\"A\""
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.487-.*IwjtiZuq0ejwG/QmIsDxPUk"
+              },
+              {
+                "field": "event_message",
+                "quote": "payroll_2016.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -190,7 +338,11 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9JJPcIHXyGDlqph/DQOtoUDiDQoCF7S5zEHwu3-.xtPsRW6rfri6doXO8dl5lyC7zNxrofDp0izFgwLFgV7rAMGMUEkBZHNBuqiA-.3eZDGPxjPlNjgovfmChJHuEe2ki9JKEUvWgIu0/1LGl6B*N*AfHfx/MM/2C0-.customers_2021.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz\",\"id\":32280,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"192.168.104.218\",\"src_port\":\"47022\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027863\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .biz TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1481057857720698.000000\",\"dest_ip\":\"192.168.104.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-14T16:40:32.086394+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"310\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-14T16:40:32.086394+0000\"}",
     "alert_id": "a98a3b2141b99f4c601591b6c29ed5034a287e8be5e7a3ac6c3ba6823da65df9",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -198,7 +350,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrtype\":\"A\""
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.432-.Ux7WVMH54s1qefZ1JgEkIf9J"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2021.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -224,7 +402,11 @@
     "severity": "unknown",
     "event_message": "Jan 15 00:00:03 dnsmasq[14522]: query[A] 3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsWe2X*u678tHnPA6vJb6cp7itF6Qlb7/ZNOUZ*-.tO4afCcp4TpC6S0KJF27aqpRaGLcHzZCkPnUWPug2PpcImBWfcLFKlm5p5r3-.Ewvg4xYu8FqM2a/lO4V8qfcNr2i1bRY/u8wZM19IvDh7deB7cBxUezv5CAKT-.customers_2018.xlsx.ycgjslfptkev.com from 10.35.33.111",
     "alert_id": "3bbba547fa4626ef1a3dfc99225d4f53942850d8339f911fa724826874d83294",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -232,7 +414,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.546-.2PoxC1PkS*qtk0p2kKZGSYsW"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2018.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -258,7 +466,11 @@
     "severity": "unknown",
     "event_message": "Jan 19 00:00:05 dnsmasq[14755]: forwarded 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com to 192.168.127.254",
     "alert_id": "65b869f3a80a9c5bfe1186b49e328f793f8ee236e5efc6010fc1e3e5ce27d868",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -266,7 +478,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "forwarded "
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKB"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2018.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -292,13 +530,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_START msg=audit(1643404081.491:933): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=hic comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the start of systemd unit hic to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_START"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=hic comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -324,13 +590,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1644144436.811:899): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=yet comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "c4e03355e3b9cf613483adf28be0ff35f5419f257e59aa15195d3bf45acfea69",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit yet to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=yet comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -356,13 +650,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1643032239.298:808): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=put comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "ef4938349f5a7a35a993154d0211e2b3156844ce6c6998e75624f54ef60a4163",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit put to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=put comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -388,13 +710,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1643434045.225:726): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=magnam comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "9c3a7ebb576ee709afc4c64678d3b0c727e889364ea1e0dadf96afbf2fea75fa",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit magnam to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=magnam comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -420,7 +770,11 @@
     "severity": "unknown",
     "event_message": "Feb  4 00:00:07 dnsmasq[14664]: forwarded 3x6-.323-.c0MajfoD6d1cXxLVvXokd3VnZteXD7D6P7DgXHKfPmsFV9LdO0slAMhEgnaGLH-.9lbzkEjG1mRepfAtT/qbRpfPzU*S4aknu*mSeBGyeiN*8*yWa7SGAVFgS8nP5E-.customers_2013.xlsx.db-21.greer.biz to 172.28.255.254",
     "alert_id": "73981968a1a262fa1fd71a2f941abe8e0f6c2f65c857aad76fea92530f7192c6",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -428,7 +782,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "forwarded "
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.323-.c0MajfoD6d1cXxLVvXokd3Vn"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2013.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -454,7 +834,11 @@
     "severity": "unknown",
     "event_message": "Jan 14 00:00:09 dnsmasq[14919]: forwarded 3x6-.401-.ScGCirxO*xUUf11BDIVfdMkwtfLsy2ucymJoDJF3Wc6aMCjrkVGQgAdlfu19-.XGFY7RhrAIBIx5BO31H87XPzZSDHhzqSMDcEcqO/8wdIo85TAgpjFaaF*vNJ-.NjUVixrsUrqFNljJV6r91yyyh64R5jaGoN3fHBeMOnYVmD60td2yG5TVLU0K-.customers_2013.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz to 10.229.255.254",
     "alert_id": "ae899f9b907ea7095bcbf2c4da3d41d899c41d94ad28d332aa2c37d487461803",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -462,7 +846,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "forwarded "
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.401-.ScGCirxO*xUUf11BDIVfdMkw"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2013.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -488,13 +898,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1642410287.683:616): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=consequuntur comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "ae59e99ff3d339415069e70713c75df77b379d7217a20cbc131e2c7dcb2d1460",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit consequuntur to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=consequuntur comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -520,13 +958,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1642716748.499:500): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=officia comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit officia to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=officia comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -552,7 +1018,11 @@
     "severity": "unknown",
     "event_message": "Feb  4 05:46:37 dnsmasq[14481]: query[A] 3x6-.221-.lVUpzhuJEZEeYHMXdhcifCEcQTE3rKrqW0DVtw1V32KqfsC8-.EEU8/VYG3Pw42E/L9WOeBerwIvD88QctF59yw5CsPSPNiFUq-.IW6l8xfDmb83Ipy7D5sZGNOf2IRpKjhXLGl6Yj8X0499Z1Hv-.customers_2014.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com from 172.26.240.200",
     "alert_id": "fb601e2aa475929743cc399ec4ce89394802aa01b06afd34aa5f2bd2e704a1f4",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -560,7 +1030,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.221-.lVUpzhuJEZEeYHMXdhcifCEc"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2014.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -586,7 +1082,11 @@
     "severity": "unknown",
     "event_message": "Jan 22 07:00:05 dnsmasq[3468]: query[A] 3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7masspR3j/mnY-.TIgUWV/XuVQvnhKtQv/wMluYNbqL5TggnC-.fyzqZVEholUlr06CDlbzkKHBPqaVAvb8Ck-.lCq9Kgc0JWU3S6YZ31MoVY*tZYZPiQktfx-.customers_2021.xlsx.email-19.kennedy-mendoza.info from 10.143.0.103",
     "alert_id": "fd9d786a5abdc61dc3a094ba0d9d9d76da4b02e60b464a4622c93e198eacf723",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -594,7 +1094,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.880-.iMY7UlXM4XFQXSNHcj3Db7ma"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2021.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -620,7 +1146,11 @@
     "severity": "unknown",
     "event_message": "Jan 27 05:42:02 dnsmasq[14167]: query[A] 3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MSryYmfkjCH4BHY7m4qepGdoHtNN1-.vFHPmAXC1V4qF7vqPv0/2VtSXwqF3v3AFwuMbGfiS4QTWlzEvGq-.gDCwZNiKUAX15ewBgKm85wS0wqY8VQTJTgGRWAslfTxVWFpAHm/-.payroll_2016.xlsx.mttydlmfikviqpumsexff.info from 192.168.3.116",
     "alert_id": "a41b012286b1c8c3bf4c7f7ee30d6d5660641852015eb7a8ff297df336d868f5",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -628,7 +1158,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.409-.CBpFJjIz1IM3TewIi9mCl7MS"
+              },
+              {
+                "field": "event_message",
+                "quote": "payroll_2016.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -654,7 +1210,11 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"3x6-.540-.lyrz/orgomWF9//y1Ld3LoA6Wf/01bKkG9FC4DNfskpaFwCmS4*czhuvhS96Lf-.bhwCUYadxO/MZl3J6lvOamiDSL3GnnmzrQ6WLEYjsbi2Ihk0RytxEeJxj30BxC-.customers_2016.xlsx.db-21.greer.biz\",\"id\":12340,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"172.28.192.4\",\"src_port\":\"58693\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027863\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .biz TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"133889734092752.000000\",\"dest_ip\":\"172.28.255.254\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-02-05T07:06:50.731088+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"233\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-02-05T07:06:50.731088+0000\"}",
     "alert_id": "7281fd1fe341f5b710cd9c36065e93cd266e8b6e941287c8923299db0e3128fa",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -662,7 +1222,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrtype\":\"A\""
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.540-.lyrz/orgomWF9//y1Ld3LoA6"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2016.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -688,7 +1274,11 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\",\"id\":45667,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"192.168.104.218\",\"src_port\":\"50729\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027863\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .biz TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1957060556578381.000000\",\"dest_ip\":\"192.168.104.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-16T05:21:11.679501+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"312\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-16T05:21:11.679501+0000\"}",
     "alert_id": "a7b15bc2868160115f601887caeface632c16aad390a96b07612673b6473bf7f",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -696,7 +1286,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrtype\":\"A\""
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAik"
+              },
+              {
+                "field": "event_message",
+                "quote": "VasquezWangAndFox.docx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -722,7 +1338,11 @@
     "severity": "unknown",
     "event_message": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111",
     "alert_id": "46b8fbe4ae6f57f4f42a1d611c62c7e94dc71c0e1884a063362d13666f099204",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -730,7 +1350,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqV"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2015.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -756,13 +1402,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_START msg=audit(1642716748.495:499): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=officia comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "f06a7c45a2115c18691219d6b939874d972be34fcf74ebb1c74e3582f33ea433",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the start of systemd unit officia to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_START"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=officia comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -788,13 +1462,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_START msg=audit(1644144436.811:898): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=yet comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "0cadc47e443863834b414a5bcd5d371e8867f0fa41f81e284dec8b1205c80e34",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the start of systemd unit yet to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_START"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=yet comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -820,13 +1522,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_START msg=audit(1643032239.298:807): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=put comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "7c6dc2f1fc5f50b87081e4b6238bec75810fbde2e42c4cbc03cf1690c3861979",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the start of systemd unit put to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_START"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=put comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -852,13 +1582,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_START msg=audit(1643434045.225:725): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=magnam comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the start of systemd unit magnam to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_START"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=magnam comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -884,13 +1642,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1644311700.834:968): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=autem comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "3ca200f02ad2d375f730fcbc245530a99a513994e1483d8aaeddc5573f3c84a4",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit autem to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=autem comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -916,13 +1702,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_STOP msg=audit(1642317378.019:580): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=ut comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "d2225f59b20cdaa5fdb1a8114628efed6f513a4def364ca277117e7ccfb1be14",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the stop of systemd unit ut to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_STOP"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=ut comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -948,13 +1762,41 @@
     "severity": "unknown",
     "event_message": "type=SERVICE_START msg=audit(1642410287.683:615): pid=1 uid=0 auid=4294967295 ses=4294967295 msg='unit=consequuntur comm=\"systemd\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
     "alert_id": "24407f875cddf9d2e37cf5df8148c1e822de943f339fee218485579d3ac26da3",
-    "mitre_techniques": [],
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
+    "mitre_techniques": [
+      "T1048"
+    ],
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "reviewer": "OpenAI Codex",
-      "status": "insufficient_evidence",
+      "status": "scenario_context",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "scenario_context",
+        "ait_event_label": "dnsteal",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "AIT links the start of systemd unit consequuntur to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "type=SERVICE_START"
+              },
+              {
+                "field": "event_message",
+                "quote": "unit=consequuntur comm=\"systemd\""
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   {
@@ -980,7 +1822,11 @@
     "severity": "unknown",
     "event_message": "Jan 19 00:00:05 dnsmasq[14755]: query[A] 3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKBRrxMMXdIRorZ-.sqg1MoMTkg6RESb5dh7gLP6G3Le0QO7v/6Vk-.Zcfk/uFTp8a8MZSXEU7f3kBmDMWu86cnmIDF-.oG9vX9ilru2mWRwqqMSGOb9WjJz1BvfO7Y84-.4ZPBFWmyuyZ57PQZ6dSvzohsgzdMaM2F4lHE-.customers_2018.xlsx.db-99.brown.com from 172.21.240.214",
     "alert_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
+    "mitre_parent_techniques": [
+      "T1048"
+    ],
     "mitre_techniques": [
+      "T1048",
       "T1048.003"
     ],
     "mitre_label_provenance": {
@@ -988,7 +1834,33 @@
       "reviewer": "OpenAI Codex",
       "status": "supported",
       "review_status": "evidence_reviewed",
-      "is_ground_truth": false
+      "is_ground_truth": false,
+      "parent_attribution": {
+        "reviewer": "OpenAI Codex",
+        "reviewed_on": "2026-12-04",
+        "basis": "supported",
+        "mappings": [
+          {
+            "id": "T1048",
+            "name": "Exfiltration Over Alternative Protocol",
+            "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "query[A]"
+              },
+              {
+                "field": "event_message",
+                "quote": "3x6-.644-.iLaGOlfMHZKaedV*6n4J0GKB"
+              },
+              {
+                "field": "event_message",
+                "quote": "customers_2018.xlsx"
+              }
+            ]
+          }
+        ]
+      }
     }
   }
 ]

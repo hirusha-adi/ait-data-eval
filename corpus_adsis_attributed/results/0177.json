@@ -1,6 +1,24 @@
 {
   "event_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
   "alert_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[MX] taylorcruz.fox.org from 192.168.128.4"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "A resolver logged an ordinary lookup or reply. The name and record type supply insufficient evidence for reconnaissance, command and control or exfiltration.",

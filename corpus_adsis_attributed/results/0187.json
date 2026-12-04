@@ -1,6 +1,24 @@
 {
   "event_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
   "alert_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata flagged a possible scan after a connection to SMB port 445. This single connection does not show enumeration across ports or hosts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "A single SMB-port alert describes potential scanning. It lacks repeated probing, a scanner marker or an observed service-discovery action.",

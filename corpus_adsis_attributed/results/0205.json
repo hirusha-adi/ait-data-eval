@@ -1,6 +1,24 @@
 {
   "event_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
   "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1566",
+        "name": "Phishing",
+        "reason": "The webmail request submits a message. Email delivery is a possible phishing channel. The log gives no message content, recipient, lure or malicious link.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "POST /services/ajax.php/imp/sendMessage"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The webmail client submitted a message. Its content, recipient and intent are unknown.",

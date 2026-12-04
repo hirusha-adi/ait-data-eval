@@ -1,6 +1,29 @@
 {
   "event_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
   "alert_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the start of systemd unit magnam to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=magnam comm=\"systemd\""
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This lifecycle event identifies a systemd unit. Its start or stop during AIT's DNSteal activity does not itself show any files or DNS transfer.",

@@ -1,7 +1,35 @@
 {
   "status": "passed",
-  "reviewed_on": "2026-12-03",
+  "reviewed_on": "2026-12-04",
   "records": 222,
+  "parent_attribution": {
+    "records_with_parent": 222,
+    "assignments": 279,
+    "records_by_basis": {
+      "scenario_context": 70,
+      "supported": 98,
+      "telemetry_candidate": 54
+    },
+    "technique_counts": {
+      "T1003": 7,
+      "T1016": 1,
+      "T1018": 3,
+      "T1046": 22,
+      "T1048": 32,
+      "T1059": 2,
+      "T1071": 67,
+      "T1078": 30,
+      "T1087": 2,
+      "T1105": 10,
+      "T1110": 24,
+      "T1213": 9,
+      "T1505": 27,
+      "T1548": 24,
+      "T1552": 1,
+      "T1566": 1,
+      "T1595": 17
+    }
+  },
   "original_model_receipts_replayed": 222,
   "review_outcomes": {
     "supported": 98,
@@ -39,8 +67,8 @@
   "source_files_match_manifest": true,
   "clean_copy_byte_identical": true,
   "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
-  "events_sha256": "2b4ca06bc30e4f615b82e36e60ddb0f96a62f3df44f88b1e82f1f915703125a3",
-  "annotations_sha256": "87e7e234307275843e419a511984f98e20b754c5816da51536d44be17d748851",
-  "summary_sha256": "80318a638f5c3d435a0543f38b67ec5340371bad03fcebaa4d7e53a1e69f2460",
+  "events_sha256": "c8cd633e85a0f24c1f6f29c81ae2918622591f61cd2a1c134ba4abf020488107",
+  "annotations_sha256": "51d0786903a8a310b15e4cc10d34169c3c0ec14a4631d5beacb04aa0789da724",
+  "summary_sha256": "8cfa160352b8c801885863e50b84afd24692d67a44e230e5c61766bad3f22b45",
   "scope": "Source identities, original model outputs, evidence quotes, catalog relationships and reviewed export consistency."
 }

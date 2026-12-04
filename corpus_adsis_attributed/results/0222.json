@@ -1,6 +1,28 @@
 {
   "event_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
   "alert_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly for a.gedidigital.it on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "a.gedidigital.it"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",

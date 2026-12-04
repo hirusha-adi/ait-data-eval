@@ -1,6 +1,24 @@
 {
   "event_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
   "alert_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This HTTP alert reports a framing error or an unmatched response. The available transaction fields do not identify an adversary action.",

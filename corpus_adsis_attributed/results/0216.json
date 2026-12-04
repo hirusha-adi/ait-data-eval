@@ -1,6 +1,24 @@
 {
   "event_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
   "alert_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 465. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2230002:1] SURICATA TLS invalid record type"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",

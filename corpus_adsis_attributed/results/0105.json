@@ -1,6 +1,25 @@
 {
   "event_id": "b84eb77e1e67dbd3e9df08712e09a6521f3a3a23361be6dafb5a9ced7a55103d",
   "alert_id": "b84eb77e1e67dbd3e9df08712e09a6521f3a3a23361be6dafb5a9ced7a55103d",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The PAM record marks a root sudo session boundary. The originating user's request and the command are absent.",

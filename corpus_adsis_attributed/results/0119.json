@@ -1,6 +1,24 @@
 {
   "event_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
   "alert_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

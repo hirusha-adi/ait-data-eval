@@ -1,6 +1,24 @@
 {
   "event_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
   "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "FreshClam starts its signature updater, a client that normally retrieves files. This row records only the start of the update. It supplies no evidence of a transferred adversary tool.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ClamAV update process started"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The message records a scheduled antivirus update. It contains no indication of security-tool impairment.",

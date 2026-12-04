@@ -1,6 +1,29 @@
 {
   "event_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
   "alert_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "online_cracking",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "Suricata saw an unmatched HTTP response during AIT's cracking step. The request and any account, password or cracking action are missing.",

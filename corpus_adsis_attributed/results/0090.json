@@ -1,6 +1,25 @@
 {
   "event_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
   "alert_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The user requested a listing of sudo permissions. This entry shows neither the output of the listing nor an elevated command being run.",

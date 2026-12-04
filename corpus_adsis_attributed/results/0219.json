@@ -1,6 +1,28 @@
 {
   "event_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
   "alert_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS decoder reports a protocol anomaly for content.uplynk.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "content.uplynk.com"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The alert reports a TLS parsing or certificate anomaly. It supplies no payload or operation that identifies an adversary technique.",

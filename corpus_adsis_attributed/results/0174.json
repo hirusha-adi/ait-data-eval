@@ -1,6 +1,32 @@
 {
   "event_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
   "alert_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A]"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

@@ -1,6 +1,24 @@
 {
   "event_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
   "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The web client polls an application notification endpoint over HTTP. The protocol is observable, with no command content or evidence of adversary control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The request polls the application's notification endpoint. The access log shows no malicious operation.",

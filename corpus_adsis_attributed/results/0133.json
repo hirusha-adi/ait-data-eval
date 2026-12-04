@@ -1,6 +1,25 @@
 {
   "event_id": "20b374ff7270e6a170a659bb69a69d65434e7a962e1b2cdf6bc3cd28135f7025",
   "alert_id": "20b374ff7270e6a170a659bb69a69d65434e7a962e1b2cdf6bc3cd28135f7025",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "service_scan",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "A TLS decoder reported a malformed header during AIT's service scan. The handshake anomaly cannot distinguish a scanner from another protocol mismatch.",

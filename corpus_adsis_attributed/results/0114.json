@@ -1,6 +1,25 @@
 {
   "event_id": "01fb9824e57eae2a15b55d46a0b9d21f3c352b8e2d8996b1ebf129b74cd5403f",
   "alert_id": "01fb9824e57eae2a15b55d46a0b9d21f3c352b8e2d8996b1ebf129b74cd5403f",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "service_scan",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "Suricata observed a missing SMTP greeting. AIT associates this alert with service scanning, but this exchange cannot identify a scan method or MITRE child.",

@@ -230,11 +230,63 @@ class AttributionTests(unittest.TestCase):
                 check = json.loads((output / "verification.json").read_bytes())
                 self.assertEqual(check["subtechnique_parents"], {"T1059.004": "T1059"})
                 self.assertEqual(check["review_outcomes"], {"supported": 1, "insufficient_evidence": 1})
+                for i, basis in enumerate(("telemetry_candidate", "supported"), 1):
+                    path = output / "results" / f"{i:04d}.json"
+                    row = json.loads(path.read_bytes())
+                    row["parent_attribution"] = {
+                        "reviewer": "fixture AI", "reviewed_on": "2026-12-04", "basis": basis,
+                        "mappings": [suggestion("T1059") | {"name": catalog()["T1059"]["name"]}],
+                    }
+                    attribute.write_json(path, row)
+                self.assertEqual(attribute.main(args), 0)
+                snapshot = attribute.file_hashes(output)
+                self.assertEqual(attribute.main(args), 0)
+                self.assertEqual(attribute.file_hashes(output), snapshot)
+                exported = json.loads((output / "events.json").read_bytes())
+                self.assertEqual([e["mitre_parent_techniques"] for e in exported], [["T1059"], ["T1059"]])
+                self.assertEqual([e["mitre_techniques"] for e in exported], [["T1059"], ["T1059", "T1059.004"]])
+                self.assertEqual(exported[0]["mitre_label_provenance"]["status"], "telemetry_candidate")
+                self.assertEqual(json.loads((output / "malicious/example/events.json").read_bytes()), exported[:1])
+                summary = json.loads((output / "summary.json").read_bytes())
+                self.assertEqual(summary["supported_technique_count"], 1)
+                self.assertEqual(summary["parent_attribution"]["records_with_parent"], 2)
+                self.assertEqual(summary["parent_attribution"]["records_by_basis"], {"supported": 1, "telemetry_candidate": 1})
+                attribute.write_json(path, {k: v for k, v in row.items() if k != "parent_attribution"})
+                with self.assertRaisesRegex(ValueError, "needs a parent"):
+                    attribute.main(args)
                 row["techniques"][0]["evidence"][0]["quote"] = "absent from the alert"
                 attribute.write_json(path, row)
                 with self.assertRaisesRegex(ValueError, "evidence quote"):
                     attribute.main(args)
                 self.assertEqual(attribute.file_hashes(output)["events.json"], snapshot["events.json"])
+
+    def test_parent_attributions_validate_resolution_basis_and_corroborating_sources(self):
+        first, peer = event(1), event(2)
+        first["timestamp"] = peer["timestamp"] = "2022-01-15T00:00:00Z"
+        originals = attribute.events_by_id([first, peer])
+        meta = {first["event_id"]: {"scenario": "test", "event_labels": []},
+                peer["event_id"]: {"scenario": "test", "event_labels": ["activity"]}}
+        hierarchy = {"T1059.004": "T1059"}
+        base = {"reviewer": "fixture AI", "reviewed_on": "2026-12-04", "basis": "scenario_context",
+                "ait_event_label": "activity", "mappings": [suggestion("T1059") | {"name": catalog()["T1059"]["name"]}],
+                "corroboration": {"event_id": peer["event_id"], "shared_quotes": ["whoami"]}}
+        def validate(parent, techniques=()):
+            attribute.validate_parent_attribution({"techniques": list(techniques), "parent_attribution": parent},
+                                                  first, catalog(), hierarchy, originals, meta)
+        validate(base)
+        for change in ({"mappings": []}, {"mappings": [suggestion() | {"name": "Unix Shell"}]},
+                       {"mappings": base["mappings"] * 2}, {"basis": "supported"}, {"basis": "telemetry_candidate"},
+                       {"ait_event_label": "different"}, {"corroboration": {"event_id": "missing", "shared_quotes": ["whoami"]}},
+                       {"corroboration": {"event_id": peer["event_id"], "shared_quotes": ["not in the alert"]}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate(base | change)
+        peer["timestamp"] = "2022-01-16T00:00:00Z"
+        with self.assertRaisesRegex(ValueError, "corroborating"):
+            validate(base)
+        supported = {k: v for k, v in base.items() if k not in ("corroboration", "ait_event_label")} | {"basis": "supported"}
+        validate(supported, [suggestion()])
+        with self.assertRaisesRegex(ValueError, "match the reviewed"):
+            validate(supported | {"mappings": [suggestion("T1082") | {"name": catalog()["T1082"]["name"]}]}, [suggestion()])
 
     def test_export_preserves_original_fields_clean_copy_references_and_views(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -338,7 +390,11 @@ class AttributionTests(unittest.TestCase):
         def change_review_candidates(receipt):
             receipt["review_candidates"].append("T1082")
 
-        for mutation in (replace_final_id, change_quote, hide_failure, erase_labels, change_review_candidates):
+        def attach_unreviewed_parent(receipt):
+            receipt["parent_attribution"] = {"basis": "supported", "mappings": [suggestion("T1082")]}
+
+        for mutation in (replace_final_id, change_quote, hide_failure, erase_labels,
+                         change_review_candidates, attach_unreviewed_parent):
             with self.subTest(mutation=mutation.__name__), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
                 source, _, catalog_path = self.make_source(root, count=1)

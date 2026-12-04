@@ -1,6 +1,24 @@
 {
   "event_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
   "alert_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The detector reports a package-management user agent. It supplies no indication that an attacker requested a tool transfer.",

@@ -1,6 +1,24 @@
 {
   "event_id": "4ebf3ac3cb40ae9ed5b1f410fa1284b187c3b4b2f6ded9a0d6f46b4bf99534d2",
   "alert_id": "4ebf3ac3cb40ae9ed5b1f410fa1284b187c3b4b2f6ded9a0d6f46b4bf99534d2",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The DNS decoder saw a response without a matched request. The record supplies no malicious query or activity to attribute.",

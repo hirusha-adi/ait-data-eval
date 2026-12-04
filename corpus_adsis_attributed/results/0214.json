@@ -1,6 +1,39 @@
 {
   "event_id": "8392a467e0d505df4d299a8503aed2bbd8603e50f7d39fa94732f05f1f8ca731",
   "alert_id": "8392a467e0d505df4d299a8503aed2bbd8603e50f7d39fa94732f05f1f8ca731",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "service_scan",
+    "corroboration": {
+      "event_id": "f04d14f9a0a893e1c2bc99fa2d6498eeffe0fabcd8438f039fd459cf1efac3b3",
+      "shared_quotes": [
+        "SURICATA SMTP no server welcome message",
+        "172.21.131.50",
+        "587",
+        "172.21.128.119",
+        "34318"
+      ]
+    },
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "This Wazuh record repeats the same Suricata SMTP alert as AIT-labeled record 0113. The timestamp, endpoints, ports and signature match. The service_scan label supplies Network Service Discovery.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.21.131.50:587 -> 172.21.128.119:34318"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "This IDS message records a protocol anomaly. It does not show the originating action needed to assign a technique.",

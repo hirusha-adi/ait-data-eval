@@ -1,6 +1,24 @@
 {
   "event_id": "831eb896ce153fcbf28788c3c865d7f7f20dd448a49878e898164f4baa60a8ea",
   "alert_id": "831eb896ce153fcbf28788c3c865d7f7f20dd448a49878e898164f4baa60a8ea",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {

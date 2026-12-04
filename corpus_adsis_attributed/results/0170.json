@@ -1,6 +1,28 @@
 {
   "event_id": "588fb0d430487b89f6b67cafd4f21a109ffe04c87f77c0cc33dcd10d6b93a100",
   "alert_id": "588fb0d430487b89f6b67cafd4f21a109ffe04c87f77c0cc33dcd10d6b93a100",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "An ordinary DNS lookup triggered a top-level-domain rule. The queried name contains no file fragment, command or other evidence of an adversary technique.",

@@ -1,6 +1,28 @@
 {
   "event_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
   "alert_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Apache identifies this loopback HTTP OPTIONS request as an internal dummy connection. HTTP is the only connection to this parent. The log itself describes local server activity.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "OPTIONS * HTTP/1.0"
+          },
+          {
+            "field": "event_message",
+            "quote": "internal dummy connection"
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "Apache identifies its own loopback request as an internal dummy connection.",

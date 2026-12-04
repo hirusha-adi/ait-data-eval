@@ -1,6 +1,25 @@
 {
   "event_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
   "alert_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The system call records a kernel utility already running as root. It omits how that process obtained privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          }
+        ]
+      }
+    ]
+  },
   "status": "insufficient_evidence",
   "techniques": [],
   "note": "The audit row shows a kernel utility running as root. It omits the module, its purpose and how the process obtained privileges.",

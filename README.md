@@ -40,16 +40,18 @@ MITRE technique ground truth.
 
 ## Reviewed MITRE ATT&CK annotations
 
-Open the [reviewed sample](corpus_adsis_attributed/README.md) for per-alert mappings.
-On 3 December 2026, OpenAI Codex reviewed all 222 alerts against the log evidence,
-AIT's event labels and scenario description, and Enterprise ATT&CK v19.2.
-The evidence supports 155 assignments across 98 alerts. The other 124 have an
-empty `mitre_techniques` array and a recorded reason.
+All 222 attributed alerts carry a top-level ATT&CK ID in `mitre_parent_techniques`
+and in the `mitre_techniques` array read by ADSIS. On 4 December 2026, OpenAI
+Codex reviewed all 222 against their logs, AIT's event labels and Enterprise
+ATT&CK v19.2. The parent assignments are evidence-supported for 98 alerts,
+based on scenario context for 70, and telemetry candidates for 54. Each alert
+includes its basis, reason and exact evidence. [Reviewed sample](corpus_adsis_attributed/README.md)
 
 The DNS exfiltration example supports **T1048.003**. Seven web-shell requests
-explicitly request password cracking and support **T1110.002**. The 17 alerts
-grouped under `brute_force` contain CPU metrics or unmatched HTTP responses,
-which do not identify the cracking method. [DNS evidence](corpus_adsis_attributed/results/0066.json) · [Password-cracking evidence](corpus_adsis_attributed/results/0140.json)
+explicitly request password cracking and support **T1110.002**. All 17 alerts
+grouped under `brute_force` now carry parent **T1110** from AIT's cracking labels.
+The CPU metrics and unmatched HTTP responses leave the specific method open.
+[DNS evidence](corpus_adsis_attributed/results/0066.json) · [Password-cracking evidence](corpus_adsis_attributed/results/0140.json) · [Brute-force alerts](corpus_adsis_attributed/malicious/brute_force/events.json)
 
 ### Reproduce the export
 
@@ -100,7 +102,7 @@ every raw alert's original timestamp, description, agent IP and configured host
 in the source order. Positive event labels take precedence over time windows.
 Same-second projected fields are not treated as unique join keys.
 
-This dataset has no independent MITRE technique ground truth. Normalized
+The full source corpus has no independent MITRE technique ground truth. Its normalized
 `mitre_techniques`, `tactics`, and `custom_processed_data` technique arrays are
 empty; this means **unannotated**, not that no technique occurred. Original Wazuh
 MITRE rule mappings remain under

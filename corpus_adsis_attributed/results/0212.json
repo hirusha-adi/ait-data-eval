@@ -1,6 +1,24 @@
 {
   "event_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
   "alert_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
+  "parent_attribution": {
+    "reviewer": "OpenAI Codex",
+    "reviewed_on": "2026-12-04",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "nmaplowercheck1643528358"
+          }
+        ]
+      }
+    ]
+  },
   "status": "supported",
   "techniques": [
     {
