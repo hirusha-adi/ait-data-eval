@@ -1,8 +1,12 @@
 {
   "total_records": 500,
   "processed_records": 500,
+  "created_at": "2026-12-11",
   "reviewed_on": "2026-12-11",
+  "all_records_processed": true,
+  "labels_are": "model_attributions",
   "classification_review": {
+    "records": 500,
     "counts": {
       "malicious": 350,
       "legitimate": 150,
@@ -30,47 +34,128 @@
     "reconnaissance": 113,
     "web_attacks": 32
   },
+  "parent_attribution": {
+    "records_with_parent": 449,
+    "assignments": 946,
+    "technique_counts": {
+      "T1003": 29,
+      "T1005": 1,
+      "T1016": 1,
+      "T1018": 3,
+      "T1020": 72,
+      "T1030": 56,
+      "T1046": 61,
+      "T1048": 72,
+      "T1059": 32,
+      "T1071": 120,
+      "T1078": 79,
+      "T1083": 17,
+      "T1087": 18,
+      "T1095": 7,
+      "T1105": 10,
+      "T1110": 24,
+      "T1132": 32,
+      "T1213": 9,
+      "T1496": 11,
+      "T1505": 32,
+      "T1518": 3,
+      "T1548": 66,
+      "T1552": 1,
+      "T1555": 9,
+      "T1590": 29,
+      "T1592": 39,
+      "T1595": 113
+    },
+    "records_by_basis": {
+      "insufficient_evidence": 51,
+      "scenario_context": 130,
+      "supported": 220,
+      "telemetry_candidate": 99
+    }
+  },
   "attributions": {
     "records": 500,
-    "assignments": 1472,
-    "distinct_ids": 48,
+    "assignments": 1492,
+    "distinct_ids": 46,
     "assignments_by_basis": {
-      "supported": 909,
-      "scenario_context": 399,
+      "supported": 910,
+      "scenario_context": 418,
       "telemetry_candidate": 164
     },
     "records_by_basis": {
-      "supported": 222,
-      "scenario_context": 128,
+      "supported": 220,
+      "scenario_context": 130,
       "telemetry_candidate": 99,
       "insufficient_evidence": 51
     },
     "records_with_multiple": 410,
     "records_without_assignments": 51,
-    "parent_assignments": 927,
-    "subtechnique_assignments": 545
+    "parent_assignments": 946,
+    "subtechnique_assignments": 546
   },
   "added_alerts": {
     "records": 278,
-    "assignments": 647,
+    "assignments": 667,
     "distinct_ids": 31,
     "assignments_by_basis": {
-      "supported": 392,
-      "scenario_context": 173,
+      "supported": 393,
+      "scenario_context": 192,
       "telemetry_candidate": 82
     },
     "records_by_basis": {
-      "supported": 118,
+      "supported": 116,
       "insufficient_evidence": 51,
-      "scenario_context": 58,
+      "scenario_context": 60,
       "telemetry_candidate": 51
     },
     "records_with_multiple": 207,
     "records_without_assignments": 51,
-    "parent_assignments": 419,
-    "subtechnique_assignments": 228
+    "parent_assignments": 438,
+    "subtechnique_assignments": 229
   },
+  "attribution_models": {
+    "gpt-6": 500
+  },
+  "counts": {
+    "supported": 232,
+    "insufficient_evidence": 268
+  },
+  "records_with_a_subtechnique": 360,
+  "supported_technique_count": 564,
   "technique_counts": {
+    "T1003.008": 11,
+    "T1005": 1,
+    "T1016": 1,
+    "T1020": 42,
+    "T1030": 56,
+    "T1046": 22,
+    "T1048.003": 56,
+    "T1059": 18,
+    "T1059.004": 14,
+    "T1071.001": 32,
+    "T1078": 1,
+    "T1078.003": 49,
+    "T1083": 1,
+    "T1087": 9,
+    "T1087.001": 3,
+    "T1095": 7,
+    "T1105": 7,
+    "T1110.002": 7,
+    "T1132.001": 32,
+    "T1213.006": 9,
+    "T1505.003": 32,
+    "T1518.001": 1,
+    "T1548.003": 28,
+    "T1552.001": 1,
+    "T1555": 9,
+    "T1590": 1,
+    "T1592": 18,
+    "T1592.002": 17,
+    "T1595": 22,
+    "T1595.002": 3,
+    "T1595.003": 54
+  },
+  "all_technique_counts": {
     "T1003": 29,
     "T1003.008": 29,
     "T1005": 1,
@@ -83,17 +168,15 @@
     "T1048.003": 72,
     "T1059": 32,
     "T1059.004": 14,
-    "T1069": 1,
-    "T1069.001": 1,
     "T1071": 120,
     "T1071.001": 50,
     "T1071.004": 40,
-    "T1078": 78,
-    "T1078.003": 72,
+    "T1078": 79,
+    "T1078.003": 73,
     "T1083": 17,
     "T1087": 18,
     "T1087.001": 9,
-    "T1095": 2,
+    "T1095": 7,
     "T1105": 10,
     "T1110": 24,
     "T1110.002": 24,
@@ -107,12 +190,12 @@
     "T1505.003": 32,
     "T1518": 3,
     "T1518.001": 3,
-    "T1548": 65,
-    "T1548.003": 65,
+    "T1548": 66,
+    "T1548.003": 66,
     "T1552": 1,
     "T1552.001": 1,
     "T1555": 9,
-    "T1590": 16,
+    "T1590": 29,
     "T1590.002": 2,
     "T1592": 39,
     "T1592.002": 21,
@@ -120,5 +203,75 @@
     "T1595.002": 3,
     "T1595.003": 55
   },
-  "independent_mitre_accuracy": null
+  "independent_mitre_accuracy": null,
+  "model_counts": {
+    "abstained": 165,
+    "suggested": 57
+  },
+  "suggested_technique_count": 57,
+  "api_requests": 288,
+  "provider_reported_usage": {
+    "prompt_tokens": 229878,
+    "completion_tokens": 49017,
+    "total_tokens": 278895,
+    "cost": 0.851892
+  },
+  "provider_review_scope": {
+    "inherited_receipts": 222,
+    "direct_reviews_without_provider_requests": 278
+  },
+  "source_unchanged": true,
+  "output_hashes": {
+    "events.clean.json": "e0a3433a72746d02ea8e6e2920ac428bf1873d6b8577549e10bd9d97708684c9",
+    "events.json": "8cb68a5a67d702876e6c27eee44a365fc3e424adac02698928847894355f9b16",
+    "legitimate/events.json": "ed9a69cccf49eb24e99bf1d305001f07244427a1bf72bb3bf23b0e8dee85fb34",
+    "malicious/account_switching/events.json": "c377ccb5dd2dfc93d97132ba2f13c8e1138e860a84898abb0a7aa796c8e2e8d1",
+    "malicious/brute_force/events.json": "5cf4afff08346e682baac19e2d7efb3c0ef82dd14de7e3459bb0e2438b269cf2",
+    "malicious/data_exfiltration/events.json": "52ee6abd66b8d9cc0ea344275fbb16c060740fb27c24d2312728fb89ee8e4006",
+    "malicious/events.json": "d7b4ac49ba134139c5ea451b86ea29dc4cd89336cd24dad6ded4a8efb1939e24",
+    "malicious/privilege_escalation/events.json": "93aac519bbe8a9851943c673323d55e68b51a089da11ac9b4988c7008dcc9c90",
+    "malicious/reconnaissance/events.json": "ad0c0d8b6366b7abdf1c4acea67d133bc1e203f41449c4fd3f3e9f27c33c0563",
+    "malicious/web_attacks/events.json": "71d154f6b792474096c9e40545034ec4527b9cb77bd052598460617728700473",
+    "uncertain/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "config": {
+    "schema_version": 2,
+    "source": "source",
+    "source_files": {
+      "labels.jsonl": "39e74c2ea930c7b801c76be98c8a2be663d26beb41b921e3d24cdf6b13c08069",
+      "summary.json": "c3b4d107aae8d55dc81026d6359edc9083cbb6f85a682c312b8108b0e9b08d0b",
+      "validation.json": "705668d83ee77e88406e4f640c3576ab7635ac1e81a1235f780ebb195c96d62a"
+    },
+    "base_corpus": "corpus_adsis_attributed",
+    "base_commit": "2eb003863e255e7c27a45353dea62e30173ec88b",
+    "base_events_sha256": "49ce6302b130c76f885887a5f3ab03c1598022f5d3f35bd20c40f43957d59730",
+    "source_labels_sha256": "39e74c2ea930c7b801c76be98c8a2be663d26beb41b921e3d24cdf6b13c08069",
+    "attack_catalog": "Enterprise ATT&CK v19.2",
+    "catalog_path": "../ADSIS/rag_data/mitre_enterprise_raw.json",
+    "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+    "active_techniques": 697,
+    "reviewed_on": "2026-12-11",
+    "inherited_reviews": 222,
+    "direct_reviews": 278,
+    "model": "gpt-6",
+    "direct_reviewer_model": "gpt-6",
+    "new_provider_proposal_requests": 0,
+    "inherited_provider_model": "openai/gpt-4.1",
+    "inherited_manifest_sha256": "fb57b5720c45b5591f1711f609f30606b8c502597255a47263105b73e0fde399",
+    "selection_script": "scripts/select_adsis_extension.py",
+    "rebuild_script": "scripts/build_adsis_extension.py",
+    "script_sha256": "f7d1dee95b0c35ca300df1c7726d37c850b82ae7ea3001deb4012d8de43f588b",
+    "script_hashes": {
+      "scripts/adsis_wazuh_input.py": "e77ff2a58a559df00d0ce87759445231568572a6a33427dc341f58a9557574e9",
+      "scripts/build_adsis_extension.py": "f7d1dee95b0c35ca300df1c7726d37c850b82ae7ea3001deb4012d8de43f588b",
+      "scripts/select_adsis_extension.py": "7fdfcee5e2f7527133bf68735d32188585e4a626c4f9ce73c22eb717bd728895",
+      "scripts/adsis_extension_metadata.py": "6e0810018640116f025a8239c1e1d5030daacbc1f62ba33ee4aed62e77a937c5",
+      "scripts/adsis_extension_sources.py": "106b652a085fea9115349bf5b2d1ab1de2be1a00fd80dd13f9890a92fa41b292",
+      "scripts/adsis_extension_provenance.py": "7bf45ac8fdfe8c21ded92de88372ecb3e38a2a4e2f377c62225d89989ca38936",
+      "scripts/adsis_extended_stats.py": "2e7a11c2471a78ed0861e831ffc8f38197f23180bf4e40cb88ea7dde019b24fb",
+      "scripts/sample_adsis_attribute.py": "7c531530ebe161f7769e5ccae4a9b69bae0ac3e9173a391ba7337e57329f957d",
+      "scripts/sample_adsis.py": "68c48a2790d6829bea58638a31b06569eb315f7eeee7a347eae2edca47aa4a21",
+      "scripts/prepare_dataset.py": "926935d1aaf88c53e11d4dcf4b65b8dcf572a302b4c4b2376e19d22c72f0cb72"
+    }
+  }
 }

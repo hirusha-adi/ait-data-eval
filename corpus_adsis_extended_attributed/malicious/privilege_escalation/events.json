@@ -4553,59 +4553,92 @@
       "classification": "malicious",
       "attack_category": "privilege_escalation",
       "basis": "ait_event_label",
-      "reason": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+      "reason": "AIT labels this request escalated_sudo_command. The sudo record shows jhall listing delegated privileges for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The later entries establish the connection to privilege escalation (russellmitchell_aminer.json lines 3892–3894).",
       "evidence": [
         "sudo:    jhall",
         "USER=root ; COMMAND=list"
       ]
     },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "jhall queried the root elevation policy through sudo before a privileged read logged in russellmitchell_aminer.json line 3892.",
+        "reason": "The sudo record shows jhall listing delegated privileges for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The later entries establish the connection to privilege escalation (russellmitchell_aminer.json lines 3892–3894).",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "sudo:    jhall"
+            "quote": "jhall : TTY=pts/1"
           },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported"
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The privilege query used an existing account the attacker had acquired. russellmitchell_aminer.json lines 3884–3887 records www-data switching to jhall on the intranet server’s pts/1 18 seconds before this request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context"
       },
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "The sudo list operation queries the commands this user may run with elevated privileges.",
+        "reason": "The sudo entry records a privilege-list request. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The related sudo entries identify how the attacker used the listed delegation (russellmitchell_aminer.json lines 3892–3894).",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "sudo:    jhall"
+            "quote": "sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
           },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported",
+        "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "russellmitchell_aminer.json lines 3884–3887 records www-data switching to jhall on the intranet server’s pts/1 18 seconds before this request. The local Unix session subsequently requested the privileges of that account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+    "reason": "jhall queried the sudo policy for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. See russellmitchell_aminer.json lines 3892–3894.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "status": "supported",
-      "model": "gpt-6"
+      "status": "scenario_context",
+      "model": "gpt-6",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -6894,7 +6927,7 @@
       "classification": "malicious",
       "attack_category": "privilege_escalation",
       "basis": "ait_event_label",
-      "reason": "AIT labels this action escalated_sudo_command. phopkins requested the list of sudo privileges available to the account via sudo on pts/1.",
+      "reason": "AIT labels this request escalated_sudo_command. The sudo record shows phopkins listing delegated privileges for the root account. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. The later entries establish the connection to privilege escalation (fox_wazuh.json lines 447152–447157).",
       "evidence": [
         "phopkins : TTY=pts/1",
         "USER=root",
@@ -6902,20 +6935,20 @@
       ]
     },
     "mitre_parent_techniques": [
-      "T1069",
+      "T1548",
       "T1078"
     ],
     "mitre_techniques": [
-      "T1069",
+      "T1548",
       "T1078",
-      "T1069.001",
+      "T1548.003",
       "T1078.003"
     ],
     "mitre_attributions": [
       {
-        "id": "T1069",
-        "name": "Permission Groups Discovery",
-        "reason": "phopkins queried the permission settings delegated by sudo on the intranet host. Command=list records the request.",
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo record shows phopkins listing delegated privileges for the root account. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. The later entries establish the connection to privilege escalation (fox_wazuh.json lines 447152–447157).",
         "evidence": [
           {
             "field": "event_message",
@@ -6923,15 +6956,15 @@
           },
           {
             "field": "event_message",
-            "quote": "COMMAND=list"
+            "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported"
+        "basis": "scenario_context"
       },
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "phopkins used the acquired account to invoke sudo. fox_wazuh.json line 447148 records www-data switching to phopkins on pts/1.",
+        "reason": "The privilege query used an existing account the attacker had acquired. fox_wazuh.json lines 447148–447149 records www-data switching to phopkins on the intranet server’s pts/1 10 seconds before this request.",
         "evidence": [
           {
             "field": "event_message",
@@ -6941,26 +6974,30 @@
         "basis": "scenario_context"
       },
       {
-        "id": "T1069.001",
-        "name": "Local Groups",
-        "reason": "The query concerns local sudo permissions for phopkins on this host. The output of the query is absent.",
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo entry records a privilege-list request. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. The related sudo entries identify how the attacker used the listed delegation (fox_wazuh.json lines 447152–447157).",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          },
           {
             "field": "event_message",
             "quote": "phopkins : TTY=pts/1"
           },
           {
             "field": "event_message",
-            "quote": "COMMAND=list"
+            "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported",
-        "parent_id": "T1069"
+        "basis": "scenario_context",
+        "parent_id": "T1548"
       },
       {
         "id": "T1078.003",
         "name": "Local Accounts",
-        "reason": "phopkins invoked sudo from the same terminal as the successful local Unix user change. fox_wazuh.json line 447148 records www-data switching to phopkins on pts/1.",
+        "reason": "fox_wazuh.json lines 447148–447149 records www-data switching to phopkins on the intranet server’s pts/1 10 seconds before this request. The local Unix session subsequently requested the privileges of that account.",
         "evidence": [
           {
             "field": "event_message",
@@ -6971,11 +7008,12 @@
         "parent_id": "T1078"
       }
     ],
-    "reason": "phopkins requested the list of sudo privileges available to the account via sudo on pts/1.",
+    "reason": "phopkins queried the sudo policy for the root account. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. See fox_wazuh.json lines 447152–447157.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "status": "supported",
-      "model": "gpt-6"
+      "status": "scenario_context",
+      "model": "gpt-6",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {

@@ -1,12 +1,315 @@
 {
   "valid": true,
+  "error_count": 0,
+  "errors": [],
+  "unique_records": 500,
   "unique_alert_ids": 500,
+  "classification_counts": {
+    "malicious": 318,
+    "legitimate": 92,
+    "uncertain": 90
+  },
   "inherited_source_rows_matched": 222,
-  "distinct_new_message_groups": 278,
-  "new_message_groups_already_in_base": 0,
   "added_by_detector": {
     "aminer": 92,
     "suricata": 93,
     "wazuh": 93
+  },
+  "distinct_new_message_groups": 278,
+  "new_message_groups_already_in_base": 0,
+  "global_distinct_raw_message_groups": 499,
+  "global_scenario_counts": {
+    "shaw": 56,
+    "wilson": 54,
+    "russellmitchell": 61,
+    "wheeler": 59,
+    "harrison": 77,
+    "santos": 79,
+    "fox": 58,
+    "wardbeck": 56
+  },
+  "global_detector_counts": {
+    "aminer": 208,
+    "wazuh": 149,
+    "suricata": 143
+  },
+  "global_native_label_counts": {
+    "attacker_change_user": 50,
+    "crack_passwords": 11,
+    "online_cracking": 6,
+    "dnsteal": 70,
+    "escalated_sudo_command": 66,
+    "dirb": 51,
+    "service_scan": 36,
+    "wpscan": 3,
+    "webshell_cmd": 25
+  },
+  "clean_input_field_count": 22,
+  "groups": {
+    "malicious/account_switching": {
+      "available": 100,
+      "selected": 50,
+      "scenario_counts": {
+        "shaw": 7,
+        "wilson": 7,
+        "russellmitchell": 6,
+        "wheeler": 6,
+        "harrison": 6,
+        "santos": 6,
+        "fox": 6,
+        "wardbeck": 6
+      },
+      "detector_counts": {
+        "aminer": 32,
+        "wazuh": 18
+      },
+      "native_event_label_counts": {
+        "attacker_change_user": 50
+      },
+      "distinct_message_groups": 50,
+      "reused_message_group_records": 0
+    },
+    "malicious/brute_force": {
+      "available": 17,
+      "selected": 17,
+      "scenario_counts": {
+        "shaw": 2,
+        "wilson": 1,
+        "russellmitchell": 2,
+        "harrison": 1,
+        "santos": 6,
+        "fox": 3,
+        "wardbeck": 2
+      },
+      "detector_counts": {
+        "aminer": 11,
+        "suricata": 6
+      },
+      "native_event_label_counts": {
+        "crack_passwords": 11,
+        "online_cracking": 6
+      },
+      "distinct_message_groups": 17,
+      "reused_message_group_records": 0
+    },
+    "malicious/data_exfiltration": {
+      "available": 72934,
+      "selected": 70,
+      "scenario_counts": {
+        "shaw": 2,
+        "wilson": 7,
+        "russellmitchell": 6,
+        "wheeler": 7,
+        "harrison": 20,
+        "santos": 18,
+        "fox": 6,
+        "wardbeck": 4
+      },
+      "detector_counts": {
+        "aminer": 42,
+        "suricata": 28
+      },
+      "native_event_label_counts": {
+        "dnsteal": 70
+      },
+      "distinct_message_groups": 70,
+      "reused_message_group_records": 0
+    },
+    "malicious/privilege_escalation": {
+      "available": 183,
+      "selected": 66,
+      "scenario_counts": {
+        "shaw": 9,
+        "wilson": 7,
+        "russellmitchell": 8,
+        "wheeler": 9,
+        "harrison": 10,
+        "santos": 9,
+        "fox": 6,
+        "wardbeck": 8
+      },
+      "detector_counts": {
+        "aminer": 27,
+        "wazuh": 39
+      },
+      "native_event_label_counts": {
+        "escalated_sudo_command": 66
+      },
+      "distinct_message_groups": 66,
+      "reused_message_group_records": 0
+    },
+    "malicious/reconnaissance": {
+      "available": 1743977,
+      "selected": 90,
+      "scenario_counts": {
+        "shaw": 9,
+        "wilson": 10,
+        "russellmitchell": 12,
+        "wheeler": 12,
+        "harrison": 13,
+        "santos": 12,
+        "fox": 12,
+        "wardbeck": 10
+      },
+      "detector_counts": {
+        "aminer": 24,
+        "suricata": 35,
+        "wazuh": 31
+      },
+      "native_event_label_counts": {
+        "dirb": 51,
+        "service_scan": 36,
+        "wpscan": 3
+      },
+      "distinct_message_groups": 90,
+      "reused_message_group_records": 0
+    },
+    "malicious/web_attacks": {
+      "available": 25,
+      "selected": 25,
+      "scenario_counts": {
+        "shaw": 3,
+        "wilson": 3,
+        "russellmitchell": 3,
+        "wheeler": 2,
+        "harrison": 3,
+        "santos": 4,
+        "fox": 3,
+        "wardbeck": 4
+      },
+      "detector_counts": {
+        "aminer": 25
+      },
+      "native_event_label_counts": {
+        "webshell_cmd": 25
+      },
+      "distinct_message_groups": 24,
+      "reused_message_group_records": 1
+    },
+    "legitimate": {
+      "available": 636035,
+      "selected": 92,
+      "scenario_counts": {
+        "shaw": 12,
+        "wilson": 10,
+        "russellmitchell": 12,
+        "wheeler": 12,
+        "harrison": 12,
+        "santos": 12,
+        "fox": 11,
+        "wardbeck": 11
+      },
+      "detector_counts": {
+        "suricata": 37,
+        "aminer": 24,
+        "wazuh": 31
+      },
+      "native_event_label_counts": {},
+      "distinct_message_groups": 92,
+      "reused_message_group_records": 0
+    },
+    "uncertain": {
+      "available": 14557,
+      "selected": 90,
+      "scenario_counts": {
+        "shaw": 12,
+        "wilson": 9,
+        "russellmitchell": 12,
+        "wheeler": 11,
+        "harrison": 12,
+        "santos": 12,
+        "fox": 11,
+        "wardbeck": 11
+      },
+      "detector_counts": {
+        "suricata": 37,
+        "aminer": 23,
+        "wazuh": 30
+      },
+      "native_event_label_counts": {},
+      "distinct_message_groups": 90,
+      "reused_message_group_records": 0
+    }
+  },
+  "upstream_verification": {
+    "selected_source_provenance_references_checked": 500,
+    "representative_original_rows_checked": 500,
+    "official_annotation_references_checked": 500,
+    "original_detector_occurrences_checked": 512,
+    "official_annotation_occurrences_checked": 512,
+    "labels_file_sha256": "39e74c2ea930c7b801c76be98c8a2be663d26beb41b921e3d24cdf6b13c08069",
+    "source_summary_sha256": "0f0050fd8970c0cce5e9e018c4f41196da8ef083c0e7e1fcea47d3eb5f36a019",
+    "full_category_partition_rows_streamed_for_source_membership": 2467828,
+    "held_out_labels_exact_full_source_equality": true
+  },
+  "selected_source_provenance_references_checked": 500,
+  "official_annotation_references_checked": 500,
+  "representative_original_rows_checked": 500,
+  "held_out_labels_exact_full_source_equality": true,
+  "full_category_partition_rows_streamed_for_source_membership": 2467828,
+  "adsis_offline_compatibility": {
+    "clean": {
+      "records_checked": 500,
+      "canonical_records_parsed": 492,
+      "canonical_parser_rejections": [
+        "0b27f2adc6dabac369298e6c88d1a4bb6f5c131cbee994ab6fc8a9fe002ac79d",
+        "129b1236338fab11b47fb36f154c69d1d56b19d6857a6abbf4078d889111be22",
+        "042cb25af61842c0e87f4289f32fdd1522c11d8d5215fe44d606f9cbfe120d35",
+        "7451d241ba542a907ca02d030fd3ea5a6cd60ecbde7ff07af59938f9b4c5be85",
+        "2f5b44a0d07ec45d0596420d6196fdca44ea88ac4dccb71c7ef1e277741d0dd4",
+        "5ffb88c578bc4c47621aec9e01e0796468d6aa2bc66278239dcf39f4b920aa83",
+        "03fe4d3c6979e9fde42af21de99365c84a6c4cc8255115e0658fc065f31efb07",
+        "0519e9f0bd3e480be1c91ff2e7ff19f2f67d563e3c2a811adb18146f47f3a263"
+      ],
+      "compound_audit_alerts": [
+        "0b27f2adc6dabac369298e6c88d1a4bb6f5c131cbee994ab6fc8a9fe002ac79d",
+        "129b1236338fab11b47fb36f154c69d1d56b19d6857a6abbf4078d889111be22",
+        "042cb25af61842c0e87f4289f32fdd1522c11d8d5215fe44d606f9cbfe120d35",
+        "7451d241ba542a907ca02d030fd3ea5a6cd60ecbde7ff07af59938f9b4c5be85",
+        "2f5b44a0d07ec45d0596420d6196fdca44ea88ac4dccb71c7ef1e277741d0dd4",
+        "5ffb88c578bc4c47621aec9e01e0796468d6aa2bc66278239dcf39f4b920aa83",
+        "03fe4d3c6979e9fde42af21de99365c84a6c4cc8255115e0658fc065f31efb07",
+        "0519e9f0bd3e480be1c91ff2e7ff19f2f67d563e3c2a811adb18146f47f3a263"
+      ],
+      "prepared_records_parsed": 500,
+      "stable_alert_id_preserved_count": 500,
+      "original_event_message_preserved_count": 500,
+      "source_mitre_mapping_present_count": 0,
+      "records_without_source_mapping": 500
+    },
+    "attributed": {
+      "records_checked": 500,
+      "canonical_records_parsed": 492,
+      "canonical_parser_rejections": [
+        "0b27f2adc6dabac369298e6c88d1a4bb6f5c131cbee994ab6fc8a9fe002ac79d",
+        "129b1236338fab11b47fb36f154c69d1d56b19d6857a6abbf4078d889111be22",
+        "042cb25af61842c0e87f4289f32fdd1522c11d8d5215fe44d606f9cbfe120d35",
+        "7451d241ba542a907ca02d030fd3ea5a6cd60ecbde7ff07af59938f9b4c5be85",
+        "2f5b44a0d07ec45d0596420d6196fdca44ea88ac4dccb71c7ef1e277741d0dd4",
+        "5ffb88c578bc4c47621aec9e01e0796468d6aa2bc66278239dcf39f4b920aa83",
+        "03fe4d3c6979e9fde42af21de99365c84a6c4cc8255115e0658fc065f31efb07",
+        "0519e9f0bd3e480be1c91ff2e7ff19f2f67d563e3c2a811adb18146f47f3a263"
+      ],
+      "compound_audit_alerts": [
+        "0b27f2adc6dabac369298e6c88d1a4bb6f5c131cbee994ab6fc8a9fe002ac79d",
+        "129b1236338fab11b47fb36f154c69d1d56b19d6857a6abbf4078d889111be22",
+        "042cb25af61842c0e87f4289f32fdd1522c11d8d5215fe44d606f9cbfe120d35",
+        "7451d241ba542a907ca02d030fd3ea5a6cd60ecbde7ff07af59938f9b4c5be85",
+        "2f5b44a0d07ec45d0596420d6196fdca44ea88ac4dccb71c7ef1e277741d0dd4",
+        "5ffb88c578bc4c47621aec9e01e0796468d6aa2bc66278239dcf39f4b920aa83",
+        "03fe4d3c6979e9fde42af21de99365c84a6c4cc8255115e0658fc065f31efb07",
+        "0519e9f0bd3e480be1c91ff2e7ff19f2f67d563e3c2a811adb18146f47f3a263"
+      ],
+      "prepared_records_parsed": 500,
+      "stable_alert_id_preserved_count": 500,
+      "original_event_message_preserved_count": 500,
+      "source_mitre_mapping_present_count": 449,
+      "records_without_source_mapping": 51
+    },
+    "adsis_commit": "b253bad79a583edd16235e87e5aed472db0c66fa",
+    "clean_sha256": "e0a3433a72746d02ea8e6e2920ac428bf1873d6b8577549e10bd9d97708684c9",
+    "attributed_sha256": "8cb68a5a67d702876e6c27eee44a365fc3e424adac02698928847894355f9b16",
+    "prepared_clean_sha256": "718905c86e35c5f275b5f6962a4ad94297df62268d8dfad4069d62e18ee58335",
+    "prepared_attributed_sha256": "17a630e74972ef136eea30a97dfc397fbc97a2b806ee3ce568754421d7a8df20"
   }
 }

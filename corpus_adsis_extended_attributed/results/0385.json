@@ -50,6 +50,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.21.131.50:587. The same client, 172.21.128.119, also tested HTTP at 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json line 108088). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.131.50\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.21.128.119\""
+          }
+        ]
       }
     ],
     "subtechniques": [],

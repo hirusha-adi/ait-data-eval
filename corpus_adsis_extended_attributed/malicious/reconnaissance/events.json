@@ -6886,11 +6886,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -6932,6 +6934,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 192.168.128.4:587. The same client, 192.168.130.77, also tested HTTP at 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json line 35688). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.128.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          }
+        ]
       }
     ],
     "reason": "At 12:17:26 UTC the mail submission flow involved client 192.168.130.77 and server 192.168.128.4:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
@@ -6979,11 +7001,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7025,6 +7049,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.28.192.4:587. The same client, 172.28.192.242, also tested HTTP at 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json line 152334). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.28.192.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          }
+        ]
       }
     ],
     "reason": "At 07:16:31 UTC the mail submission flow involved client 172.28.192.242 and server 172.28.192.4:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
@@ -7165,11 +7209,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7211,6 +7257,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.21.131.50:587. The same client, 172.21.128.119, also tested HTTP at 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json line 108088). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.131.50\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.21.128.119\""
+          }
+        ]
       }
     ],
     "reason": "At 11:21:44 UTC the mail submission flow involved client 172.21.128.119 and server 172.21.131.50:587. The scanner attribution draws on the companion probes. The same client 172.21.128.119 sent an Nmap HTTP probe to 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json, line 108088).",
@@ -7350,11 +7416,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7396,6 +7464,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.132.56.171:587. The same client, 10.132.56.81, also tested HTTP at 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json line 74382). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.132.56.171\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.132.56.81\""
+          }
+        ]
       }
     ],
     "reason": "At 12:11:12 UTC the mail submission flow involved client 10.132.56.81 and server 10.132.56.171:587. The scanner attribution draws on the companion probes. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74382).",
@@ -7629,11 +7717,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7675,6 +7765,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 192.168.128.4:587. The same client, 192.168.130.77, also tested HTTP at 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json line 35688). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.128.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          }
+        ]
       }
     ],
     "reason": "At 12:17:26 UTC the mail submission flow involved client 192.168.130.77 and server 192.168.128.4:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
@@ -7722,11 +7832,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7768,6 +7880,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.237.2.255:587. The same client, 172.28.192.242, also tested HTTP at 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json line 152334). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.2.255\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          }
+        ]
       }
     ],
     "reason": "At 07:16:31 UTC the mail submission flow involved client 172.28.192.242 and server 10.237.2.255:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
@@ -7815,11 +7947,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7861,6 +7995,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.19.130.4:587. The same client, 192.168.230.122, also tested HTTP at 172.19.130.68:80 at 03:57:01 UTC (russellmitchell_wazuh.json line 25421). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.19.130.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.230.122\""
+          }
+        ]
       }
     ],
     "reason": "At 03:56:59 UTC the mail submission flow involved client 192.168.230.122 and server 172.19.130.4:587. The scanner attribution draws on the companion probes. The same client 192.168.230.122 sent an Nmap HTTP probe to 172.19.130.68:80 at 03:57:01 UTC (russellmitchell_wazuh.json, line 25421).",
@@ -7908,11 +8062,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -7954,6 +8110,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.21.131.50:587. The same client, 172.21.128.119, also tested HTTP at 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json line 108088). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.131.50\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.21.128.119\""
+          }
+        ]
       }
     ],
     "reason": "At 11:21:43 UTC the mail submission flow involved client 172.21.128.119 and server 172.21.131.50:587. The scanner attribution draws on the companion probes. The same client 172.21.128.119 sent an Nmap HTTP probe to 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json, line 108088).",
@@ -8093,11 +8269,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -8139,6 +8317,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.132.56.171:587. The same client, 10.132.56.81, also tested HTTP at 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json line 74382). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.132.56.171\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.132.56.81\""
+          }
+        ]
       }
     ],
     "reason": "At 12:11:12 UTC the mail submission flow involved client 10.132.56.81 and server 10.132.56.171:587. The scanner attribution draws on the companion probes. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74382).",
@@ -8186,11 +8384,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -8232,6 +8432,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.38.242.195:587. The same client, 172.27.181.218, also tested HTTP at 172.27.180.4:80 at 07:39:18 UTC (wheeler_wazuh.json line 151443). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.38.242.195\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.27.181.218\""
+          }
+        ]
       }
     ],
     "reason": "At 07:39:16 UTC the mail submission flow involved client 172.27.181.218 and server 10.38.242.195:587. The scanner attribution draws on the companion probes. The same client 172.27.181.218 sent an Nmap HTTP probe to 172.27.180.4:80 at 07:39:18 UTC (wheeler_wazuh.json, line 151443).",
@@ -8279,11 +8499,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -8325,6 +8547,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.182.193.181:587. The same client, 192.168.226.71, also tested HTTP at 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json line 152317). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.193.181\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.226.71\""
+          }
+        ]
       }
     ],
     "reason": "At 10:59:26 UTC the mail submission flow involved client 192.168.226.71 and server 10.182.193.181:587. The scanner attribution draws on the companion probes. The same client 192.168.226.71 sent an Nmap HTTP probe to 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json, line 152317).",
@@ -8372,11 +8614,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -8418,6 +8662,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.17.131.81:587. The same client, 192.168.130.77, also tested HTTP at 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json line 35688). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.17.131.81\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          }
+        ]
       }
     ],
     "reason": "At 12:17:29 UTC the mail submission flow involved client 192.168.130.77 and server 172.17.131.81:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
@@ -8557,11 +8821,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -8603,6 +8869,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.237.2.255:587. The same client, 172.28.192.242, also tested HTTP at 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json line 152334). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.2.255\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          }
+        ]
       }
     ],
     "reason": "At 07:16:34 UTC the mail submission flow involved client 172.28.192.242 and server 10.237.2.255:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",

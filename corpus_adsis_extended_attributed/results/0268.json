@@ -3,49 +3,78 @@
   "alert_id": "0fcfa7b246cb154ef7a749a0ca818c7bbbd640b8aaaed74cea88dd09f09e7e0e",
   "input_sha256": "761c64fb0305d457843ae85a999464e73873ba41a8a9c4f7c08cd11374475782",
   "review_method": "direct_evidence_review",
-  "status": "supported",
-  "note": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
-  "techniques": [
-    {
-      "id": "T1548.003",
-      "name": "Sudo and Sudo Caching",
-      "reason": "The sudo list operation queries the commands this user may run with elevated privileges.",
-      "evidence": [
-        {
-          "field": "event_message",
-          "quote": "sudo:    jhall"
-        },
-        {
-          "field": "event_message",
-          "quote": "USER=root ; COMMAND=list"
-        }
-      ],
-      "basis": "supported"
-    }
-  ],
+  "status": "insufficient_evidence",
+  "note": "jhall queried the sudo policy for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. See russellmitchell_aminer.json lines 3892–3894.",
+  "techniques": [],
   "parent_attribution": {
     "reviewed_on": "2026-12-11",
     "model": "gpt-6",
-    "basis": "supported",
+    "basis": "scenario_context",
     "mappings": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "jhall queried the root elevation policy through sudo before a privileged read logged in russellmitchell_aminer.json line 3892.",
+        "reason": "The sudo record shows jhall listing delegated privileges for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The later entries establish the connection to privilege escalation (russellmitchell_aminer.json lines 3892–3894).",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "sudo:    jhall"
+            "quote": "jhall : TTY=pts/1"
           },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported"
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The privilege query used an existing account the attacker had acquired. russellmitchell_aminer.json lines 3884–3887 records www-data switching to jhall on the intranet server’s pts/1 18 seconds before this request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context"
       }
     ],
-    "subtechniques": []
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo entry records a privilege-list request. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The related sudo entries identify how the attacker used the listed delegation (russellmitchell_aminer.json lines 3892–3894).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "russellmitchell_aminer.json lines 3884–3887 records www-data switching to jhall on the intranet server’s pts/1 18 seconds before this request. The local Unix session subsequently requested the privileges of that account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
   },
   "evidence_review": {
     "model": "gpt-6",
@@ -63,7 +92,7 @@
     "classification": "malicious",
     "attack_category": "privilege_escalation",
     "basis": "ait_event_label",
-    "reason": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+    "reason": "AIT labels this request escalated_sudo_command. The sudo record shows jhall listing delegated privileges for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The later entries establish the connection to privilege escalation (russellmitchell_aminer.json lines 3892–3894).",
     "evidence": [
       "sudo:    jhall",
       "USER=root ; COMMAND=list"

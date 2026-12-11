@@ -1,15 +1,40 @@
 {
+  "schema_version": 2,
+  "source": "source",
+  "source_files": {
+    "labels.jsonl": "39e74c2ea930c7b801c76be98c8a2be663d26beb41b921e3d24cdf6b13c08069",
+    "summary.json": "c3b4d107aae8d55dc81026d6359edc9083cbb6f85a682c312b8108b0e9b08d0b",
+    "validation.json": "705668d83ee77e88406e4f640c3576ab7635ac1e81a1235f780ebb195c96d62a"
+  },
   "base_corpus": "corpus_adsis_attributed",
   "base_commit": "2eb003863e255e7c27a45353dea62e30173ec88b",
   "base_events_sha256": "49ce6302b130c76f885887a5f3ab03c1598022f5d3f35bd20c40f43957d59730",
   "source_labels_sha256": "39e74c2ea930c7b801c76be98c8a2be663d26beb41b921e3d24cdf6b13c08069",
   "attack_catalog": "Enterprise ATT&CK v19.2",
+  "catalog_path": "../ADSIS/rag_data/mitre_enterprise_raw.json",
   "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+  "active_techniques": 697,
   "reviewed_on": "2026-12-11",
   "inherited_reviews": 222,
   "direct_reviews": 278,
+  "model": "gpt-6",
   "direct_reviewer_model": "gpt-6",
   "new_provider_proposal_requests": 0,
+  "inherited_provider_model": "openai/gpt-4.1",
+  "inherited_manifest_sha256": "fb57b5720c45b5591f1711f609f30606b8c502597255a47263105b73e0fde399",
   "selection_script": "scripts/select_adsis_extension.py",
-  "rebuild_script": "scripts/build_adsis_extension.py"
+  "rebuild_script": "scripts/build_adsis_extension.py",
+  "script_sha256": "f7d1dee95b0c35ca300df1c7726d37c850b82ae7ea3001deb4012d8de43f588b",
+  "script_hashes": {
+    "scripts/adsis_wazuh_input.py": "e77ff2a58a559df00d0ce87759445231568572a6a33427dc341f58a9557574e9",
+    "scripts/build_adsis_extension.py": "f7d1dee95b0c35ca300df1c7726d37c850b82ae7ea3001deb4012d8de43f588b",
+    "scripts/select_adsis_extension.py": "7fdfcee5e2f7527133bf68735d32188585e4a626c4f9ce73c22eb717bd728895",
+    "scripts/adsis_extension_metadata.py": "6e0810018640116f025a8239c1e1d5030daacbc1f62ba33ee4aed62e77a937c5",
+    "scripts/adsis_extension_sources.py": "106b652a085fea9115349bf5b2d1ab1de2be1a00fd80dd13f9890a92fa41b292",
+    "scripts/adsis_extension_provenance.py": "7bf45ac8fdfe8c21ded92de88372ecb3e38a2a4e2f377c62225d89989ca38936",
+    "scripts/adsis_extended_stats.py": "2e7a11c2471a78ed0861e831ffc8f38197f23180bf4e40cb88ea7dde019b24fb",
+    "scripts/sample_adsis_attribute.py": "7c531530ebe161f7769e5ccae4a9b69bae0ac3e9173a391ba7337e57329f957d",
+    "scripts/sample_adsis.py": "68c48a2790d6829bea58638a31b06569eb315f7eeee7a347eae2edca47aa4a21",
+    "scripts/prepare_dataset.py": "926935d1aaf88c53e11d4dcf4b65b8dcf572a302b4c4b2376e19d22c72f0cb72"
+  }
 }

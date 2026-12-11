@@ -69,6 +69,18 @@
         }
       ],
       "basis": "supported"
+    },
+    {
+      "id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 10.70.33.202 on port 55801. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "PD4vZGV2L3RjcC8xMC43MC4zMy4yMDIvNTU4MDE7"
+        }
+      ],
+      "basis": "supported"
     }
   ],
   "parent_attribution": {
@@ -136,6 +148,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 10.70.33.202 on port 55801. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xMC43MC4zMy4yMDIvNTU4MDE7"
           }
         ],
         "basis": "supported"

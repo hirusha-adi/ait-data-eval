@@ -1,8 +1,10 @@
 {
   "status": "passed",
+  "reviewed_on": "2026-12-11",
   "records": 500,
   "inherited_events_matched": 222,
   "inherited_receipts_byte_identical": 222,
+  "original_model_receipts_replayed": 222,
   "direct_reviews_validated": 278,
   "unique_alert_ids": 500,
   "detector_additions_checked": {
@@ -10,22 +12,165 @@
     "suricata": 93,
     "wazuh": 93
   },
-  "active_attack_ids_checked": 48,
-  "technique_evidence_quotes_checked": 3151,
+  "active_attack_ids_checked": 46,
+  "attributions": {
+    "records": 500,
+    "assignments": 1492,
+    "distinct_ids": 46,
+    "assignments_by_basis": {
+      "supported": 910,
+      "scenario_context": 418,
+      "telemetry_candidate": 164
+    },
+    "records_by_basis": {
+      "supported": 220,
+      "scenario_context": 130,
+      "telemetry_candidate": 99,
+      "insufficient_evidence": 51
+    },
+    "records_with_multiple": 410,
+    "records_without_assignments": 51,
+    "parent_assignments": 946,
+    "subtechnique_assignments": 546
+  },
+  "attribution_models": {
+    "gpt-6": 500
+  },
+  "parent_attribution": {
+    "records_with_parent": 449,
+    "assignments": 946,
+    "technique_counts": {
+      "T1003": 29,
+      "T1005": 1,
+      "T1016": 1,
+      "T1018": 3,
+      "T1020": 72,
+      "T1030": 56,
+      "T1046": 61,
+      "T1048": 72,
+      "T1059": 32,
+      "T1071": 120,
+      "T1078": 79,
+      "T1083": 17,
+      "T1087": 18,
+      "T1095": 7,
+      "T1105": 10,
+      "T1110": 24,
+      "T1132": 32,
+      "T1213": 9,
+      "T1496": 11,
+      "T1505": 32,
+      "T1518": 3,
+      "T1548": 66,
+      "T1552": 1,
+      "T1555": 9,
+      "T1590": 29,
+      "T1592": 39,
+      "T1595": 113
+    },
+    "records_by_basis": {
+      "insufficient_evidence": 51,
+      "scenario_context": 130,
+      "supported": 220,
+      "telemetry_candidate": 99
+    }
+  },
+  "malicious_alerts": {
+    "records": 350,
+    "records_with_multiple_ids": 350,
+    "minimum_ids": 2,
+    "maximum_ids": 12,
+    "records_by_basis": {
+      "supported": 220,
+      "scenario_context": 130
+    }
+  },
+  "classification_review": {
+    "records": 500,
+    "counts": {
+      "malicious": 350,
+      "legitimate": 150,
+      "uncertain": 0
+    },
+    "source_to_reviewed": {
+      "malicious": {
+        "malicious": 318
+      },
+      "legitimate": {
+        "legitimate": 90,
+        "malicious": 2
+      },
+      "uncertain": {
+        "legitimate": 60,
+        "malicious": 30
+      }
+    }
+  },
+  "review_outcomes": {
+    "supported": 232,
+    "insufficient_evidence": 268
+  },
+  "supported_technique_assignments": 564,
+  "technique_evidence_quotes_checked": 1252,
+  "attribution_evidence_quotes_checked": 3199,
+  "related_event_quotes_checked": 47,
   "classification_evidence_quotes_checked": 1043,
+  "review_observation_quotes_checked": 1466,
+  "subtechnique_parents": {
+    "T1003.008": "T1003",
+    "T1048.003": "T1048",
+    "T1059.004": "T1059",
+    "T1071.001": "T1071",
+    "T1071.004": "T1071",
+    "T1078.003": "T1078",
+    "T1087.001": "T1087",
+    "T1110.002": "T1110",
+    "T1132.001": "T1132",
+    "T1213.006": "T1213",
+    "T1496.001": "T1496",
+    "T1505.003": "T1505",
+    "T1518.001": "T1518",
+    "T1548.003": "T1548",
+    "T1552.001": "T1552",
+    "T1590.002": "T1590",
+    "T1592.002": "T1592",
+    "T1595.002": "T1595",
+    "T1595.003": "T1595"
+  },
+  "alternate_views": {
+    "legitimate/events.json": 150,
+    "malicious/account_switching/events.json": 50,
+    "malicious/brute_force/events.json": 17,
+    "malicious/data_exfiltration/events.json": 72,
+    "malicious/events.json": 350,
+    "malicious/privilege_escalation/events.json": 66,
+    "malicious/reconnaissance/events.json": 113,
+    "malicious/web_attacks/events.json": 32,
+    "uncertain/events.json": 0
+  },
+  "source_files_match_manifest": true,
+  "clean_copy_byte_identical": true,
+  "clean_copy_reference": "Allowlisted ADSIS projection of source/labels.jsonl",
+  "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+  "events_sha256": "8cb68a5a67d702876e6c27eee44a365fc3e424adac02698928847894355f9b16",
+  "annotations_sha256": "72b24fee50177649d323f991708dde311855334bef2add6db9498da8969fa986",
+  "summary_sha256": "1c4a69a63326afd17aee8fe4baf2e5dc73786f6dd295c9a7843a4229f1fb1cf9",
   "output_sha256": {
-    "annotations.jsonl": "99cd2c4bd91efda33e49ead06306302b126a92b8a6bd8cfabd30251fa517fcfd",
     "events.clean.json": "e0a3433a72746d02ea8e6e2920ac428bf1873d6b8577549e10bd9d97708684c9",
-    "events.json": "8cc274a584546f41f37d7517919ac0ec694f2915a02d213d40e366b1a0966e34",
+    "events.json": "8cb68a5a67d702876e6c27eee44a365fc3e424adac02698928847894355f9b16",
     "legitimate/events.json": "ed9a69cccf49eb24e99bf1d305001f07244427a1bf72bb3bf23b0e8dee85fb34",
     "malicious/account_switching/events.json": "c377ccb5dd2dfc93d97132ba2f13c8e1138e860a84898abb0a7aa796c8e2e8d1",
     "malicious/brute_force/events.json": "5cf4afff08346e682baac19e2d7efb3c0ef82dd14de7e3459bb0e2438b269cf2",
     "malicious/data_exfiltration/events.json": "52ee6abd66b8d9cc0ea344275fbb16c060740fb27c24d2312728fb89ee8e4006",
-    "malicious/events.json": "cee985e7a51a618a60f4c2067c8d309e92e36bf95a2edd407bc2b24bdc806e3f",
-    "malicious/privilege_escalation/events.json": "c0b94c1c351ef915063910d2c603b50dabf3f91caa97c4808b099318abc12283",
-    "malicious/reconnaissance/events.json": "c878e575392e82c3947e5a1ce8ec8205b21a57066b464bf5b366773e7ba75bfe",
-    "malicious/web_attacks/events.json": "8ba611ad3bc97743cd2afdffac5ca9c4604dd682aa88bc7afe3655cbf100042f",
-    "stats.md": "81b58e1ecd20236caeb941b2ffa34e5f01bac5fa35acb257c0dad4e90cf8f968",
-    "uncertain/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
-  }
+    "malicious/events.json": "d7b4ac49ba134139c5ea451b86ea29dc4cd89336cd24dad6ded4a8efb1939e24",
+    "malicious/privilege_escalation/events.json": "93aac519bbe8a9851943c673323d55e68b51a089da11ac9b4988c7008dcc9c90",
+    "malicious/reconnaissance/events.json": "ad0c0d8b6366b7abdf1c4acea67d133bc1e203f41449c4fd3f3e9f27c33c0563",
+    "malicious/web_attacks/events.json": "71d154f6b792474096c9e40545034ec4527b9cb77bd052598460617728700473",
+    "uncertain/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "annotations.jsonl": "72b24fee50177649d323f991708dde311855334bef2add6db9498da8969fa986",
+    "stats.md": "d9c089e2d5dd674e0154cdfa09ad5ffbce46df743d58565ddf666513a3bcee66",
+    "adsis/clean.json": "718905c86e35c5f275b5f6962a4ad94297df62268d8dfad4069d62e18ee58335",
+    "adsis/attributed.json": "17a630e74972ef136eea30a97dfc397fbc97a2b806ee3ce568754421d7a8df20"
+  },
+  "scope": "Frozen source identities, inherited provider outputs, direct review receipts, evidence quotes, catalog relationships and exported views."
 }

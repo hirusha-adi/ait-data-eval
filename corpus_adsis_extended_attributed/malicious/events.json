@@ -22600,13 +22600,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -22673,6 +22675,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 192.168.130.77 on port 51898. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xOTIuMTY4LjEzMC43Ny81MTg5ODsg"
           }
         ],
         "basis": "supported"
@@ -24569,13 +24583,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -24642,6 +24658,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 10.70.33.202 on port 55801. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xMC43MC4zMy4yMDIvNTU4MDE7"
           }
         ],
         "basis": "supported"
@@ -25894,59 +25922,92 @@
       "classification": "malicious",
       "attack_category": "privilege_escalation",
       "basis": "ait_event_label",
-      "reason": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+      "reason": "AIT labels this request escalated_sudo_command. The sudo record shows jhall listing delegated privileges for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The later entries establish the connection to privilege escalation (russellmitchell_aminer.json lines 3892–3894).",
       "evidence": [
         "sudo:    jhall",
         "USER=root ; COMMAND=list"
       ]
     },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "jhall queried the root elevation policy through sudo before a privileged read logged in russellmitchell_aminer.json line 3892.",
+        "reason": "The sudo record shows jhall listing delegated privileges for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The later entries establish the connection to privilege escalation (russellmitchell_aminer.json lines 3892–3894).",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "sudo:    jhall"
+            "quote": "jhall : TTY=pts/1"
           },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported"
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The privilege query used an existing account the attacker had acquired. russellmitchell_aminer.json lines 3884–3887 records www-data switching to jhall on the intranet server’s pts/1 18 seconds before this request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context"
       },
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "The sudo list operation queries the commands this user may run with elevated privileges.",
+        "reason": "The sudo entry records a privilege-list request. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. The related sudo entries identify how the attacker used the listed delegation (russellmitchell_aminer.json lines 3892–3894).",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "sudo:    jhall"
+            "quote": "sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
           },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported",
+        "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "russellmitchell_aminer.json lines 3884–3887 records www-data switching to jhall on the intranet server’s pts/1 18 seconds before this request. The local Unix session subsequently requested the privileges of that account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+    "reason": "jhall queried the sudo policy for the root account. Eight seconds later the sudo log records a protected-file read as root by jhall from pts/1 and the same working directory. See russellmitchell_aminer.json lines 3892–3894.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "status": "supported",
-      "model": "gpt-6"
+      "status": "scenario_context",
+      "model": "gpt-6",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {
@@ -26071,13 +26132,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -26144,6 +26207,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 192.168.226.71 on port 43294. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xOTIuMTY4LjIyNi43MS80MzI5NDsg"
           }
         ],
         "basis": "supported"
@@ -27020,13 +27095,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -27093,6 +27170,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 172.28.192.242 on port 11341. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xNzIuMjguMTkyLjI0Mi8xMTM0MTsg"
           }
         ],
         "basis": "supported"
@@ -29392,13 +29481,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -29465,6 +29556,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 172.27.181.218 on port 34572. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xNzIuMjcuMTgxLjIxOC8zNDU3Mjsg"
           }
         ],
         "basis": "supported"
@@ -31717,11 +31820,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -31763,6 +31868,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 192.168.128.4:587. The same client, 192.168.130.77, also tested HTTP at 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json line 35688). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.128.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          }
+        ]
       }
     ],
     "reason": "At 12:17:26 UTC the mail submission flow involved client 192.168.130.77 and server 192.168.128.4:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
@@ -31938,11 +32063,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -31984,6 +32111,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.28.192.4:587. The same client, 172.28.192.242, also tested HTTP at 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json line 152334). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.28.192.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          }
+        ]
       }
     ],
     "reason": "At 07:16:31 UTC the mail submission flow involved client 172.28.192.242 and server 172.28.192.4:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
@@ -32380,11 +32527,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -32426,6 +32575,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.21.131.50:587. The same client, 172.21.128.119, also tested HTTP at 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json line 108088). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.131.50\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.21.128.119\""
+          }
+        ]
       }
     ],
     "reason": "At 11:21:44 UTC the mail submission flow involved client 172.21.128.119 and server 172.21.131.50:587. The scanner attribution draws on the companion probes. The same client 172.21.128.119 sent an Nmap HTTP probe to 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json, line 108088).",
@@ -32693,11 +32862,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -32739,6 +32910,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.132.56.171:587. The same client, 10.132.56.81, also tested HTTP at 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json line 74382). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.132.56.171\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.132.56.81\""
+          }
+        ]
       }
     ],
     "reason": "At 12:11:12 UTC the mail submission flow involved client 10.132.56.81 and server 10.132.56.171:587. The scanner attribution draws on the companion probes. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74382).",
@@ -33356,11 +33547,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -33402,6 +33595,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 192.168.128.4:587. The same client, 192.168.130.77, also tested HTTP at 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json line 35688). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.128.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          }
+        ]
       }
     ],
     "reason": "At 12:17:26 UTC the mail submission flow involved client 192.168.130.77 and server 192.168.128.4:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
@@ -33577,11 +33790,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -33623,6 +33838,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.237.2.255:587. The same client, 172.28.192.242, also tested HTTP at 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json line 152334). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.2.255\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          }
+        ]
       }
     ],
     "reason": "At 07:16:31 UTC the mail submission flow involved client 172.28.192.242 and server 10.237.2.255:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
@@ -33798,11 +34033,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -33844,6 +34081,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.19.130.4:587. The same client, 192.168.230.122, also tested HTTP at 172.19.130.68:80 at 03:57:01 UTC (russellmitchell_wazuh.json line 25421). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.19.130.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.230.122\""
+          }
+        ]
       }
     ],
     "reason": "At 03:56:59 UTC the mail submission flow involved client 192.168.230.122 and server 172.19.130.4:587. The scanner attribution draws on the companion probes. The same client 192.168.230.122 sent an Nmap HTTP probe to 172.19.130.68:80 at 03:57:01 UTC (russellmitchell_wazuh.json, line 25421).",
@@ -34019,11 +34276,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -34065,6 +34324,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.21.131.50:587. The same client, 172.21.128.119, also tested HTTP at 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json line 108088). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.131.50\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.21.128.119\""
+          }
+        ]
       }
     ],
     "reason": "At 11:21:43 UTC the mail submission flow involved client 172.21.128.119 and server 172.21.131.50:587. The scanner attribution draws on the companion probes. The same client 172.21.128.119 sent an Nmap HTTP probe to 172.21.131.50:80 at 11:21:46 UTC (santos_wazuh.json, line 108088).",
@@ -34332,11 +34611,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -34378,6 +34659,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.132.56.171:587. The same client, 10.132.56.81, also tested HTTP at 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json line 74382). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.132.56.171\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.132.56.81\""
+          }
+        ]
       }
     ],
     "reason": "At 12:11:12 UTC the mail submission flow involved client 10.132.56.81 and server 10.132.56.171:587. The scanner attribution draws on the companion probes. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74382).",
@@ -34553,11 +34854,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -34599,6 +34902,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.38.242.195:587. The same client, 172.27.181.218, also tested HTTP at 172.27.180.4:80 at 07:39:18 UTC (wheeler_wazuh.json line 151443). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.38.242.195\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.27.181.218\""
+          }
+        ]
       }
     ],
     "reason": "At 07:39:16 UTC the mail submission flow involved client 172.27.181.218 and server 10.38.242.195:587. The scanner attribution draws on the companion probes. The same client 172.27.181.218 sent an Nmap HTTP probe to 172.27.180.4:80 at 07:39:18 UTC (wheeler_wazuh.json, line 151443).",
@@ -34774,11 +35097,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -34820,6 +35145,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.182.193.181:587. The same client, 192.168.226.71, also tested HTTP at 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json line 152317). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.193.181\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.226.71\""
+          }
+        ]
       }
     ],
     "reason": "At 10:59:26 UTC the mail submission flow involved client 192.168.226.71 and server 10.182.193.181:587. The scanner attribution draws on the companion probes. The same client 192.168.226.71 sent an Nmap HTTP probe to 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json, line 152317).",
@@ -34995,11 +35340,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -35041,6 +35388,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 172.17.131.81:587. The same client, 192.168.130.77, also tested HTTP at 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json line 35688). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.17.131.81\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          }
+        ]
       }
     ],
     "reason": "At 12:17:29 UTC the mail submission flow involved client 192.168.130.77 and server 172.17.131.81:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
@@ -35308,11 +35675,13 @@
     },
     "mitre_parent_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_techniques": [
       "T1046",
-      "T1595"
+      "T1595",
+      "T1590"
     ],
     "mitre_attributions": [
       {
@@ -35354,6 +35723,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.237.2.255:587. The same client, 172.28.192.242, also tested HTTP at 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json line 152334). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.2.255\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          }
+        ]
       }
     ],
     "reason": "At 07:16:34 UTC the mail submission flow involved client 172.28.192.242 and server 10.237.2.255:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
@@ -39399,7 +39788,7 @@
       "classification": "malicious",
       "attack_category": "privilege_escalation",
       "basis": "ait_event_label",
-      "reason": "AIT labels this action escalated_sudo_command. phopkins requested the list of sudo privileges available to the account via sudo on pts/1.",
+      "reason": "AIT labels this request escalated_sudo_command. The sudo record shows phopkins listing delegated privileges for the root account. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. The later entries establish the connection to privilege escalation (fox_wazuh.json lines 447152–447157).",
       "evidence": [
         "phopkins : TTY=pts/1",
         "USER=root",
@@ -39407,20 +39796,20 @@
       ]
     },
     "mitre_parent_techniques": [
-      "T1069",
+      "T1548",
       "T1078"
     ],
     "mitre_techniques": [
-      "T1069",
+      "T1548",
       "T1078",
-      "T1069.001",
+      "T1548.003",
       "T1078.003"
     ],
     "mitre_attributions": [
       {
-        "id": "T1069",
-        "name": "Permission Groups Discovery",
-        "reason": "phopkins queried the permission settings delegated by sudo on the intranet host. Command=list records the request.",
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The sudo record shows phopkins listing delegated privileges for the root account. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. The later entries establish the connection to privilege escalation (fox_wazuh.json lines 447152–447157).",
         "evidence": [
           {
             "field": "event_message",
@@ -39428,15 +39817,15 @@
           },
           {
             "field": "event_message",
-            "quote": "COMMAND=list"
+            "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported"
+        "basis": "scenario_context"
       },
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "phopkins used the acquired account to invoke sudo. fox_wazuh.json line 447148 records www-data switching to phopkins on pts/1.",
+        "reason": "The privilege query used an existing account the attacker had acquired. fox_wazuh.json lines 447148–447149 records www-data switching to phopkins on the intranet server’s pts/1 10 seconds before this request.",
         "evidence": [
           {
             "field": "event_message",
@@ -39446,26 +39835,30 @@
         "basis": "scenario_context"
       },
       {
-        "id": "T1069.001",
-        "name": "Local Groups",
-        "reason": "The query concerns local sudo permissions for phopkins on this host. The output of the query is absent.",
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo entry records a privilege-list request. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. The related sudo entries identify how the attacker used the listed delegation (fox_wazuh.json lines 447152–447157).",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "sudo:"
+          },
           {
             "field": "event_message",
             "quote": "phopkins : TTY=pts/1"
           },
           {
             "field": "event_message",
-            "quote": "COMMAND=list"
+            "quote": "USER=root ; COMMAND=list"
           }
         ],
-        "basis": "supported",
-        "parent_id": "T1069"
+        "basis": "scenario_context",
+        "parent_id": "T1548"
       },
       {
         "id": "T1078.003",
         "name": "Local Accounts",
-        "reason": "phopkins invoked sudo from the same terminal as the successful local Unix user change. fox_wazuh.json line 447148 records www-data switching to phopkins on pts/1.",
+        "reason": "fox_wazuh.json lines 447148–447149 records www-data switching to phopkins on the intranet server’s pts/1 10 seconds before this request. The local Unix session subsequently requested the privileges of that account.",
         "evidence": [
           {
             "field": "event_message",
@@ -39476,11 +39869,12 @@
         "parent_id": "T1078"
       }
     ],
-    "reason": "phopkins requested the list of sudo privileges available to the account via sudo on pts/1.",
+    "reason": "phopkins queried the sudo policy for the root account. Two seconds later phopkins used sudo to list a root-owned directory from pts/1 and the same working directory. A second sudo entry records a protected-file read. See fox_wazuh.json lines 447152–447157.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
-      "status": "supported",
-      "model": "gpt-6"
+      "status": "scenario_context",
+      "model": "gpt-6",
+      "ait_event_label": "escalated_sudo_command"
     }
   },
   {

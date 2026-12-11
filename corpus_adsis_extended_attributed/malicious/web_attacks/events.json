@@ -6113,13 +6113,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -6186,6 +6188,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 192.168.130.77 on port 51898. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xOTIuMTY4LjEzMC43Ny81MTg5ODsg"
           }
         ],
         "basis": "supported"
@@ -6305,13 +6319,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -6378,6 +6394,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 10.70.33.202 on port 55801. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xMC43MC4zMy4yMDIvNTU4MDE7"
           }
         ],
         "basis": "supported"
@@ -6497,13 +6525,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -6570,6 +6600,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 192.168.226.71 on port 43294. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xOTIuMTY4LjIyNi43MS80MzI5NDsg"
           }
         ],
         "basis": "supported"
@@ -6689,13 +6731,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -6762,6 +6806,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 172.28.192.242 on port 11341. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xNzIuMjguMTkyLjI0Mi8xMTM0MTsg"
           }
         ],
         "basis": "supported"
@@ -6881,13 +6937,15 @@
       "T1505",
       "T1071",
       "T1132",
-      "T1059"
+      "T1059",
+      "T1095"
     ],
     "mitre_techniques": [
       "T1505",
       "T1071",
       "T1132",
       "T1059",
+      "T1095",
       "T1505.003",
       "T1071.001",
       "T1132.001",
@@ -6954,6 +7012,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 172.27.181.218 on port 34572. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xNzIuMjcuMTgxLjIxOC8zNDU3Mjsg"
           }
         ],
         "basis": "supported"

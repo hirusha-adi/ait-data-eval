@@ -1,6 +1,6 @@
 # Extended ADSIS attributed corpus
 
-This corpus contains 500 distinct AIT detector alerts. Records 0001–0222 preserve the original attributed sample in its original order. Records 0223–0500 add 278 individually reviewed alerts. The combined file and the classification and attack-category files contain the same alert IDs wherever their memberships overlap. [Statistics and 500-alert index](stats.md)
+This corpus contains 500 distinct AIT detector alerts, with 350 classified as malicious and 150 as legitimate. Records 0001–0222 preserve the original attributed sample in its original order. Records 0223–0500 add 278 individually reviewed alerts. Every assigned parent technique and sub-technique has its own reason and quoted evidence. The class and attack-category files reuse the canonical alert IDs. [Statistics and 500-alert index](stats.md)
 
 | Detector | Original alerts | Added alerts | Extended corpus |
 | --- | ---: | ---: | ---: |
@@ -37,21 +37,30 @@ An alert can carry multiple techniques, a single technique, or an empty list wit
 | --- | --- |
 | [events.clean.json](events.clean.json) | The 500 input alerts for evaluating a mapper, with classification and attribution fields withheld. |
 | [events.json](events.json) | The same alerts with the reviewed class, technique IDs, reasoning and exact evidence. |
+| [adsis/clean.json](adsis/clean.json) and [adsis/attributed.json](adsis/attributed.json) | Ready-to-ingest clean and attributed files. Both preserve all 500 alert IDs and the original message of every alert. |
 | [malicious/](malicious/), [legitimate/](legitimate/), [uncertain/](uncertain/) | Reviewed class views. The malicious directory also has one view for each of six attack categories. |
 | [results/](results/) | Numbered reviews in event order. The first 222 retain their original proposal and review receipts. The 278 additions contain direct evidence reviews dated 11 December 2026. |
 | [annotations.jsonl](annotations.jsonl) | The same 500 reviews, one JSON object per line. |
 | [source/](source/) | Original normalized AIT reference rows, sampling totals and selection validation. |
 | [manifest.json](manifest.json) | Base commit, input checksums, ATT&CK catalog version and review provenance. |
-| [summary.json](summary.json) | Classification transitions, category totals and technique frequencies. |
+| [summary.json](summary.json) | Classification transitions, category totals and technique frequencies. As in the original export, `technique_counts` counts directly supported specific mappings. `all_technique_counts` includes every assigned parent and child and matches the rankings in `stats.md`. |
 | [verification.json](verification.json) | Validation counts and checksums for the generated event views, annotations and statistics. |
 | [stats.md](stats.md) | Rankings by technique and evidence, detector and scenario coverage, and per-alert technique index. |
 
+## Using the 500 alerts in ADSIS
+
+Use the clean ingestion file to exercise ADSIS's mapper on all 500 alerts. In the attributed ingestion file, 449 alerts carry source mappings and 51 legitimate alerts carry empty technique lists. The offline ingestion check covers both files. [Clean ADSIS input](adsis/clean.json) · [Attributed ADSIS input](adsis/attributed.json) · [Source validation](source/validation.json)
+
+Eight Wazuh alerts each contain three audit records, an AVC, a SYSCALL and a PROCTITLE, with the same audit serial. The current ADSIS parser accepts one Linux audit record in its message field. For those eight alerts, the ingestion files put the AVC in `event_message`, all three records in `wazuh_audit_records`, and the exact original message in `wazuh_full_log`. The other 492 alerts are identical to the canonical records.
+
 ## Offline reproduction
 
-From the repository root, run the following command with the same Enterprise ATT&CK v19.2 STIX bundle used by the original export. Supply its path with `--catalog` if the sibling ADSIS checkout is elsewhere. The rebuild checks the bundle's SHA-256, replays the saved decisions, verifies the evidence quotations and regenerates the event views and report. The selection check rereads the three full-corpus JSONL files and compares the selected rows to their frozen copies.
+From the repository root, run the following command with the same Enterprise ATT&CK v19.2 STIX bundle used by the original export. The full check replays the source selection, matches every original detector occurrence to its official AIT annotation, and tests ADSIS ingestion. It also replays the 222 saved provider assessments and the 278 direct evidence reviews and regenerates all event views and statistics. Use `--catalog`, `--adsis` and `--data-dir` to specify alternate local paths.
 
 ```bash
 python3 scripts/build_adsis_extension.py --verify-selection
 ```
+
+For a rebuild from the frozen records and catalog alone, omit `--verify-selection`. The rebuild retains earlier source and ingestion check results when their input checksums match.
 
 [Original review methodology](../corpus_adsis_attributed/README.md) · [ATT&CK Enterprise bundle](https://github.com/mitre-attack/attack-stix-data/blob/v19.2/enterprise-attack/enterprise-attack.json)

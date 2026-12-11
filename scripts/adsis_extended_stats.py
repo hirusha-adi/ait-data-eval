@@ -61,20 +61,22 @@ def report(events, sources, inherited_count):
             counts[m["basis"]] += 1
             names[m["id"]] = m["name"]
 
-    def ranking(field, child):
+    def ranking(field, child, denominator):
         ids = [tid for tid in freq if ("." in tid) == child]
         highest = max(freq[i][field] for i in ids)
         top = [f"**{names[i]} ({i})**" for i in sorted(ids) if freq[i][field] == highest]
         level = "sub-technique" if child else "parent technique"
         winners = " and ".join(top)
+        percentage = f"{highest / denominator:.1%}"
         if len(top) > 1:
-            return f"{winners} tied for the most frequent {level}, with {highest} alerts each."
-        return f"{winners} was the most frequent {level}, appearing on {highest} alerts."
+            return f"{winners} tied for the most frequent {level}, with {highest} alerts each ({percentage})."
+        return f"{winners} was the most frequent {level}, appearing on {highest} alerts ({percentage})."
 
     heading("# ATT&CK technique frequencies in the extended AIT sample")
-    paragraph(f"Across all {total} alerts, " + ranking("all", False) + " " + ranking("all", True))
-    paragraph(f"Among the {len(classes['malicious'])} reviewed malicious alerts, " + ranking("malicious", False)
-              + " " + ranking("malicious", True) + " [Reviewed events](events.json)")
+    malicious_total = len(classes["malicious"])
+    paragraph(f"Among the {malicious_total} reviewed malicious alerts, " + ranking("malicious", False, malicious_total)
+              + " " + ranking("malicious", True, malicious_total) + " [Reviewed events](events.json)")
+    paragraph(f"Across all {total} alerts, " + ranking("all", False, total) + " " + ranking("all", True, total))
     first = min((tid for tid in freq if "." not in tid), key=lambda tid: (-freq[tid]["all"], tid))
     top = freq[first]
     paragraph(f"Of the {top['all']} assignments for {names[first]}, {top['supported']} were directly supported, "
@@ -83,7 +85,8 @@ def report(events, sources, inherited_count):
     paragraph(f"The first {inherited_count} alerts come from the original attributed sample. The other {total-inherited_count} "
               "were sampled by detector from the deduplicated full corpus. Frequencies describe this sample. Each alert "
               "contributes at most one count per ID. A parent and its child each count once when both are assigned. "
-              "Two detectors may observe the same activity. [Sampling and review](README.md)")
+              "Two detectors may observe the same activity. The reviews use Enterprise ATT&CK v19.2. "
+              "[Sampling and review](README.md) · [Review date and catalog checksum](manifest.json)")
     rows = []
     for name, group in [*classes.items(), ("All alerts", events)]:
         d = describe(group)
@@ -98,12 +101,20 @@ def report(events, sources, inherited_count):
     table(["Sample", "Alerts", "Malicious", "Legitimate", "Uncertain", "Assignments", "Alerts with multiple IDs"], rows)
     heading("### Source classification and review outcome")
     matrix = Counter((e["classification_review"]["source_classification"], classification(e)) for e in events)
+    recent = Counter((e["classification_review"]["source_classification"], classification(e)) for e in events[inherited_count:])
+    transitions = ", ".join(f"{matrix['uncertain', c]} {c}" for c in CLASSES if matrix["uncertain", c])
+    new_transitions = ", ".join(f"{recent['uncertain', c]} {c}" for c in CLASSES if recent["uncertain", c])
+    paragraph(f"The reviews classified the originally uncertain alerts as {transitions}. Among the additions, "
+              f"the corresponding counts were {new_transitions}. Each alert’s classification review contains its "
+              "reason and evidence. [Classification totals](summary.json) · [Numbered reviews](results/)")
     table(["Source classification", *[c.capitalize() for c in CLASSES], "Source total"],
           [[c.capitalize(), *[matrix[c, r] for r in CLASSES], sum(matrix[c, r] for r in CLASSES)] for c in CLASSES])
     heading("## Frequency by technique")
-    paragraph("Supported assignments have evidence for the behavior. Context assignments rely on an AIT attack step "
-              "or corroborating observation. Candidate assignments identify a possible interpretation of the telemetry. "
-              "Each row counts distinct alerts. The three evidence columns sum to the all-alert count.")
+    paragraph("Each row counts distinct alerts, sorted by frequency across the sample and then by ATT&CK ID. "
+              "The malicious column counts alerts in the reviewed malicious class. The three evidence columns sum to the all-alert count.")
+    paragraph("- **Supported** means the alert or a matching observation shows the behavior.\n"
+              "- **Context** means the technique relies on an AIT attack step or corroborating record.\n"
+              "- **Candidate** means the observed protocol or operation makes the technique plausible.")
     for child, title in ((False, "Parent techniques"), (True, "Sub-techniques")):
         heading("### " + title)
         ids = sorted((tid for tid in freq if ("." in tid) == child), key=lambda tid: (-freq[tid]["all"], tid))
@@ -121,6 +132,24 @@ def report(events, sources, inherited_count):
     d = describe(events)
     paragraph(f"{d['records_with_multiple']} alerts have multiple assigned IDs, including parents and children. "
               f"{d['records_without_assignments']} have no assigned ID. [Review totals](summary.json)")
+    assignment_examples = {}
+    for number, event in enumerate(events[inherited_count:], inherited_count + 1):
+        for mapping in event["mitre_attributions"]:
+            basis = mapping["basis"]
+            if basis not in assignment_examples:
+                assignment_examples[basis] = (number, event, f"{mapping['name']} ({mapping['id']})")
+        if not event["mitre_attributions"]:
+            assignment_examples.setdefault("insufficient_evidence", (number, event, "No ID assigned"))
+    heading("### Examples from the added alerts")
+    rows = []
+    for basis, label in (("supported", "Supported"), ("scenario_context", "Context"),
+                         ("telemetry_candidate", "Candidate"), ("insufficient_evidence", "Insufficient evidence")):
+        if basis in assignment_examples:
+            number, event, assignment = assignment_examples[basis]
+            receipt = f"{number:04d}"
+            rows.append([label, classification(event).capitalize(), event["signature"], assignment,
+                         f"[{receipt}](results/{receipt}.json)"])
+    table(["Evidence", "Classification", "Detector observation", "Example assignment", "Review"], rows)
     heading("## Detector and scenario coverage")
     detector = {r["event_id"]: r["additional_fields"]["detector"] for r in sources}
     rows = []
@@ -138,9 +167,18 @@ def report(events, sources, inherited_count):
           [[s, *[counts[t] for t in TOOLS], sum(counts.values())] for s, counts in sorted(scenarios.items())])
     dates = sorted(e["timestamp"][:10] for e in events)
     paragraph(f"Alert dates run from {dates[0]} through {dates[-1]} UTC. [Source records](source/labels.jsonl)")
+    paragraph("To reproduce the rankings, group `mitre_attributions` by `id` and `basis` and count distinct "
+              "`event_id` values. Use `classification_review.classification` to filter the malicious alerts. "
+              "The category files contain alternate views of the same alerts. [Canonical events](events.json) · "
+              "[Verification totals](verification.json)")
     heading("## MITRE ATT&CK techniques by alert ID")
-    paragraph("The source system is the detector on the source record. Wazuh also collected Suricata alerts. "
-              "The export uses a Splunk-compatible schema. An em dash in the technique column means the evidence review assigned no ID.")
+    eve = sum(r["source"] == "/var/log/suricata/eve.json" and detector[r["event_id"]] == "suricata"
+              and r["additional_fields"]["original_file"].endswith("_wazuh.json") for r in sources)
+    fast = sum(r["source"] == "/var/log/suricata/fast.log" and detector[r["event_id"]] == "wazuh" for r in sources)
+    paragraph(f"The source system is the detector that generated the alert. Wazuh collected {eve} alerts from "
+              f"Suricata’s EVE log, and Wazuh rules generated {fast} alerts from Suricata’s `fast.log`. "
+              "The export uses a Splunk-compatible schema. An em dash means the review assigned no technique. "
+              "[Source records](source/labels.jsonl)")
     totals = Counter(detector.values())
     table(["Source system", "Alert count", "Share of all alerts"],
           [[label, totals[t], share(totals[t])] for t, label in TOOLS.items()] + [["Splunk", 0, "0.0%"], ["Total", total, "100.0%"]])

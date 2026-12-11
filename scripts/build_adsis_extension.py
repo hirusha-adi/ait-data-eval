@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 import shutil
 
-from adsis_extended_stats import BASES, CLASSES, classification, describe, report
+from adsis_extended_stats import BASES, CLASSES, classification, report
+from adsis_extension_metadata import write_metadata
+from adsis_extension_sources import write_source_reports
 from sample_adsis import clean_input, message_group
-from sample_adsis_attribute import attack_parents, digest, event_attributions, load_catalog, packed, write_json
-from select_adsis_extension import QUOTAS, select
+from sample_adsis_attribute import attack_parents, digest, event_attributions, load_catalog, packed, validate_receipt, write_json
+from select_adsis_extension import QUOTAS, source_reference
 
 BASE = Path("corpus_adsis_attributed")
 OUTPUT = Path("corpus_adsis_extended_attributed")
@@ -40,12 +42,6 @@ def write_lines(path, values):
 def require(condition, error):
     if not condition:
         raise ValueError(error)
-
-
-def reference(row):
-    row.get("custom_processed_data", {}).pop("review_required", None)
-    row["additional_fields"].pop("mitre_ground_truth_available", None)
-    return row
 
 
 def direct_receipt(source, review, catalog):
@@ -116,7 +112,7 @@ def import_reviews(work, output, catalog):
                 f"{detector}: selection and reviews differ")
         for row in rows:
             require(row["additional_fields"]["detector"] == detector, "Incorrect detector file")
-            row = reference(row)
+            row = source_reference(row)
             receipt = direct_receipt(row, by_id[row["event_id"]], catalog)
             validate_event(direct_event(row, receipt), row, receipt, catalog, direct=True)
             sources.append(row)
@@ -148,7 +144,8 @@ def validate_event(event, source, receipt, catalog, direct):
     require(decision["reason"].strip() and event["reason"].strip() and decision["evidence"] and observations, f"{eid}: missing review evidence")
     require(receipt["evidence_review"]["ait_event_labels"] == meta["event_labels"], f"{eid}: source labels mismatch")
     def quoted(quote, fields):
-        return isinstance(quote, str) and bool(quote.strip()) and any(quote in (clean[key] or "") for key in fields if isinstance(clean[key], str))
+        return isinstance(quote, str) and len(quote.strip()) >= 4 and any(
+            isinstance(clean.get(key), str) and quote in clean[key] for key in fields)
     for quote in [*observations, *decision["evidence"]]:
         require(quoted(quote, ["event_message"] if direct else clean.keys()), f"{eid}: invalid review quote {quote!r}")
     mappings = event["mitre_attributions"]
@@ -159,6 +156,27 @@ def validate_event(event, source, receipt, catalog, direct):
     if direct:
         require(receipt.get("review_method") == "direct_evidence_review", f"{eid}: missing review method")
         require(event["mitre_label_provenance"]["status"] in (*BASES, "insufficient_evidence"), f"{eid}: unknown basis")
+        parent = receipt["parent_attribution"]
+        evidence_review = receipt["evidence_review"]
+        require(parent["model"] == evidence_review["model"] == "gpt-6" and
+                parent["reviewed_on"] == evidence_review["reviewed_on"] == DATE, f"{eid}: inconsistent review provenance")
+        require(decision["basis"] in {"ait_event_label", "evidence_review"}, f"{eid}: unknown classification basis")
+        if decision["basis"] == "ait_event_label":
+            require(c == "malicious" and meta["event_labels"] and decision["attack_category"] in meta["all_attack_categories"],
+                    f"{eid}: cited native classification is absent")
+        if "ait_event_label" in parent:
+            require(parent["basis"] == "scenario_context" and parent["ait_event_label"] in meta["event_labels"],
+                    f"{eid}: cited native attack step is absent")
+        expected_specific = {m["id"] for m in mappings if m["basis"] == "supported" and not any(
+            other.get("parent_id") == m["id"] and other["basis"] == "supported" for other in mappings)}
+        actual_specific = {m["id"] for m in receipt["techniques"]}
+        require(actual_specific == expected_specific and len(actual_specific) == len(receipt["techniques"])
+                and all(m["basis"] == "supported" for m in receipt["techniques"]), f"{eid}: inconsistent supported mappings")
+        require(receipt["status"] == ("supported" if actual_specific else "insufficient_evidence"),
+                f"{eid}: inconsistent supported outcome")
+        for m in parent["mappings"]:
+            if m["id"] in actual_specific:
+                require(m in receipt["techniques"], f"{eid}: conflicting decisions for {m['id']}")
     for m in mappings:
         tid = m["id"]
         require(tid in catalog and m["name"] == catalog[tid]["name"], f"{eid}: invalid ATT&CK name or ID {tid}")
@@ -170,7 +188,7 @@ def validate_event(event, source, receipt, catalog, direct):
     return sum(len(m["evidence"]) for m in mappings)
 
 
-def build(output, catalog_path, catalog, verify_selection=False):
+def build(output, catalog_path, catalog, verify_selection=False, data_dir=Path("data"), adsis=Path("../ADSIS")):
     old = read_json(BASE / "events.json")
     old_sources = read_lines(BASE / "source/labels.jsonl")
     n = len(old)
@@ -184,25 +202,22 @@ def build(output, catalog_path, catalog, verify_selection=False):
     require(len(new_groups) == len(extra) and new_groups.isdisjoint(original_groups), "Repeated new raw message group")
     additions = Counter(r["additional_fields"]["detector"] for r in extra)
     require(additions == QUOTAS, "Detector quotas differ")
-    if verify_selection:
-        selected = select(FULL, BASE)
-        require([reference(r) for rows in selected.values() for r in rows] == extra, "Frozen rows differ from full-corpus selection")
     files = sorted((output / "results").glob("*.json"))
     require([p.name for p in files] == [f"{i:04d}.json" for i in range(1, len(sources) + 1)], "Missing or extra numbered results")
     events, receipts = [], []
-    quotes = 0
     for i, (source, path) in enumerate(zip(sources, files)):
         receipt = read_json(path)
         if i < n:
             require(path.read_bytes() == (BASE / "results" / path.name).read_bytes(), f"{path}: inherited receipt changed")
+            validate_receipt(receipt, clean_input(source), catalog)
             event = old[i]
         else:
             event = direct_event(source, receipt)
-        quotes += validate_event(event, source, receipt, catalog, i >= n)
+        validate_event(event, source, receipt, catalog, i >= n)
         events.append(event)
         receipts.append(receipt)
     all_ids = {tid for e in events for tid in e["mitre_techniques"]}
-    attack_parents(catalog_path, catalog, all_ids)
+    parent_relationships = attack_parents(catalog_path, catalog, all_ids)
     clean = [clean_input(r) for r in sources]
     require(clean[:n] == read_json(BASE / "events.clean.json"), "Inherited clean alerts differ")
     write_json(output / "events.clean.json", clean)
@@ -215,49 +230,8 @@ def build(output, catalog_path, catalog, verify_selection=False):
         group = [e for e in events if e["classification_review"]["attack_category"] == cat]
         write_json(output / "malicious" / cat / "events.json", group)
     (output / "stats.md").write_text(report(events, sources, n), encoding="utf-8")
-    source_counts = Counter(r["additional_fields"]["classification"] for r in sources)
-    source_summary = {
-        "dataset": "AIT Alert Data Set", "available_unique_alerts": read_json(FULL / "summary.json")["unique_event_count"],
-        "inherited": n, "added": len(extra), "total_records": len(sources), "added_by_detector": additions,
-        "source_classification_counts": source_counts,
-        "source_detector_counts": Counter(r["additional_fields"]["detector"] for r in sources),
-        "source_scenario_counts": Counter(r["additional_fields"]["scenario"] for r in sources),
-    }
-    write_json(output / "source/summary.json", source_summary)
-    write_json(output / "source/validation.json", {
-        "valid": True, "unique_alert_ids": len(set(ids)), "inherited_source_rows_matched": n,
-        "distinct_new_message_groups": len(new_groups), "new_message_groups_already_in_base": len(new_groups & original_groups),
-        "added_by_detector": additions,
-    })
-    manifest = {
-        "base_corpus": BASE.name, "base_commit": "2eb003863e255e7c27a45353dea62e30173ec88b",
-        "base_events_sha256": digest((BASE / "events.json").read_bytes()),
-        "source_labels_sha256": digest((output / "source/labels.jsonl").read_bytes()),
-        "attack_catalog": "Enterprise ATT&CK v19.2", "catalog_sha256": digest(catalog_path.read_bytes()),
-        "reviewed_on": DATE, "inherited_reviews": n, "direct_reviews": len(extra),
-        "direct_reviewer_model": "gpt-6", "new_provider_proposal_requests": 0,
-        "selection_script": "scripts/select_adsis_extension.py", "rebuild_script": "scripts/build_adsis_extension.py",
-    }
-    write_json(output / "manifest.json", manifest)
-    counts = {c: sum(classification(e) == c for e in events) for c in CLASSES}
-    transitions = {c: dict(Counter(classification(e) for e in events if e["classification_review"]["source_classification"] == c)) for c in CLASSES}
-    summary = {
-        "total_records": len(events), "processed_records": len(receipts), "reviewed_on": DATE,
-        "classification_review": {"counts": counts, "source_to_reviewed": transitions},
-        "attack_category_counts": dict(Counter(e["classification_review"]["attack_category"] for e in events if classification(e) == "malicious")),
-        "attributions": describe(events), "added_alerts": describe(events[n:]),
-        "technique_counts": dict(sorted(Counter(t for e in events for t in e["mitre_techniques"]).items())),
-        "independent_mitre_accuracy": None,
-    }
-    write_json(output / "summary.json", summary)
-    write_json(output / "verification.json", {
-        "status": "passed", "records": len(events), "inherited_events_matched": n, "inherited_receipts_byte_identical": n,
-        "direct_reviews_validated": len(extra), "unique_alert_ids": len(set(ids)), "detector_additions_checked": additions,
-        "active_attack_ids_checked": len(all_ids), "technique_evidence_quotes_checked": quotes,
-        "classification_evidence_quotes_checked": sum(len(e["classification_review"]["evidence"]) for e in events),
-        "output_sha256": {str(p.relative_to(output)): digest(p.read_bytes()) for p in sorted(output.rglob("*"))
-                          if p.name in {"events.json", "events.clean.json", "annotations.jsonl", "stats.md"}},
-    })
+    write_source_reports(output, sources, events, n, FULL, BASE, data_dir, adsis, verify_selection)
+    write_metadata(output, BASE, catalog_path, catalog, events, sources, receipts, n, DATE, parent_relationships)
 
 
 def main():
@@ -266,6 +240,8 @@ def main():
     parser.add_argument("--catalog", type=Path, default=CATALOG)
     parser.add_argument("--import-reviews", type=Path, help="Import detached source JSONL and direct review JSONL per detector")
     parser.add_argument("--verify-selection", action="store_true", help="Replay selection against all full-corpus alerts")
+    parser.add_argument("--data-dir", type=Path, default=Path("data"), help="Original AIT JSONL and archived annotations for full verification")
+    parser.add_argument("--adsis", type=Path, default=Path("../ADSIS"), help="ADSIS checkout for the offline ingestion check")
     args = parser.parse_args()
     destination = args.output.resolve()
     for protected in (BASE.resolve(), FULL.resolve(), Path("corpus_adsis").resolve()):
@@ -275,7 +251,7 @@ def main():
     catalog = load_catalog(args.catalog)
     if args.import_reviews:
         import_reviews(args.import_reviews, args.output, catalog)
-    build(args.output, args.catalog, catalog, args.verify_selection)
+    build(args.output, args.catalog, catalog, args.verify_selection, args.data_dir, args.adsis)
 
 
 if __name__ == "__main__":

@@ -50,6 +50,26 @@
           }
         ],
         "basis": "scenario_context"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "This flow identifies the mail submission endpoint at 10.132.56.171:587. The same client, 10.132.56.81, also tested HTTP at 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json line 74382). AIT labels this event service_scan and identifies the collection of victim-network information as a purpose of that scan in Table 4 of the scenario paper.",
+        "basis": "scenario_context",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.132.56.171\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.132.56.81\""
+          }
+        ]
       }
     ],
     "subtechniques": [],

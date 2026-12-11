@@ -12,18 +12,30 @@ QUOTAS = {"aminer": 92, "suricata": 93, "wazuh": 93}
 PARTITIONS = ("legitimate", "uncertain", "malicious")
 
 
-def select(full, base):
+def source_reference(row):
+    row.get("custom_processed_data", {}).pop("review_required", None)
+    row["additional_fields"].pop("mitre_ground_truth_available", None)
+    return row
+
+
+def select(full, base, *, verify_records=None, partition_counts=None):
     inherited = [json.loads(line) for line in (base / "source/labels.jsonl").open()]
     exclude_ids = {r["event_id"] for r in inherited}
     exclude_groups = {message_group(r) for r in inherited}
     strata = defaultdict(list)
+    pending = {r["event_id"]: r for r in verify_records or []}
     for partition in PARTITIONS:
         with (full / partition / "events.jsonl").open("rb") as source:
+            count = 0
             for line in source:
+                count += 1
                 row = json.loads(line)
                 meta = row["additional_fields"]
                 detector = meta["detector"]
                 eid = row["event_id"]
+                if eid in pending:
+                    if meta["classification"] != partition or source_reference(row) != pending.pop(eid):
+                        raise ValueError(f"Frozen source differs from full {partition} partition: {eid}")
                 if detector not in QUOTAS or eid in exclude_ids or message_group(row) in exclude_groups:
                     continue
                 group = row["attack_category"] if partition == "malicious" else partition
@@ -35,6 +47,10 @@ def select(full, base):
                     heapq.heappush(heap, (rank, line))
                 elif rank > heap[0][0]:
                     heapq.heapreplace(heap, (rank, line))
+        if partition_counts is not None:
+            partition_counts[partition] = count
+    if pending:
+        raise ValueError(f"Frozen alerts absent from full corpus: {sorted(pending)}")
 
     chosen = {}
     seen_groups = set(exclude_groups)

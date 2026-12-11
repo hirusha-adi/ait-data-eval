@@ -1,28 +1,30 @@
 # ATT&CK technique frequencies in the extended AIT sample
 
-Across all 500 alerts, **Application Layer Protocol (T1071)** was the most frequent parent technique, appearing on 120 alerts. **Exfiltration Over Unencrypted Non-C2 Protocol (T1048.003)** and **Local Accounts (T1078.003)** tied for the most frequent sub-technique, with 72 alerts each.
+Among the 350 reviewed malicious alerts, **Active Scanning (T1595)** was the most frequent parent technique, appearing on 113 alerts (32.3%). **Local Accounts (T1078.003)** was the most frequent sub-technique, appearing on 73 alerts (20.9%). [Reviewed events](events.json)
 
-Among the 350 reviewed malicious alerts, **Active Scanning (T1595)** was the most frequent parent technique, appearing on 113 alerts. **Exfiltration Over Unencrypted Non-C2 Protocol (T1048.003)** and **Local Accounts (T1078.003)** tied for the most frequent sub-technique, with 72 alerts each. [Reviewed events](events.json)
+Across all 500 alerts, **Application Layer Protocol (T1071)** was the most frequent parent technique, appearing on 120 alerts (24.0%). **Local Accounts (T1078.003)** was the most frequent sub-technique, appearing on 73 alerts (14.6%).
 
 Of the 120 assignments for Application Layer Protocol, 32 were directly supported, 0 relied on scenario context and 88 were telemetry candidates.
 
 ## What was counted
 
-The first 222 alerts come from the original attributed sample. The other 278 were sampled by detector from the deduplicated full corpus. Frequencies describe this sample. Each alert contributes at most one count per ID. A parent and its child each count once when both are assigned. Two detectors may observe the same activity. [Sampling and review](README.md)
+The first 222 alerts come from the original attributed sample. The other 278 were sampled by detector from the deduplicated full corpus. Frequencies describe this sample. Each alert contributes at most one count per ID. A parent and its child each count once when both are assigned. Two detectors may observe the same activity. The reviews use Enterprise ATT&CK v19.2. [Sampling and review](README.md) · [Review date and catalog checksum](manifest.json)
 
 | Reviewed classification | Alerts | Technique assignments | Distinct ATT&CK IDs | Median IDs per alert | Alerts with no IDs |
 | --- | --- | --- | --- | --- | --- |
-| Malicious | 350 | 1308 | 45 | 3 | 0 |
+| Malicious | 350 | 1328 | 43 | 3 | 0 |
 | Legitimate | 150 | 164 | 9 | 1 | 51 |
 | Uncertain | 0 | 0 | 0 | — | 0 |
-| All alerts | 500 | 1472 | 48 | 2 | 51 |
+| All alerts | 500 | 1492 | 46 | 3 | 51 |
 
 | Sample | Alerts | Malicious | Legitimate | Uncertain | Assignments | Alerts with multiple IDs |
 | --- | --- | --- | --- | --- | --- | --- |
 | Original | 222 | 174 | 48 | 0 | 825 | 203 |
-| Added | 278 | 176 | 102 | 0 | 647 | 207 |
+| Added | 278 | 176 | 102 | 0 | 667 | 207 |
 
 ### Source classification and review outcome
+
+The reviews classified the originally uncertain alerts as 30 malicious, 60 legitimate. Among the additions, the corresponding counts were 20 malicious, 40 legitimate. Each alert’s classification review contains its reason and evidence. [Classification totals](summary.json) · [Numbered reviews](results/)
 
 | Source classification | Malicious | Legitimate | Uncertain | Source total |
 | --- | --- | --- | --- | --- |
@@ -32,20 +34,24 @@ The first 222 alerts come from the original attributed sample. The other 278 wer
 
 ## Frequency by technique
 
-Supported assignments have evidence for the behavior. Context assignments rely on an AIT attack step or corroborating observation. Candidate assignments identify a possible interpretation of the telemetry. Each row counts distinct alerts. The three evidence columns sum to the all-alert count.
+Each row counts distinct alerts, sorted by frequency across the sample and then by ATT&CK ID. The malicious column counts alerts in the reviewed malicious class. The three evidence columns sum to the all-alert count.
+
+- **Supported** means the alert or a matching observation shows the behavior.
+- **Context** means the technique relies on an AIT attack step or corroborating record.
+- **Candidate** means the observed protocol or operation makes the technique plausible.
 
 ### Parent techniques
 
-28 distinct IDs account for 927 assignments.
+27 distinct IDs account for 946 assignments.
 
 | ATT&CK ID | Technique | All alerts | Malicious | Supported | Context | Candidate |
 | --- | --- | --- | --- | --- | --- | --- |
 | T1071 | Application Layer Protocol | 120 | 32 | 32 | 0 | 88 |
 | T1595 | Active Scanning | 113 | 113 | 76 | 37 | 0 |
-| T1078 | Valid Accounts | 78 | 73 | 50 | 23 | 5 |
+| T1078 | Valid Accounts | 79 | 74 | 50 | 24 | 5 |
 | T1020 | Automated Exfiltration | 72 | 72 | 42 | 30 | 0 |
 | T1048 | Exfiltration Over Alternative Protocol | 72 | 72 | 56 | 16 | 0 |
-| T1548 | Abuse Elevation Control Mechanism | 65 | 65 | 29 | 36 | 0 |
+| T1548 | Abuse Elevation Control Mechanism | 66 | 66 | 28 | 38 | 0 |
 | T1046 | Network Service Discovery | 61 | 58 | 22 | 36 | 3 |
 | T1030 | Data Transfer Size Limits | 56 | 56 | 56 | 0 | 0 |
 | T1592 | Gather Victim Host Information | 39 | 39 | 35 | 4 | 0 |
@@ -53,31 +59,30 @@ Supported assignments have evidence for the behavior. Context assignments rely o
 | T1132 | Data Encoding | 32 | 32 | 32 | 0 | 0 |
 | T1505 | Server Software Component | 32 | 32 | 32 | 0 | 0 |
 | T1003 | OS Credential Dumping | 29 | 29 | 11 | 18 | 0 |
+| T1590 | Gather Victim Network Information | 29 | 27 | 1 | 26 | 2 |
 | T1110 | Brute Force | 24 | 24 | 7 | 17 | 0 |
 | T1087 | Account Discovery | 18 | 18 | 12 | 6 | 0 |
 | T1083 | File and Directory Discovery | 17 | 17 | 1 | 16 | 0 |
-| T1590 | Gather Victim Network Information | 16 | 14 | 1 | 13 | 2 |
 | T1496 | Resource Hijacking | 11 | 11 | 0 | 11 | 0 |
 | T1105 | Ingress Tool Transfer | 10 | 7 | 7 | 0 | 3 |
 | T1213 | Data from Information Repositories | 9 | 9 | 9 | 0 | 0 |
 | T1555 | Credentials from Password Stores | 9 | 9 | 9 | 0 | 0 |
+| T1095 | Non-Application Layer Protocol | 7 | 7 | 7 | 0 | 0 |
 | T1018 | Remote System Discovery | 3 | 0 | 0 | 0 | 3 |
 | T1518 | Software Discovery | 3 | 3 | 1 | 2 | 0 |
-| T1095 | Non-Application Layer Protocol | 2 | 2 | 2 | 0 | 0 |
 | T1005 | Data from Local System | 1 | 1 | 1 | 0 | 0 |
 | T1016 | System Network Configuration Discovery | 1 | 1 | 1 | 0 | 0 |
-| T1069 | Permission Groups Discovery | 1 | 1 | 1 | 0 | 0 |
 | T1552 | Unsecured Credentials | 1 | 1 | 1 | 0 | 0 |
 
 ### Sub-techniques
 
-20 distinct IDs account for 545 assignments.
+19 distinct IDs account for 546 assignments.
 
 | ATT&CK ID | Technique | All alerts | Malicious | Supported | Context | Candidate |
 | --- | --- | --- | --- | --- | --- | --- |
+| T1078.003 | Local Accounts | 73 | 73 | 49 | 24 | 0 |
 | T1048.003 | Exfiltration Over Unencrypted Non-C2 Protocol | 72 | 72 | 56 | 16 | 0 |
-| T1078.003 | Local Accounts | 72 | 72 | 49 | 23 | 0 |
-| T1548.003 | Sudo and Sudo Caching | 65 | 65 | 29 | 36 | 0 |
+| T1548.003 | Sudo and Sudo Caching | 66 | 66 | 28 | 38 | 0 |
 | T1595.003 | Wordlist Scanning | 55 | 55 | 54 | 1 | 0 |
 | T1071.001 | Web Protocols | 50 | 32 | 32 | 0 | 18 |
 | T1071.004 | DNS | 40 | 0 | 0 | 0 | 40 |
@@ -93,7 +98,6 @@ Supported assignments have evidence for the behavior. Context assignments rely o
 | T1518.001 | Security Software Discovery | 3 | 3 | 1 | 2 | 0 |
 | T1595.002 | Vulnerability Scanning | 3 | 3 | 3 | 0 | 0 |
 | T1590.002 | DNS | 2 | 0 | 0 | 0 | 2 |
-| T1069.001 | Local Groups | 1 | 1 | 1 | 0 | 0 |
 | T1552.001 | Credentials In Files | 1 | 1 | 1 | 0 | 0 |
 
 ## Where the assignments came from
@@ -104,12 +108,21 @@ Supported assignments have evidence for the behavior. Context assignments rely o
 | Brute force | 17 | 56 | 0 | 56 | 0 | 4 |
 | Data exfiltration | 72 | 272 | 210 | 62 | 0 | 4 |
 | Legitimate | 150 | 164 | 0 | 0 | 164 | 9 |
-| Privilege escalation | 66 | 275 | 109 | 166 | 0 | 13 |
-| Reconnaissance | 113 | 303 | 208 | 95 | 0 | 7 |
-| Web attacks | 32 | 302 | 302 | 0 | 0 | 21 |
-| Total | 500 | 1472 | 909 | 399 | 164 | 48 |
+| Privilege escalation | 66 | 277 | 105 | 172 | 0 | 11 |
+| Reconnaissance | 113 | 316 | 208 | 108 | 0 | 7 |
+| Web attacks | 32 | 307 | 307 | 0 | 0 | 21 |
+| Total | 500 | 1492 | 910 | 418 | 164 | 46 |
 
 410 alerts have multiple assigned IDs, including parents and children. 51 have no assigned ID. [Review totals](summary.json)
+
+### Examples from the added alerts
+
+| Evidence | Classification | Detector observation | Example assignment | Review |
+| --- | --- | --- | --- | --- |
+| Supported | Malicious | AMiner: New cred_acq parameter combination in Audit logs. | Valid Accounts (T1078) | [0223](results/0223.json) |
+| Context | Malicious | AMiner: New ip address in DNS logs. | Automated Exfiltration (T1020) | [0224](results/0224.json) |
+| Candidate | Legitimate | AMiner: High entropy in DNS domain. | Application Layer Protocol (T1071) | [0276](results/0276.json) |
+| Insufficient evidence | Legitimate | AMiner: CPU value deviates from average in monitoring logs. | No ID assigned | [0225](results/0225.json) |
 
 ## Detector and scenario coverage
 
@@ -132,9 +145,11 @@ Supported assignments have evidence for the behavior. Context assignments rely o
 
 Alert dates run from 2022-01-14 through 2022-02-08 UTC. [Source records](source/labels.jsonl)
 
+To reproduce the rankings, group `mitre_attributions` by `id` and `basis` and count distinct `event_id` values. Use `classification_review.classification` to filter the malicious alerts. The category files contain alternate views of the same alerts. [Canonical events](events.json) · [Verification totals](verification.json)
+
 ## MITRE ATT&CK techniques by alert ID
 
-The source system is the detector on the source record. Wazuh also collected Suricata alerts. The export uses a Splunk-compatible schema. An em dash in the technique column means the evidence review assigned no ID.
+The source system is the detector that generated the alert. Wazuh collected 143 alerts from Suricata’s EVE log, and Wazuh rules generated 12 alerts from Suricata’s `fast.log`. The export uses a Splunk-compatible schema. An em dash means the review assigned no technique. [Source records](source/labels.jsonl)
 
 | Source system | Alert count | Share of all alerts |
 | --- | --- | --- |
@@ -373,7 +388,7 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 06dc312fe8c0dfd7ad76146ad7c52de40f6c2218e26ec08682e6bed0eac7dac8 | — | AMiner |
 | 04248b161ec8e7175470abef69b18e998fb5f59f8fef8b29eaed48805c7ac055 | T1548, T1083, T1548.003 | AMiner |
 | 00031e581fb3015423179dc14424d922976741293c945ffc43324fda64669a5b | T1595, T1595.003 | AMiner |
-| 9630a218d8a43c04d9cc7d19ddd2d80d5ab145e2217215772f32801ff2bdf338 | T1505, T1071, T1132, T1059, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
+| 9630a218d8a43c04d9cc7d19ddd2d80d5ab145e2217215772f32801ff2bdf338 | T1505, T1071, T1132, T1059, T1095, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
 | 7b9ad29c51f2e1ae8e9c5c2b1672953f6c6cee46a7db2371e75082f26ed0250e | T1078, T1078.003 | AMiner |
 | a29866b9cd8e5e5dad6ccdf4cf61a8a8787e9a167cb2c036a9b6ea16c8c92b48 | T1048, T1030, T1020, T1048.003 | AMiner |
 | 02047179331f8f4f1d893471986ba1ffe5e6f684e814b21eccff7d1f5d06f094 | — | AMiner |
@@ -397,7 +412,7 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 061b5bb17ac1d4ff2f1b2ab20fcfe2035286a47c930ba5b08755c564f1a566b0 | — | AMiner |
 | adafc90bed3f6cc4461f3d0eb4afc7cc3e843c52e3619cd1588db905448f6f24 | T1548, T1003, T1548.003, T1003.008 | AMiner |
 | 05ba40c5a24fc75542bd3e106c2a6057ff9a75c44d0546349357279ef818a858 | T1595, T1595.003 | AMiner |
-| 6e073923243c362a54e97067af1639bc6228226cf755afb438598d42f108d5c6 | T1505, T1071, T1132, T1059, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
+| 6e073923243c362a54e97067af1639bc6228226cf755afb438598d42f108d5c6 | T1505, T1071, T1132, T1059, T1095, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
 | 610fd4f9f14d67f84a986af377287ae7ebf5ee6d36a5f3e277f24f3b2c3966ab | T1078, T1078.003 | AMiner |
 | c5f79e035ca0691a7d120dc471f3c2db371051938f008c87fb7016fb80bf9156 | T1048, T1030, T1020, T1048.003 | AMiner |
 | 082da318c02d087c2882e546978cdccdea34054211dc0a57f0080a0dfe3e7418 | — | AMiner |
@@ -413,9 +428,9 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 0c402c3d1c14e9d791d987eff0a3da97f49bfa0e4df8bb7dc05fd247a9f8776a | T1078, T1078.003 | AMiner |
 | 7948f47b1a7c6b9f97b3559b0e89d02e87fac40a101e50613f7cafef5f01a46d | T1020, T1048, T1048.003 | AMiner |
 | 468fcbea054b86d30a2bdb86c7dd5f1807ef2dceab340735d14e214d5e4a1a0b | — | AMiner |
-| 0fcfa7b246cb154ef7a749a0ca818c7bbbd640b8aaaed74cea88dd09f09e7e0e | T1548, T1548.003 | AMiner |
+| 0fcfa7b246cb154ef7a749a0ca818c7bbbd640b8aaaed74cea88dd09f09e7e0e | T1548, T1078, T1548.003, T1078.003 | AMiner |
 | 000337ef1b5a9661811558c7fe496255de813fc11dfa3d513332d71bb95871ca | T1595, T1595.003 | AMiner |
-| 0fa2924ef7eab7f5a202e7c88244ea29377bac8d0e6866feb31d1e1a02d87eb7 | T1505, T1071, T1132, T1059, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
+| 0fa2924ef7eab7f5a202e7c88244ea29377bac8d0e6866feb31d1e1a02d87eb7 | T1505, T1071, T1132, T1059, T1095, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
 | b8541acb2305cfc97d6124f7353c2a656b4c811658f3599469bee4aaa1af22d4 | T1078, T1078.003 | AMiner |
 | eda6c068484cd783c8a4ac8f9b66519c2c3a1279077cd0d603000dd12eedb11b | T1048, T1030, T1020, T1048.003 | AMiner |
 | 064fb6869b9956c3697a399bc9913863ed48d85a7dde51456154e0bc7a75956c | — | AMiner |
@@ -427,7 +442,7 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 0177c306ac516f2804810eebc4cf138bb979becf083144db5da4536623d1fa6b | — | AMiner |
 | 0999c7b787c6e5eb67105be34050e6417af946c0c7227d8419a499d2a8479ffb | T1548, T1083, T1548.003 | AMiner |
 | 0005b78910c50004e620804cf47184a589fa7df7eab2d7123d5e7a1534f3c6e4 | T1595, T1595.003 | AMiner |
-| 1ccac80d37e4773a7e9405c4f613b2e3950e0ad668da7cb858ab388a2bcdaae5 | T1505, T1071, T1132, T1059, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
+| 1ccac80d37e4773a7e9405c4f613b2e3950e0ad668da7cb858ab388a2bcdaae5 | T1505, T1071, T1132, T1059, T1095, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
 | c7d4a8ff6f20a7f89031861ab23ee68bc15d9b49c8b7b40cef78e63cb28fecd4 | T1078, T1078.003 | AMiner |
 | 7215d8e9bf715315bc863180ff0e00167b0af342fa81a3b524e0cda5c671f71a | T1048, T1030, T1020, T1048.003 | AMiner |
 | 1eb1499bd04d708be32136cac3d368b1b2f441650b32c63ced0494990e861028 | — | AMiner |
@@ -456,7 +471,7 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 1b72b2c474f2065ada14e98987dd82c268462d57f59a979081c2d0aee16c7233 | T1048, T1030, T1020, T1048.003 | AMiner |
 | 022964cc5403d32253782d41fab2397466c589786c7edb5f2a1023213dcfb875 | — | AMiner |
 | 004acc32a39056bea679f12ba83d3201f9018bc60d91badf98937b1ddf5cece4 | T1595, T1595.003 | AMiner |
-| 07b0ec0c19d3f087e178619644223d41c8eaf6e89a9ca856ea7d7263f0aaf3d6 | T1505, T1071, T1132, T1059, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
+| 07b0ec0c19d3f087e178619644223d41c8eaf6e89a9ca856ea7d7263f0aaf3d6 | T1505, T1071, T1132, T1059, T1095, T1505.003, T1071.001, T1132.001, T1059.004 | AMiner |
 | 326df17e2ad76b0b4b43fcf41b56a353574d9434ab3234b32da286e1c9ccb23e | T1078, T1078.003 | AMiner |
 | 5148631ee7921c40a22c9944589d8c2bfa1bfaa6d2dccde61a585147ca987303 | T1048, T1030, T1020, T1048.003 | AMiner |
 | 06ee7f7c154742fb7e0985eba51b40484a29b262d5b9ea54004c5e5565f18482 | — | AMiner |
@@ -490,11 +505,11 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 04b532603700a42c1fc40d16f818efa9f402efccc1ad08121cf190aa531d8795 | T1071, T1071.004 | Suricata |
 | 000a0ecabe9db2e78f272bc68fb6220f91226932322c366de702bdc129754193 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 02c4b5cd18a868205b80e5de6e8f9e42ed0c47cbec6990d7dfd3aea88944cfa3 | T1071, T1071.004 | Suricata |
-| a8e753b988219cfcde3584b11ad263e44bc82b5e5f686ff1f27f2fb3deab76a4 | T1046, T1595 | Suricata |
+| a8e753b988219cfcde3584b11ad263e44bc82b5e5f686ff1f27f2fb3deab76a4 | T1046, T1595, T1590 | Suricata |
 | 1f3035749d0debfe4765b553a94158236dd4f7bd5f21167aa78d2bc4c21b7e60 | T1071, T1071.001 | Suricata |
 | 0007fbd80aebd0aa937daa36fc46e4b7eed27de643bee6145a3320f0d32f832e | T1048, T1030, T1020, T1048.003 | Suricata |
 | 5780cf835f8cb99f49c3ccee70f7a54e3436029bfa6ec2f46928bc62d0f94e5a | T1071, T1071.004 | Suricata |
-| cdb7d9cd1594486b9ba67fb27ffb6f11601a5108ff67aaa27a1b96500ff4bf29 | T1046, T1595 | Suricata |
+| cdb7d9cd1594486b9ba67fb27ffb6f11601a5108ff67aaa27a1b96500ff4bf29 | T1046, T1595, T1590 | Suricata |
 | 00502f56e9d141926a792e10ef5fba577217196b8dbe0ee05205b41735f537ef | T1071 | Suricata |
 | 000a7a3fa747d494f37ad744f35650785e99e3552397f57fc008edaf76b306d3 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 0344b92261c75e5cd7c8539cff66ab40776d9315db5941c52f697d248f2f294d | T1071, T1071.004 | Suricata |
@@ -502,11 +517,11 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 00fecfb8a08b0b80f8b0f62bdf41293b599847535626539903c940b6bffb8f57 | T1071 | Suricata |
 | 000837018a8c2a49804ca32ad224f1e68af65ea09b98275c5cefc7e51e8b1270 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 2a0370a8dcd6d0ce4b50860ef4da8559451cdff928af4cb570bfeb46ea50a759 | T1071, T1071.004 | Suricata |
-| b6231fc16e844535d5183792ae2c4f9a455c14dab69fe076d1508969134875c5 | T1046, T1595 | Suricata |
+| b6231fc16e844535d5183792ae2c4f9a455c14dab69fe076d1508969134875c5 | T1046, T1595, T1590 | Suricata |
 | 0941b8fe244f9f2c9d208cadeb001b54162250a18f0c53e13ba9fecbf70df5b2 | T1046, T1595 | Suricata |
 | 000df4e1f28cf9128484f46ffea40dbbd7962655a5088ce5a9f6e0f304b1698e | T1048, T1030, T1020, T1048.003 | Suricata |
 | 011b1b63af86d948eb4e1ca85c9554cb666a791dc29da8fd28dee33e69f4fde4 | T1071, T1071.004 | Suricata |
-| 7d451d0d47b3cbe679235e780ede179d6f3d70fb436b1ac2859db62c97146946 | T1046, T1595 | Suricata |
+| 7d451d0d47b3cbe679235e780ede179d6f3d70fb436b1ac2859db62c97146946 | T1046, T1595, T1590 | Suricata |
 | 216596041ec67c9cccbe1a6b01c56ae48d126343331266f209ba970fc62088c4 | T1071, T1071.001 | Suricata |
 | 000b72529775eaa39e7a02c48cda2fdfbed6380e8ae7590d8ceaffb672346032 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 157c3e3731b02802f133d1305a3f830d9b9ab3ab4257b20032fe05e634ccbbff | T1071, T1071.004 | Suricata |
@@ -518,39 +533,39 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 0428886da1c657376fdd31cc6337a6c3a07e490b8e5e703cf5d57cb311b9b9f9 | T1071 | Suricata |
 | 000d66a431925be1a9b9921b06d5f63e9ffbef7db8abe4ac1ba091e8dfe2b5f6 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 067e21693176792a04f6b35913e2f2a31d5c8ebad164429f96e7ed429db63729 | T1071, T1071.004 | Suricata |
-| 9f56b960022b175e3727e523e08fa32c3ba7491de88865be5781951943a4aad3 | T1046, T1595 | Suricata |
+| 9f56b960022b175e3727e523e08fa32c3ba7491de88865be5781951943a4aad3 | T1046, T1595, T1590 | Suricata |
 | 3451cbdbfee8644642115fa01085590d5293edb8f0e37068bb0a78342a61188a | T1071, T1071.001 | Suricata |
 | 0011a836f0e7e2335d166a95753a9f7c9fb41c5bef57f8015cb66475530aa5f1 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 26e31876d3c4344c4a559a51185086e6e9e30178caa1b804d60cb37762dd0c7d | T1071, T1071.004 | Suricata |
-| 12789461223289acf5a15a258301b46e1ed30d95e3ce88784fae9a73d41ce619 | T1046, T1595 | Suricata |
+| 12789461223289acf5a15a258301b46e1ed30d95e3ce88784fae9a73d41ce619 | T1046, T1595, T1590 | Suricata |
 | 001f4f168452252414929fb6ae5370698f31a29ce6c5b6bbc5e5f619e2a24911 | T1071 | Suricata |
 | 000da1c862497590a65123cf25a7ae1923cfb4c186e95175516be95cb4680853 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 2fd2143c48460237343321b6f40a8d6f140ae7123dd29b4cd46e7903b1f938fc | T1071, T1071.004 | Suricata |
-| 0dec884dbe7f8a082a30a9aa19d9c62f930c6726e7201d6bfd0b473a16c4ae08 | T1046, T1595 | Suricata |
+| 0dec884dbe7f8a082a30a9aa19d9c62f930c6726e7201d6bfd0b473a16c4ae08 | T1046, T1595, T1590 | Suricata |
 | 08dd515b8b7747b9118bb9a9dbde7508b9f4ca32dc124027db7b98abc5f33037 | T1071 | Suricata |
 | 0015ce64d8ec5ad5483872ee2ccad6e5041d051400c21bdd38bd6d2ce755301d | T1048, T1030, T1020, T1048.003 | Suricata |
 | 79cdab0aedab52956e6f7ecdabcd41f5f165b6caebc710021a913e093aa6dc08 | T1071 | Suricata |
-| d7d625b94ff7778536bec8f28a97b5d4914c131ad2421ad5c02e543f0492bf9c | T1046, T1595 | Suricata |
+| d7d625b94ff7778536bec8f28a97b5d4914c131ad2421ad5c02e543f0492bf9c | T1046, T1595, T1590 | Suricata |
 | 1b29448af38a12eedff560884d31dc546082d7c7d6823791f54accb8a53db7a2 | T1046, T1595 | Suricata |
 | 000e3f58ca85565f719e757ba1b3450a210d1ea8ba02aac01c7e850dbf05f22b | T1048, T1030, T1020, T1048.003 | Suricata |
 | 010cc9438eb3b883998bf073e5d83a479c8dc8b581d9d7421f756579675f222d | T1071, T1071.001 | Suricata |
-| fa3d72d2d4ebb609c243e5051f7aa17debc0a8f7884d0b7f4098750f75cbf5a2 | T1046, T1595 | Suricata |
+| fa3d72d2d4ebb609c243e5051f7aa17debc0a8f7884d0b7f4098750f75cbf5a2 | T1046, T1595, T1590 | Suricata |
 | 017e5df24b663f0565e4d06671df02e8a7cd513594302bdd2fd07c9cf57aa7c6 | T1071 | Suricata |
 | 0017fd4e2b030e54793fa2d739a8bc3726fda14397798502835058ba3055747b | T1048, T1030, T1020, T1048.003 | Suricata |
 | 03c6fb93a461d6df9a05aa8e37c7a7a18e184b71285973e61626120c498504ef | T1071 | Suricata |
-| 2e5432b68118050f786c3faa945034fe897bbe25973b6d686109bba2ce39cece | T1046, T1595 | Suricata |
+| 2e5432b68118050f786c3faa945034fe897bbe25973b6d686109bba2ce39cece | T1046, T1595, T1590 | Suricata |
 | 00f87c9e78c0f7f9add40c2ef2e9f20174e829d0d7fc77decbe1cfb7b2786df4 | T1071 | Suricata |
 | 000f2506c6234c2ae5c45b3a8cb6d67cf8c7306fa454bc2de4ca62b24efa2178 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 046ebf72219c00ba82ae8ea247a64f0144ada0221ded63b59e6be9ba1040e677 | T1071, T1071.004 | Suricata |
-| 2ccbc67fc06abdd3e640b406a7b7ffa1628825d60d3f20876b04adb4f154f1bb | T1046, T1595 | Suricata |
+| 2ccbc67fc06abdd3e640b406a7b7ffa1628825d60d3f20876b04adb4f154f1bb | T1046, T1595, T1590 | Suricata |
 | 04ff80f10ca6f9b095c0d7d2c04cef8e3dd716e2a77f9afa98383aff8f6e7e3d | T1071 | Suricata |
 | 001c00d39a1301888a329119b79b213b3bfe022e4c9972034ce90ab25b147f29 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 0806c4853b0546580e9d38dbbbfb5b321061e36a618f003811252b1765fe3da4 | T1071, T1071.004 | Suricata |
-| 3f0534aeb4c90a867a24816252d0f4bee01c6e3eb228ee38a1bb5bb606882f25 | T1046, T1595 | Suricata |
+| 3f0534aeb4c90a867a24816252d0f4bee01c6e3eb228ee38a1bb5bb606882f25 | T1046, T1595, T1590 | Suricata |
 | 1864249164377cf8d2ff18961574163c9d500e187b083b701bcb0e78d0cd3c11 | T1046, T1595 | Suricata |
 | 000f7cd07e0281022a5f35a636d367bdf053b1eb894b6a4ade0979bf7b5b78ce | T1048, T1030, T1020, T1048.003 | Suricata |
 | 0000f623c9fd98d55e9b53103cfcefaed7aa092565559001f569f8dbefed192f | T1071, T1071.004 | Suricata |
-| 29d45e388cf77ac2ccdb47eab1a7071a28ebc9546564f403112dfa5365701d0e | T1046, T1595 | Suricata |
+| 29d45e388cf77ac2ccdb47eab1a7071a28ebc9546564f403112dfa5365701d0e | T1046, T1595, T1590 | Suricata |
 | 029e459d9b76a16369177ffb52fe1f7883d79f7e5bed2021706fd9e4eb04af5c | T1071 | Suricata |
 | 001ef9057d7f47746f4978fbc09976005c6842d3e41982cc7a95c4af2c4a37b9 | T1048, T1030, T1020, T1048.003 | Suricata |
 | 0b27f2adc6dabac369298e6c88d1a4bb6f5c131cbee994ab6fc8a9fe002ac79d | — | Wazuh |
@@ -620,7 +635,7 @@ The source system is the detector on the source record. Wazuh also collected Sur
 | 0059f8591d2c5c9d6dc25e8c4208ba9d30ab6361b2b11ee00ec554d00562a4dd | T1595, T1592, T1595.003 | Wazuh |
 | 11f9b5e9a71c2acda7472179882e11a9c4dc2ef97cea2d63be7e8b243d7a36cb | — | Wazuh |
 | 002f52bb2108716d11e393850b9185eda097c92e9501ebe206754a93d7f116d8 | — | Wazuh |
-| 26500d403e7e6ba373c6814efe74ace0e5f97263e44b23aa932d68741c16dd9d | T1069, T1078, T1069.001, T1078.003 | Wazuh |
+| 26500d403e7e6ba373c6814efe74ace0e5f97263e44b23aa932d68741c16dd9d | T1548, T1078, T1548.003, T1078.003 | Wazuh |
 | 00d7743582cef0d7d432ed0854591bf03c15fc0f0fe6c8d4e1cc7adedc6eb7e9 | T1595, T1595.003 | Wazuh |
 | 02c54c6b088a92a3e4a15a5eba12293b51951c4815d2095a00da2acc6604ecf1 | — | Wazuh |
 | 0084beec7946f69357c05ab9e3d8bb8cfc03f7edfe363ce11290f3e26af6b4a7 | — | Wazuh |

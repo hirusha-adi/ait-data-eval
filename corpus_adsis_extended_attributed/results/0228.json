@@ -69,6 +69,18 @@
         }
       ],
       "basis": "supported"
+    },
+    {
+      "id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 192.168.130.77 on port 51898. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "PD4vZGV2L3RjcC8xOTIuMTY4LjEzMC43Ny81MTg5ODsg"
+        }
+      ],
+      "basis": "supported"
     }
   ],
   "parent_attribution": {
@@ -136,6 +148,18 @@
           {
             "field": "event_message",
             "quote": "/wp-content/uploads/2022/01/yqagisjaqe-1642509481.8663.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The encoded argument in this web-shell request specifies a direct TCP callback to 192.168.130.77 on port 51898. The evidence supports an attempted transport-layer control channel. The HTTP response records delivery of the request and leaves the callback outcome unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "PD4vZGV2L3RjcC8xOTIuMTY4LjEzMC43Ny81MTg5ODsg"
           }
         ],
         "basis": "supported"
