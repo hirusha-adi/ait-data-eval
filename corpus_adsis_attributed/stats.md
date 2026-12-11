@@ -116,6 +116,14 @@ To reproduce the technique rankings, group `mitre_attributions` from the combine
 
 Source system identifies the detector that generated the alert. All 50 Suricata rows came from Suricata EVE records collected through Wazuh. Ten of the 56 Wazuh rows came from Wazuh rules that read Suricata’s `fast.log`. The export uses a Splunk-compatible schema. No alert lists Splunk as its source detector. [Source records](source/labels.jsonl)
 
+| Source system | Alert count | Share of all alerts |
+| --- | ---: | ---: |
+| AMiner | 116 | 52.3% |
+| Wazuh | 56 | 25.2% |
+| Suricata | 50 | 22.5% |
+| Splunk | 0 | 0.0% |
+| **Total** | **222** | **100.0%** |
+
 | Alert ID | MITRE ATT&CK technique IDs | Source system |
 | --- | --- | --- |
 | 170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f | T1078, T1078.003 | AMiner |
