@@ -1,0 +1,76 @@
+{
+  "event_id": "1a6244eedc10914817f004ebcab7600ea96b9481c7270275128ec4189a433f2f",
+  "alert_id": "1a6244eedc10914817f004ebcab7600ea96b9481c7270275128ec4189a433f2f",
+  "input_sha256": "07d0df6944f5b1bca4fa28352dfff067359111ee87ecb1ee0036bde35f783683",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for mail.rambler.su documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for mail.rambler.su. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "mail.rambler.su"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for mail.rambler.su addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.rambler.su"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "mail.rambler.su",
+      "\"rrtype\":\"A\"",
+      "ET DNS Query for .su TLD (Soviet Union) Often Malware Related"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.132.56.81 asked 10.132.56.1 for A mail.rambler.su. The .su suffix triggered the detector on a single lookup for the mail.rambler.su host. Nearby traffic on the same client includes vtrk.doubleverify.com (wardbeck_wazuh.json, line 64625).",
+    "evidence": [
+      "mail.rambler.su",
+      "\"rrtype\":\"A\"",
+      "ET DNS Query for .su TLD (Soviet Union) Often Malware Related"
+    ]
+  }
+}

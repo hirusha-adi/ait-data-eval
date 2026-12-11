@@ -1,0 +1,134 @@
+{
+  "event_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+  "alert_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "UID 33 successfully authenticates as jwilkinson using su. AIT identifies the switch to that existing user as part of the intrusion on the wilson intranet server.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=6084"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "PID 6084 authenticated jwilkinson from UID 33. The same PID and pts/1 appear in the auth.log entry that names both sides of the switch. The operation took place on the intranet server during AIT’s labeled account change.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=6084"
+        }
+      ]
+    }
+  ],
+  "note": "PID 6084 authenticated jwilkinson from UID 33. The same PID and pts/1 appear in the auth.log entry that names both sides of the switch.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:21:55.423366+00:00",
+      "request_sha256": "a27143e168ede474cd659d35ad664e43394b9ff339a89aac2ace63064863e509",
+      "id": "gen-1794108115-VodWDjRdCWqOpnVZ7ePg",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 66,
+        "total_tokens": 678,
+        "cost": 0.001752,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001752,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.43
+    }
+  ],
+  "input_sha256": "962367677eb2b48e7feec3e3b12fb64f73bbd52dca32eb3a8da604c7b020f2e6",
+  "started_at": "2026-11-08T03:21:53.023974+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.829,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful authentication event using /bin/su for the account 'jwilkinson'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is applicable based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
+      "uid=33",
+      "pid=6084"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
+        "shared_quote": "jwilkinson"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"jwilkinson\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev"
+    ]
+  }
+}

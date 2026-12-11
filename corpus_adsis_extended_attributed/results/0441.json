@@ -1,0 +1,106 @@
+{
+  "event_id": "006e5737dbee32122eae9448441ee3288c285ecfc8bb0a00e8dc1ba1adc017de",
+  "alert_id": "006e5737dbee32122eae9448441ee3288c285ecfc8bb0a00e8dc1ba1adc017de",
+  "input_sha256": "5e0a99d67fb064e87211e12406794c041e5d93d3e2a2c2054a9c6a3361fa5b3c",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /wp-includes/certificates/ as part of an enumeration sequence. Apache blocked the directory listing.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/wp-includes/certificates/ was one entry in the DIRB path search identified by AIT. wilson_wazuh.json lines 239078 and 239080 show the same client testing /wp-includes/certificates/_js and /wp-includes/certificates/.hta.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/certificates/"
+        },
+        {
+          "field": "event_message",
+          "quote": "No matching DirectoryIndex"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "/wp-includes/certificates/ is a WordPress component directory. The targeted path and directory-index error support software footprinting of this installation.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/certificates/"
+        },
+        {
+          "field": "event_message",
+          "quote": "No matching DirectoryIndex"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.182.193.78 actively tested whether /wp-includes/certificates/ was exposed on the victim site. Apache blocked the directory listing. wilson_wazuh.json lines 239078 and 239080 show the same client testing /wp-includes/certificates/_js and /wp-includes/certificates/.hta.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.182.193.78"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/certificates/"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "Probing /wp-includes/certificates/ exposed the presence of a component directory on the intranet host. Apache recognized the directory and blocked the listing.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/certificates/"
+          },
+          {
+            "field": "event_message",
+            "quote": "Cannot serve directory"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.182.193.78",
+      "/var/www/intranet.hallbrown.wilson.com/wp-includes/certificates/",
+      "No matching DirectoryIndex"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.182.193.78 probed /wp-includes/certificates/ on the intranet site. Apache blocked the directory listing. wilson_wazuh.json lines 239078 and 239080 show the same client testing /wp-includes/certificates/_js and /wp-includes/certificates/.hta.",
+    "evidence": [
+      "10.182.193.78",
+      "/var/www/intranet.hallbrown.wilson.com/wp-includes/certificates/",
+      "No matching DirectoryIndex"
+    ]
+  }
+}

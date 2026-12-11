@@ -1,0 +1,120 @@
+{
+  "event_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
+  "alert_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert identified an application response. The original firewall log records Firefox requesting www.histats.com on the same connection (fox.zip, firewall EVE lines 145716 and 145721). This is ordinary browsing.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "54.36.111.118:80 -> 192.168.128.4:46114"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The matching EVE records show a browser’s HTTP GET on the same flow just before the HTTP parser warning. Web Protocols describes the visible transport as a candidate only.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "54.36.111.118:80 -> 192.168.128.4:46114"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The original Fox firewall EVE log shows a Firefox GET for www.histats.com on this exact connection, followed six milliseconds later by the parser alert (fox.zip, gather/inet-firewall/logs/suricata/eve.json, lines 145716 and 145721). The missing URI in the individual alert belongs to a browsing flow.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:02.447451+00:00",
+      "request_sha256": "334f2627f10c484e27136b469e06e60aa5552cf01f45774c8ebfee91556b6d9d",
+      "id": "gen-1794108722-iu5RZvtD1kjuoy17xFl8",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 635,
+        "completion_tokens": 82,
+        "total_tokens": 717,
+        "cost": 0.001926,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001926,
+          "upstream_inference_prompt_cost": 0.00127,
+          "upstream_inference_completions_cost": 0.000656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates that Suricata was unable to match an HTTP response to a request, which may suggest protocol anomalies or misconfigurations, but there is no direct evidence of adversarial activity or a specific ATT&CK technique. No observable action or mechanism in this alert alone is sufficient to map to a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.462
+    }
+  ],
+  "input_sha256": "10e05152ffb2bfac1bbcd7f96e88d918a9fc84330eb7ac96ae83efbfe5bf8654",
+  "started_at": "2026-11-08T03:31:59.179531+00:00",
+  "proposal_response": {
+    "note": "The alert indicates that Suricata was unable to match an HTTP response to a request, which may suggest protocol anomalies or misconfigurations, but there is no direct evidence of adversarial activity or a specific ATT&CK technique. No observable action or mechanism in this alert alone is sufficient to map to a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.73,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates that Suricata was unable to match an HTTP response to a request, which may suggest protocol anomalies or misconfigurations, but there is no direct evidence of adversarial activity or a specific ATT&CK technique. No observable action or mechanism in this alert alone is sufficient to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "[1:2221010:1] SURICATA HTTP unable to match response to request",
+      "HTTP unable to match response to request",
+      "54.36.111.118:80 -> 192.168.128.4:46114"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The original Fox firewall EVE log shows a Firefox GET for www.histats.com on this exact connection, followed six milliseconds later by the parser alert (fox.zip, gather/inet-firewall/logs/suricata/eve.json, lines 145716 and 145721). The missing URI in the individual alert belongs to a browsing flow.",
+    "evidence": [
+      "HTTP unable to match response to request",
+      "54.36.111.118:80 -> 192.168.128.4:46114"
+    ]
+  }
+}

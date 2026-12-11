@@ -1,0 +1,72 @@
+{
+  "event_id": "00194f70bf4f783cdcc4e433873aba9f7b1265b03f2470e040b536ec5cd1b6de",
+  "alert_id": "00194f70bf4f783cdcc4e433873aba9f7b1265b03f2470e040b536ec5cd1b6de",
+  "input_sha256": "2dab33b9c2e2038cd63b186404104363a2bb2e9219ddfa44229791fae74f775b",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Apache could not locate the guessed PHP script /wp-content/uploads/info.php for 172.17.130.196. AIT matched the event to dirb. The same client also requested /wp-content/uploads/lost+found in fox_aminer.json line 6852.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /wp-content/uploads/info.php probe to its directory wordlist run. The same client probed /wp-content/uploads/lost+found in fox_aminer.json line 6852.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "script '/var/www/intranet.price.fox.org/wp-content/uploads/info.php'"
+        },
+        {
+          "field": "event_message",
+          "quote": "[client 172.17.130.196:56788]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache could not locate the guessed PHP script /wp-content/uploads/info.php for 172.17.130.196. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "script '/var/www/intranet.price.fox.org/wp-content/uploads/info.php'"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 172.17.130.196:56788]"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "script '/var/www/intranet.price.fox.org/wp-content/uploads/info.php'",
+      "[client 172.17.130.196:56788]"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "Apache could not locate the guessed PHP script /wp-content/uploads/info.php for 172.17.130.196. AIT matched the event to dirb. The same client also requested /wp-content/uploads/lost+found in fox_aminer.json line 6852.",
+    "evidence": [
+      "script '/var/www/intranet.price.fox.org/wp-content/uploads/info.php'",
+      "[client 172.17.130.196:56788]"
+    ]
+  }
+}

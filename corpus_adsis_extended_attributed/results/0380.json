@@ -1,0 +1,76 @@
+{
+  "event_id": "2fd2143c48460237343321b6f40a8d6f140ae7123dd29b4cd46e7903b1f938fc",
+  "alert_id": "2fd2143c48460237343321b6f40a8d6f140ae7123dd29b4cd46e7903b1f938fc",
+  "input_sha256": "863b58369ff2a1764e1b36ecc80452471e0ce91279be6268f70c542a27d373ad",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for cdn.neuweb.biz documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for cdn.neuweb.biz. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "cdn.neuweb.biz"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for cdn.neuweb.biz addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cdn.neuweb.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "cdn.neuweb.biz",
+      "\"rrtype\":\"A\"",
+      "ET INFO Observed DNS Query to .biz TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "192.168.128.4 asked 192.168.255.254 for A cdn.neuweb.biz. The detector matched the .biz suffix of an ordinary CDN hostname. The same name appears in an IPv6-address lookup in russellmitchell_wazuh.json, line 16231.",
+    "evidence": [
+      "cdn.neuweb.biz",
+      "\"rrtype\":\"A\"",
+      "ET INFO Observed DNS Query to .biz TLD"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "event_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
+  "alert_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used an application protocol to resolve a named host. A concurrent exfiltration window does not tie this lookup to the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The AAAA question requests the IPv6 address of prod-tp.sumo.mozit.cloud. The rule matched its top-level domain and the flow shows zero response bytes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Fox resolver received an IPv6 lookup for prod-tp.sumo.mozit.cloud during DNSteal activity. This question names a fixed host and carries no numbered fragment.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:36.047449+00:00",
+      "request_sha256": "50c821ea1aaa41fabc65baf0d06f64087559972244f73eead1955c10f136eda2",
+      "id": "gen-1794108756-hRNE7ixeVTc77eTvcK2v",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 117,
+        "total_tokens": 993,
+        "cost": 0.002688,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002688,
+          "upstream_inference_prompt_cost": 0.001752,
+          "upstream_inference_completions_cost": 0.000936
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert describes a DNS query for an AAAA record to a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS query itself. The alert signature only notes that a DNS query to a .cloud TLD was observed, which is not inherently malicious or indicative of a specific ATT&CK technique without further context such as the use of the DNS query for command and control, exfiltration, or tunneling. No technique is annotated due to insufficient evidence of adversarial activity.",
+        "techniques": []
+      },
+      "latency_seconds": 1.834
+    }
+  ],
+  "input_sha256": "f10d6b18ac0589dba3feb3af7dcd73f54fd71ab7b4351533835d6a2b2fe8ceef",
+  "started_at": "2026-11-08T03:32:32.757500+00:00",
+  "proposal_response": {
+    "note": "This alert describes a DNS query for an AAAA record to a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS query itself. The alert signature only notes that a DNS query to a .cloud TLD was observed, which is not inherently malicious or indicative of a specific ATT&CK technique without further context such as the use of the DNS query for command and control, exfiltration, or tunneling. No technique is annotated due to insufficient evidence of adversarial activity.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.124,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert describes a DNS query for an AAAA record to a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS query itself. The alert signature only notes that a DNS query to a .cloud TLD was observed, which is not inherently malicious or indicative of a specific ATT&CK technique without further context such as the use of the DNS query for command and control, exfiltration, or tunneling. No technique is annotated due to insufficient evidence of adversarial activity."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "prod-tp.sumo.mozit.cloud",
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"AAAA\"",
+      "\"bytes_toclient\":\"0\""
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "This AAAA lookup for prod-tp.sumo.mozit.cloud recurs from the same client outside DNSteal activity (fox_wazuh.json lines 7627 and 28350). Its fixed hostname contains no filename or numbered fragment.",
+    "evidence": [
+      "prod-tp.sumo.mozit.cloud",
+      "\"rrtype\":\"AAAA\""
+    ]
+  }
+}

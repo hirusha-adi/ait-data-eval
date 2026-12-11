@@ -1,0 +1,72 @@
+{
+  "event_id": "0003eca76a867893edafa38ad0a8182797dabf0eca55d4b5259f8dad5b423e91",
+  "alert_id": "0003eca76a867893edafa38ad0a8182797dabf0eca55d4b5259f8dad5b423e91",
+  "input_sha256": "2c434b824b24cb8ffe7cd19108ae57e26af266a64585e343d4bfa1e06fdda79e",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "10.38.243.125 requested the guessed user-directory path /wp-includes/js/~httpd and received HTTP 404. AIT matched the event to dirb. The same client also requested /wp-includes/js/~http in wheeler_aminer.json line 2275.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /wp-includes/js/~httpd probe to its directory wordlist run. The same client probed /wp-includes/js/~http in wheeler_aminer.json line 2275.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/js/~httpd"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.38.243.125 requested the guessed user-directory path /wp-includes/js/~httpd and received HTTP 404. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/js/~httpd"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /wp-includes/js/~httpd",
+      "HTTP/1.1\" 404"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "10.38.243.125 requested the guessed user-directory path /wp-includes/js/~httpd and received HTTP 404. AIT matched the event to dirb. The same client also requested /wp-includes/js/~http in wheeler_aminer.json line 2275.",
+    "evidence": [
+      "GET /wp-includes/js/~httpd",
+      "HTTP/1.1\" 404"
+    ]
+  }
+}

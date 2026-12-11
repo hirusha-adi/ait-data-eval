@@ -1,0 +1,55 @@
+{
+  "event_id": "017e5df24b663f0565e4d06671df02e8a7cd513594302bdd2fd07c9cf57aa7c6",
+  "alert_id": "017e5df24b663f0565e4d06671df02e8a7cd513594302bdd2fd07c9cf57aa7c6",
+  "input_sha256": "bf1ae32e301e04a8b1280bf8cbe9b9e840c81ae074bdffb1e16a4c714552f6c2",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI content.uplynk.com identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid record/traffic.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name content.uplynk.com during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "content.uplynk.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "content.uplynk.com",
+      "SURICATA TLS invalid record/traffic",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names content.uplynk.com. This endpoint also contacted watch.auth.api.dtci.technology and bam.nr-data.net within two seconds (russellmitchell_wazuh.json, lines 39330 and 39360). The same content hostname appears in baseline traffic in harrison_wazuh.json, line 62104. The browsing session accounts for the TLS alert.",
+    "evidence": [
+      "content.uplynk.com",
+      "SURICATA TLS invalid record/traffic",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

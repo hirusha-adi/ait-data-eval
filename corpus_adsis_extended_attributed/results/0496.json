@@ -1,0 +1,74 @@
+{
+  "event_id": "005817984f8a4f105a261887b35524b9cd34ada8fcfec42b17e385a9e279be03",
+  "alert_id": "005817984f8a4f105a261887b35524b9cd34ada8fcfec42b17e385a9e279be03",
+  "input_sha256": "64f878d5fe1250661627cd5e8d19d4b3ee3d1fd60553025b09ef9d808602622c",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /fb as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/fb was one entry in the DIRB path search identified by AIT. wardbeck_wazuh.json lines 76695 and 76697 show the same client testing /favorites and /fbook.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /fb HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.132.56.81 actively tested whether /fb was exposed on the victim site. Apache returned HTTP 404. wardbeck_wazuh.json lines 76695 and 76697 show the same client testing /favorites and /fbook.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /fb HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.132.56.81",
+      "GET /fb HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.132.56.81 probed /fb on the intranet site. Apache returned HTTP 404. wardbeck_wazuh.json lines 76695 and 76697 show the same client testing /favorites and /fbook.",
+    "evidence": [
+      "10.132.56.81",
+      "GET /fb HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

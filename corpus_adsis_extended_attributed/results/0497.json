@@ -1,0 +1,104 @@
+{
+  "event_id": "13de8ce0d547aa78487f6de0b21253d1d10c5495c803a1e10a52c758530512df",
+  "alert_id": "13de8ce0d547aa78487f6de0b21253d1d10c5495c803a1e10a52c758530512df",
+  "input_sha256": "05a33fa143582d98686021055af5c268bf60a9534c33b8c34c252aaebf7778fb",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "10.132.56.81 tested the HTTP service during AIT’s service-identification scan. wardbeck_wazuh.json line 74364 records 10.132.56.81 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+  "techniques": [
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The IDS detected an Nmap HTTP client reaching 172.21.241.88:80. wardbeck_wazuh.json line 74364 records 10.132.56.81 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second. The corresponding scanner traffic ties the alert to active reconnaissance.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "ET SCAN Possible Nmap User-Agent Observed"
+        },
+        {
+          "field": "event_message",
+          "quote": "10.132.56.81"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "10.132.56.81 probed the web service as part of service identification. wardbeck_wazuh.json line 74364 records 10.132.56.81 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.132.56.81"
+        },
+        {
+          "field": "event_message",
+          "quote": "172.21.241.88:80"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The IDS detected an Nmap HTTP client reaching 172.21.241.88:80. wardbeck_wazuh.json line 74364 records 10.132.56.81 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second. The corresponding scanner traffic ties the alert to active reconnaissance.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ET SCAN Possible Nmap User-Agent Observed"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "10.132.56.81 probed the web service as part of service identification. wardbeck_wazuh.json line 74364 records 10.132.56.81 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.21.241.88:80"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.132.56.81",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "172.21.241.88:80"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The IDS detected an Nmap HTTP client reaching 172.21.241.88:80 at 12:11:15 UTC during service_scans. wardbeck_wazuh.json line 74364 records 10.132.56.81 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+    "evidence": [
+      "10.132.56.81",
+      "ET SCAN Possible Nmap User-Agent Observed",
+      "172.21.241.88:80"
+    ]
+  }
+}

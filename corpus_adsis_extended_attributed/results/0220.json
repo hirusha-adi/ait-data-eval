@@ -1,0 +1,108 @@
+{
+  "event_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
+  "alert_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The response from 10.38.242.195:443 was associated with mail.dmz.flores.wheeler.biz. A TLS handshake error cannot identify an HTTP path or connect the transaction to the simultaneous directory scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.flores.wheeler.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"443\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The response from 10.38.242.195:443 was associated with mail.dmz.flores.wheeler.biz. A TLS handshake error cannot identify an HTTP path or connect the transaction to the simultaneous directory scan.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:31.247452+00:00",
+      "request_sha256": "92aa60099bdb023aa5907cd773e1efc7511ece3a61626a6c7a2b875f993fca89",
+      "id": "gen-1794108811-fKMwyQdyykcG1wrBCzoL",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 80,
+        "total_tokens": 1026,
+        "cost": 0.002532,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002532,
+          "upstream_inference_prompt_cost": 0.001892,
+          "upstream_inference_completions_cost": 0.00064
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert reports a Suricata signature for an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 2.027
+    }
+  ],
+  "input_sha256": "26debef4e3449da854e7382c329c69331480a92fd5951ab0bc64676c414af156",
+  "started_at": "2026-11-08T03:33:28.142413+00:00",
+  "proposal_response": {
+    "note": "This alert reports a Suricata signature for an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.132,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata signature for an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid handshake message",
+      "mail.dmz.flores.wheeler.biz",
+      "\"src_port\":\"443\"",
+      "TLS invalid handshake message"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The response comes from the internal mail host to its web server. The same endpoints, mail hostname, TLS client fingerprint and handshake anomaly appear four days before the directory scan in wheeler_wazuh.json, line 253. This is a recurrent internal web-to-mail connection.",
+    "evidence": [
+      "mail.dmz.flores.wheeler.biz",
+      "e0ff89ed9185dfb09184797a4c3f2e1c"
+    ]
+  }
+}

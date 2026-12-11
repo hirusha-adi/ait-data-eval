@@ -1,0 +1,337 @@
+{
+  "event_id": "9c18eb92c8e4b92455b2e3d041c4fdb04e611e4b82d10af5d1aa64815c71fb3d",
+  "alert_id": "9c18eb92c8e4b92455b2e3d041c4fdb04e611e4b82d10af5d1aa64815c71fb3d",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "Apache served the uploaded PHP component yumzrshbwn-1644306962.5811.php on the harrison intranet host. Its request carries an archive download in the web-shell parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used the intranet application’s HTTP channel to send an archive download to the PHP endpoint.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200"
+          }
+        ]
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The control message carries encoded argument text in the HTTP request for an archive download.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "yumzrshbwn-1644306962.5811.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on harrison as a command interpreter. Its argument list requests that the server download an archive.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The PHP file under the uploads directory accepts an archive download via wp_meta. AIT labels this specific request webshell_cmd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yumzrshbwn-1644306962.5811.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The access line records an HTTP/1.1 GET to yumzrshbwn-1644306962.5811.php. Its query string carries the instruction for an archive download.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yumzrshbwn-1644306962.5811.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        }
+      ]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "NoY3JhY2svYXJjaGl"
+        }
+      ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta value in the harrison request decodes from Base64 to a JSON argument list for an archive download.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "reason": "The client used the PHP web shell on harrison as a command interpreter. Its argument list requests that the server download an archive.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yumzrshbwn-1644306962.5811.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        }
+      ]
+    }
+  ],
+  "note": "Harrison’s PHP endpoint received a tool-download request six seconds after the user-table query in 0150. Apache records the status returned by the PHP endpoint. The log contains no archive-server response.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:24.047473+00:00",
+      "request_sha256": "c666f4ec85399b520816d237208b21f1074859351c215df6cd90a557e00ab815",
+      "id": "gen-1794108564-Xq5BcPTqz5IdT02xCGOJ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 705,
+        "completion_tokens": 322,
+        "total_tokens": 1027,
+        "cost": 0.003986,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003986,
+          "upstream_inference_prompt_cost": 0.00141,
+          "upstream_inference_completions_cost": 0.002576
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in the uploads directory with a suspicious filename and query string, using a non-browser user agent. There is no evidence of execution, only access. No evidence of credential access, persistence, or lateral movement. The context is limited to a single web request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1106",
+            "reason": "A suspicious PHP file in the uploads directory is being accessed via HTTP GET, possibly to execute code on the server. The use of a scriptable user agent ('python-requests/2.27.1') suggests automated interaction with a potential web shell."
+          }
+        ]
+      },
+      "latency_seconds": 3.0
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:28.847453+00:00",
+      "request_sha256": "9a38cb641e6fca623fc16c0a086e41370a50d36dd93d7f1d0a0c4a65774e3c91",
+      "id": "gen-1794108568-aE8SOwhn8vBT1nFdgrkW",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1320,
+        "completion_tokens": 94,
+        "total_tokens": 1414,
+        "cost": 0.003392,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003392,
+          "upstream_inference_prompt_cost": 0.00264,
+          "upstream_inference_completions_cost": 0.000752
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file with a high-entropy name in the uploads directory, but there is no direct evidence of native OS API usage or execution of code on the host. The event only demonstrates a web request, not the execution of the PHP file or any interaction with the OS API. There is insufficient evidence to map this to a MITRE ATT&CK technique based solely on the observable action.",
+        "techniques": []
+      },
+      "latency_seconds": 1.756
+    }
+  ],
+  "input_sha256": "a4eea621e4d954a1e8fab57d31bdcd9c5114a92aacb9bc83da195da80668db6e",
+  "started_at": "2026-11-08T03:29:21.946353+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in the uploads directory with a suspicious filename and query string, using a non-browser user agent. There is no evidence of execution, only access. No evidence of credential access, persistence, or lateral movement. The context is limited to a single web request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1106",
+        "reason": "A suspicious PHP file in the uploads directory is being accessed via HTTP GET, possibly to execute code on the server. The use of a scriptable user agent ('python-requests/2.27.1') suggests automated interaction with a potential web shell."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1106",
+      "reason": "A suspicious PHP file in the uploads directory is being accessed via HTTP GET, possibly to execute code on the server. The use of a scriptable user agent ('python-requests/2.27.1') suggests automated interaction with a potential web shell.",
+      "name": "Native API"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file with a high-entropy name in the uploads directory, but there is no direct evidence of native OS API usage or execution of code on the host. The event only demonstrates a web request, not the execution of the PHP file or any interaction with the OS API. There is insufficient evidence to map this to a MITRE ATT&CK technique based solely on the observable action.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1106"
+  ],
+  "latency_seconds": 8.657,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP GET request for a PHP file with a high-entropy name in the uploads directory, but there is no direct evidence of native OS API usage or execution of code on the host. The event only demonstrates a web request, not the execution of the PHP file or any interaction with the OS API. There is insufficient evidence to map this to a MITRE ATT&CK technique based solely on the observable action."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php",
+      "wp_meta=WyJ3Z2V0IiwgIm",
+      "NoY3JhY2svYXJjaGl",
+      "yumzrshbwn-1644306962.5811.php",
+      "HTTP/1.1\" 200"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "event_id": "00502f56e9d141926a792e10ef5fba577217196b8dbe0ee05205b41735f537ef",
+  "alert_id": "00502f56e9d141926a792e10ef5fba577217196b8dbe0ee05205b41735f537ef",
+  "input_sha256": "a2eb741f9a958ba9b48c747a92376b92e37733e6f28ba3b0fe60e8823c9cda85",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI findit.state.gov identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid record/traffic.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name findit.state.gov during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "findit.state.gov"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "findit.state.gov",
+      "SURICATA TLS invalid record/traffic",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names findit.state.gov. The client used findit.state.gov the previous day (fox_wazuh.json, line 31074) and also connected to search.usa.gov within this browsing session (line 35471). This request follows the recurring public-site pattern.",
+    "evidence": [
+      "findit.state.gov",
+      "SURICATA TLS invalid record/traffic",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "event_id": "2a85ac0d0b832dc616fae4cb8af02869cc73631d815e852e20985917a80ea518",
+  "alert_id": "2a85ac0d0b832dc616fae4cb8af02869cc73631d815e852e20985917a80ea518",
+  "input_sha256": "98b52e162d17a32cbb0c32b8005d7ade04adc8af04f5141e8642686899168d7e",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Apache could not locate the guessed PHP script /admin.php for 172.21.128.119. AIT matched the event to dirb. The same client also requested /index.php in santos_aminer.json line 839.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /admin.php probe to its directory wordlist run. The same client probed /index.php in santos_aminer.json line 839.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "script '/var/www/intranet.smith.santos.com/admin.php'"
+        },
+        {
+          "field": "event_message",
+          "quote": "[client 172.21.128.119:44502]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache could not locate the guessed PHP script /admin.php for 172.21.128.119. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "script '/var/www/intranet.smith.santos.com/admin.php'"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 172.21.128.119:44502]"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "script '/var/www/intranet.smith.santos.com/admin.php'",
+      "[client 172.21.128.119:44502]"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "Apache could not locate the guessed PHP script /admin.php for 172.21.128.119. AIT matched the event to dirb. The same client also requested /index.php in santos_aminer.json line 839.",
+    "evidence": [
+      "script '/var/www/intranet.smith.santos.com/admin.php'",
+      "[client 172.21.128.119:44502]"
+    ]
+  }
+}

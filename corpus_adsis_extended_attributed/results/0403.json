@@ -1,0 +1,150 @@
+{
+  "event_id": "000f7cd07e0281022a5f35a636d367bdf053b1eb894b6a4ade0979bf7b5b78ce",
+  "alert_id": "000f7cd07e0281022a5f35a636d367bdf053b1eb894b6a4ade0979bf7b5b78ce",
+  "input_sha256": "5975112287e337792abf815aff375cbade519e96b6a83c937ac1667b7ddef642",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The query from 192.168.131.109 carries 2 data labels of 62 characters in numbered fragment 111 of HuangInc.docx.",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The transport is UDP to port 53. The A query exposes the filename and numbered payload in the plaintext DNS name.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"proto\":\"UDP\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"53\""
+        },
+        {
+          "field": "event_message",
+          "quote": "HuangInc.docx.db-21.greer.biz"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "Fragment 111 divides its data into 2 pieces of exactly 62 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.111-."
+        },
+        {
+          "field": "event_message",
+          "quote": "IN1FsULJjjKicj9WTVecxw1qWqebMWpKkf6vJpSaSk6rU5DuMlXTVYnI76*mpP"
+        },
+        {
+          "field": "event_message",
+          "quote": "*Bb9mJuWPwhh3h80/MZeuEBXzvdFRXgP9Bv69B8SE9JPtCQQDMDsUe09GJVhxl"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. harrison_wazuh.json, line 119813, records fragment 110 from the same client to the same resolver for HuangInc.docx.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.111-."
+        },
+        {
+          "field": "event_message",
+          "quote": "HuangInc.docx"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The query places part of HuangInc.docx inside a name under db-21.greer.biz, using the name-resolution channel to transfer file contents.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HuangInc.docx"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.111-."
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "Fragment 111 divides its data into 2 pieces of exactly 62 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.111-."
+          },
+          {
+            "field": "event_message",
+            "quote": "IN1FsULJjjKicj9WTVecxw1qWqebMWpKkf6vJpSaSk6rU5DuMlXTVYnI76*mpP"
+          },
+          {
+            "field": "event_message",
+            "quote": "*Bb9mJuWPwhh3h80/MZeuEBXzvdFRXgP9Bv69B8SE9JPtCQQDMDsUe09GJVhxl"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. harrison_wazuh.json, line 119813, records fragment 110 from the same client to the same resolver for HuangInc.docx.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.111-."
+          },
+          {
+            "field": "event_message",
+            "quote": "HuangInc.docx"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "3x6-.111-.",
+      "HuangInc.docx.db-21.greer.biz",
+      "\"rrtype\":\"A\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "The AIT dnsteal event label matches fragment 111 of HuangInc.docx embedded in a DNS A query for db-21.greer.biz. harrison_wazuh.json, line 119813, records fragment 110 from the same client to the same resolver for HuangInc.docx.",
+    "evidence": [
+      "3x6-.111-.",
+      "HuangInc.docx.db-21.greer.biz",
+      "\"rrtype\":\"A\""
+    ]
+  }
+}

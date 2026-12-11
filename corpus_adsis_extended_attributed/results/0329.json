@@ -1,0 +1,162 @@
+{
+  "event_id": "0c0025aa207cacb185638eb9e9cc5f119d59f1e4c9419167702c926d5bb1df1b",
+  "alert_id": "0c0025aa207cacb185638eb9e9cc5f119d59f1e4c9419167702c926d5bb1df1b",
+  "input_sha256": "f666125a7f5f16524382d7e11025f61fffe2baba6b8d6af8bafade38b217d4e2",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "This POST probe checks for an application SDK endpoint at a predictable path. The HTTP 302 response describes the service’s answer to this probe.",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The scanner exchanged HTTP with mailserver.smith.santos.com on port 80, testing whether the service responds to /sdk.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "mailserver.smith.santos.com"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"80\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/sdk"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The explicit Nmap user agent and its POST request to /sdk show an active probe directed at mailserver.smith.santos.com.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"http_method\":\"POST\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/sdk"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The /sdk path is specific to a management or application interface. Its HTTP 302 response is evidence available to fingerprint the target software.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/sdk"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"status\":\"302\""
+        },
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The scanner exchanged HTTP with mailserver.smith.santos.com on port 80, testing whether the service responds to /sdk.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mailserver.smith.santos.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/sdk"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The explicit Nmap user agent and its POST request to /sdk show an active probe directed at mailserver.smith.santos.com.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_method\":\"POST\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/sdk"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request checks for an application SDK endpoint at a predictable path, collecting information about what the target host exposes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mailserver.smith.santos.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "/sdk"
+          },
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Nmap Scripting Engine",
+      "/sdk",
+      "mailserver.smith.santos.com"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "The client identified itself as Nmap Scripting Engine and sent a POST request to mailserver.smith.santos.com/sdk. The response was HTTP 302, consistent with the event-level service_scan label.",
+    "evidence": [
+      "Nmap Scripting Engine",
+      "/sdk",
+      "mailserver.smith.santos.com"
+    ]
+  }
+}

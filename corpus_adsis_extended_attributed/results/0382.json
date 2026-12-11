@@ -1,0 +1,55 @@
+{
+  "event_id": "08dd515b8b7747b9118bb9a9dbde7508b9f4ca32dc124027db7b98abc5f33037",
+  "alert_id": "08dd515b8b7747b9118bb9a9dbde7508b9f4ca32dc124027db7b98abc5f33037",
+  "input_sha256": "04fdf9712a31edb7f3719777726f866187d63c46e0557b2149c9a28c94e4ac28",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI distillery.wistia.com identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name distillery.wistia.com during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "distillery.wistia.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "distillery.wistia.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names distillery.wistia.com. The same client used fast.wistia.com and pipedream.wistia.com in the same browsing session (fox_wazuh.json, lines 35379 and 35401). The same public content service also appeared three days earlier (line 4028).",
+    "evidence": [
+      "distillery.wistia.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

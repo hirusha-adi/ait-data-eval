@@ -1,0 +1,38 @@
+{
+  "event_id": "15e93b03d4d380d4bd7b3784c9411bd1fc6f6d9eef649a782558b8a6aab57b6e",
+  "alert_id": "15e93b03d4d380d4bd7b3784c9411bd1fc6f6d9eef649a782558b8a6aab57b6e",
+  "input_sha256": "c5a98c61a52fabfa3b6c27eba3dce73b1712fd2bab03348f8481d653c343fabe",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "Firefox/86.0 submitted the WordPress login form from 172.21.128.119. Apache returned 302. The request discloses neither the account nor credential abuse.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "POST /wp-login.php HTTP/1.1",
+      "Firefox/86.0",
+      "HTTP/1.1\" 302"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Firefox/86.0 submitted the WordPress login form from 172.21.128.119. Apache returned 302. The request discloses neither the account nor credential abuse. The same source and browser submitted the same form outside all attack windows in santos_wazuh.json line 30950 at 2022-01-14 17:02:01 UTC.",
+    "evidence": [
+      "POST /wp-login.php HTTP/1.1",
+      "Firefox/86.0",
+      "HTTP/1.1\" 302"
+    ]
+  }
+}

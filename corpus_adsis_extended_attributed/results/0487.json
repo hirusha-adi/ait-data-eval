@@ -1,0 +1,123 @@
+{
+  "event_id": "3621a1c5bdb7289db4da91f02e522050fa2f3420db0597542bdf9d8a877242ca",
+  "alert_id": "3621a1c5bdb7289db4da91f02e522050fa2f3420db0597542bdf9d8a877242ca",
+  "input_sha256": "d3f94fe9afe3eec8421bacd6b2474fb5c8c0348d9423eb3c8e1662fb81972cc9",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "gmarsh invoked cat on the local password-hash file via sudo on pts/0.",
+  "techniques": [
+    {
+      "id": "T1548.003",
+      "name": "Sudo and Sudo Caching",
+      "reason": "The mechanism was sudo, which ran the command with root authority. The sudo audit names gmarsh, pts/0 and the root target account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "gmarsh : TTY=pts/0"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/shadow"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1003.008",
+      "name": "/etc/passwd and /etc/shadow",
+      "reason": "The targeted Linux credential store was /etc/shadow. The sudo audit names gmarsh, pts/0 and the root target account.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/shadow"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The sudo audit names gmarsh, pts/0 and the root target account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The root command targeted local operating-system credential material. It invoked cat on /etc/shadow. The sudo audit names gmarsh, pts/0 and the root target account.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "gmarsh used the acquired account to invoke sudo. shaw_wazuh.json line 50066 records www-data switching to gmarsh on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "gmarsh invoked sudo from the same terminal as the successful local Unix user change. shaw_wazuh.json line 50066 records www-data switching to gmarsh on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "gmarsh : TTY=pts/0",
+      "USER=root",
+      "COMMAND=/bin/cat /etc/shadow"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. gmarsh invoked cat on the local password-hash file via sudo on pts/0.",
+    "evidence": [
+      "gmarsh : TTY=pts/0",
+      "USER=root",
+      "COMMAND=/bin/cat /etc/shadow"
+    ]
+  }
+}

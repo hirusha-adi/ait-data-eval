@@ -1,0 +1,128 @@
+{
+  "event_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
+  "alert_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The SRV question asks which endpoint offers HTTPS over TCP for the named domain. Ordinary service location also issues this query.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[SRV] _https._tcp.artifacts.elastic.co"
+          }
+        ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The requested service advertisement could supply network details for target selection. The single question gives no evidence of an attacker gathering them.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "_https._tcp.artifacts.elastic.co"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.96.4"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1590.002",
+        "name": "DNS",
+        "reason": "An SRV lookup can reveal a target server and port for a named service. This line records the question only, with no answer or follow-up probe.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[SRV] _https._tcp.artifacts.elastic.co"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "192.168.96.4 queried the SRV record for HTTPS over TCP at artifacts.elastic.co. This requests an advertised service endpoint.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:45.647450+00:00",
+      "request_sha256": "04aba77ec888c20d718301a83242e35f00fb196c53ecd477b45a6fd8f8256c34",
+      "id": "gen-1794108705-Mu4070hD33seGVPKZfw9",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 66,
+        "total_tokens": 641,
+        "cost": 0.001678,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001678,
+          "upstream_inference_prompt_cost": 0.00115,
+          "upstream_inference_completions_cost": 0.000528
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS SRV query for '_https._tcp.artifacts.elastic.co' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No technique is annotated due to insufficient evidence of malicious or suspicious behavior.",
+        "techniques": []
+      },
+      "latency_seconds": 1.735
+    }
+  ],
+  "input_sha256": "4d05ca3d7463bc79a4c15fc222685460a3831eb8642610cb41451c323e83039c",
+  "started_at": "2026-11-08T03:31:42.245766+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS SRV query for '_https._tcp.artifacts.elastic.co' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No technique is annotated due to insufficient evidence of malicious or suspicious behavior.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.137,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a DNS SRV query for '_https._tcp.artifacts.elastic.co' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No technique is annotated due to insufficient evidence of malicious or suspicious behavior."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[SRV] _https._tcp.artifacts.elastic.co from 192.168.96.4",
+      "query[SRV] _https._tcp.artifacts.elastic.co",
+      "_https._tcp.artifacts.elastic.co",
+      "from 192.168.96.4"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The resolver looked up the HTTPS service for the Elastic artifact repository. The same client looked up the Launchpad package repository in the same second, consistent with locating software sources (wardbeck_aminer.json, lines 107–110).",
+    "evidence": [
+      "query[SRV] _https._tcp.artifacts.elastic.co",
+      "from 192.168.96.4"
+    ]
+  }
+}

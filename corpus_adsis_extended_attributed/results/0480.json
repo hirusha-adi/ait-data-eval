@@ -1,0 +1,74 @@
+{
+  "event_id": "0015d6a8df641548e33f7cf52fb7dccdb988b3f255a0d59f6c88fd317bed0b6f",
+  "alert_id": "0015d6a8df641548e33f7cf52fb7dccdb988b3f255a0d59f6c88fd317bed0b6f",
+  "input_sha256": "fb524609a2a586d8300d77d58dd821084c6f7deb0881decb2ba943689cd31d35",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /msadc as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/msadc was one entry in the DIRB path search identified by AIT. harrison_wazuh.json lines 160375 and 160377 show the same client testing /mqseries and /ms-sql.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /msadc HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.237.1.238 actively tested whether /msadc was exposed on the victim site. Apache returned HTTP 404. harrison_wazuh.json lines 160375 and 160377 show the same client testing /mqseries and /ms-sql.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.237.1.238"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /msadc HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.237.1.238",
+      "GET /msadc HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.237.1.238 probed /msadc on the intranet site. Apache returned HTTP 404. harrison_wazuh.json lines 160375 and 160377 show the same client testing /mqseries and /ms-sql.",
+    "evidence": [
+      "10.237.1.238",
+      "GET /msadc HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

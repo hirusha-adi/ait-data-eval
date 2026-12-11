@@ -1,0 +1,76 @@
+{
+  "event_id": "0344b92261c75e5cd7c8539cff66ab40776d9315db5941c52f697d248f2f294d",
+  "alert_id": "0344b92261c75e5cd7c8539cff66ab40776d9315db5941c52f697d248f2f294d",
+  "input_sha256": "21703f27693a9f3733c7a3b10dbe68d7dd49b332a3535bd198ae6703974e6115",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for cdn.matomo.cloud documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for cdn.matomo.cloud. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "cdn.matomo.cloud"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for cdn.matomo.cloud addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cdn.matomo.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "cdn.matomo.cloud",
+      "\"rrtype\":\"A\"",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.237.1.238 asked 10.237.0.1 for A cdn.matomo.cloud. The alert records a single address lookup for a Matomo CDN name. The detector matched the .cloud suffix on this background query.",
+    "evidence": [
+      "cdn.matomo.cloud",
+      "\"rrtype\":\"A\"",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ]
+  }
+}

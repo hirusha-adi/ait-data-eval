@@ -1,0 +1,160 @@
+{
+  "event_id": "e8096f5459d5559ecac31d6a805aa806b5f48616f81ffcb181fa114114d82d8d",
+  "alert_id": "e8096f5459d5559ecac31d6a805aa806b5f48616f81ffcb181fa114114d82d8d",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "crack_passwords",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this system.cpu sample crack_passwords. The linked request in alert 0160 identifies the brute-force job on the measured intranet host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      },
+      {
+        "id": "T1496",
+        "name": "Resource Hijacking",
+        "reason": "Alert 0160 records the cracker request on this server. AIT documents that the attacker used the compromised server to perform the computation. The host metric records utilization during that job.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"norm\":{\"pct\":0.9587},\"pct\":0.9587}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the santos intranet server 58.5 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. In the early Santos sample 95.87% of the single core is in nice-priority work and none is idle.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      },
+      {
+        "id": "T1496.001",
+        "name": "Compute Hijacking",
+        "reason": "In the early Santos sample 95.87% of the single core is in nice-priority work and none is idle. AIT’s crack_passwords label and the cracker launch in alert 0160 link this load to use of the victim’s processor. The host metric gives no per-process CPU or service-availability measurement.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"norm\":{\"pct\":0.9587},\"pct\":0.9587}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "In the early Santos sample 95.87% of the single core is in nice-priority work and none is idle. Alert 0160 records the hash-cracking job on this host. AIT links the utilization to that job, while Metricbeat reports only host totals.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:02.447448+00:00",
+      "request_sha256": "9e5eb6850eaa56536dd4b7c6ef05d8bca7db8e1b29153653958abd465ee7a27e",
+      "id": "gen-1794108242-gjkmTNa9JtKkHrZCPTn8",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 890,
+        "completion_tokens": 76,
+        "total_tokens": 966,
+        "cost": 0.002388,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002388,
+          "upstream_inference_prompt_cost": 0.00178,
+          "upstream_inference_completions_cost": 0.000608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is a monitoring log entry reporting CPU metrics from a host. There is no evidence of adversarial activity, execution, or manipulation. The event_message contains only system performance data, and the signature refers to an out-of-range CPU value, which is not sufficient to map to any ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.364
+    }
+  ],
+  "input_sha256": "c391a4e726d112b93985a1ddb813c78aaa2aea7a1c514a1c6c091497aa20cbdd",
+  "started_at": "2026-11-08T03:23:59.247429+00:00",
+  "proposal_response": {
+    "note": "This alert is a monitoring log entry reporting CPU metrics from a host. There is no evidence of adversarial activity, execution, or manipulation. The event_message contains only system performance data, and the signature refers to an out-of-range CPU value, which is not sufficient to map to any ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.565,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is a monitoring log entry reporting CPU metrics from a host. There is no evidence of adversarial activity, execution, or manipulation. The event_message contains only system performance data, and the signature refers to an out-of-range CPU value, which is not sufficient to map to any ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"dataset\":\"system.cpu\"",
+      "\"nice\":{\"norm\":{\"pct\":0.9587},\"pct\":0.9587}",
+      "\"cores\":1"
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the crack_passwords attack step.",
+    "evidence": [
+      "\"dataset\":\"system.cpu\""
+    ]
+  }
+}

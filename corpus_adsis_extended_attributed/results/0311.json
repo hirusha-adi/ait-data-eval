@@ -1,0 +1,168 @@
+{
+  "event_id": "07b0ec0c19d3f087e178619644223d41c8eaf6e89a9ca856ea7d7263f0aaf3d6",
+  "alert_id": "07b0ec0c19d3f087e178619644223d41c8eaf6e89a9ca856ea7d7263f0aaf3d6",
+  "input_sha256": "7a3ec2434356b62d8389e132067e1b068a0e4e57f036de12d736062bd2f01974",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The GET to /wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php supplies a Base64-encoded argument array for a Bash reverse shell and received HTTP 200. wheeler_aminer.json line 12159 records the same PHP endpoint with an AIT webshell_cmd match.",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php is the same PHP shell endpoint as wheeler_aminer.json line 12159. Its command argument requests a shell connection.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "python-requests/2.27.1 sent the instruction as a GET query over HTTP/1.1.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/uploads"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        },
+        {
+          "field": "event_message",
+          "quote": "python-requests/2.27.1"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "Standard Base64 decoding of the URL-decoded wp_meta value yields a JSON array containing shell arguments.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1059.004",
+      "name": "Unix Shell",
+      "reason": "The Base64 value decodes to an argument array naming Bash and its command option. The HTTP response alone does not establish an outbound connection.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "The client reused server-side PHP code in the uploads directory as a remote command interface, as corroborated by wheeler_aminer.json line 12159.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client placed the remote instruction inside an application-layer request accepted by the server.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The instructions are represented as encoded data in the query argument to the established command endpoint.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+          },
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The decoded argument array asks the server-side shell to execute a command through an interpreter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2"
+          },
+          {
+            "field": "event_message",
+            "quote": "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php",
+      "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2",
+      "HTTP/1.1\" 200"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "evidence_review",
+    "reason": "The GET to /wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php supplies a Base64-encoded argument array for a Bash reverse shell and received HTTP 200. wheeler_aminer.json line 12159 records the same PHP endpoint with an AIT webshell_cmd match.",
+    "evidence": [
+      "/wp-content/uploads/2022/01/blupxljcmk-1643529407.9648.php",
+      "wp_meta=WyJiYXNoIiwgIi1jIiwgIiAnMDwmMTk2",
+      "HTTP/1.1\" 200"
+    ]
+  }
+}

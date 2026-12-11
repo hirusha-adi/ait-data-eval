@@ -1,0 +1,36 @@
+{
+  "event_id": "002f52bb2108716d11e393850b9185eda097c92e9501ebe206754a93d7f116d8",
+  "alert_id": "002f52bb2108716d11e393850b9185eda097c92e9501ebe206754a93d7f116d8",
+  "input_sha256": "bc0da5788817aae9dde3e94af900f4695fa2a68b9c438a7c4122edbc6366ccf5",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "mail freshclam[29266] started the antivirus database updater at 09:26:28 UTC. This is a startup notice with no observed file transfer.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "mail freshclam[29266]",
+      "ClamAV update process started"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "mail freshclam[29266] started the antivirus database updater at 09:26:28 UTC. This is a startup notice with no observed file transfer. The same host and updater process also logged the update operation outside attack windows in fox_wazuh.json line 11465 at 2022-01-16 09:26:33 UTC.",
+    "evidence": [
+      "mail freshclam[29266]",
+      "ClamAV update process started"
+    ]
+  }
+}

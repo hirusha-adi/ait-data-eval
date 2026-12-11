@@ -1,0 +1,74 @@
+{
+  "event_id": "4995f7c5bd15c488d0cdc6349b39e3a182cb131c8e5e330535cf7f6d3e2d38b7",
+  "alert_id": "4995f7c5bd15c488d0cdc6349b39e3a182cb131c8e5e330535cf7f6d3e2d38b7",
+  "input_sha256": "684aad657d59315af7cf4589b8e265cdef4a3fd59b552a5469690638177a748f",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /msadc as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/msadc was one entry in the DIRB path search identified by AIT. wardbeck_wazuh.json lines 77682 and 77684 show the same client testing /mrtg and /mspace.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /msadc HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.132.56.81 actively tested whether /msadc was exposed on the victim site. Apache returned HTTP 404. wardbeck_wazuh.json lines 77682 and 77684 show the same client testing /mrtg and /mspace.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.132.56.81"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /msadc HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.132.56.81",
+      "GET /msadc HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.132.56.81 probed /msadc on the intranet site. Apache returned HTTP 404. wardbeck_wazuh.json lines 77682 and 77684 show the same client testing /mrtg and /mspace.",
+    "evidence": [
+      "10.132.56.81",
+      "GET /msadc HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

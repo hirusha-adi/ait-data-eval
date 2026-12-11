@@ -1,0 +1,79 @@
+{
+  "event_id": "1864249164377cf8d2ff18961574163c9d500e187b083b701bcb0e78d0cd3c11",
+  "alert_id": "1864249164377cf8d2ff18961574163c9d500e187b083b701bcb0e78d0cd3c11",
+  "input_sha256": "5be05d1fd02890b6444af13a271af3bbf1fc0d985d9bb64b5048c9c76187c4bb",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 12:11:07 UTC the implicit-TLS mail flow involved client 10.132.56.81 and server 10.132.56.171:465. The scanner attribution draws on the companion probes. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74398).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 465 locates the implicit-TLS mail service interrogated by 10.132.56.81. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74398).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"465\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-01-23T12:11:07.195524+0000\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74398).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.132.56.81\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-01-23T12:11:07.195524+0000\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid record type",
+      "\"src_port\":\"465\"",
+      "\"start\":\"2022-01-23T12:11:07.195524+0000\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The flow to the implicit-TLS mail service opened at 12:11:07 UTC and presented the certificate for mailserver.hurstwong.wardbeck.info. Suricata raised the TLS alert 86 seconds later. The same client 10.132.56.81 sent an Nmap HTTP probe to 10.132.56.171:80 at 12:11:15 UTC (wardbeck_wazuh.json, line 74398).",
+    "evidence": [
+      "SURICATA TLS invalid record type",
+      "\"src_port\":\"465\"",
+      "\"start\":\"2022-01-23T12:11:07.195524+0000\""
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "event_id": "2bd2ef548495008f9e74428ba711d897354b9d683026c6458fa5f09a49dfe552",
+  "alert_id": "2bd2ef548495008f9e74428ba711d897354b9d683026c6458fa5f09a49dfe552",
+  "input_sha256": "f488915e257995be173c0b3c2a1175ff4a6e56c357c75dd8bd2405cb3af43097",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "This POST probe checks for an application SDK endpoint at a predictable path. The HTTP 404 response describes the service’s answer to this probe.",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The scanner exchanged HTTP with intranet.mannsmith.harrison.com on port 80, testing whether the service responds to /sdk.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "intranet.mannsmith.harrison.com"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"80\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/sdk"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The explicit Nmap user agent and its POST request to /sdk show an active probe directed at intranet.mannsmith.harrison.com.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"http_method\":\"POST\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/sdk"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The /sdk path is specific to a management or application interface. Its HTTP 404 response is evidence available to fingerprint the target software.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/sdk"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"status\":\"404\""
+        },
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The scanner exchanged HTTP with intranet.mannsmith.harrison.com on port 80, testing whether the service responds to /sdk.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet.mannsmith.harrison.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/sdk"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The explicit Nmap user agent and its POST request to /sdk show an active probe directed at intranet.mannsmith.harrison.com.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_method\":\"POST\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/sdk"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request checks for an application SDK endpoint at a predictable path, collecting information about what the target host exposes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet.mannsmith.harrison.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "/sdk"
+          },
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Nmap Scripting Engine",
+      "/sdk",
+      "intranet.mannsmith.harrison.com"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "The client identified itself as Nmap Scripting Engine and sent a POST request to intranet.mannsmith.harrison.com/sdk. The response was HTTP 404, consistent with the event-level service_scan label.",
+    "evidence": [
+      "Nmap Scripting Engine",
+      "/sdk",
+      "intranet.mannsmith.harrison.com"
+    ]
+  }
+}

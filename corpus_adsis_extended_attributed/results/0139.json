@@ -1,0 +1,371 @@
+{
+  "event_id": "fa03ad3564681227fdd9eec3bbf24bb773f5ac1f34f01d2dae8692839b4cdd02",
+  "alert_id": "fa03ad3564681227fdd9eec3bbf24bb773f5ac1f34f01d2dae8692839b4cdd02",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "Apache served the uploaded PHP component zpinqklqgo-1644232829.6164.php on the wilson intranet host. Its request carries an archive download in the web-shell parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used the intranet application’s HTTP channel to send an archive download to the PHP endpoint.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200"
+          }
+        ]
+      },
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "NoY3JhY2svYXJjaGl"
+          }
+        ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The control message carries encoded argument text in the HTTP request for an archive download.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          },
+          {
+            "field": "event_message",
+            "quote": "zpinqklqgo-1644232829.6164.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on wilson as a command interpreter. Its argument list requests that the server download an archive.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "zpinqklqgo-1644232829.6164.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The PHP file under the uploads directory accepts an archive download via wp_meta. AIT labels this specific request webshell_cmd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zpinqklqgo-1644232829.6164.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The access line records an HTTP/1.1 GET to zpinqklqgo-1644232829.6164.php. Its query string carries the instruction for an archive download.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zpinqklqgo-1644232829.6164.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        }
+      ]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "reason": "The decoded request directs the compromised host to download an external tool archive. The server access log establishes the request, not completion of the transfer.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "NoY3JhY2svYXJjaGl"
+        }
+      ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta value in the wilson request decodes from Base64 to a JSON argument list for an archive download.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "reason": "The client used the PHP web shell on wilson as a command interpreter. Its argument list requests that the server download an archive.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zpinqklqgo-1644232829.6164.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        }
+      ]
+    }
+  ],
+  "note": "The wilson endpoint received this tool-download request two seconds after the database query in 0155. Apache recorded an HTTP 200 response. Completion of the requested transfer is unobserved.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:07.247450+00:00",
+      "request_sha256": "13e32b993f078a0a81f3800f101d6ab28d4ed8d742c9ddfb44784f8dc232f306",
+      "id": "gen-1794108547-I0fHH55VYucGIzhyN2IG",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 705,
+        "completion_tokens": 337,
+        "total_tokens": 1042,
+        "cost": 0.004106,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004106,
+          "upstream_inference_prompt_cost": 0.00141,
+          "upstream_inference_completions_cost": 0.002696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and query string, using a non-browser user agent. This may indicate access to a web shell or a suspicious file upload, but there is no evidence of initial upload or execution. No evidence of credential access, lateral movement, or persistence. The context is limited to a single web request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file with a suspicious name in a WordPress uploads directory, which is a common location for web shells or malicious uploads. The use of a scriptable user agent suggests automated access, possibly to exploit a vulnerable web application."
+          }
+        ]
+      },
+      "latency_seconds": 2.755
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:12.047448+00:00",
+      "request_sha256": "7e43e2fad8c06215ba783f307598aedbcdff34997a5b9fa90634a4b334968a21",
+      "id": "gen-1794108552-9VgmtFL3GnVhrBpy7AwD",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 312,
+        "total_tokens": 1624,
+        "cost": 0.00512,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00512,
+          "upstream_inference_prompt_cost": 0.002624,
+          "upstream_inference_completions_cost": 0.002496
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The context is limited to a single web request.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\" 200 506731 \"-\" \"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in a public uploads directory with a suspicious query string and a non-standard user agent, consistent with attempted exploitation of a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 2.537
+    }
+  ],
+  "input_sha256": "6e472213bcec882a4e6fc46b20e5cd40ba624fc9c8bebdcb1120bf81c5afd3ef",
+  "started_at": "2026-11-08T03:29:04.473075+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and query string, using a non-browser user agent. This may indicate access to a web shell or a suspicious file upload, but there is no evidence of initial upload or execution. No evidence of credential access, lateral movement, or persistence. The context is limited to a single web request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file with a suspicious name in a WordPress uploads directory, which is a common location for web shells or malicious uploads. The use of a scriptable user agent suggests automated access, possibly to exploit a vulnerable web application."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file with a suspicious name in a WordPress uploads directory, which is a common location for web shells or malicious uploads. The use of a scriptable user agent suggests automated access, possibly to exploit a vulnerable web application.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The context is limited to a single web request.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\" 200 506731 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a public uploads directory with a suspicious query string and a non-standard user agent, consistent with attempted exploitation of a public-facing application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 10.111,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php?wp_meta=WyJ3Z2V0IiwgImh0dHBzOi8vZ2l0aHViLmNvbS9haXQtYWVjaWQvd3BoYXNoY3JhY2svYXJjaGl2ZS9yZWZzL3RhZ3MvdjAuMS50YXIuZ3oiXQ%3D%3D HTTP/1.1\" 200 506731 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a public uploads directory with a suspicious query string and a non-standard user agent, consistent with attempted exploitation of a public-facing application.",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for a PHP file in a web server's uploads directory, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The context is limited to a single web request."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php",
+      "wp_meta=WyJ3Z2V0IiwgIm",
+      "NoY3JhY2svYXJjaGl",
+      "zpinqklqgo-1644232829.6164.php",
+      "HTTP/1.1\" 200"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/02/zpinqklqgo-1644232829.6164.php"
+    ]
+  }
+}

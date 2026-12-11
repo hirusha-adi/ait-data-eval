@@ -1,0 +1,108 @@
+{
+  "event_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
+  "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The Harrison client contacted mail.dmz.mannsmith.harrison.com on TCP 443 and triggered a TLS record error. The parser saw a server name, with no authentication attempt or evidence of cracking in the flow.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.mannsmith.harrison.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"56144\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Harrison client contacted mail.dmz.mannsmith.harrison.com on TCP 443 and triggered a TLS record error. The parser saw a server name, with no authentication attempt or evidence of cracking in the flow.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:33.647455+00:00",
+      "request_sha256": "80166c8037b62f9963f726dedbfda9fd6041a4daae949a39bb3df1ffa5bb0768",
+      "id": "gen-1794108813-dUOZhZknAUwo50RSFgCj",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 948,
+        "completion_tokens": 103,
+        "total_tokens": 1051,
+        "cost": 0.00272,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00272,
+          "upstream_inference_prompt_cost": 0.001896,
+          "upstream_inference_completions_cost": 0.000824
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on port 443, but provides no evidence of adversarial activity or specific ATT&CK technique. The event_message describes a protocol anomaly, but does not indicate exploitation, credential access, or other malicious behavior. No command, process, parent_process, uri_path, or url is present. The evidence is insufficient to map to a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.69
+    }
+  ],
+  "input_sha256": "afd593b31aacd662c9d824dad461c668f5a461e579837b069083b3e60a4c9bac",
+  "started_at": "2026-11-08T03:33:30.400016+00:00",
+  "proposal_response": {
+    "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on port 443, but provides no evidence of adversarial activity or specific ATT&CK technique. The event_message describes a protocol anomaly, but does not indicate exploitation, credential access, or other malicious behavior. No command, process, parent_process, uri_path, or url is present. The evidence is insufficient to map to a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.938,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on port 443, but provides no evidence of adversarial activity or specific ATT&CK technique. The event_message describes a protocol anomaly, but does not indicate exploitation, credential access, or other malicious behavior. No command, process, parent_process, uri_path, or url is present. The evidence is insufficient to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid record/traffic",
+      "mail.dmz.mannsmith.harrison.com",
+      "\"src_port\":\"56144\"",
+      "TLS invalid record/traffic"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Harrison’s web server contacted the internal mail service. The same endpoints, hostname, client fingerprint and TLS framing alert are present four days before cracking in harrison_wazuh.json, lines 4985–4989. This is routine traffic between the two servers.",
+    "evidence": [
+      "mail.dmz.mannsmith.harrison.com",
+      "e0ff89ed9185dfb09184797a4c3f2e1c"
+    ]
+  }
+}

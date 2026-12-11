@@ -1,0 +1,372 @@
+{
+  "event_id": "b0159158f171db9c7fd37f5c19de035f9cfe311bee77e81952dd1293e611a07d",
+  "alert_id": "b0159158f171db9c7fd37f5c19de035f9cfe311bee77e81952dd1293e611a07d",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "Apache served the uploaded PHP component yumzrshbwn-1644306962.5811.php on the harrison intranet host. Its request carries a password-hash cracking job in the web-shell parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "yumzrshbwn-1644306962.5811.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used the intranet application’s HTTP channel to send a password-hash cracking job to the PHP endpoint.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200"
+          }
+        ]
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "4vd3BoYXNoY3JhY2s"
+          }
+        ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The control message carries encoded argument text in the HTTP request for a password-hash cracking job.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "yumzrshbwn-1644306962.5811.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on harrison as a command interpreter. Its argument list requests that the server launch the password-cracking script.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyIuL3dwaGFzaG"
+          },
+          {
+            "field": "event_message",
+            "quote": "ay5zaCIsICIt"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The PHP file under the uploads directory accepts a password-hash cracking job via wp_meta. AIT labels this specific request webshell_cmd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yumzrshbwn-1644306962.5811.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The access line records an HTTP/1.1 GET to yumzrshbwn-1644306962.5811.php. Its query string carries the instruction for a password-hash cracking job.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yumzrshbwn-1644306962.5811.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        }
+      ]
+    },
+    {
+      "id": "T1110.002",
+      "name": "Password Cracking",
+      "reason": "The decoded command invokes a password-hash cracker with a wordlist, a John the Ripper installation and a target username. The record establishes a cracking attempt.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "4vd3BoYXNoY3JhY2s"
+        }
+      ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta value in the harrison request decodes from Base64 to a JSON argument list for a password-hash cracking job.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1059.004",
+      "name": "Unix Shell",
+      "reason": "The first argument in this harrison request identifies a .sh script as the program for the cracking job. This supports requested Unix shell-script execution. The access log contains no process exit status.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        },
+        {
+          "field": "event_message",
+          "quote": "ay5zaCIsICIt"
+        }
+      ]
+    }
+  ],
+  "note": "On harrison the PHP endpoint received a request for a cracking shell script 29 seconds after the archive request in 0142. This line documents the requested execution.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:33.647448+00:00",
+      "request_sha256": "08b85309eed96f9ec489acaf2716b31c5f0f3475bebe76819bc5ecb0dfab6ab2",
+      "id": "gen-1794108633-S7iIPHJ3wVZ0OAkDXEBZ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 748,
+        "completion_tokens": 356,
+        "total_tokens": 1104,
+        "cost": 0.004344,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004344,
+          "upstream_inference_prompt_cost": 0.001496,
+          "upstream_inference_completions_cost": 0.002848
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query parameter and a non-browser user agent. The evidence suggests possible access to a web shell or malicious file upload, but there is no direct evidence of execution or exploitation. No process or authentication context is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiandhcmQiXQ%3D%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in a WordPress uploads directory, which is a common location for web shells or malicious uploads, and uses a suspicious query parameter. This suggests possible exploitation of a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 3.792
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:38.447446+00:00",
+      "request_sha256": "f09656a8879028dfa5435aa2b8218c4781890ccbf00e8731638869e9993930f7",
+      "id": "gen-1794108638-8OrOIALye6m0fZ71xFtX",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1355,
+        "completion_tokens": 368,
+        "total_tokens": 1723,
+        "cost": 0.005654,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.005654,
+          "upstream_inference_prompt_cost": 0.00271,
+          "upstream_inference_completions_cost": 0.002944
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory of a WordPress site, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). The event message suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful code execution or further activity. The context is limited to a single web request; no confirmation of compromise or follow-on actions is present.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "10.237.1.238 - - [08/Feb/2022:07:57:06 +0000] \"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiandhcmQiXQ%3D%3D HTTP/1.1\" 200 506895 \"-\" \"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The request targets a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent, consistent with attempts to exploit a public-facing application."
+          }
+        ]
+      },
+      "latency_seconds": 2.647
+    }
+  ],
+  "input_sha256": "a848faadb98a591cea303a4acd5fa84d2f0ca144afa414b2a5f14d8a8ba553da",
+  "started_at": "2026-11-08T03:30:31.633230+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query parameter and a non-browser user agent. The evidence suggests possible access to a web shell or malicious file upload, but there is no direct evidence of execution or exploitation. No process or authentication context is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiandhcmQiXQ%3D%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a WordPress uploads directory, which is a common location for web shells or malicious uploads, and uses a suspicious query parameter. This suggests possible exploitation of a public-facing application."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiandhcmQiXQ%3D%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "The request targets a PHP file in a WordPress uploads directory, which is a common location for web shells or malicious uploads, and uses a suspicious query parameter. This suggests possible exploitation of a public-facing application.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory of a WordPress site, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). The event message suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful code execution or further activity. The context is limited to a single web request; no confirmation of compromise or follow-on actions is present.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.237.1.238 - - [08/Feb/2022:07:57:06 +0000] \"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiandhcmQiXQ%3D%3D HTTP/1.1\" 200 506895 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent, consistent with attempts to exploit a public-facing application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 9.462,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.237.1.238 - - [08/Feb/2022:07:57:06 +0000] \"GET /wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php?wp_meta=WyIuL3dwaGFzaGNyYWNrLTAuMS93cGhhc2hjcmFjay5zaCIsICItdyIsICIkUFdEL3JvY2t5b3UudHh0IiwgIi1qIiwgIi4vd3BoYXNoY3JhY2stMC4xL2pvaG4tMS43LjYtanVtYm8tMTItTGludXg2NC9ydW4iLCAiLXUiLCAiandhcmQiXQ%3D%3D HTTP/1.1\" 200 506895 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The request targets a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent, consistent with attempts to exploit a public-facing application.",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory of a WordPress site, with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). The event message suggests possible exploitation of a public-facing web application, but there is no direct evidence of successful code execution or further activity. The context is limited to a single web request; no confirmation of compromise or follow-on actions is present."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php",
+      "wp_meta=WyIuL3dwaGFzaG",
+      "4vd3BoYXNoY3JhY2s",
+      "yumzrshbwn-1644306962.5811.php",
+      "HTTP/1.1\" 200",
+      "ay5zaCIsICIt"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/02/yumzrshbwn-1644306962.5811.php"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "event_id": "2a0370a8dcd6d0ce4b50860ef4da8559451cdff928af4cb570bfeb46ea50a759",
+  "alert_id": "2a0370a8dcd6d0ce4b50860ef4da8559451cdff928af4cb570bfeb46ea50a759",
+  "input_sha256": "c1f6752a1810197359998bbe85d75fce8a56ba16d2c6f7c9b972ea1fc472518d",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The AAAA lookup for prod-rotation-v2.guce.aws.oath.cloud documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for prod-rotation-v2.guce.aws.oath.cloud. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "prod-rotation-v2.guce.aws.oath.cloud"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit AAAA DNS question for prod-rotation-v2.guce.aws.oath.cloud addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-rotation-v2.guce.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "prod-rotation-v2.guce.aws.oath.cloud",
+      "\"rrtype\":\"AAAA\"",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "172.19.131.174 asked 172.19.128.1 for AAAA prod-rotation-v2.guce.aws.oath.cloud. The hostname identifies a regional Oath service. The client issued one IPv6 address query that matched the .cloud suffix rule.",
+    "evidence": [
+      "prod-rotation-v2.guce.aws.oath.cloud",
+      "\"rrtype\":\"AAAA\"",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ]
+  }
+}

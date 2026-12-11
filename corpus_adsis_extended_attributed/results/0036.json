@@ -1,0 +1,140 @@
+{
+  "event_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
+  "alert_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "online_cracking",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The Fox firewall saw a response from 192.168.130.77 to port 55754. Alert 0044 independently observed it on the intranet side of the firewall. AIT’s online_cracking flow label links the traffic to the brute-force episode. Neither observation contains the initiating request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at inet-firewall precedes the fox intranet server's recorded hash-cracking request by 4.2 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.130.77\""
+          }
+        ],
+        "related_event": {
+          "event_id": "9c068ec63d7987e7691d10656eb20d96af02e8b046248f73913bc0d41ed397e2",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Fox firewall saw a response from 192.168.130.77 to port 55754. Alert 0044 independently observed it on the intranet side of the firewall. AIT links the flow to the cracking episode. Suricata could not reconstruct the request, so the flow does not identify a password trial or transferred file.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:40.847450+00:00",
+      "request_sha256": "6f1d3b39cdbdecb7f1d1d8ac348fa08d545d4ca4d1a3c8af2e4f43f70a389aac",
+      "id": "gen-1794108220-hSFjb8QqdS9wOBRBFBR4",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 817,
+        "completion_tokens": 71,
+        "total_tokens": 888,
+        "cost": 0.002202,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002202,
+          "upstream_inference_prompt_cost": 0.001634,
+          "upstream_inference_completions_cost": 0.000568
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event is a generic protocol anomaly and does not by itself indicate a tactic or technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.296
+    }
+  ],
+  "input_sha256": "da2fb2b2d75f44e51e898536bb37f0f116aebd4dbaa70fa4e8cf76c3e1c35c5d",
+  "started_at": "2026-11-08T03:23:37.483091+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event is a generic protocol anomaly and does not by itself indicate a tactic or technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.66,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event is a generic protocol anomaly and does not by itself indicate a tactic or technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/libhtp::request_uri_not_seen",
+      "SURICATA HTTP unable to match response to request",
+      "\"tx_id\":\"1\""
+    ],
+    "ait_event_labels": [
+      "online_cracking"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "e16c7d6e6b0759bb1d0cf164222f04c578c6f9ba02e216224f350e0cf1807b35",
+        "shared_quote": "\"dest_port\":\"55754\""
+      },
+      {
+        "event_id": "e16c7d6e6b0759bb1d0cf164222f04c578c6f9ba02e216224f350e0cf1807b35",
+        "shared_quote": "\"src_ip\":\"192.168.130.77\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the online_cracking attack step.",
+    "evidence": [
+      "/libhtp::request_uri_not_seen"
+    ]
+  }
+}

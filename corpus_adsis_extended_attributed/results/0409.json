@@ -1,0 +1,97 @@
+{
+  "event_id": "12271a783f8591a7acc65492fe745f0987fb645d144a818fc25d7247de3ae932",
+  "alert_id": "12271a783f8591a7acc65492fe745f0987fb645d144a818fc25d7247de3ae932",
+  "input_sha256": "4a1b1073d59dc4efe18e7c385eb68fb6702a4ca2be27f08992bd3543d1c97cac",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM closed the root sudo session at 13:14:49 UTC. The companion command in fox_wazuh.json line 447155 at 13:14:49 UTC shows that phopkins invoked cat on the local password-hash file on pts/1.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The companion command in fox_wazuh.json line 447155 at 13:14:49 UTC shows that phopkins invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The root command targeted local operating-system credential material. It invoked cat on /etc/shadow. The companion command in fox_wazuh.json line 447155 at 13:14:49 UTC shows that phopkins invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The mechanism was sudo, which ran the command with root authority. The companion command in fox_wazuh.json line 447155 at 13:14:49 UTC shows that phopkins invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The targeted Linux credential store was /etc/shadow. The companion command in fox_wazuh.json line 447155 at 13:14:49 UTC shows that phopkins invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session closed for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. PAM closed the root sudo session at 13:14:49 UTC. The companion command in fox_wazuh.json line 447155 at 13:14:49 UTC shows that phopkins invoked cat on the local password-hash file on pts/1.",
+    "evidence": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session closed for user root"
+    ]
+  }
+}

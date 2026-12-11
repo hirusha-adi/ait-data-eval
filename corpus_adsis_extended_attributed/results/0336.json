@@ -1,0 +1,76 @@
+{
+  "event_id": "3ff610e392f5ce489a0f3230d05323656179121f62c8bc427d3a9bd281604e0f",
+  "alert_id": "3ff610e392f5ce489a0f3230d05323656179121f62c8bc427d3a9bd281604e0f",
+  "input_sha256": "f95c7a4cb16674be11de54c51e2af95404b776a4a0ff82a119f02d5e2feceab9",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for localhost.wwbizsrv.alibaba.com documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for localhost.wwbizsrv.alibaba.com. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "localhost.wwbizsrv.alibaba.com"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for localhost.wwbizsrv.alibaba.com addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "localhost.wwbizsrv.alibaba.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "localhost.wwbizsrv.alibaba.com",
+      "\"rrtype\":\"A\"",
+      "ET DNS DNS Lookup for localhost.DOMAIN.TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.132.56.81 asked 10.132.56.1 for A localhost.wwbizsrv.alibaba.com. The detector matched the localhost prefix of a public name. This client queried the same name through the same resolver the previous day (wardbeck_wazuh.json, line 60629).",
+    "evidence": [
+      "localhost.wwbizsrv.alibaba.com",
+      "\"rrtype\":\"A\"",
+      "ET DNS DNS Lookup for localhost.DOMAIN.TLD"
+    ]
+  }
+}

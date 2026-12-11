@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "unique_alert_ids": 500,
+  "inherited_source_rows_matched": 222,
+  "distinct_new_message_groups": 278,
+  "new_message_groups_already_in_base": 0,
+  "added_by_detector": {
+    "aminer": 92,
+    "suricata": 93,
+    "wazuh": 93
+  }
+}

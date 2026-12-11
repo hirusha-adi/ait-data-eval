@@ -1,0 +1,106 @@
+{
+  "event_id": "003a2cdc6f4d2e9c084f85d7dfe8f3d06253727cb399cb6d90c4a9c07814140e",
+  "alert_id": "003a2cdc6f4d2e9c084f85d7dfe8f3d06253727cb399cb6d90c4a9c07814140e",
+  "input_sha256": "17365d7b7f3ba054856c9708e6df50b30ab3efc6d966030376166c4eb0492595",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /wp-includes/js/.htaccess as part of an enumeration sequence. Apache denied access.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/wp-includes/js/.htaccess was one entry in the DIRB path search identified by AIT. wheeler_wazuh.json lines 250974 and 250976 show the same client testing /wp-includes/js/.hta_ and /wp-includes/js/.htaccess_.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.flores.wheeler.biz/wp-includes/js/.htaccess"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The access-control file probe at /wp-includes/js/.htaccess sought information about the target web host’s directory protections. Apache denied the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.flores.wheeler.biz/wp-includes/js/.htaccess"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.38.243.125 actively tested whether /wp-includes/js/.htaccess was exposed on the victim site. Apache denied access. wheeler_wazuh.json lines 250974 and 250976 show the same client testing /wp-includes/js/.hta_ and /wp-includes/js/.htaccess_.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.flores.wheeler.biz/wp-includes/js/.htaccess"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The access-control file probe at /wp-includes/js/.htaccess sought information about the target web host’s directory protections. Apache denied the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.flores.wheeler.biz/wp-includes/js/.htaccess"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.38.243.125",
+      "/var/www/intranet.flores.wheeler.biz/wp-includes/js/.htaccess",
+      "client denied by server configuration"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.38.243.125 probed /wp-includes/js/.htaccess on the intranet site. Apache denied access. wheeler_wazuh.json lines 250974 and 250976 show the same client testing /wp-includes/js/.hta_ and /wp-includes/js/.htaccess_.",
+    "evidence": [
+      "10.38.243.125",
+      "/var/www/intranet.flores.wheeler.biz/wp-includes/js/.htaccess",
+      "client denied by server configuration"
+    ]
+  }
+}

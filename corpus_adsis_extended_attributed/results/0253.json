@@ -1,0 +1,68 @@
+{
+  "event_id": "610fd4f9f14d67f84a986af377287ae7ebf5ee6d36a5f3e277f24f3b2c3966ab",
+  "alert_id": "610fd4f9f14d67f84a986af377287ae7ebf5ee6d36a5f3e277f24f3b2c3966ab",
+  "input_sha256": "55cbc2f52b3f99727707c5c889c37254c1d2ff47db492c6837470eae54077271",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM acquired credentials for blord via /bin/su on the wardbeck intranet server. The account switch is corroborated by wardbeck_aminer.json line 2967.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for blord on the intranet server associate this session with a host account (wardbeck_aminer.json line 2967).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "op=PAM:setcred acct=\"blord\""
+        },
+        {
+          "field": "event_message",
+          "quote": "exe=\"/bin/su\""
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for blord via /bin/su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"blord\""
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"blord\"",
+      "exe=\"/bin/su\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for blord via /bin/su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in wardbeck_aminer.json line 2967.",
+    "evidence": [
+      "op=PAM:setcred acct=\"blord\"",
+      "exe=\"/bin/su\""
+    ]
+  }
+}

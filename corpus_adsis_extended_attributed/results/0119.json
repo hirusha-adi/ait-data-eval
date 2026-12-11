@@ -1,0 +1,262 @@
+{
+  "event_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
+  "alert_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The client at 10.38.243.125 actively requested /wp-includes/images/smilies/.htpasswd from the web server. AIT classifies the request as part of its Dirb directory scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for a password-file name nested in the WordPress smilies directory. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "Apache returned 403 for a password-file name nested in the WordPress smilies directory. The same path prefix and alternate access-control filenames appear in wheeler_aminer.json lines 3883–3886. The sequence corroborates the use of a path wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for a password-file name nested in the WordPress smilies directory. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    }
+  ],
+  "note": "Apache returned 403 for a password-file name nested in the WordPress smilies directory. The same path prefix and alternate access-control filenames appear in wheeler_aminer.json lines 3883–3886. These requests identify the paths tested and the access responses visible to the scanner.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:57.647448+00:00",
+      "request_sha256": "8177a7f50a07b920fa1202e5f644e8b71588c7e491e718beb135e486990bf2d9",
+      "id": "gen-1794108477-gplBhYe1nAWNtYtWu7jw",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 164,
+        "total_tokens": 779,
+        "cost": 0.002542,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002542,
+          "upstream_inference_prompt_cost": 0.00123,
+          "upstream_inference_completions_cost": 0.001312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for the file '.htpasswd' within a WordPress directory, which is commonly targeted for credential harvesting. The 403 status indicates the attempt was denied. There is no evidence of successful access, exploitation, or further activity. No process or authentication context is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+              }
+            ],
+            "id": "T1087",
+            "reason": "The request attempts to access the '.htpasswd' file, which typically contains credential information, indicating an attempt to enumerate or collect credentials."
+          }
+        ]
+      },
+      "latency_seconds": 2.224
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:02.447450+00:00",
+      "request_sha256": "19bad0fd1f3502a95b2b4b8f6a500f04ac0240b71f25b4619c6ecdf2b2cea72f",
+      "id": "gen-1794108482-iQzVBUwQECgILUzjuF53",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 222,
+        "total_tokens": 1201,
+        "cost": 0.003734,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003734,
+          "upstream_inference_prompt_cost": 0.001958,
+          "upstream_inference_completions_cost": 0.001776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for the file \"/wp-includes/images/smilies/.htpasswd\" which is commonly associated with attempts to access sensitive files that may contain account information. The request was denied with a 403 status code. There is evidence of an attempt to access a file that could be used for account discovery, but no evidence of successful access or further malicious activity. No command, process, or authentication context is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "10.38.243.125 - - [30/Jan/2022:07:49:52 +0000] \"GET /wp-includes/images/smilies/.htpasswd HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1087",
+            "reason": "The event shows an attempt to access the .htpasswd file, which may contain account information, aligning with account discovery activity."
+          }
+        ]
+      },
+      "latency_seconds": 1.942
+    }
+  ],
+  "input_sha256": "ad538a4b082956525422b6f18aa6917e2d67e04884165fc0a07116d80ae01f85",
+  "started_at": "2026-11-08T03:27:54.889784+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for the file '.htpasswd' within a WordPress directory, which is commonly targeted for credential harvesting. The 403 status indicates the attempt was denied. There is no evidence of successful access, exploitation, or further activity. No process or authentication context is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          }
+        ],
+        "id": "T1087",
+        "reason": "The request attempts to access the '.htpasswd' file, which typically contains credential information, indicating an attempt to enumerate or collect credentials."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+        }
+      ],
+      "id": "T1087",
+      "reason": "The request attempts to access the '.htpasswd' file, which typically contains credential information, indicating an attempt to enumerate or collect credentials.",
+      "name": "Account Discovery"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for the file \"/wp-includes/images/smilies/.htpasswd\" which is commonly associated with attempts to access sensitive files that may contain account information. The request was denied with a 403 status code. There is evidence of an attempt to access a file that could be used for account discovery, but no evidence of successful access or further malicious activity. No command, process, or authentication context is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125 - - [30/Jan/2022:07:49:52 +0000] \"GET /wp-includes/images/smilies/.htpasswd HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1087",
+        "reason": "The event shows an attempt to access the .htpasswd file, which may contain account information, aligning with account discovery activity."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1087"
+  ],
+  "latency_seconds": 9.5,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125 - - [30/Jan/2022:07:49:52 +0000] \"GET /wp-includes/images/smilies/.htpasswd HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1087",
+        "reason": "The event shows an attempt to access the .htpasswd file, which may contain account information, aligning with account discovery activity.",
+        "name": "Account Discovery"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for the file \"/wp-includes/images/smilies/.htpasswd\" which is commonly associated with attempts to access sensitive files that may contain account information. The request was denied with a 403 status code. There is evidence of an attempt to access a file that could be used for account discovery, but no evidence of successful access or further malicious activity. No command, process, or authentication context is provided."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1",
+      "HTTP/1.1\" 403"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the dirb attack step.",
+    "evidence": [
+      "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "event_id": "b7573ec16d64c13caa92246f935f2f17d6d7957d6caae389cb5a71f6bbb2ce26",
+  "alert_id": "b7573ec16d64c13caa92246f935f2f17d6d7957d6caae389cb5a71f6bbb2ce26",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The audit command field decodes to a read of /etc/passwd. The file enumerates user accounts defined on this host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
+          }
+        ]
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (wheeler_wazuh.json, line 598662).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/2"
+          }
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wheeler_wazuh.json line 598662 identifies kford as the account that issued this command on pts/2. Alert 0004 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1087.001",
+      "name": "Local Account",
+      "reason": "The audit command field decodes to a read of /etc/passwd. The Linux passwd file provides local usernames and account metadata.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F706173737764"
+        }
+      ]
+    },
+    {
+      "id": "T1548.003",
+      "name": "Sudo and Sudo Caching",
+      "reason": "The audited /etc/passwd read matches a sudo command logged as root on the same host, terminal pts/2, working directory and second (wheeler_wazuh.json, line 598662).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F706173737764"
+        },
+        {
+          "field": "event_message",
+          "quote": "terminal=pts/2"
+        }
+      ]
+    },
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local account authenticated by su in wheeler_aminer.json line 12174 is kford. The sudo command in wheeler_wazuh.json line 598662 names kford on that same terminal, pts/2, during this file read.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "pid=6909 uid=1003"
+        },
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F706173737764"
+        }
+      ]
+    }
+  ],
+  "note": "The audit command field decodes to a read of /etc/passwd. The sudo entry in wheeler_wazuh.json line 598662 links the read to kford running as root on pts/2 after the local account switch in alert 0004.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:45.647446+00:00",
+      "request_sha256": "d0c18b3bee8a8399d759178238a38c04f2600d6912e69725bcca152c45427994",
+      "id": "gen-1794108405-lny5I3zv8d3JMHEdt6dP",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 626,
+        "completion_tokens": 281,
+        "total_tokens": 907,
+        "cost": 0.0035,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0035,
+          "upstream_inference_prompt_cost": 0.001252,
+          "upstream_inference_completions_cost": 0.002248
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user command execution event from the Linux audit log. The command executed is 'cat /etc/passwd', which is a common method to collect information about system users. There is no evidence of privilege escalation, lateral movement, or persistence. Only the execution of a command to read a sensitive file is observed.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F706173737764"
+              },
+              {
+                "field": "event_message",
+                "quote": "type=USER_CMD msg=audit(1643565133.767:3103): pid=6909 uid=1003 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01\""
+              }
+            ],
+            "id": "T1005",
+            "reason": "The command 'cat /etc/passwd' (hex-encoded as 636174202F6574632F706173737764) is used to access and read the contents of the /etc/passwd file, which contains information about system users. This matches the Data from Local System technique."
+          }
+        ]
+      },
+      "latency_seconds": 2.525
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:50.447446+00:00",
+      "request_sha256": "5d7acd3e5f1e1968123beaaa63f407f35e05b766663a204e7ff4deb16ed07c67",
+      "id": "gen-1794108410-TxuR7gD1KPMFFeZrso54",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 933,
+        "completion_tokens": 174,
+        "total_tokens": 1107,
+        "cost": 0.003258,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003258,
+          "upstream_inference_prompt_cost": 0.001866,
+          "upstream_inference_completions_cost": 0.001392
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user command execution event from audit logs. The command executed is 'cat /etc/passwd', which is a standard way to read the contents of the /etc/passwd file on Linux systems. This action is consistent with accessing data from the local system. There is no evidence of exfiltration or further malicious activity in this single event. The context of why the command was run is not provided, so only the observable action is annotated.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F706173737764"
+              }
+            ],
+            "id": "T1005",
+            "reason": "The command 'cat /etc/passwd' (hex-encoded) is used to access local system data, specifically the passwd file, which matches the definition of Data from Local System."
+          }
+        ]
+      },
+      "latency_seconds": 1.883
+    }
+  ],
+  "input_sha256": "63d1f9261f24e85af40cc1840e35287cefc341d795321218e63a536a300ea953",
+  "started_at": "2026-11-08T03:26:43.039136+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user command execution event from the Linux audit log. The command executed is 'cat /etc/passwd', which is a common method to collect information about system users. There is no evidence of privilege escalation, lateral movement, or persistence. Only the execution of a command to read a sensitive file is observed.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "type=USER_CMD msg=audit(1643565133.767:3103): pid=6909 uid=1003 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01\""
+          }
+        ],
+        "id": "T1005",
+        "reason": "The command 'cat /etc/passwd' (hex-encoded as 636174202F6574632F706173737764) is used to access and read the contents of the /etc/passwd file, which contains information about system users. This matches the Data from Local System technique."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F706173737764"
+        },
+        {
+          "field": "event_message",
+          "quote": "type=USER_CMD msg=audit(1643565133.767:3103): pid=6909 uid=1003 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01\""
+        }
+      ],
+      "id": "T1005",
+      "reason": "The command 'cat /etc/passwd' (hex-encoded as 636174202F6574632F706173737764) is used to access and read the contents of the /etc/passwd file, which contains information about system users. This matches the Data from Local System technique.",
+      "name": "Data from Local System"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a user command execution event from audit logs. The command executed is 'cat /etc/passwd', which is a standard way to read the contents of the /etc/passwd file on Linux systems. This action is consistent with accessing data from the local system. There is no evidence of exfiltration or further malicious activity in this single event. The context of why the command was run is not provided, so only the observable action is annotated.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ],
+        "id": "T1005",
+        "reason": "The command 'cat /etc/passwd' (hex-encoded) is used to access local system data, specifically the passwd file, which matches the definition of Data from Local System."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1005"
+  ],
+  "latency_seconds": 9.292,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ],
+        "id": "T1005",
+        "reason": "The command 'cat /etc/passwd' (hex-encoded) is used to access local system data, specifically the passwd file, which matches the definition of Data from Local System.",
+        "name": "Data from Local System"
+      }
+    ],
+    "note": "The alert shows a user command execution event from audit logs. The command executed is 'cat /etc/passwd', which is a standard way to read the contents of the /etc/passwd file on Linux systems. This action is consistent with accessing data from the local system. There is no evidence of exfiltration or further malicious activity in this single event. The context of why the command was run is not provided, so only the observable action is annotated."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "cmd=636174202F6574632F706173737764",
+      "pid=6909 uid=1003"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "cmd=636174202F6574632F706173737764"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "event_id": "7848e4477b4a744bf87bb1611f1195f0516c14f9aa674a9c22fb114c6dbd2482",
+  "alert_id": "7848e4477b4a744bf87bb1611f1195f0516c14f9aa674a9c22fb114c6dbd2482",
+  "input_sha256": "536d7e8a1d04583a7e9b939730aba3c7cd02dc2daed9cf5cd8adc2d6ffb895b5",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM acquired credentials for kford via /bin/su on the wheeler intranet server. The account switch is corroborated by wheeler_aminer.json line 12171.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for kford on the intranet server associate this session with a host account (wheeler_aminer.json line 12171).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "op=PAM:setcred acct=\"kford\""
+        },
+        {
+          "field": "event_message",
+          "quote": "exe=\"/bin/su\""
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for kford via /bin/su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"kford\""
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"kford\"",
+      "exe=\"/bin/su\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for kford via /bin/su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in wheeler_aminer.json line 12171.",
+    "evidence": [
+      "op=PAM:setcred acct=\"kford\"",
+      "exe=\"/bin/su\""
+    ]
+  }
+}

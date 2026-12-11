@@ -1,0 +1,72 @@
+{
+  "event_id": "0100d21c178c33028c105b28be8614e231a0f78eea5af5dd45b0f268ecf55c09",
+  "alert_id": "0100d21c178c33028c105b28be8614e231a0f78eea5af5dd45b0f268ecf55c09",
+  "input_sha256": "64707f36dd5564cdc1453d4ae1e3c0eea5043e82b6195a916be4d92dcf3a5d50",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The target’s CPU use rose and fell with the scan. The 29.90% reading is a contextual effect of the HTTP workload, with no per-process attribution in the sample.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The CPU increase tracks the active probe window (gather/monitoring/logs/logstash/intranet-server/2022-01-30-system.cpu.log, lines 613–638). Apache logged 19,645 requests from the scanning client over the corresponding 45 logged seconds (gather/intranet_server/logs/apache2/intranet.flores.wheeler.biz-access.log.1, lines 110898–130542). The CPU reading is indirect evidence.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"cpu\":{\"pct\":0.299}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1595.003",
+        "name": "Wordlist Scanning",
+        "reason": "wheeler_aminer.json lines 2259–2261 identify directory wordlist probes within the sustained traffic recorded in gather/intranet_server/logs/apache2/intranet.flores.wheeler.biz-access.log.1 lines 110898–130542. Metricbeat measured the concurrent host-wide load increase (gather/monitoring/logs/logstash/intranet-server/2022-01-30-system.cpu.log, line 620).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"cpu\":{\"pct\":0.299}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"cpu\":{\"pct\":0.299}",
+      "\"name\":\"intranet-server\",\"cpu\":{\"pct\":0.299}",
+      "\"period\":45000"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "Metricbeat measured 29.90% CPU on the scanned host. In the original Wheeler archive, gather/monitoring/logs/logstash/intranet-server/2022-01-30-system.cpu.log lines 613–638 show 6.31% just before DIRB, 27.95–31.08% across 21 consecutive samples during DIRB, and 4.22% after the scans. At 07:43:46–07:44:30 UTC, gather/intranet_server/logs/apache2/intranet.flores.wheeler.biz-access.log.1 lines 110898–130542 record 19,645 requests from the scanner. The workload change supports a scan-related effect. This measurement does not identify the process consuming CPU.",
+    "evidence": [
+      "\"cpu\":{\"pct\":0.299}",
+      "\"name\":\"intranet-server\",\"cpu\":{\"pct\":0.299}",
+      "\"period\":45000"
+    ]
+  }
+}

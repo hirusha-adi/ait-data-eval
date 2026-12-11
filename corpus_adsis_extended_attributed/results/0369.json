@@ -1,0 +1,82 @@
+{
+  "event_id": "8e067ef262d70e26755686a6282a107877b9c09bcc37d9c92917c5870c724e3e",
+  "alert_id": "8e067ef262d70e26755686a6282a107877b9c09bcc37d9c92917c5870c724e3e",
+  "input_sha256": "0a8c55cdf13f048a4613312cbce27c5e7d4f25c11d4394e44cbd0524a52075c4",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 10:59:33 UTC the HTTP flow involved client 10.182.193.78 and server 172.26.243.167:80. The scanner attribution draws on the companion probes. The same client 10.182.193.78 sent an Nmap HTTP probe to 172.26.243.167:80 at 10:59:33 UTC (wilson_wazuh.json, line 152350).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 80 locates the HTTP service interrogated by 10.182.193.78. The same client 10.182.193.78 sent an Nmap HTTP probe to 172.26.243.167:80 at 10:59:33 UTC (wilson_wazuh.json, line 152350).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.26.243.167\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 10.182.193.78 sent an Nmap HTTP probe to 172.26.243.167:80 at 10:59:33 UTC (wilson_wazuh.json, line 152350).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.182.193.78\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.26.243.167\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [],
+    "ait_event_label": "service_scan"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA HTTP invalid response chunk len",
+      "\"src_port\":\"80\"",
+      "\"src_ip\":\"172.26.243.167\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labeled this flow service_scan. It captures the HTTP server on 172.26.243.167:80 responding to 10.182.193.78, where Suricata reported HTTP invalid response chunk len. The same client 10.182.193.78 sent an Nmap HTTP probe to 172.26.243.167:80 at 10:59:33 UTC (wilson_wazuh.json, line 152350).",
+    "evidence": [
+      "SURICATA HTTP invalid response chunk len",
+      "\"src_port\":\"80\"",
+      "\"src_ip\":\"172.26.243.167\""
+    ]
+  }
+}

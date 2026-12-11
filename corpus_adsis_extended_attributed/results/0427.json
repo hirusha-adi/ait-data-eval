@@ -1,0 +1,106 @@
+{
+  "event_id": "17f70a41414060d722940b5486129a62395fd53e4fa53a4dfa44aa7de9f94b7d",
+  "alert_id": "17f70a41414060d722940b5486129a62395fd53e4fa53a4dfa44aa7de9f94b7d",
+  "input_sha256": "beb6c767333a78802b9c141650d80494b18fd94f20403dcb2cfea9e6deaa3c84",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /.htaccess_ as part of an enumeration sequence. Apache denied access.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/.htaccess_ was one entry in the DIRB path search identified by AIT. shaw_wazuh.json lines 45157 and 45159 show the same client testing /.htaccess and /.htpasswd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.thomasmurray.shaw.info/.htaccess_"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The access-control file probe at /.htaccess_ sought information about the target web host’s directory protections. Apache denied the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.thomasmurray.shaw.info/.htaccess_"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.24.249.224 actively tested whether /.htaccess_ was exposed on the victim site. Apache denied access. shaw_wazuh.json lines 45157 and 45159 show the same client testing /.htaccess and /.htpasswd.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.24.249.224"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.thomasmurray.shaw.info/.htaccess_"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The access-control file probe at /.htaccess_ sought information about the target web host’s directory protections. Apache denied the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.thomasmurray.shaw.info/.htaccess_"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.24.249.224",
+      "/var/www/intranet.thomasmurray.shaw.info/.htaccess_",
+      "client denied by server configuration"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.24.249.224 probed /.htaccess_ on the intranet site. Apache denied access. shaw_wazuh.json lines 45157 and 45159 show the same client testing /.htaccess and /.htpasswd.",
+    "evidence": [
+      "172.24.249.224",
+      "/var/www/intranet.thomasmurray.shaw.info/.htaccess_",
+      "client denied by server configuration"
+    ]
+  }
+}

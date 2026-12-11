@@ -1,0 +1,121 @@
+{
+  "event_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+  "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The browser used the webmail application’s send operation. The fields identify the operation without revealing the message’s content or purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "POST /services/ajax.php/imp/sendMessage HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "200 669"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The POST used HTTP/1.1 to reach the Horde AJAX endpoint. The 200 and 669-byte response document the web request. SMTP traffic and message contents are outside this access log.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "POST /services/ajax.php/imp/sendMessage HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "200 669"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Horde client submitted a webmail sendMessage request and received a 200 response. The access log contains no recipient or message body.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:52.847448+00:00",
+      "request_sha256": "6a8518dd5d10e3743477e4e46197d7e84ea268ff015e02796ab77f816ae87e10",
+      "id": "gen-1794108772-pxpPgByblxsNoQlwOrF4",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 77,
+        "total_tokens": 758,
+        "cost": 0.001978,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001978,
+          "upstream_inference_prompt_cost": 0.001362,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry.",
+        "techniques": []
+      },
+      "latency_seconds": 1.337
+    }
+  ],
+  "input_sha256": "93c9b3fdc0db0aacfde45803c7c5cb565de22b82a470007f53ed5c71f5e13746",
+  "started_at": "2026-11-08T03:32:49.466379+00:00",
+  "proposal_response": {
+    "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.718,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a POST request to an email server endpoint for sending messages, using a headless browser user agent. There is no evidence of adversarial activity, credential abuse, or exploitation. The event could be legitimate or automated testing. No MITRE ATT&CK technique is justified based on this single log entry."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "POST /services/ajax.php/imp/sendMessage",
+      "POST /services/ajax.php/imp/sendMessage HTTP/1.1",
+      "200 669"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The configured external user host submitted a message from Horde’s compose page using a browser. The concurrent cracking request came from a different client and targeted the intranet PHP endpoint (harrison_aminer.json, lines 10086 and 10089; server_configs/harrison.yaml, lines 184–192).",
+    "evidence": [
+      "POST /services/ajax.php/imp/sendMessage HTTP/1.1",
+      "page=compose&type=new",
+      "HeadlessChrome/97.0.4692.71"
+    ]
+  }
+}

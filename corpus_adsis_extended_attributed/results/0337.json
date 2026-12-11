@@ -1,0 +1,162 @@
+{
+  "event_id": "0750379d1201674a01fc74adf2540a97c83d80f443c8cf1d306c2b54712b1b58",
+  "alert_id": "0750379d1201674a01fc74adf2540a97c83d80f443c8cf1d306c2b54712b1b58",
+  "input_sha256": "960d8e2ab4e5b729b5c0f572f89e9926d2c675e7d9cdbfdba163f54be781eb87",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "This GET probe checks whether the target exposes the HNAP management interface. The HTTP 404 response describes the service’s answer to this probe.",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The scanner exchanged HTTP with intranet.flores.wheeler.biz on port 80, testing whether the service responds to /HNAP1.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "intranet.flores.wheeler.biz"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"80\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/HNAP1"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The explicit Nmap user agent and its GET request to /HNAP1 show an active probe directed at intranet.flores.wheeler.biz.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"http_method\":\"GET\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/HNAP1"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The /HNAP1 path is specific to a management or application interface. Its HTTP 404 response is evidence available to fingerprint the target software.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/HNAP1"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"status\":\"404\""
+        },
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The scanner exchanged HTTP with intranet.flores.wheeler.biz on port 80, testing whether the service responds to /HNAP1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet.flores.wheeler.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/HNAP1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The explicit Nmap user agent and its GET request to /HNAP1 show an active probe directed at intranet.flores.wheeler.biz.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_method\":\"GET\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/HNAP1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request checks whether the target exposes the HNAP management interface, collecting information about what the target host exposes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet.flores.wheeler.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "/HNAP1"
+          },
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Nmap Scripting Engine",
+      "/HNAP1",
+      "intranet.flores.wheeler.biz"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "The client identified itself as Nmap Scripting Engine and sent a GET request to intranet.flores.wheeler.biz/HNAP1. The response was HTTP 404, consistent with the event-level service_scan label.",
+    "evidence": [
+      "Nmap Scripting Engine",
+      "/HNAP1",
+      "intranet.flores.wheeler.biz"
+    ]
+  }
+}

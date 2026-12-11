@@ -1,0 +1,143 @@
+{
+  "event_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
+  "alert_id": "1ac65b97b4e10d54889cce45f731f1f7cd9e77df80ba078e7a45e94496f53c4f",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "service_scan",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "Suricata identifies 10.237.2.255 as the port-587 endpoint in the flagged exchange. AIT’s service_scan label places its mail service in the harrison service-discovery activity.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.237.2.255\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "AIT labels this harrison flow as part of the service scan used to select a target. The TLS anomaly identifies the observed exchange between 10.237.2.255 and 172.28.192.242.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.237.2.255\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          }
+        ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "AIT groups its service scan under gathering victim network information in Table 4. This harrison flow identifies one endpoint of the network survey, 10.237.2.255 on TCP 587. The scenario supplies the reconnaissance objective.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.237.2.255\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The harrison client used port 43820 to contact port 587. Suricata classified the header as invalid and recorded the packet as allowed. AIT links the exchange to its target-selection survey. The alert alone identifies no particular vulnerability.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:29:00.047448+00:00",
+      "request_sha256": "004e7fc839f19709f786f02d84af8bc2bb303e6f75d7f14335d2f3d7ce586f5b",
+      "id": "gen-1794108540-SL70qb3eHH4C6w4bSXCY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 82,
+        "total_tokens": 786,
+        "cost": 0.002064,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002064,
+          "upstream_inference_prompt_cost": 0.001408,
+          "upstream_inference_completions_cost": 0.000656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.555
+    }
+  ],
+  "input_sha256": "2eaa19c161f613ac112d9faa085e679ac4c93bfbd12655a1f24b1aa0b0a0d5e4",
+  "started_at": "2026-11-08T03:28:57.003321+00:00",
+  "proposal_response": {
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.6,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 connection attempt to port 587 (commonly used for email submission). There is no evidence of adversarial activity, successful exploitation, or specific ATT&CK techniques. The event may indicate a protocol anomaly or misconfiguration, but not a confirmed attack."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid SSLv2 header",
+      "\"dest_port\":\"587\"",
+      "\"dest_ip\":\"10.237.2.255\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the service_scan attack step.",
+    "evidence": [
+      "SURICATA TLS invalid SSLv2 header"
+    ]
+  }
+}

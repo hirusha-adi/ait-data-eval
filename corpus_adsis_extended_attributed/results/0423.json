@@ -1,0 +1,106 @@
+{
+  "event_id": "6973fb86aaa3b2ef852a20d5389c5e3ef7c25d9e4d6a0df995b6fb845013d696",
+  "alert_id": "6973fb86aaa3b2ef852a20d5389c5e3ef7c25d9e4d6a0df995b6fb845013d696",
+  "input_sha256": "b5349cbaca1238be68ba7b20c83cefbcf99268a27b7e470111926db716eac04d",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /.htaccess_ as part of an enumeration sequence. Apache denied access.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/.htaccess_ was one entry in the DIRB path search identified by AIT. santos_wazuh.json lines 108340 and 108342 show the same client testing /.htaccess and /.htpasswd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.smith.santos.com/.htaccess_"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The access-control file probe at /.htaccess_ sought information about the target web host’s directory protections. Apache denied the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.smith.santos.com/.htaccess_"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.21.128.119 actively tested whether /.htaccess_ was exposed on the victim site. Apache denied access. santos_wazuh.json lines 108340 and 108342 show the same client testing /.htaccess and /.htpasswd.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.smith.santos.com/.htaccess_"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The access-control file probe at /.htaccess_ sought information about the target web host’s directory protections. Apache denied the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.smith.santos.com/.htaccess_"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.21.128.119",
+      "/var/www/intranet.smith.santos.com/.htaccess_",
+      "client denied by server configuration"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.21.128.119 probed /.htaccess_ on the intranet site. Apache denied access. santos_wazuh.json lines 108340 and 108342 show the same client testing /.htaccess and /.htpasswd.",
+    "evidence": [
+      "172.21.128.119",
+      "/var/www/intranet.smith.santos.com/.htaccess_",
+      "client denied by server configuration"
+    ]
+  }
+}

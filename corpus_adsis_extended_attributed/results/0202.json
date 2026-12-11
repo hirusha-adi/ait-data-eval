@@ -1,0 +1,121 @@
+{
+  "event_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
+  "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The request polls one known API method. There is no sequence of guessed paths or instruction sent to an implant in this line.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200 3876"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP/1.1 GET asks the notifications API for JSON and received a 200 response. This identifies a browser-to-application web transaction.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200 3876"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The client polled the cloud application’s notifications API and received 3,876 bytes. This path supplies an ordinary application explanation for the GET during the directory-scan window.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:43.247447+00:00",
+      "request_sha256": "4435bb1e6329d56738ebfc1a41db553b6594f4a340b3b86ffdcf68d23c3fd450",
+      "id": "gen-1794108763-YphqHo1tU2Qq0K7gxVoN",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 659,
+        "completion_tokens": 85,
+        "total_tokens": 744,
+        "cost": 0.001998,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001998,
+          "upstream_inference_prompt_cost": 0.001318,
+          "upstream_inference_completions_cost": 0.00068
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.6
+    }
+  ],
+  "input_sha256": "746f85971b8002819f8b2501b03d3ddfeac8ae8454a7f628b38009debe59d43c",
+  "started_at": "2026-11-08T03:32:39.903773+00:00",
+  "proposal_response": {
+    "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.944,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /ocs/v2.php/apps/notifications/api/v1/notifications",
+      "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json",
+      "HTTP/1.1\" 200 3876"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome polled the cloud application’s notification endpoint, receiving HTTP 200. The same client and endpoint appear in routine polling before the directory scan (wilson_aminer.json line 38).",
+    "evidence": [
+      "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json",
+      "HTTP/1.1\" 200 3876",
+      "HeadlessChrome"
+    ]
+  }
+}

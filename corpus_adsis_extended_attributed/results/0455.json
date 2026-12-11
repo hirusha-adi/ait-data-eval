@@ -1,0 +1,97 @@
+{
+  "event_id": "e3355f810328c5a53c4f0523e1d28113b45ed21c93c39b4ce299c701c31fc8ef",
+  "alert_id": "e3355f810328c5a53c4f0523e1d28113b45ed21c93c39b4ce299c701c31fc8ef",
+  "input_sha256": "da4285826bac6a53d47f70a8b914aa7e2447c6024c26f5bffdc6862fe7e5b4dd",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM opened the root sudo session at 11:58:29 UTC. The companion command in santos_wazuh.json line 116672 at 11:58:29 UTC shows that gmorgan invoked cat on the local password-hash file on pts/1.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The companion command in santos_wazuh.json line 116672 at 11:58:29 UTC shows that gmorgan invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The root command targeted local operating-system credential material. It invoked cat on /etc/shadow. The companion command in santos_wazuh.json line 116672 at 11:58:29 UTC shows that gmorgan invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The mechanism was sudo, which ran the command with root authority. The companion command in santos_wazuh.json line 116672 at 11:58:29 UTC shows that gmorgan invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The targeted Linux credential store was /etc/shadow. The companion command in santos_wazuh.json line 116672 at 11:58:29 UTC shows that gmorgan invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. PAM opened the root sudo session at 11:58:29 UTC. The companion command in santos_wazuh.json line 116672 at 11:58:29 UTC shows that gmorgan invoked cat on the local password-hash file on pts/1.",
+    "evidence": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ]
+  }
+}

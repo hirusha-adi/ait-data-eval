@@ -1,0 +1,38 @@
+{
+  "event_id": "042cb25af61842c0e87f4289f32fdd1522c11d8d5215fe44d606f9cbfe120d35",
+  "alert_id": "042cb25af61842c0e87f4289f32fdd1522c11d8d5215fe44d606f9cbfe120d35",
+  "input_sha256": "b89976d90ad5e6affa5d913f8bb4c5732b3d0b0b4e741f4025189d5df281bcc7",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "AppArmor processed the DHCP client policy for /usr/lib/NetworkManager/nm-dhcp-helper on inet-firewall. The decoded process title names /etc/apparmor.d/sbin.dhclient.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/usr/lib/NetworkManager/nm-dhcp-helper\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "AppArmor processed the DHCP client policy for /usr/lib/NetworkManager/nm-dhcp-helper on inet-firewall. The decoded process title names /etc/apparmor.d/sbin.dhclient. The status operation is consistent with loading the packaged profile in the AIT background period. The parser explicitly skipped an identical profile.",
+    "evidence": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/usr/lib/NetworkManager/nm-dhcp-helper\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ]
+  }
+}

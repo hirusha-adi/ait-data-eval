@@ -1,0 +1,105 @@
+{
+  "event_id": "0198f45a6860f8b70df5d0d98e0a0919ed23c39400b5229d53d6314828782382",
+  "alert_id": "0198f45a6860f8b70df5d0d98e0a0919ed23c39400b5229d53d6314828782382",
+  "input_sha256": "7745b75711e8c28a257672b6cb6d4a3eb21d340cf236c801a5e1b479b462747a",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Apache found a matching name but could not negotiate a response for the requested path /xmlrpc for 172.19.131.174. AIT matched the event to dirb. The same client also requested /xmlrpc.php in russellmitchell_aminer.json line 676.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /xmlrpc probe to its directory wordlist run. The same client probed /xmlrpc.php in russellmitchell_aminer.json line 676.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "discovered file(s) matching request: /var/www/intranet.smith.russellmitchell.com/xmlrpc"
+        },
+        {
+          "field": "event_message",
+          "quote": "[client 172.19.131.174:36158]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache found a matching name but could not negotiate a response for the requested path /xmlrpc for 172.19.131.174. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "discovered file(s) matching request: /var/www/intranet.smith.russellmitchell.com/xmlrpc"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 172.19.131.174:36158]"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "Probing the XML-RPC endpoint sought information about a feature exposed by the web host. The response documents the attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "discovered file(s) matching request: /var/www/intranet.smith.russellmitchell.com/xmlrpc"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 172.19.131.174:36158]"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1592.002",
+        "name": "Software",
+        "reason": "The guessed path /xmlrpc tests for the XML-RPC endpoint, a fingerprint of server software or an enabled component.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "discovered file(s) matching request: /var/www/intranet.smith.russellmitchell.com/xmlrpc"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 172.19.131.174:36158]"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "discovered file(s) matching request: /var/www/intranet.smith.russellmitchell.com/xmlrpc",
+      "[client 172.19.131.174:36158]"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "Apache found a matching name but could not negotiate a response for the requested path /xmlrpc for 172.19.131.174. AIT matched the event to dirb. The same client also requested /xmlrpc.php in russellmitchell_aminer.json line 676.",
+    "evidence": [
+      "discovered file(s) matching request: /var/www/intranet.smith.russellmitchell.com/xmlrpc",
+      "[client 172.19.131.174:36158]"
+    ]
+  }
+}

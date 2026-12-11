@@ -1,0 +1,70 @@
+{
+  "event_id": "36099ad48fcb7c8db0b71e3fde740f8968071da5d5e457d7bdaa4fe4f7595be1",
+  "alert_id": "36099ad48fcb7c8db0b71e3fde740f8968071da5d5e457d7bdaa4fe4f7595be1",
+  "input_sha256": "5379a5e60619a378c47089610ae7cbc387dfd81e89f3177f362d95923c3d3a89",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The fixed youtu.be name was forwarded to the resolver. Fox’s query and reply are visible in fox_aminer.json lines 827 and 831, and lines 846–849 repeat the same lookup outside the attack window.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "This resolver record supplies application-protocol telemetry of the kind examined for C2. The observed fixed name resolves as background traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "forwarded youtu.be"
+          },
+          {
+            "field": "event_message",
+            "quote": "to 8.8.8.8"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observable protocol is DNS. This record supplies a benign comparison for DNS C2 detection without showing commands or data-bearing labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "forwarded youtu.be"
+          },
+          {
+            "field": "event_message",
+            "quote": "to 8.8.8.8"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "forwarded youtu.be",
+      "to 8.8.8.8"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The fixed youtu.be name was forwarded to the resolver. Fox’s query and reply are visible in fox_aminer.json lines 827 and 831, and lines 846–849 repeat the same lookup outside the attack window.",
+    "evidence": [
+      "forwarded youtu.be",
+      "to 8.8.8.8"
+    ]
+  }
+}

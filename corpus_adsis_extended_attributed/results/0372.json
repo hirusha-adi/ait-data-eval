@@ -1,0 +1,76 @@
+{
+  "event_id": "067e21693176792a04f6b35913e2f2a31d5c8ebad164429f96e7ed429db63729",
+  "alert_id": "067e21693176792a04f6b35913e2f2a31d5c8ebad164429f96e7ed429db63729",
+  "input_sha256": "1ee9e289d58dc3fa7fe0e0e2145e74a4b3fdd56205de337b39cce54e9de0beba",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for s.cpx.to documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for s.cpx.to. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "s.cpx.to"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for s.cpx.to addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "s.cpx.to"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "s.cpx.to",
+      "\"rrtype\":\"A\"",
+      "ET DNS Query for .to TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.38.243.125 asked 10.38.242.1 for A s.cpx.to. The client queried a short, recurring name. The same s.cpx.to query was recorded in Fox and Santos at fox_wazuh.json, line 456536, and santos_wazuh.json, line 105056.",
+    "evidence": [
+      "s.cpx.to",
+      "\"rrtype\":\"A\"",
+      "ET DNS Query for .to TLD"
+    ]
+  }
+}

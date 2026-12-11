@@ -1,0 +1,82 @@
+{
+  "event_id": "41b6f7fbd1fc4e573bc9ade51e6f8fc9d209bd21d961ff6e6f09e39c85b7f484",
+  "alert_id": "41b6f7fbd1fc4e573bc9ade51e6f8fc9d209bd21d961ff6e6f09e39c85b7f484",
+  "input_sha256": "17b90a10988b4f84e826fb03fa7b16674eef4df9d305b923c47b1c3987966a2f",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 07:39:19 UTC the HTTP flow involved client 10.38.243.125 and server 192.168.2.114:80. The scanner attribution draws on the companion probes. The same client 10.38.243.125 sent an Nmap HTTP probe to 192.168.2.114:80 at 07:39:19 UTC (wheeler_wazuh.json, line 151508).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 80 locates the HTTP service interrogated by 10.38.243.125. The same client 10.38.243.125 sent an Nmap HTTP probe to 192.168.2.114:80 at 07:39:19 UTC (wheeler_wazuh.json, line 151508).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.2.114\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 10.38.243.125 sent an Nmap HTTP probe to 192.168.2.114:80 at 07:39:19 UTC (wheeler_wazuh.json, line 151508).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"10.38.243.125\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"192.168.2.114\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [],
+    "ait_event_label": "service_scan"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA HTTP unable to match response to request",
+      "\"src_port\":\"80\"",
+      "\"src_ip\":\"192.168.2.114\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labeled this flow service_scan. It captures the HTTP server on 192.168.2.114:80 responding to 10.38.243.125, where Suricata reported HTTP unable to match response to request. The same client 10.38.243.125 sent an Nmap HTTP probe to 192.168.2.114:80 at 07:39:19 UTC (wheeler_wazuh.json, line 151508).",
+    "evidence": [
+      "SURICATA HTTP unable to match response to request",
+      "\"src_port\":\"80\"",
+      "\"src_ip\":\"192.168.2.114\""
+    ]
+  }
+}

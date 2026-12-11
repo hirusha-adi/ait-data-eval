@@ -1,0 +1,69 @@
+{
+  "event_id": "02fdcf3f61dc6d82ac96a31644b189b41fa4acbd08c3f21b78a92a3e6dfff60f",
+  "alert_id": "02fdcf3f61dc6d82ac96a31644b189b41fa4acbd08c3f21b78a92a3e6dfff60f",
+  "input_sha256": "d65562cdd2129cb836a9b0fe965166d1b4d7626231c44f1d4c698254b5db0e45",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The next message from the same smbd PID and second names client 172.21.128.119 and an incomplete packet. The same client also probed SSH on the share and other internal hosts during this scan (santos_aminer.json lines 767, 770 and 792).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The observed SMB exchange belongs to the service-enumeration sequence. The next message from the same smbd PID and second names client 172.21.128.119 and an incomplete packet. The same client also probed SSH on the share and other internal hosts during this scan (santos_aminer.json lines 767, 770 and 792).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "internal-share smbd[21167]"
+          },
+          {
+            "field": "event_message",
+            "quote": "read_packet_remainder"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The direct interaction with the SMB service is a probe of a live target during the scenario’s active reconnaissance phase.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "internal-share smbd[21167]"
+          },
+          {
+            "field": "event_message",
+            "quote": "read_packet_remainder"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "internal-share smbd[21167]",
+      "read_packet_remainder"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The next message from the same smbd PID and second names client 172.21.128.119 and an incomplete packet. The same client also probed SSH on the share and other internal hosts during this scan (santos_aminer.json lines 767, 770 and 792).",
+    "evidence": [
+      "internal-share smbd[21167]",
+      "read_packet_remainder"
+    ]
+  }
+}

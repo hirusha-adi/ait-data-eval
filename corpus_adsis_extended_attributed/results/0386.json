@@ -1,0 +1,79 @@
+{
+  "event_id": "1b29448af38a12eedff560884d31dc546082d7c7d6823791f54accb8a53db7a2",
+  "alert_id": "1b29448af38a12eedff560884d31dc546082d7c7d6823791f54accb8a53db7a2",
+  "input_sha256": "cc6c43f2ee3118511ac09564ad6e598f87f7f2ab6b668202651ff92265341cc2",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 07:16:34 UTC the mail submission flow involved client 172.28.192.242 and server 172.28.192.4:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152347).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 587 locates the mail submission service interrogated by 172.28.192.242. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152347).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-02-08T07:16:34.651709+0000\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152347).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-02-08T07:16:34.651709+0000\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid record type",
+      "\"src_port\":\"587\"",
+      "\"start\":\"2022-02-08T07:16:34.651709+0000\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The flow to the mail submission service opened at 07:16:34 UTC and presented the certificate for mailserver.mannsmith.harrison.com. Suricata raised the TLS alert 292 seconds later. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152347).",
+    "evidence": [
+      "SURICATA TLS invalid record type",
+      "\"src_port\":\"587\"",
+      "\"start\":\"2022-02-08T07:16:34.651709+0000\""
+    ]
+  }
+}

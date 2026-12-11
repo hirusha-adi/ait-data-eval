@@ -1,0 +1,79 @@
+{
+  "event_id": "0941b8fe244f9f2c9d208cadeb001b54162250a18f0c53e13ba9fecbf70df5b2",
+  "alert_id": "0941b8fe244f9f2c9d208cadeb001b54162250a18f0c53e13ba9fecbf70df5b2",
+  "input_sha256": "dec12a8fd5a62bab7ac2c5ae6a546d739c05d197058634f013b737c30bb58793",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 03:57:10 UTC the implicit-TLS mail flow involved client 172.19.131.174 and server 172.19.130.4:465. The scanner attribution draws on the companion probes. The same client 172.19.131.174 sent an Nmap HTTP probe to 172.19.130.4:80 at 03:57:18 UTC (russellmitchell_wazuh.json, line 25534).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 465 locates the implicit-TLS mail service interrogated by 172.19.131.174. The same client 172.19.131.174 sent an Nmap HTTP probe to 172.19.130.4:80 at 03:57:18 UTC (russellmitchell_wazuh.json, line 25534).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"465\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-01-24T03:57:10.157228+0000\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 172.19.131.174 sent an Nmap HTTP probe to 172.19.130.4:80 at 03:57:18 UTC (russellmitchell_wazuh.json, line 25534).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.19.131.174\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-01-24T03:57:10.157228+0000\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid record type",
+      "\"src_port\":\"465\"",
+      "\"start\":\"2022-01-24T03:57:10.157228+0000\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The flow to the implicit-TLS mail service opened at 03:57:10 UTC and presented the certificate for mailserver.smith.russellmitchell.com. Suricata raised the TLS alert 64 seconds later. The same client 172.19.131.174 sent an Nmap HTTP probe to 172.19.130.4:80 at 03:57:18 UTC (russellmitchell_wazuh.json, line 25534).",
+    "evidence": [
+      "SURICATA TLS invalid record type",
+      "\"src_port\":\"465\"",
+      "\"start\":\"2022-01-24T03:57:10.157228+0000\""
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "event_id": "2f5b44a0d07ec45d0596420d6196fdca44ea88ac4dccb71c7ef1e277741d0dd4",
+  "alert_id": "2f5b44a0d07ec45d0596420d6196fdca44ea88ac4dccb71c7ef1e277741d0dd4",
+  "input_sha256": "766e8416c4e437d279113a35a13b3681ae5742f376baf745404c729dcc6fad46",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "AppArmor processed the DHCP client policy for /usr/lib/connman/scripts/dhclient-script on internal_share. The decoded process title names /etc/apparmor.d/sbin.dhclient.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/usr/lib/connman/scripts/dhclient-script\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "AppArmor processed the DHCP client policy for /usr/lib/connman/scripts/dhclient-script on internal_share. The decoded process title names /etc/apparmor.d/sbin.dhclient. The status operation is consistent with loading the packaged profile in the AIT background period.",
+    "evidence": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/usr/lib/connman/scripts/dhclient-script\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "event_id": "d49aed7d3d4962ffa4ae7ccb2da091792dd41723bc19c8509b2c49b05a365b8d",
+  "alert_id": "d49aed7d3d4962ffa4ae7ccb2da091792dd41723bc19c8509b2c49b05a365b8d",
+  "input_sha256": "c2a9640af7784eeb52db92f205fdaf685e8a4d3246a4f175a730386fc5e0f92b",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM acquired credentials for phopkins via /bin/su on the fox intranet server. The account switch is corroborated by fox_aminer.json line 10416.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for phopkins on the intranet server associate this session with a host account (fox_aminer.json line 10416).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "op=PAM:setcred acct=\"phopkins\""
+        },
+        {
+          "field": "event_message",
+          "quote": "exe=\"/bin/su\""
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for phopkins via /bin/su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"phopkins\""
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"phopkins\"",
+      "exe=\"/bin/su\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for phopkins via /bin/su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in fox_aminer.json line 10416.",
+    "evidence": [
+      "op=PAM:setcred acct=\"phopkins\"",
+      "exe=\"/bin/su\""
+    ]
+  }
+}

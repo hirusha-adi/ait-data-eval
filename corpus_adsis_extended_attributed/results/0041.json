@@ -1,0 +1,160 @@
+{
+  "event_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
+  "alert_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "crack_passwords",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "AIT labels this system.cpu sample crack_passwords. The linked request in alert 0152 identifies the brute-force job on the measured intranet host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      },
+      {
+        "id": "T1496",
+        "name": "Resource Hijacking",
+        "reason": "Alert 0152 records the cracker request on this server. AIT documents that the attacker used the compromised server to perform the computation. The host metric records utilization during that job.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "The CPU sample measures the fox intranet server 1243.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. Fox’s single CPU reports zero idle time and 93.62% in nice-priority work.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ],
+        "related_event": {
+          "event_id": "9c068ec63d7987e7691d10656eb20d96af02e8b046248f73913bc0d41ed397e2",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      },
+      {
+        "id": "T1496.001",
+        "name": "Compute Hijacking",
+        "reason": "Fox’s single CPU reports zero idle time and 93.62% in nice-priority work. AIT’s crack_passwords label and the cracker launch in alert 0152 link this load to use of the victim’s processor. The host metric gives no per-process CPU or service-availability measurement.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Fox’s single CPU reports zero idle time and 93.62% in nice-priority work. Alert 0152 records the hash-cracking job on this host. AIT links the utilization to that job, while Metricbeat reports only host totals.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:52.847447+00:00",
+      "request_sha256": "c635dd1ef3740fc1c74fd17509dba73b4357d52bc76e9c4a7b1c2f72c3f19797",
+      "id": "gen-1794108232-YyDRvNuCbOTNfoWBKwsF",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 896,
+        "completion_tokens": 97,
+        "total_tokens": 993,
+        "cost": 0.002568,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002568,
+          "upstream_inference_prompt_cost": 0.001792,
+          "upstream_inference_completions_cost": 0.000776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.555
+    }
+  ],
+  "input_sha256": "50dffc11e26bda6e628d115856129bcce00cffe7b03ccd8f4893d72871879664",
+  "started_at": "2026-11-08T03:23:49.520837+00:00",
+  "proposal_response": {
+    "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.882,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"dataset\":\"system.cpu\"",
+      "\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}}",
+      "\"cores\":1"
+    ],
+    "ait_event_labels": [
+      "crack_passwords"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the crack_passwords attack step.",
+    "evidence": [
+      "\"dataset\":\"system.cpu\""
+    ]
+  }
+}

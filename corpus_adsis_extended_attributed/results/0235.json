@@ -1,0 +1,68 @@
+{
+  "event_id": "109fcdcf786e59c5cfa870448c813e10bab76c80eec5193746f58c715667338c",
+  "alert_id": "109fcdcf786e59c5cfa870448c813e10bab76c80eec5193746f58c715667338c",
+  "input_sha256": "f16794ce035b1a600b44a392c670b7758faeaaf3f2ab4a6175ffceadd4c46c16",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM acquired credentials for jhall via /bin/su on the russellmitchell intranet server. The account switch is corroborated by russellmitchell_aminer.json line 3884.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for jhall on the intranet server associate this session with a host account (russellmitchell_aminer.json line 3884).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "op=PAM:setcred acct=\"jhall\""
+        },
+        {
+          "field": "event_message",
+          "quote": "exe=\"/bin/su\""
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for jhall via /bin/su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"jhall\""
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"jhall\"",
+      "exe=\"/bin/su\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for jhall via /bin/su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in russellmitchell_aminer.json line 3884.",
+    "evidence": [
+      "op=PAM:setcred acct=\"jhall\"",
+      "exe=\"/bin/su\""
+    ]
+  }
+}

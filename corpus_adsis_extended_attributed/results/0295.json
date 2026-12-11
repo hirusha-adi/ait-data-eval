@@ -1,0 +1,69 @@
+{
+  "event_id": "6de022a8b68b77e6b6865ae377fcf976d0a6fef36eaa20f05f778c95ab0a277a",
+  "alert_id": "6de022a8b68b77e6b6865ae377fcf976d0a6fef36eaa20f05f778c95ab0a277a",
+  "input_sha256": "3b521933f7220d14ab807a7ee56dff0159034b2c2dbecea4d1e6591f4b59aa5d",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "logind registered a new session for gmarsh on the shaw intranet server. The account switch is corroborated by shaw_aminer.json line 1658.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "logind registered a new session for gmarsh. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "New session c1 of user gmarsh"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su and PAM records for gmarsh on the intranet server associate this session with a host account (shaw_aminer.json line 1658).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "New session c1 of user gmarsh"
+          },
+          {
+            "field": "event_message",
+            "quote": "systemd-logind[948]"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "attacker_change_user"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "New session c1 of user gmarsh",
+      "systemd-logind[948]"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "logind registered a new session for gmarsh. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in shaw_aminer.json line 1658.",
+    "evidence": [
+      "New session c1 of user gmarsh",
+      "systemd-logind[948]"
+    ]
+  }
+}

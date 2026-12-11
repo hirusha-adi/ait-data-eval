@@ -1,0 +1,55 @@
+{
+  "event_id": "029e459d9b76a16369177ffb52fe1f7883d79f7e5bed2021706fd9e4eb04af5c",
+  "alert_id": "029e459d9b76a16369177ffb52fe1f7883d79f7e5bed2021706fd9e4eb04af5c",
+  "input_sha256": "edc86a262b6839d2af58ec8e6eabd1a803422afdfe30960141135de17d877d03",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI r.r10s.jp identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name r.r10s.jp during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "r.r10s.jp"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "r.r10s.jp",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names r.r10s.jp. The same client and public server exchanged TLS using this hostname four days earlier (wheeler_wazuh.json, line 7160). The client also contacted image.rakuten.co.jp on the same server IP in the same second (line 151092), consistent with routine browsing.",
+    "evidence": [
+      "r.r10s.jp",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

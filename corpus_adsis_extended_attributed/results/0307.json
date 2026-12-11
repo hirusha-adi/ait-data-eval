@@ -1,0 +1,68 @@
+{
+  "event_id": "08e6d759da26006075f828f7b396b05fb81715feeb06c9fe68e09bc648fa4c49",
+  "alert_id": "08e6d759da26006075f828f7b396b05fb81715feeb06c9fe68e09bc648fa4c49",
+  "input_sha256": "c64847ec9df04510a8a742263337bb1d12afb3fb488f1ea5450ee58fd8fe0285",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The auth log names www-data as the caller and kford as the target of a successful su on the wheeler intranet server. The account switch is corroborated by wheeler_aminer.json line 12174.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for kford on the intranet server associate this session with a host account (wheeler_aminer.json line 12174).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Successful su for kford by www-data"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[6892]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The auth log names www-data as the caller and kford as the target of a successful su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Successful su for kford by www-data"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Successful su for kford by www-data",
+      "su[6892]"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "The auth log names www-data as the caller and kford as the target of a successful su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in wheeler_aminer.json line 12174.",
+    "evidence": [
+      "Successful su for kford by www-data",
+      "su[6892]"
+    ]
+  }
+}

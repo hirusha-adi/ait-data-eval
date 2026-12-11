@@ -1,0 +1,398 @@
+{
+  "event_id": "4a51a6aa94dc2e12e90c4c5e09004063e4d32ab3a7213956dab9637dcbe68b6a",
+  "alert_id": "4a51a6aa94dc2e12e90c4c5e09004063e4d32ab3a7213956dab9637dcbe68b6a",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "Apache served the uploaded PHP component ekmkimzkps-1642996700.9285.php on the russellmitchell intranet host. Its request carries a query for the WordPress user table in the web-shell parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used the intranet application’s HTTP channel to send a query for the WordPress user table to the PHP endpoint.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200"
+          }
+        ]
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The control message carries encoded argument text in the HTTP request for a query for the WordPress user table.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ekmkimzkps-1642996700.9285.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on russellmitchell as a command interpreter. Its argument list requests that the server query the WordPress user table.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ekmkimzkps-1642996700.9285.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ]
+      },
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The query submitted to the russellmitchell shell asks for the rows in wp_users. Listing those rows requests the application’s accounts. The record does not identify operating-system or domain accounts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "bSB3cF91c2Vy"
+          }
+        ]
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "reason": "The request explicitly targets the WordPress account table on russellmitchell. AIT identifies that table as the application’s store of user password hashes and describes the purpose of the query as obtaining them. The access log records the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "bSB3cF91c2Vy"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The PHP file under the uploads directory accepts a query for the WordPress user table via wp_meta. AIT labels this specific request webshell_cmd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "ekmkimzkps-1642996700.9285.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The access line records an HTTP/1.1 GET to ekmkimzkps-1642996700.9285.php. Its query string carries the instruction for a query for the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "ekmkimzkps-1642996700.9285.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        }
+      ]
+    },
+    {
+      "id": "T1213.006",
+      "name": "Databases",
+      "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "ICogZnJvbSB3cF91c2"
+        }
+      ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta value in the russellmitchell request decodes from Base64 to a JSON argument list for a query for the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "reason": "The client used the PHP web shell on russellmitchell as a command interpreter. Its argument list requests that the server query the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "ekmkimzkps-1642996700.9285.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1087",
+      "name": "Account Discovery",
+      "reason": "The query submitted to the russellmitchell shell asks for the rows in wp_users. Listing those rows requests the application’s accounts. The record does not identify operating-system or domain accounts.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "bSB3cF91c2Vy"
+        }
+      ]
+    },
+    {
+      "id": "T1555",
+      "name": "Credentials from Password Stores",
+      "reason": "The request explicitly targets the WordPress account table on russellmitchell. AIT identifies that table as the application’s store of user password hashes and describes the purpose of the query as obtaining them. The access log records the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "bSB3cF91c2Vy"
+        }
+      ]
+    }
+  ],
+  "note": "The russellmitchell client requested the application’s account rows, including the stored password hashes described by AIT. Record 0148 captures the separate tool-download instruction eight seconds later.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:31.247447+00:00",
+      "request_sha256": "bb03f8410d27cca6af7816e7ed0aaf8dd5294bcb56bcd77234ebd898fdfcdacd",
+      "id": "gen-1794108631-SS4CfhcCebviKJfIc3VQ",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 708,
+        "completion_tokens": 332,
+        "total_tokens": 1040,
+        "cost": 0.004072,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004072,
+          "upstream_inference_prompt_cost": 0.001416,
+          "upstream_inference_completions_cost": 0.002656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file with a suspicious, high-entropy name in the uploads directory, and a query string containing what appears to be base64-encoded data. The user agent is 'python-requests/2.27.1', suggesting automated access. There is no evidence of successful code execution, only a request for a potentially malicious file. No evidence of credential access, persistence, or lateral movement is present.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1106",
+            "reason": "A GET request is made to a PHP file with a suspicious name and encoded parameters, which may indicate an attempt to execute malicious code on the server."
+          }
+        ]
+      },
+      "latency_seconds": 2.579
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:30:36.047446+00:00",
+      "request_sha256": "282fa72cc3faabb936241902b142b635cc511a8f86bfdab117ed08d6ea752344",
+      "id": "gen-1794108636-RwpzJkjS4mREftSxD3fY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1323,
+        "completion_tokens": 96,
+        "total_tokens": 1419,
+        "cost": 0.003414,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003414,
+          "upstream_inference_prompt_cost": 0.002646,
+          "upstream_inference_completions_cost": 0.000768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a PHP file with a suspicious filename and high-entropy parameters, but there is no direct evidence of execution of code or interaction with the native OS API. The event only demonstrates a web request to a potentially malicious PHP file, not the execution of that file or abuse of native APIs. There is insufficient evidence to map this to any ATT&CK technique based solely on the observable action in this alert.",
+        "techniques": []
+      },
+      "latency_seconds": 2.387
+    }
+  ],
+  "input_sha256": "43594aec23ba971d8e6644c790853f67139e7e0463586043de4c1837362f4dc9",
+  "started_at": "2026-11-08T03:30:29.561457+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file with a suspicious, high-entropy name in the uploads directory, and a query string containing what appears to be base64-encoded data. The user agent is 'python-requests/2.27.1', suggesting automated access. There is no evidence of successful code execution, only a request for a potentially malicious file. No evidence of credential access, persistence, or lateral movement is present.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1106",
+        "reason": "A GET request is made to a PHP file with a suspicious name and encoded parameters, which may indicate an attempt to execute malicious code on the server."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1106",
+      "reason": "A GET request is made to a PHP file with a suspicious name and encoded parameters, which may indicate an attempt to execute malicious code on the server.",
+      "name": "Native API"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a PHP file with a suspicious filename and high-entropy parameters, but there is no direct evidence of execution of code or interaction with the native OS API. The event only demonstrates a web request to a potentially malicious PHP file, not the execution of that file or abuse of native APIs. There is insufficient evidence to map this to any ATT&CK technique based solely on the observable action in this alert.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1106"
+  ],
+  "latency_seconds": 8.873,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP GET request for a PHP file with a suspicious filename and high-entropy parameters, but there is no direct evidence of execution of code or interaction with the native OS API. The event only demonstrates a web request to a potentially malicious PHP file, not the execution of that file or abuse of native APIs. There is insufficient evidence to map this to any ATT&CK technique based solely on the observable action in this alert."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php",
+      "wp_meta=WyJteXNxbCIsIC",
+      "ICogZnJvbSB3cF91c2",
+      "ekmkimzkps-1642996700.9285.php",
+      "HTTP/1.1\" 200",
+      "bSB3cF91c2Vy"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
+    ]
+  }
+}

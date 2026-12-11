@@ -1,0 +1,97 @@
+{
+  "event_id": "224e529c11e574022875191be44bc2da1f5edc8dc1c74de14b7d9f63a44cae30",
+  "alert_id": "224e529c11e574022875191be44bc2da1f5edc8dc1c74de14b7d9f63a44cae30",
+  "input_sha256": "b6e99326bbdb1d9e3677de6cf100994341d980438353040e7f5f2d03cd67c3e5",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM closed the root sudo session at 12:55:16 UTC. The companion command in wardbeck_wazuh.json line 80388 at 12:55:15 UTC shows that blord invoked cat on the local password-hash file on pts/1.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The companion command in wardbeck_wazuh.json line 80388 at 12:55:15 UTC shows that blord invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The root command targeted local operating-system credential material. It invoked cat on /etc/shadow. The companion command in wardbeck_wazuh.json line 80388 at 12:55:15 UTC shows that blord invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The mechanism was sudo, which ran the command with root authority. The companion command in wardbeck_wazuh.json line 80388 at 12:55:15 UTC shows that blord invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "The targeted Linux credential store was /etc/shadow. The companion command in wardbeck_wazuh.json line 80388 at 12:55:15 UTC shows that blord invoked cat on the local password-hash file on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session closed for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. PAM closed the root sudo session at 12:55:16 UTC. The companion command in wardbeck_wazuh.json line 80388 at 12:55:15 UTC shows that blord invoked cat on the local password-hash file on pts/1.",
+    "evidence": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session closed for user root"
+    ]
+  }
+}

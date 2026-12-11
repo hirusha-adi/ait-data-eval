@@ -1,0 +1,169 @@
+{
+  "event_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
+  "alert_id": "f10e82324604d4d9f2b4e677a4d198b9b90de391bf67cb3a039895c9df661a88",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The VPN EVE log shows a GET and HTTP decoder anomaly on this flow during probing of the intranet service. It records that the network traffic ended at 03:56:53 (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 220846–220847 and 238420).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "688866105226206.000000"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-01-24T03:56:47.586718+0000\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "AIT identifies the matching Apache GET as a service-scan request. Its source label references line 832 of the intranet access log. The sampled alert came later, when that scan flow timed out.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "688866105226206.000000"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"start\":\"2022-01-24T03:56:47.586718+0000\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The VPN EVE log shows a GET and HTTP decoder anomaly on this flow during probing of the intranet service. It records that the network traffic ended at 03:56:53 (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 220846–220847 and 238420).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "688866105226206.000000"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"start\":\"2022-01-24T03:56:47.586718+0000\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/libhtp::request_uri_not_seen"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "AIT identifies the matching Apache GET as a service-scan request. Its source label references line 832 of the intranet access log. The sampled alert came later, when that scan flow timed out.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "688866105226206.000000"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"start\":\"2022-01-24T03:56:47.586718+0000\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/libhtp::request_uri_not_seen"
+        }
+      ]
+    }
+  ],
+  "note": "The VPN sensor recorded the GET and parser error on this exact flow at 03:56:53. The matching request from 172.19.131.174 is line 832 of the intranet Apache access.log.2. The AIT label for that line is service_scan. The EVE flow ended at 03:56:53 and emitted the timeout alert at 04:00:28 (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 220846–220847 and 238420 and labels/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2, line 1).",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:26.447448+00:00",
+      "request_sha256": "115f5abb8051c915bf28390358bc13e3d97d76f9ef4baa7dfa44eb4258fda8ee",
+      "id": "gen-1794108746-AcyhUYPBpAqkR0Xes3Yl",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 816,
+        "completion_tokens": 95,
+        "total_tokens": 911,
+        "cost": 0.002392,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002392,
+          "upstream_inference_prompt_cost": 0.001632,
+          "upstream_inference_completions_cost": 0.00076
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.362
+    }
+  ],
+  "input_sha256": "fbcd0be68321bfdab8f4378c90a0707d61b4d376bbcc29a2fa3614f307a76a0e",
+  "started_at": "2026-11-08T03:32:23.824371+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.986,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show '/libhtp::request_uri_not_seen', which is a Suricata internal marker for malformed or incomplete HTTP traffic. There is no evidence of adversarial activity, execution, or specific ATT&CK techniques. This is a protocol anomaly, not a confirmed attack."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA HTTP unable to match response to request",
+      "\"length\":\"1358346\"",
+      "/libhtp::request_uri_not_seen",
+      "\"dest_ip\":\"172.19.131.174\"",
+      "688866105226206.000000",
+      "\"start\":\"2022-01-24T03:56:47.586718+0000\""
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The VPN sensor recorded the GET and parser error on this exact flow at 03:56:53. The matching request from 172.19.131.174 is line 832 of the intranet Apache access.log.2. The AIT label for that line is service_scan. The EVE flow ended at 03:56:53 and emitted the timeout alert at 04:00:28 (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 220846–220847 and 238420 and labels/intranet_server/logs/apache2/intranet.smith.russellmitchell.com-access.log.2, line 1).",
+    "evidence": [
+      "688866105226206.000000",
+      "\"start\":\"2022-01-24T03:56:47.586718+0000\"",
+      "/libhtp::request_uri_not_seen"
+    ]
+  }
+}

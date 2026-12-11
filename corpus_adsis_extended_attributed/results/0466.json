@@ -1,0 +1,38 @@
+{
+  "event_id": "c3692ffe6cbb7e188dff368e707d5ecb58fb978efa9adffa06485834f629242a",
+  "alert_id": "c3692ffe6cbb7e188dff368e707d5ecb58fb978efa9adffa06485834f629242a",
+  "input_sha256": "d162b901d777371e88e38b01df20be17edb322577fb8b4601ba94ba82e206e82",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "HeadlessChrome/97.0.4692.71 submitted the WordPress login form from 10.38.243.125. Apache returned 302. The request discloses neither the account nor credential abuse.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "POST /wp-login.php HTTP/1.1",
+      "HeadlessChrome/97.0.4692.71",
+      "HTTP/1.1\" 302"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome/97.0.4692.71 submitted the WordPress login form from 10.38.243.125. Apache returned 302. The request discloses neither the account nor credential abuse. The request has a same-site admin reauthentication referrer and AIT assigns the observation to its false_positive background period.",
+    "evidence": [
+      "POST /wp-login.php HTTP/1.1",
+      "HeadlessChrome/97.0.4692.71",
+      "HTTP/1.1\" 302"
+    ]
+  }
+}

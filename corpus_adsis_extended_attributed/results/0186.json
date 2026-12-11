@@ -1,0 +1,103 @@
+{
+  "event_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
+  "alert_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata observed an invalid TLS handshake from TCP 443 to client 10.132.56.81. The matching EVE record names www.allure.com (wardbeck_wazuh.json, line 16769), with the TLS version undetermined and no command data.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "151.101.192.239:443 -> 10.132.56.81:37568"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Suricata observed an invalid TLS handshake from TCP 443 to client 10.132.56.81. The matching EVE record names www.allure.com (wardbeck_wazuh.json, line 16769), with the TLS version undetermined and no command data.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:04.847446+00:00",
+      "request_sha256": "6a07a3624eecfc62a1801340ee1664b72835563b1831ab0913be541d1cfc4fd1",
+      "id": "gen-1794108724-QDimrjA3w4tg1ZE9EaIY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 630,
+        "completion_tokens": 87,
+        "total_tokens": 717,
+        "cost": 0.001956,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001956,
+          "upstream_inference_prompt_cost": 0.00126,
+          "upstream_inference_completions_cost": 0.000696
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.574
+    }
+  ],
+  "input_sha256": "93e401e18f7f44b984353a5a7d82f411fa610e2644bd61e93deaae4ed8e10121",
+  "started_at": "2026-11-08T03:32:02.172095+00:00",
+  "proposal_response": {
+    "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.249,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "[1:2230003:1] SURICATA TLS invalid handshake message",
+      "TLS invalid handshake message",
+      "151.101.192.239:443 -> 10.132.56.81:37568"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The matching flow in wardbeck_wazuh.json, line 16769, names www.allure.com. A second sensor records the same server, client port and TLS alert at the firewall in line 16764. This is baseline public-web traffic outside the attack windows.",
+    "evidence": [
+      "TLS invalid handshake message",
+      "151.101.192.239:443 -> 10.132.56.81:37568"
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "event_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
+  "alert_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The application exchange is identifiable from the named JavaScript object and the HTTP response. The chunk-length alert supplies no evidence of remote control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/kayak-i-frame-loader.js"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_content_type\":\"application/javascript\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The GET for /kayak-i-frame-loader.js received status 200 with JavaScript content. This identifies a web transfer and leaves the script’s execution or intent unobserved.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/kayak-i-frame-loader.js"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_content_type\":\"application/javascript\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "HeadlessChrome requested a JavaScript loader from the Kayak affiliate host. Suricata flagged how the HTTP response was framed.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:02.447448+00:00",
+      "request_sha256": "16403521a5b10a394c31d9f676d4b8e7040b72522786887c1f4f7230771c3e67",
+      "id": "gen-1794108662-w0T1FcHbTerAVslTPs5L",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 953,
+        "completion_tokens": 80,
+        "total_tokens": 1033,
+        "cost": 0.002546,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002546,
+          "upstream_inference_prompt_cost": 0.001906,
+          "upstream_inference_completions_cost": 0.00064
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.462
+    }
+  ],
+  "input_sha256": "28da190c9a45ca6b482f18b150350ea059c5bae09ab6e5222cb75cd6f532f007",
+  "started_at": "2026-11-08T03:31:00.797789+00:00",
+  "proposal_response": {
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.112,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA HTTP invalid response chunk len",
+      "/kayak-i-frame-loader.js",
+      "\"http_content_type\":\"application/javascript\"",
+      "\"status\":\"200\""
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome fetched the Kayak affiliate site’s JavaScript loader from a travel-page referral and received HTTP 200. The warning concerns response framing. The same resource was requested four seconds earlier (shaw_wazuh.json line 8133).",
+    "evidence": [
+      "viagenscombr.affiliate.kayak.com",
+      "/kayak-i-frame-loader.js",
+      "\"http_refer\":\"http://viagens.com.br/\""
+    ]
+  }
+}

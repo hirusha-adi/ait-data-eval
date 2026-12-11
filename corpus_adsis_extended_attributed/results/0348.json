@@ -1,0 +1,76 @@
+{
+  "event_id": "5780cf835f8cb99f49c3ccee70f7a54e3436029bfa6ec2f46928bc62d0f94e5a",
+  "alert_id": "5780cf835f8cb99f49c3ccee70f7a54e3436029bfa6ec2f46928bc62d0f94e5a",
+  "input_sha256": "aa39d8440d96104ce0c590289bf83856ab5d78e9c0a7bed791f1c8755ba9fb3b",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for transandfiestas.ga documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for transandfiestas.ga. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "transandfiestas.ga"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for transandfiestas.ga addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "transandfiestas.ga"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "transandfiestas.ga",
+      "\"rrtype\":\"A\"",
+      "ET INFO DNS Query for Suspicious .ga Domain"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "172.17.130.196 asked 172.17.128.1 for A transandfiestas.ga. The fox dataset contains a lookup for this same .ga domain two days earlier (fox_wazuh.json, line 24183). Harrison also records a matching lookup followed by TLS with that SNI (harrison_wazuh.json, lines 63151 and 63153).",
+    "evidence": [
+      "transandfiestas.ga",
+      "\"rrtype\":\"A\"",
+      "ET INFO DNS Query for Suspicious .ga Domain"
+    ]
+  }
+}

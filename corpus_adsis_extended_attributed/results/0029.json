@@ -1,0 +1,204 @@
+{
+  "event_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
+  "alert_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su entry records www-data gaining access as jward. AIT labels the event attacker_change_user, and alert 0005 confirms the authentication.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[28321"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "www-data switched to jward through su process 28321. The audit trail corroborates the target, the terminal pts/0 and a successful PAM check. The operation took place on the intranet server during AIT’s labeled account change.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[28321"
+        }
+      ]
+    }
+  ],
+  "note": "www-data switched to jward through su process 28321. The audit trail corroborates the target, the terminal pts/0 and a successful PAM check.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:16.847449+00:00",
+      "request_sha256": "40e045895d550f30308d5e642dbef608a811cbc9c205cfb4ec1ca6aec29047db",
+      "id": "gen-1794108196-OhwDT1WSiudKOsjHFzO0",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 186,
+        "total_tokens": 750,
+        "cost": 0.002616,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002616,
+          "upstream_inference_prompt_cost": 0.001128,
+          "upstream_inference_completions_cost": 0.001488
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' from a terminal session, as indicated by the event_message. There is no evidence of adversarial activity, credential abuse, or privilege escalation beyond the use of a standard system utility. No parent process, command line, or remote context is provided. This could be normal administrative activity.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Feb  8 08:36:38 intranet-server su[28321]: + /dev/pts/0 www-data:jward"
+              }
+            ],
+            "id": "T1078",
+            "reason": "The use of 'su' to change user context to 'www-data' suggests Valid Accounts, as it involves legitimate credentials and a standard authentication mechanism."
+          }
+        ]
+      },
+      "latency_seconds": 2.432
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:21.647447+00:00",
+      "request_sha256": "df4a156ba1aea5f7b38183a8555f43076426999bc088c0315f131a8c9cebaa99",
+      "id": "gen-1794108201-Q9OojxJP2Zg3WvL36BGK",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1023,
+        "completion_tokens": 112,
+        "total_tokens": 1135,
+        "cost": 0.002942,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002942,
+          "upstream_inference_prompt_cost": 0.002046,
+          "upstream_inference_completions_cost": 0.000896
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' to the 'www-data' user by 'jward', as indicated by the event_message: 'su[28321]: + /dev/pts/0 www-data:jward'. However, there is no evidence in this single event that the credentials used were compromised or abused, nor is there context to establish adversarial use. This could be legitimate administrative activity. No ATT&CK technique is supported based on the observable evidence alone.",
+        "techniques": []
+      },
+      "latency_seconds": 1.69
+    }
+  ],
+  "input_sha256": "6ab0d8f001047b9285fb65c1aa2e1ce4f9f50a20ed51ce59966898c18e5ca910",
+  "started_at": "2026-11-08T03:23:14.305233+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful UID change using 'su' from a terminal session, as indicated by the event_message. There is no evidence of adversarial activity, credential abuse, or privilege escalation beyond the use of a standard system utility. No parent process, command line, or remote context is provided. This could be normal administrative activity.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Feb  8 08:36:38 intranet-server su[28321]: + /dev/pts/0 www-data:jward"
+          }
+        ],
+        "id": "T1078",
+        "reason": "The use of 'su' to change user context to 'www-data' suggests Valid Accounts, as it involves legitimate credentials and a standard authentication mechanism."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Feb  8 08:36:38 intranet-server su[28321]: + /dev/pts/0 www-data:jward"
+        }
+      ],
+      "id": "T1078",
+      "reason": "The use of 'su' to change user context to 'www-data' suggests Valid Accounts, as it involves legitimate credentials and a standard authentication mechanism.",
+      "name": "Valid Accounts"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user by 'jward', as indicated by the event_message: 'su[28321]: + /dev/pts/0 www-data:jward'. However, there is no evidence in this single event that the credentials used were compromised or abused, nor is there context to establish adversarial use. This could be legitimate administrative activity. No ATT&CK technique is supported based on the observable evidence alone.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1078"
+  ],
+  "latency_seconds": 9.033,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user by 'jward', as indicated by the event_message: 'su[28321]: + /dev/pts/0 www-data:jward'. However, there is no evidence in this single event that the credentials used were compromised or abused, nor is there context to establish adversarial use. This could be legitimate administrative activity. No ATT&CK technique is supported based on the observable evidence alone."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "su[28321]: + /dev/pts/0 www-data:jward",
+      "su[28321"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+        "shared_quote": "jward"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[28321]: + /dev/pts/0 www-data:jward"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "records": 500,
+  "inherited_events_matched": 222,
+  "inherited_receipts_byte_identical": 222,
+  "direct_reviews_validated": 278,
+  "unique_alert_ids": 500,
+  "detector_additions_checked": {
+    "aminer": 92,
+    "suricata": 93,
+    "wazuh": 93
+  },
+  "active_attack_ids_checked": 48,
+  "technique_evidence_quotes_checked": 3151,
+  "classification_evidence_quotes_checked": 1043,
+  "output_sha256": {
+    "annotations.jsonl": "99cd2c4bd91efda33e49ead06306302b126a92b8a6bd8cfabd30251fa517fcfd",
+    "events.clean.json": "e0a3433a72746d02ea8e6e2920ac428bf1873d6b8577549e10bd9d97708684c9",
+    "events.json": "8cc274a584546f41f37d7517919ac0ec694f2915a02d213d40e366b1a0966e34",
+    "legitimate/events.json": "ed9a69cccf49eb24e99bf1d305001f07244427a1bf72bb3bf23b0e8dee85fb34",
+    "malicious/account_switching/events.json": "c377ccb5dd2dfc93d97132ba2f13c8e1138e860a84898abb0a7aa796c8e2e8d1",
+    "malicious/brute_force/events.json": "5cf4afff08346e682baac19e2d7efb3c0ef82dd14de7e3459bb0e2438b269cf2",
+    "malicious/data_exfiltration/events.json": "52ee6abd66b8d9cc0ea344275fbb16c060740fb27c24d2312728fb89ee8e4006",
+    "malicious/events.json": "cee985e7a51a618a60f4c2067c8d309e92e36bf95a2edd407bc2b24bdc806e3f",
+    "malicious/privilege_escalation/events.json": "c0b94c1c351ef915063910d2c603b50dabf3f91caa97c4808b099318abc12283",
+    "malicious/reconnaissance/events.json": "c878e575392e82c3947e5a1ce8ec8205b21a57066b464bf5b366773e7ba75bfe",
+    "malicious/web_attacks/events.json": "8ba611ad3bc97743cd2afdffac5ca9c4604dd682aa88bc7afe3655cbf100042f",
+    "stats.md": "81b58e1ecd20236caeb941b2ffa34e5f01bac5fa35acb257c0dad4e90cf8f968",
+    "uncertain/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

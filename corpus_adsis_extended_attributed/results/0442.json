@@ -1,0 +1,104 @@
+{
+  "event_id": "03ec7e19f2a35b1d9697973feea8496b3debd4c875ba9d6cc49486e1dc586d73",
+  "alert_id": "03ec7e19f2a35b1d9697973feea8496b3debd4c875ba9d6cc49486e1dc586d73",
+  "input_sha256": "035e6ccd805e78c4bbb5430c4ad75e5d1e51c9da34db2c09f243d34bc0cc1945",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "192.168.226.71 tested the HTTP service during AIT’s service-identification scan. wilson_wazuh.json line 152294 records 192.168.226.71 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+  "techniques": [
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "Apache rejected a request for /var/www/html/nmaplowercheck1644231573 from 192.168.226.71. wilson_wazuh.json line 152294 records 192.168.226.71 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second. The corresponding scanner traffic ties the alert to active reconnaissance.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        },
+        {
+          "field": "event_message",
+          "quote": "192.168.226.71"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "192.168.226.71 probed the web service as part of service identification. wilson_wazuh.json line 152294 records 192.168.226.71 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "192.168.226.71"
+        },
+        {
+          "field": "event_message",
+          "quote": "/var/www/html/nmaplowercheck1644231573"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache rejected a request for /var/www/html/nmaplowercheck1644231573 from 192.168.226.71. wilson_wazuh.json line 152294 records 192.168.226.71 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second. The corresponding scanner traffic ties the alert to active reconnaissance.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          },
+          {
+            "field": "event_message",
+            "quote": "192.168.226.71"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "192.168.226.71 probed the web service as part of service identification. wilson_wazuh.json line 152294 records 192.168.226.71 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "192.168.226.71"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/html/nmaplowercheck1644231573"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "192.168.226.71",
+      "client denied by server configuration",
+      "/var/www/html/nmaplowercheck1644231573"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "Apache rejected a request for /var/www/html/nmaplowercheck1644231573 from 192.168.226.71 at 10:59:33 UTC during service_scans. wilson_wazuh.json line 152294 records 192.168.226.71 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+    "evidence": [
+      "192.168.226.71",
+      "client denied by server configuration",
+      "/var/www/html/nmaplowercheck1644231573"
+    ]
+  }
+}

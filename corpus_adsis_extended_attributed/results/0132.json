@@ -1,0 +1,150 @@
+{
+  "event_id": "831eb896ce153fcbf28788c3c865d7f7f20dd448a49878e898164f4baa60a8ea",
+  "alert_id": "831eb896ce153fcbf28788c3c865d7f7f20dd448a49878e898164f4baa60a8ea",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The shaw server recorded a probe during the directory scan that AIT labels dirb. The path and server response identify this individual attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          },
+          {
+            "field": "event_message",
+            "quote": "/.hta"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The scan tested how the web host treats an Apache dotfile path. The authorization error supplies information about the host’s access configuration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          },
+          {
+            "field": "event_message",
+            "quote": "/.hta"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT identifies the shaw probe as Dirb activity. The recorded filename or directory is an individual entry tested by that wordlist scan.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        },
+        {
+          "field": "event_message",
+          "quote": "/.hta"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The scan tested how the web host treats an Apache dotfile path. The authorization error supplies information about the host’s access configuration.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        },
+        {
+          "field": "event_message",
+          "quote": "/.hta"
+        }
+      ]
+    }
+  ],
+  "note": "In shaw, Apache recorded an authorization denial for the .hta filename requested by the Dirb client. The log supplies no file contents.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:50.447448+00:00",
+      "request_sha256": "bdf13ffa6dadc118f33d06d204506c10a713763699044a3fa9c7350f97beb880",
+      "id": "gen-1794108530-QL8kysTFD1TT1zJd5nd2",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 618,
+        "completion_tokens": 84,
+        "total_tokens": 702,
+        "cost": 0.001908,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001908,
+          "upstream_inference_prompt_cost": 0.001236,
+          "upstream_inference_completions_cost": 0.000672
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically for the file '/var/www/intranet.thomasmurray.shaw.info/.hta'. There is no evidence of a successful or attempted adversarial technique beyond a denied access. No explicit attack mechanism or technique is observable from this single denied request. No further context is available to infer adversarial activity.",
+        "techniques": []
+      },
+      "latency_seconds": 1.564
+    }
+  ],
+  "input_sha256": "3852cbf2e5193a263ca05b734bb84fd692e83946da036537b5ace114a350793f",
+  "started_at": "2026-11-08T03:28:50.170059+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically for the file '/var/www/intranet.thomasmurray.shaw.info/.hta'. There is no evidence of a successful or attempted adversarial technique beyond a denied access. No explicit attack mechanism or technique is observable from this single denied request. No further context is available to infer adversarial activity.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 1.842,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically for the file '/var/www/intranet.thomasmurray.shaw.info/.hta'. There is no evidence of a successful or attempted adversarial technique beyond a denied access. No explicit attack mechanism or technique is observable from this single denied request. No further context is available to infer adversarial activity."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta",
+      "client denied by server configuration",
+      "/.hta"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the dirb attack step.",
+    "evidence": [
+      "client denied by server configuration: /var/www/intranet.thomasmurray.shaw.info/.hta"
+    ]
+  }
+}

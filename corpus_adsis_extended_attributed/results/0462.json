@@ -1,0 +1,38 @@
+{
+  "event_id": "02b1b6dd478e61f2f8538aab2c4c75e21f319f8527665f9dc21ca9a554ff5df3",
+  "alert_id": "02b1b6dd478e61f2f8538aab2c4c75e21f319f8527665f9dc21ca9a554ff5df3",
+  "input_sha256": "6cc0ca191fcdfb9feef219cd45fdba41e03c130be939535afe661357627ca698",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "HeadlessChrome/97.0.4692.71 submitted the WordPress login form from 172.21.240.147. Apache returned 302. The request discloses neither the account nor credential abuse.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "POST /wp-login.php HTTP/1.1",
+      "HeadlessChrome/97.0.4692.71",
+      "HTTP/1.1\" 302"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome/97.0.4692.71 submitted the WordPress login form from 172.21.240.147. Apache returned 302. The request discloses neither the account nor credential abuse. The same source and browser submitted the same form outside all attack windows in wardbeck_wazuh.json line 6579 at 2022-01-19 11:29:58 UTC.",
+    "evidence": [
+      "POST /wp-login.php HTTP/1.1",
+      "HeadlessChrome/97.0.4692.71",
+      "HTTP/1.1\" 302"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "event_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
+  "alert_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The Nmap-specific path probes a live web service. The corresponding Suricata event (wheeler_wazuh.json, line 151452) matches the client and port, URI and denial, and names the Nmap Scripting Engine.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125:56730"
+          },
+          {
+            "field": "event_message",
+            "quote": "nmaplowercheck1643528358"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The scanner actively sent this request to the proxy’s HTTP service. The scanner marker and the matching Suricata record identify a concrete probe during target selection.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125:56730"
+          },
+          {
+            "field": "event_message",
+            "quote": "nmaplowercheck1643528358"
+          }
+        ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The probe elicited an HTTP response from the internal proxy and thus supplied information about a reachable service. AIT Table 4 identifies network-information gathering as an objective of this Nmap scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125:56730"
+          },
+          {
+            "field": "event_message",
+            "quote": "nmaplowercheck1643528358"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The Nmap-specific path probes a live web service. The corresponding Suricata event (wheeler_wazuh.json, line 151452) matches the client and port, URI and denial, and names the Nmap Scripting Engine.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.38.243.125:56730"
+        },
+        {
+          "field": "event_message",
+          "quote": "nmaplowercheck1643528358"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The scanner actively sent this request to the proxy’s HTTP service. The scanner marker and the matching Suricata record identify a concrete probe during target selection.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.38.243.125:56730"
+        },
+        {
+          "field": "event_message",
+          "quote": "nmaplowercheck1643528358"
+        }
+      ]
+    },
+    {
+      "id": "T1590",
+      "name": "Gather Victim Network Information",
+      "reason": "The probe elicited an HTTP response from the internal proxy and thus supplied information about a reachable service. AIT Table 4 identifies network-information gathering as an objective of this Nmap scan.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.38.243.125:56730"
+        },
+        {
+          "field": "event_message",
+          "quote": "nmaplowercheck1643528358"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ]
+    }
+  ],
+  "note": "Apache denied an Nmap probe. A matching Suricata observation identifies the same client port, unique path and 403 response on proxy.flores.wheeler.biz, tying the request to AIT’s target-selection scan.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:12.047447+00:00",
+      "request_sha256": "cbdbca134a42efa305808165d4c90b7106d2dfd6c7fccf298eea488b1a561c40",
+      "id": "gen-1794108792-oZzTBY7whXsUQDR9I5L4",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 99,
+        "total_tokens": 715,
+        "cost": 0.002024,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002024,
+          "upstream_inference_prompt_cost": 0.001232,
+          "upstream_inference_completions_cost": 0.000792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP request to /var/www/html/nmaplowercheck1643528358 was denied by Apache server configuration. The event message suggests an attempt to access a restricted file or directory, but there is no evidence of successful access, exploitation, or adversarial modification. The filename 'nmaplowercheck...' may indicate automated scanning, but this alone does not establish a specific ATT&CK technique without further context.",
+        "techniques": []
+      },
+      "latency_seconds": 1.559
+    }
+  ],
+  "input_sha256": "5b60e765db87e4b02ddda0a2a90958c0d65348f9dcccf0afa1860c0bee8a41a3",
+  "started_at": "2026-11-08T03:33:08.731565+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP request to /var/www/html/nmaplowercheck1643528358 was denied by Apache server configuration. The event message suggests an attempt to access a restricted file or directory, but there is no evidence of successful access, exploitation, or adversarial modification. The filename 'nmaplowercheck...' may indicate automated scanning, but this alone does not establish a specific ATT&CK technique without further context.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.875,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an HTTP request to /var/www/html/nmaplowercheck1643528358 was denied by Apache server configuration. The event message suggests an attempt to access a restricted file or directory, but there is no evidence of successful access, exploitation, or adversarial modification. The filename 'nmaplowercheck...' may indicate automated scanning, but this alone does not establish a specific ATT&CK technique without further context."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "nmaplowercheck1643528358",
+      "10.38.243.125:56730",
+      "client denied by server configuration"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The proxy denied a distinctive Nmap test path. Suricata recorded the same client port, URI and 403 response with the Nmap Scripting Engine user agent (wheeler_wazuh.json, lines 151441 and 151452).",
+    "evidence": [
+      "10.38.243.125:56730",
+      "nmaplowercheck1643528358"
+    ]
+  }
+}

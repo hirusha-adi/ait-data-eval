@@ -1,0 +1,162 @@
+{
+  "event_id": "0828511c31df64c3b2a81bd928df9d0a9aa9da16f94c9e79e9aa1f22a258f95f",
+  "alert_id": "0828511c31df64c3b2a81bd928df9d0a9aa9da16f94c9e79e9aa1f22a258f95f",
+  "input_sha256": "7dbccc4533027191d8431543eba2b4c3b63a89387b4d24c5e0f9a56c160fd600",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "This GET probe checks whether the target exposes the HNAP management interface. The HTTP 403 response describes the service’s answer to this probe.",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The scanner exchanged HTTP with gateway.hallbrown.wilson.com on port 80, testing whether the service responds to /HNAP1.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "gateway.hallbrown.wilson.com"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"80\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/HNAP1"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The explicit Nmap user agent and its GET request to /HNAP1 show an active probe directed at gateway.hallbrown.wilson.com.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"http_method\":\"GET\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/HNAP1"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The /HNAP1 path is specific to a management or application interface. Its HTTP 403 response is evidence available to fingerprint the target software.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/HNAP1"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"status\":\"403\""
+        },
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The scanner exchanged HTTP with gateway.hallbrown.wilson.com on port 80, testing whether the service responds to /HNAP1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gateway.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/HNAP1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The explicit Nmap user agent and its GET request to /HNAP1 show an active probe directed at gateway.hallbrown.wilson.com.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_method\":\"GET\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/HNAP1"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request checks whether the target exposes the HNAP management interface, collecting information about what the target host exposes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gateway.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "/HNAP1"
+          },
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Nmap Scripting Engine",
+      "/HNAP1",
+      "gateway.hallbrown.wilson.com"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "The client identified itself as Nmap Scripting Engine and sent a GET request to gateway.hallbrown.wilson.com/HNAP1. The response was HTTP 403, consistent with the event-level service_scan label.",
+    "evidence": [
+      "Nmap Scripting Engine",
+      "/HNAP1",
+      "gateway.hallbrown.wilson.com"
+    ]
+  }
+}

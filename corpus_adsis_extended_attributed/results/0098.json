@@ -1,0 +1,288 @@
+{
+  "event_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
+  "alert_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
+          }
+        ]
+      },
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The matching sudo entry records root as the execution identity for this audited command (harrison_wazuh.json, line 570693).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=pts/0"
+          }
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "harrison_wazuh.json line 570693 identifies jward as the account that issued this command on pts/0. Alert 0005 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1003.008",
+      "name": "/etc/passwd and /etc/shadow",
+      "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      ]
+    },
+    {
+      "id": "T1548.003",
+      "name": "Sudo and Sudo Caching",
+      "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (harrison_wazuh.json, line 570693).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        {
+          "field": "event_message",
+          "quote": "terminal=pts/0"
+        }
+      ]
+    },
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local account authenticated by su in harrison_aminer.json line 10096 is jward. The sudo command in harrison_wazuh.json line 570693 names jward on that same terminal, pts/0, during this file read.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "pid=28346 uid=1001"
+        },
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      ]
+    }
+  ],
+  "note": "The audit command field decodes to a read of /etc/shadow. The sudo entry in harrison_wazuh.json line 570693 links the read to jward running as root on pts/0 after the local account switch in alert 0005.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:52.847448+00:00",
+      "request_sha256": "28f8573549a065e3caf3ba8d4e2a9b04ac28a423e85ce67cfa0a5872c9f88807",
+      "id": "gen-1794108412-BLiZaMnOlF6Oz9RffW51",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 626,
+        "completion_tokens": 186,
+        "total_tokens": 812,
+        "cost": 0.00274,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00274,
+          "upstream_inference_prompt_cost": 0.001252,
+          "upstream_inference_completions_cost": 0.001488
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user command execution event from Linux audit logs. The command executed is 'cat /etc/shadow', which attempts to read the sensitive /etc/shadow file. There is no evidence of privilege escalation or lateral movement, only a local command execution. The result is marked as 'success', indicating the command was executed successfully. No evidence of remote access, credential abuse, or persistence is present in this single event.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F736861646F77"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command 'cat /etc/shadow' (hex-decoded from '636174202F6574632F736861646F77') attempts to access the /etc/shadow file, which stores hashed credentials. This matches the technique for OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 2.095
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:57.647449+00:00",
+      "request_sha256": "d27d93c93b0f0b2b269a94e5b853e846e3699231c81a5f881111b670477b7d39",
+      "id": "gen-1794108417-tVgk8lkEAOJNQ4ktHWY9",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 879,
+        "completion_tokens": 199,
+        "total_tokens": 1078,
+        "cost": 0.00335,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00335,
+          "upstream_inference_prompt_cost": 0.001758,
+          "upstream_inference_completions_cost": 0.001592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The event_message shows a user command being executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This action is directly related to credential dumping. The evidence is explicit in the event_message field. No other context is provided about the user or process, but the command itself is sufficient to map to T1003.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "cmd=636174202F6574632F736861646F77"
+              }
+            ],
+            "id": "T1003",
+            "reason": "The command 'cat /etc/shadow' (hex-encoded in the event_message) is an attempt to access the /etc/shadow file, which contains password hashes, matching the definition of OS Credential Dumping."
+          }
+        ]
+      },
+      "latency_seconds": 2.173
+    }
+  ],
+  "input_sha256": "866aa474cd8021d2d3f64ee6f4ca4b11a226a3bf13c1b93e5d52e439b3ecde23",
+  "started_at": "2026-11-08T03:26:50.171045+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user command execution event from Linux audit logs. The command executed is 'cat /etc/shadow', which attempts to read the sensitive /etc/shadow file. There is no evidence of privilege escalation or lateral movement, only a local command execution. The result is marked as 'success', indicating the command was executed successfully. No evidence of remote access, credential abuse, or persistence is present in this single event.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex-decoded from '636174202F6574632F736861646F77') attempts to access the /etc/shadow file, which stores hashed credentials. This matches the technique for OS Credential Dumping."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      ],
+      "id": "T1003",
+      "reason": "The command 'cat /etc/shadow' (hex-decoded from '636174202F6574632F736861646F77') attempts to access the /etc/shadow file, which stores hashed credentials. This matches the technique for OS Credential Dumping.",
+      "name": "OS Credential Dumping"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The event_message shows a user command being executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This action is directly related to credential dumping. The evidence is explicit in the event_message field. No other context is provided about the user or process, but the command itself is sufficient to map to T1003.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex-encoded in the event_message) is an attempt to access the /etc/shadow file, which contains password hashes, matching the definition of OS Credential Dumping."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1003"
+  ],
+  "latency_seconds": 9.65,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "id": "T1003",
+        "reason": "The command 'cat /etc/shadow' (hex-encoded in the event_message) is an attempt to access the /etc/shadow file, which contains password hashes, matching the definition of OS Credential Dumping.",
+        "name": "OS Credential Dumping"
+      }
+    ],
+    "note": "The event_message shows a user command being executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This action is directly related to credential dumping. The evidence is explicit in the event_message field. No other context is provided about the user or process, but the command itself is sufficient to map to T1003."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "cmd=636174202F6574632F736861646F77",
+      "pid=28346 uid=1001"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "cmd=636174202F6574632F736861646F77"
+    ]
+  }
+}

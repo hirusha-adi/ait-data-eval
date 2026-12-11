@@ -1,0 +1,439 @@
+{
+  "event_id": "eefd26838e6a1e4f42048692eabd6d147c85b8cdea5f83afee29ec8d73a0cd57",
+  "alert_id": "eefd26838e6a1e4f42048692eabd6d147c85b8cdea5f83afee29ec8d73a0cd57",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1505",
+        "name": "Server Software Component",
+        "reason": "Apache served the uploaded PHP component yvmuplzucm-1642418578.1653.php on the santos intranet host. Its request carries a query for the WordPress user table in the web-shell parameter.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used the intranet application’s HTTP channel to send a query for the WordPress user table to the PHP endpoint.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200"
+          }
+        ]
+      },
+      {
+        "id": "T1213",
+        "name": "Data from Information Repositories",
+        "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "ICogZnJvbSB3cF91c2"
+          }
+        ]
+      },
+      {
+        "id": "T1132",
+        "name": "Data Encoding",
+        "reason": "The control message carries encoded argument text in the HTTP request for a query for the WordPress user table.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "yvmuplzucm-1642418578.1653.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on santos as a command interpreter. Its argument list requests that the server query the WordPress user table.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "yvmuplzucm-1642418578.1653.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ]
+      },
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The query submitted to the santos shell asks for the rows in wp_users. Listing those rows requests the application’s accounts. The record does not identify operating-system or domain accounts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "bSB3cF91c2Vy"
+          }
+        ]
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "reason": "The request explicitly targets the WordPress account table on santos. AIT identifies that table as the application’s store of user password hashes and describes the purpose of the query as obtaining them. The access log records the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "bSB3cF91c2Vy"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1505.003",
+      "name": "Web Shell",
+      "reason": "The PHP file under the uploads directory accepts a query for the WordPress user table via wp_meta. AIT labels this specific request webshell_cmd.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yvmuplzucm-1642418578.1653.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "reason": "The access line records an HTTP/1.1 GET to yvmuplzucm-1642418578.1653.php. Its query string carries the instruction for a query for the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yvmuplzucm-1642418578.1653.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 200"
+        }
+      ]
+    },
+    {
+      "id": "T1213.006",
+      "name": "Databases",
+      "reason": "The decoded database client arguments request the WordPress user table. This supports attempted collection from a database.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "ICogZnJvbSB3cF91c2"
+        }
+      ]
+    },
+    {
+      "id": "T1132.001",
+      "name": "Standard Encoding",
+      "reason": "The wp_meta value in the santos request decodes from Base64 to a JSON argument list for a query for the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1"
+        }
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "reason": "The client used the PHP web shell on santos as a command interpreter. Its argument list requests that the server query the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yvmuplzucm-1642418578.1653.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1087",
+      "name": "Account Discovery",
+      "reason": "The query submitted to the santos shell asks for the rows in wp_users. Listing those rows requests the application’s accounts. The record does not identify operating-system or domain accounts.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "bSB3cF91c2Vy"
+        }
+      ]
+    },
+    {
+      "id": "T1555",
+      "name": "Credentials from Password Stores",
+      "reason": "The request explicitly targets the WordPress account table on santos. AIT identifies that table as the application’s store of user password hashes and describes the purpose of the query as obtaining them. The access log records the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "bSB3cF91c2Vy"
+        }
+      ]
+    }
+  ],
+  "note": "The santos entropy detector flagged the same access line as the request-method detector in 0151. Both observations concern one request for the WordPress account table.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:00.047447+00:00",
+      "request_sha256": "0f98ffc1d46e93626f46ca7e5eff527b7fc1d97fafad3d442e8ec7ae46392c35",
+      "id": "gen-1794108660-jneMhCY24QBauU58tbSs",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 709,
+        "completion_tokens": 306,
+        "total_tokens": 1015,
+        "cost": 0.003866,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003866,
+          "upstream_inference_prompt_cost": 0.001418,
+          "upstream_inference_completions_cost": 0.002448
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query parameter and a non-browser user agent. This may indicate web shell access or testing, but there is no direct evidence of code execution or file upload in this single event. No process or authentication context is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+              },
+              {
+                "field": "event_message",
+                "quote": "\"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "A direct HTTP request to a PHP file in the uploads directory with a suspicious query string and a non-browser user agent suggests possible exploitation of a web application vulnerability."
+          }
+        ]
+      },
+      "latency_seconds": 2.533
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:04.847448+00:00",
+      "request_sha256": "3d45e17f3a197304cffb2d64e205bb7c259f8a6242459613f71fa45279f8470b",
+      "id": "gen-1794108664-KJyhwOzQGBK4XmQFWYuE",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1316,
+        "completion_tokens": 351,
+        "total_tokens": 1667,
+        "cost": 0.00544,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00544,
+          "upstream_inference_prompt_cost": 0.002632,
+          "upstream_inference_completions_cost": 0.002808
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious high-entropy query string, as flagged by the detector. The request uses a non-browser user agent (\"python-requests/2.27.1\"). There is no direct evidence of successful exploitation, but the observable action is an attempt to access a potentially vulnerable PHP file on a public-facing web server. There is no evidence of credential access, lateral movement, or persistence. The context is limited to a single web request; no follow-up actions or system changes are shown.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.21.128.119 - - [17/Jan/2022:11:24:14 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507755 \"-\" \"python-requests/2.27.1\""
+              }
+            ],
+            "id": "T1190",
+            "reason": "The event shows an HTTP request to a PHP file in a public uploads directory with a suspicious query string, consistent with an attempt to exploit a public-facing web application."
+          }
+        ]
+      },
+      "latency_seconds": 2.8
+    }
+  ],
+  "input_sha256": "3767105d8ac0d81ec7206c2f66032b29473a41dd195ebaca1ea355e005b31b76",
+  "started_at": "2026-11-08T03:30:57.817899+00:00",
+  "proposal_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query parameter and a non-browser user agent. This may indicate web shell access or testing, but there is no direct evidence of code execution or file upload in this single event. No process or authentication context is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "A direct HTTP request to a PHP file in the uploads directory with a suspicious query string and a non-browser user agent suggests possible exploitation of a web application vulnerability."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"python-requests/2.27.1\""
+        }
+      ],
+      "id": "T1190",
+      "reason": "A direct HTTP request to a PHP file in the uploads directory with a suspicious query string and a non-browser user agent suggests possible exploitation of a web application vulnerability.",
+      "name": "Exploit Public-Facing Application"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious high-entropy query string, as flagged by the detector. The request uses a non-browser user agent (\"python-requests/2.27.1\"). There is no direct evidence of successful exploitation, but the observable action is an attempt to access a potentially vulnerable PHP file on a public-facing web server. There is no evidence of credential access, lateral movement, or persistence. The context is limited to a single web request; no follow-up actions or system changes are shown.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:24:14 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507755 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The event shows an HTTP request to a PHP file in a public uploads directory with a suspicious query string, consistent with an attempt to exploit a public-facing web application."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1190"
+  ],
+  "latency_seconds": 9.83,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119 - - [17/Jan/2022:11:24:14 +0000] \"GET /wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php?wp_meta=WyJteXNxbCIsICItdSIsICJ3b3JkcHJlc3MiLCAiLXB0YWlub294M2FlZGVlU2giLCAid29yZHByZXNzX2RiIiwgIi1lIiwgIlwic2VsZWN0ICogZnJvbSB3cF91c2Vyc1wiIl0%3D HTTP/1.1\" 200 507755 \"-\" \"python-requests/2.27.1\""
+          }
+        ],
+        "id": "T1190",
+        "reason": "The event shows an HTTP request to a PHP file in a public uploads directory with a suspicious query string, consistent with an attempt to exploit a public-facing web application.",
+        "name": "Exploit Public-Facing Application"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request to a PHP file in a public uploads directory with a suspicious high-entropy query string, as flagged by the detector. The request uses a non-browser user agent (\"python-requests/2.27.1\"). There is no direct evidence of successful exploitation, but the observable action is an attempt to access a potentially vulnerable PHP file on a public-facing web server. There is no evidence of credential access, lateral movement, or persistence. The context is limited to a single web request; no follow-up actions or system changes are shown."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php",
+      "wp_meta=WyJteXNxbCIsIC",
+      "ICogZnJvbSB3cF91c2",
+      "yvmuplzucm-1642418578.1653.php",
+      "HTTP/1.1\" 200",
+      "bSB3cF91c2Vy"
+    ],
+    "ait_event_labels": [
+      "webshell_cmd"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "972a815eb15f7a00aeb744d8af00b3d5e71d20e4a0f17d84fa6295c40d4f48b2",
+        "shared_quote": "HTTP/1.1\" 200 507755",
+        "same_timestamp": true
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
+    ]
+  }
+}

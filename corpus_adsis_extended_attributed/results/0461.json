@@ -1,0 +1,55 @@
+{
+  "event_id": "016fc20bc6ebd02a7609ab95071f8fa034e8f60006890ff02c12b626265084a9",
+  "alert_id": "016fc20bc6ebd02a7609ab95071f8fa034e8f60006890ff02c12b626265084a9",
+  "input_sha256": "ca547c2ecbaddef692c595003f11a2e7e4887a45fe5250ffb2c9ba4ea7eacf59",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The account jonathan.owen successfully signed in to IMAP. This is a valid-account telemetry candidate for comparison with malicious logins. The observed behavior matches the mail service baseline.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The named mailbox jonathan.owen authenticated successfully. This supplies an example of account use, and the repeated local activity supports legitimate access.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "imap-login: Login: user=<jonathan.owen>"
+          },
+          {
+            "field": "event_message",
+            "quote": "rip=172.24.251.90, lip=172.24.251.90"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "imap-login: Login: user=<jonathan.owen>",
+      "rip=172.24.251.90, lip=172.24.251.90",
+      "TLS, session="
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Dovecot authenticated the mailbox jonathan.owen over TLS. Both addresses are 172.24.251.90, indicating a connection local to the mail service. The account and addresses recur outside attack windows in shaw_wazuh.json line 44169 at 2022-01-29 14:25:50 UTC.",
+    "evidence": [
+      "imap-login: Login: user=<jonathan.owen>",
+      "rip=172.24.251.90, lip=172.24.251.90",
+      "TLS, session="
+    ]
+  }
+}

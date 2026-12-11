@@ -1,0 +1,36 @@
+{
+  "event_id": "0d582365986d0e62c6ca22e66418e1312b344971427c6855e6db81abd5231ab9",
+  "alert_id": "0d582365986d0e62c6ca22e66418e1312b344971427c6855e6db81abd5231ab9",
+  "input_sha256": "06125e1ba86e77eda2051e273e5d798eba95a77fbdab9d14c004a272f4b3af1c",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "hayes-mail freshclam[28734] started the antivirus database updater at 07:25:08 UTC. This is a startup notice with no observed file transfer.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "hayes-mail freshclam[28734]",
+      "ClamAV update process started"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "hayes-mail freshclam[28734] started the antivirus database updater at 07:25:08 UTC. This is a startup notice with no observed file transfer. The same host and updater process also logged the update operation outside attack windows in santos_wazuh.json line 88875 at 2022-01-16 08:25:08 UTC.",
+    "evidence": [
+      "hayes-mail freshclam[28734]",
+      "ClamAV update process started"
+    ]
+  }
+}

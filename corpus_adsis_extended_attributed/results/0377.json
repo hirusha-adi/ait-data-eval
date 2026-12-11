@@ -1,0 +1,82 @@
+{
+  "event_id": "12789461223289acf5a15a258301b46e1ed30d95e3ce88784fae9a73d41ce619",
+  "alert_id": "12789461223289acf5a15a258301b46e1ed30d95e3ce88784fae9a73d41ce619",
+  "input_sha256": "29aa652228fffc5fe5d36185cf466f52e30d52cdd042f82477edce96e5626933",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 07:16:31 UTC the mail submission flow involved client 172.28.192.242 and server 10.237.2.255:587. The scanner attribution draws on the companion probes. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 587 locates the mail submission service interrogated by 172.28.192.242. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.2.255\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.28.192.242\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.2.255\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [],
+    "ait_event_label": "service_scan"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA SMTP no server welcome message",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"10.237.2.255\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labeled this flow service_scan. It captures the mail submission server on 10.237.2.255:587 responding to 172.28.192.242, where Suricata reported SMTP no server welcome message. The same client 172.28.192.242 sent an Nmap HTTP probe to 172.28.192.4:80 at 07:16:34 UTC (harrison_wazuh.json, line 152334).",
+    "evidence": [
+      "SURICATA SMTP no server welcome message",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"10.237.2.255\""
+    ]
+  }
+}

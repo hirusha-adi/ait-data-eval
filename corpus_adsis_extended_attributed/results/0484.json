@@ -1,0 +1,74 @@
+{
+  "event_id": "00edd92cad3bcce5791ed4cef6a90c0141fa166dc0b7ff0b004d2e693996c870",
+  "alert_id": "00edd92cad3bcce5791ed4cef6a90c0141fa166dc0b7ff0b004d2e693996c870",
+  "input_sha256": "11cfab9b50bfd5d952b9a0938ace5ccd7b1dec5d77eecf4f22292b2d665e7d2c",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /subscriptions as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/subscriptions was one entry in the DIRB path search identified by AIT. russellmitchell_wazuh.json lines 29227 and 29229 show the same client testing /subs and /suche.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /subscriptions HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.19.131.174 actively tested whether /subscriptions was exposed on the victim site. Apache returned HTTP 404. russellmitchell_wazuh.json lines 29227 and 29229 show the same client testing /subs and /suche.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /subscriptions HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.19.131.174",
+      "GET /subscriptions HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.19.131.174 probed /subscriptions on the intranet site. Apache returned HTTP 404. russellmitchell_wazuh.json lines 29227 and 29229 show the same client testing /subs and /suche.",
+    "evidence": [
+      "172.19.131.174",
+      "GET /subscriptions HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

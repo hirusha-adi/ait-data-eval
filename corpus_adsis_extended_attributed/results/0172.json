@@ -1,0 +1,103 @@
+{
+  "event_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
+  "alert_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "reason": "The PTR question seeks the name associated with one internal address, an observable host-discovery operation. The line gives no evidence of adversarial enumeration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[PTR] 209.225.168.192.in-addr.arpa"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.226.198"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "192.168.226.198 issued a single reverse lookup of 192.168.225.209. The resolver line shows no sweep of nearby hosts.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:26.447455+00:00",
+      "request_sha256": "e4341b39910b7f66416de25d0cc80699a382f6c80c71ac43583de1f01c3dc6f2",
+      "id": "gen-1794108686-BM7aCNf9BnCGufjBjMZ2",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 580,
+        "completion_tokens": 52,
+        "total_tokens": 632,
+        "cost": 0.001576,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001576,
+          "upstream_inference_prompt_cost": 0.00116,
+          "upstream_inference_completions_cost": 0.000416
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is justified based on this single log entry.",
+        "techniques": []
+      },
+      "latency_seconds": 1.747
+    }
+  ],
+  "input_sha256": "ded7796a7df622f465e2ba25c5af392fa1b0a358f2a52aa79bee384a19701302",
+  "started_at": "2026-11-08T03:31:23.065526+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is justified based on this single log entry.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.129,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is justified based on this single log entry."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198",
+      "query[PTR] 209.225.168.192.in-addr.arpa",
+      "from 192.168.226.198"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client issued a single reverse lookup of a private IP address. The same client and reverse name recur later outside attack windows (wilson_aminer.json lines 523 and 707).",
+    "evidence": [
+      "query[PTR] 209.225.168.192.in-addr.arpa",
+      "from 192.168.226.198"
+    ]
+  }
+}

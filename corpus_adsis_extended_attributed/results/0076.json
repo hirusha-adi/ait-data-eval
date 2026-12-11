@@ -1,0 +1,141 @@
+{
+  "event_id": "24407f875cddf9d2e37cf5df8148c1e822de943f339fee218485579d3ac26da3",
+  "alert_id": "24407f875cddf9d2e37cf5df8148c1e822de943f339fee218485579d3ac26da3",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the start of systemd unit consequuntur to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=consequuntur comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the start of consequuntur to DNSteal. The numbered file fragments in alert 0069, about 47 hours and 15 minutes earlier, illustrate the scenario’s automated transfer of customers_2015.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=consequuntur comm=\"systemd\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The start of consequuntur carries AIT’s dnsteal label. The linked query for customers_2015.xlsx, about 47 hours and 15 minutes earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=consequuntur comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "46b8fbe4ae6f57f4f42a1d611c62c7e94dc71c0e1884a063362d13666f099204",
+          "quote": "customers_2015.xlsx"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Systemd recorded a successful start of consequuntur on the file share. The next audit serial records this unit stopping at the same millisecond (fox_aminer.json line 826). AIT links the unit to DNSteal. The transfer in alert 0069 occurred about 47 hours and 15 minutes earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:48.047458+00:00",
+      "request_sha256": "e900d0d9349c9543e37b80c9fc17a2359d89d0c65a0b322e104cfea8c79ac940",
+      "id": "gen-1794108348-DZv1TBTXfZKVfbNJCBjI",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 605,
+        "completion_tokens": 73,
+        "total_tokens": 678,
+        "cost": 0.001794,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001794,
+          "upstream_inference_prompt_cost": 0.00121,
+          "upstream_inference_completions_cost": 0.000584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a systemd service start event from the audit log, but does not specify what service was started or any adversarial action. There is insufficient evidence to map this to a specific ATT&CK technique, as starting a service is a common administrative action and no malicious context is provided.",
+        "techniques": []
+      },
+      "latency_seconds": 1.504
+    }
+  ],
+  "input_sha256": "0ef63934dc978555eb0527feacee5be123e44307f72f913baac226c52d250e27",
+  "started_at": "2026-11-08T03:25:44.886276+00:00",
+  "proposal_response": {
+    "note": "The alert shows a systemd service start event from the audit log, but does not specify what service was started or any adversarial action. There is insufficient evidence to map this to a specific ATT&CK technique, as starting a service is a common administrative action and no malicious context is provided.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.665,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a systemd service start event from the audit log, but does not specify what service was started or any adversarial action. There is insufficient evidence to map this to a specific ATT&CK technique, as starting a service is a common administrative action and no malicious context is provided."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_START",
+      "unit=consequuntur comm=\"systemd\"",
+      "res=success"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_START"
+    ]
+  }
+}

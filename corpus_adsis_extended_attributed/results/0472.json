@@ -1,0 +1,106 @@
+{
+  "event_id": "0059f8591d2c5c9d6dc25e8c4208ba9d30ab6361b2b11ee00ec554d00562a4dd",
+  "alert_id": "0059f8591d2c5c9d6dc25e8c4208ba9d30ab6361b2b11ee00ec554d00562a4dd",
+  "input_sha256": "5cfe059e21ba525344de9eb2ce4e5dd135350a57a93390cc87afa71e526873b1",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /wp-includes/blocks/button/.hta_ as part of an enumeration sequence. Apache denied access.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/wp-includes/blocks/button/.hta_ was one entry in the DIRB path search identified by AIT. wilson_wazuh.json lines 299440 and 299442 show the same client testing /wp-includes/blocks/button/.hta and /wp-includes/blocks/button/.htaccess.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/blocks/button/.hta_"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The access-control file probe at /wp-includes/blocks/button/.hta_ sought information about the target web host’s directory protections. Apache denied the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/blocks/button/.hta_"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.182.193.78 actively tested whether /wp-includes/blocks/button/.hta_ was exposed on the victim site. Apache denied access. wilson_wazuh.json lines 299440 and 299442 show the same client testing /wp-includes/blocks/button/.hta and /wp-includes/blocks/button/.htaccess.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.182.193.78"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/blocks/button/.hta_"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The access-control file probe at /wp-includes/blocks/button/.hta_ sought information about the target web host’s directory protections. Apache denied the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/var/www/intranet.hallbrown.wilson.com/wp-includes/blocks/button/.hta_"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.182.193.78",
+      "/var/www/intranet.hallbrown.wilson.com/wp-includes/blocks/button/.hta_",
+      "client denied by server configuration"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.182.193.78 probed /wp-includes/blocks/button/.hta_ on the intranet site. Apache denied access. wilson_wazuh.json lines 299440 and 299442 show the same client testing /wp-includes/blocks/button/.hta and /wp-includes/blocks/button/.htaccess.",
+    "evidence": [
+      "10.182.193.78",
+      "/var/www/intranet.hallbrown.wilson.com/wp-includes/blocks/button/.hta_",
+      "client denied by server configuration"
+    ]
+  }
+}

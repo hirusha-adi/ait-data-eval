@@ -1,0 +1,97 @@
+{
+  "event_id": "4b41e2385521f7c0bda325202c664342051e73ab73dd11d9ad339ed641be6e79",
+  "alert_id": "4b41e2385521f7c0bda325202c664342051e73ab73dd11d9ad339ed641be6e79",
+  "input_sha256": "50a301d09db6a41c1fd2416c093ca509965583f9642b683ae6060c77b2e9d2a2",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM opened the root sudo session at 17:52:13 UTC. The companion command in wheeler_wazuh.json line 598662 at 17:52:13 UTC shows that kford invoked cat on the local account list on pts/2.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The companion command in wheeler_wazuh.json line 598662 at 17:52:13 UTC shows that kford invoked cat on the local account list on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The root command enumerated accounts by reading the passwd account list. The companion command in wheeler_wazuh.json line 598662 at 17:52:13 UTC shows that kford invoked cat on the local account list on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The mechanism was sudo, which ran the command with root authority. The companion command in wheeler_wazuh.json line 598662 at 17:52:13 UTC shows that kford invoked cat on the local account list on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1087.001",
+        "name": "Local Account",
+        "reason": "The data source was the Unix host’s local /etc/passwd file. The companion command in wheeler_wazuh.json line 598662 at 17:52:13 UTC shows that kford invoked cat on the local account list on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. PAM opened the root sudo session at 17:52:13 UTC. The companion command in wheeler_wazuh.json line 598662 at 17:52:13 UTC shows that kford invoked cat on the local account list on pts/2.",
+    "evidence": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ]
+  }
+}

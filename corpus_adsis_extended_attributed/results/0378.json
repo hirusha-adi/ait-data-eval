@@ -1,0 +1,55 @@
+{
+  "event_id": "001f4f168452252414929fb6ae5370698f31a29ce6c5b6bbc5e5f619e2a24911",
+  "alert_id": "001f4f168452252414929fb6ae5370698f31a29ce6c5b6bbc5e5f619e2a24911",
+  "input_sha256": "018fa385bb47b3479ea06b8f0aca5b4b4bcf9ec3fff6ab49a6578002a9905a6a",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI mail.dmz.hallbrown.wilson.com identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name mail.dmz.hallbrown.wilson.com during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "mail.dmz.hallbrown.wilson.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names mail.dmz.hallbrown.wilson.com. The internal mail service and web server used the same TLS path three days earlier (wilson_wazuh.json, line 104). The recurring mail connection accounts for this handshake during the DNS exfiltration window.",
+    "evidence": [
+      "mail.dmz.hallbrown.wilson.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

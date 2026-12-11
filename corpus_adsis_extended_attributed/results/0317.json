@@ -1,0 +1,122 @@
+{
+  "event_id": "02328edce1cc5ce01ab4674e3787ebb9f2f78071a0969f9fdd8513034c3d39eb",
+  "alert_id": "02328edce1cc5ce01ab4674e3787ebb9f2f78071a0969f9fdd8513034c3d39eb",
+  "input_sha256": "66d7c83d2a6217b61e693b045dadfb4311939210fb06722301fe79a3ebf3e4d4",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "This GET probe requests a scanner-specific synthetic path to identify how the HTTP service handles missing resources. The HTTP 403 response describes the service’s answer to this probe.",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The scanner exchanged HTTP with proxy.price.fox.org on port 80, testing whether the service responds to /nmaplowercheck1642508249.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "proxy.price.fox.org"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"80\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/nmaplowercheck1642508249"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The explicit Nmap user agent and its GET request to /nmaplowercheck1642508249 show an active probe directed at proxy.price.fox.org.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        },
+        {
+          "field": "event_message",
+          "quote": "\"http_method\":\"GET\""
+        },
+        {
+          "field": "event_message",
+          "quote": "/nmaplowercheck1642508249"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The scanner exchanged HTTP with proxy.price.fox.org on port 80, testing whether the service responds to /nmaplowercheck1642508249.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "proxy.price.fox.org"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"80\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/nmaplowercheck1642508249"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The explicit Nmap user agent and its GET request to /nmaplowercheck1642508249 show an active probe directed at proxy.price.fox.org.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_method\":\"GET\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/nmaplowercheck1642508249"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Nmap Scripting Engine",
+      "/nmaplowercheck1642508249",
+      "proxy.price.fox.org"
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "The client identified itself as Nmap Scripting Engine and sent a GET request to proxy.price.fox.org/nmaplowercheck1642508249. The response was HTTP 403, consistent with the event-level service_scan label.",
+    "evidence": [
+      "Nmap Scripting Engine",
+      "/nmaplowercheck1642508249",
+      "proxy.price.fox.org"
+    ]
+  }
+}

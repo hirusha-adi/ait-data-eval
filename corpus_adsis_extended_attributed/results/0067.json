@@ -1,0 +1,186 @@
+{
+  "event_id": "7281fd1fe341f5b710cd9c36065e93cd266e8b6e941287c8923299db0e3128fa",
+  "alert_id": "7281fd1fe341f5b710cd9c36065e93cd266e8b6e941287c8923299db0e3128fa",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The queried name carries part of customers_2016.xlsx to the DNS suffix db-21.greer.biz. AIT identifies this file transfer as a channel separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "customers_2016.xlsx.db-21.greer.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.540-."
+          }
+        ]
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for customers_2016.xlsx carries fragment 540 in 2 data labels of 63 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.540-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2016.xlsx"
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "DNSteal assigns fragment 540 to customers_2016.xlsx. Suricata saw fragments 539 and 541 for the same spreadsheet from 172.28.192.4 on either side of this packet (harrison_wazuh.json lines 46360 and 46371). AIT describes a background process that reads and transmits successive file fragments.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.540-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2016.xlsx"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The A-record query carries fragment 540 of customers_2016.xlsx in the DNS name itself. The resolver can read that name, matching the plain DNS transport documented for DNSteal.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"rrtype\":\"A\""
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.540-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2016.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The DNS name for customers_2016.xlsx carries fragment 540 in 2 data labels of 63 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.540-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2016.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "DNSteal assigns fragment 540 to customers_2016.xlsx. Suricata saw fragments 539 and 541 for the same spreadsheet from 172.28.192.4 on either side of this packet (harrison_wazuh.json lines 46360 and 46371). AIT describes a background process that reads and transmits successive file fragments.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.540-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2016.xlsx"
+        }
+      ]
+    }
+  ],
+  "note": "The DNS query contains fragment 540 of customers_2016.xlsx. Suricata saw fragments 539 and 541 for the same spreadsheet from 172.28.192.4 on either side of this packet (harrison_wazuh.json lines 46360 and 46371). This sequence corroborates the automated file transfer described by AIT.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:19.247448+00:00",
+      "request_sha256": "e2fddc0b21923584b8a40d50992c0c12335b5b1c68c3fceca6a80fce39b5396b",
+      "id": "gen-1794108319-IZBdDsE5hoFcq0KOmC5C",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 968,
+        "completion_tokens": 85,
+        "total_tokens": 1053,
+        "cost": 0.002616,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002616,
+          "upstream_inference_prompt_cost": 0.001936,
+          "upstream_inference_completions_cost": 0.00068
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process creation, or data exfiltration. The alert is informational and only observes the DNS query. There is insufficient evidence to confidently map this to a specific ATT&CK technique, as DNS queries alone do not establish malicious activity or intent.",
+        "techniques": []
+      },
+      "latency_seconds": 1.536
+    }
+  ],
+  "input_sha256": "01835b6f5448b3cf28e42b998f8e690e378b9edaa0cc3245b2b785deec34f5eb",
+  "started_at": "2026-11-08T03:25:17.067265+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process creation, or data exfiltration. The alert is informational and only observes the DNS query. There is insufficient evidence to confidently map this to a specific ATT&CK technique, as DNS queries alone do not establish malicious activity or intent.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 3.717,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a DNS query for a suspiciously long and complex domain name ending in .biz, but there is no evidence of command execution, process creation, or data exfiltration. The alert is informational and only observes the DNS query. There is insufficient evidence to confidently map this to a specific ATT&CK technique, as DNS queries alone do not establish malicious activity or intent."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"rrtype\":\"A\"",
+      "3x6-.540-.lyrz/orgomWF9//y1Ld3LoA6",
+      "customers_2016.xlsx",
+      "customers_2016.xlsx.db-21.greer.biz",
+      "3x6-.540-."
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the dnsteal attack step.",
+    "evidence": [
+      "\"rrtype\":\"A\""
+    ]
+  }
+}

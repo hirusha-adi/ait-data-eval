@@ -1,0 +1,76 @@
+{
+  "event_id": "04b532603700a42c1fc40d16f818efa9f402efccc1ad08121cf190aa531d8795",
+  "alert_id": "04b532603700a42c1fc40d16f818efa9f402efccc1ad08121cf190aa531d8795",
+  "input_sha256": "f5dd2afe07aa885ac0af68db64f01005cc1be8833f29f4d7ebdba8fc5b75446a",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for intranet.flores.wheeler.biz documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for intranet.flores.wheeler.biz. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "intranet.flores.wheeler.biz"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for intranet.flores.wheeler.biz addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet.flores.wheeler.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet.flores.wheeler.biz",
+      "\"rrtype\":\"A\"",
+      "ET INFO Observed DNS Query to .biz TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.38.243.125 asked 10.38.242.1 for A intranet.flores.wheeler.biz. This client looked up the same intranet hostname through the same resolver three days earlier (wheeler_wazuh.json, line 2372). The stable local service name explains this .biz alert during DNSteal.",
+    "evidence": [
+      "intranet.flores.wheeler.biz",
+      "\"rrtype\":\"A\"",
+      "ET INFO Observed DNS Query to .biz TLD"
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "event_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
+  "alert_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The client at 172.19.131.174 actively requested /.htpasswd_ from the web server. AIT classifies the request as part of its Dirb directory scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.htpasswd_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 to a request for a backup-style Apache password filename at the document root. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.htpasswd_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "Apache returned 403 to a request for a backup-style Apache password filename at the document root. The preceding requests tested .htaccess_ and .htpasswd in russellmitchell_aminer.json lines 629–630. The sequence corroborates the use of a path wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /.htpasswd_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The request tests which paths the intranet server exposes. Apache returned 403 to a request for a backup-style Apache password filename at the document root. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /.htpasswd_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    }
+  ],
+  "note": "Apache returned 403 to a request for a backup-style Apache password filename at the document root. The preceding requests tested .htaccess_ and .htpasswd in russellmitchell_aminer.json lines 629–630. These requests identify the paths tested and the access responses visible to the scanner.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:55.247447+00:00",
+      "request_sha256": "b01dcfa06b4ecddbbb6f66ecaacd938316def5450c409767b80108081c7c6143",
+      "id": "gen-1794108476-prtkbKjOjxpmo9IyFVOj",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 608,
+        "completion_tokens": 207,
+        "total_tokens": 815,
+        "cost": 0.002872,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002872,
+          "upstream_inference_prompt_cost": 0.001216,
+          "upstream_inference_completions_cost": 0.001656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request for the file \".htpasswd_\" resulting in a 403 Forbidden response. There is no evidence of a successful action, exploitation, or adversarial modification. The request targets a file commonly associated with sensitive information, but the evidence is limited to a single denied access attempt. No further context about intent, authentication, or compromise is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1087",
+            "reason": "The request attempts to access a file (\".htpasswd_\") that may contain credential information, which aligns with attempts to gather credentials from web servers."
+          }
+        ]
+      },
+      "latency_seconds": 2.909
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:00.047452+00:00",
+      "request_sha256": "1b69f205bc878df65fe4fba5477d6cb060692cc5f781a9baa0eaff809b77bdbf",
+      "id": "gen-1794108480-lR332c7Nt6Juzcz6oOge",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 972,
+        "completion_tokens": 206,
+        "total_tokens": 1178,
+        "cost": 0.003592,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.003592,
+          "upstream_inference_prompt_cost": 0.001944,
+          "upstream_inference_completions_cost": 0.001648
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1087",
+            "reason": "The request for \".htpasswd_\" suggests an attempt to discover account information, matching the Account Discovery technique."
+          }
+        ]
+      },
+      "latency_seconds": 1.999
+    }
+  ],
+  "input_sha256": "51db07bfaa921e7347bdcd5c9d058ab88e1d6adf22a972b4971670dc9f3d6f0d",
+  "started_at": "2026-11-08T03:27:51.834239+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request for the file \".htpasswd_\" resulting in a 403 Forbidden response. There is no evidence of a successful action, exploitation, or adversarial modification. The request targets a file commonly associated with sensitive information, but the evidence is limited to a single denied access attempt. No further context about intent, authentication, or compromise is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1087",
+        "reason": "The request attempts to access a file (\".htpasswd_\") that may contain credential information, which aligns with attempts to gather credentials from web servers."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+        }
+      ],
+      "id": "T1087",
+      "reason": "The request attempts to access a file (\".htpasswd_\") that may contain credential information, which aligns with attempts to gather credentials from web servers.",
+      "name": "Account Discovery"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1087",
+        "reason": "The request for \".htpasswd_\" suggests an attempt to discover account information, matching the Account Discovery technique."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1087"
+  ],
+  "latency_seconds": 10.213,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 - - [24/Jan/2022:03:57:26 +0000] \"GET /.htpasswd_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1087",
+        "reason": "The request for \".htpasswd_\" suggests an attempt to discover account information, matching the Account Discovery technique.",
+        "name": "Account Discovery"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /.htpasswd_ HTTP/1.1",
+      "HTTP/1.1\" 403"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the dirb attack step.",
+    "evidence": [
+      "GET /.htpasswd_ HTTP/1.1"
+    ]
+  }
+}

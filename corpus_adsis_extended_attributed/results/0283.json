@@ -1,0 +1,68 @@
+{
+  "event_id": "c7d4a8ff6f20a7f89031861ab23ee68bc15d9b49c8b7b40cef78e63cb28fecd4",
+  "alert_id": "c7d4a8ff6f20a7f89031861ab23ee68bc15d9b49c8b7b40cef78e63cb28fecd4",
+  "input_sha256": "e4c5ea976a7f63d3bc04bc474b2a13bbd2b943dd84caa73cc641b44981e13633",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The auth log names www-data as the caller and jhall as the target of a successful su on the russellmitchell intranet server. The account switch is corroborated by russellmitchell_aminer.json line 3887.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for jhall on the intranet server associate this session with a host account (russellmitchell_aminer.json line 3887).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Successful su for jhall by www-data"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[27950]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The auth log names www-data as the caller and jhall as the target of a successful su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Successful su for jhall by www-data"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Successful su for jhall by www-data",
+      "su[27950]"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "The auth log names www-data as the caller and jhall as the target of a successful su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in russellmitchell_aminer.json line 3887.",
+    "evidence": [
+      "Successful su for jhall by www-data",
+      "su[27950]"
+    ]
+  }
+}

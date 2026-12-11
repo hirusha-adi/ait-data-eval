@@ -1,0 +1,89 @@
+{
+  "event_id": "7948f47b1a7c6b9f97b3559b0e89d02e87fac40a101e50613f7cafef5f01a46d",
+  "alert_id": "7948f47b1a7c6b9f97b3559b0e89d02e87fac40a101e50613f7cafef5f01a46d",
+  "input_sha256": "ff66560fe56bafff6b8898635a5a99c7344a4bebff4bed958a5eaf47cf449c4b",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The internal share logged the start and stop of unit=autem together (harrison_aminer.json line 10138). AIT labels this lifecycle event dnsteal. harrison_aminer.json line 520 records the DNS transfer of customers_2014.xlsx in the same scenario.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "This service event marks the labelled lifecycle of the experiment’s automated file-transfer job. Its repeated file-transfer format is visible in the scenario’s DNS records, including harrison_aminer.json line 520.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=autem comm=\"systemd\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT ties the unit=autem transition to the exfiltration episode. harrison_aminer.json line 520 identifies DNS as the alternative transport for customers_2014.xlsx.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "unit=autem comm=\"systemd\""
+          },
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The link to cleartext DNS depends on harrison_aminer.json line 520, where dnsmasq logs workbook data in the query name. This record identifies the associated service transition.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "unit=autem comm=\"systemd\""
+          },
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "dnsteal"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_START",
+      "unit=autem comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "The internal share logged the start and stop of unit=autem together (harrison_aminer.json line 10138). AIT labels this lifecycle event dnsteal. harrison_aminer.json line 520 records the DNS transfer of customers_2014.xlsx in the same scenario.",
+    "evidence": [
+      "type=SERVICE_START",
+      "unit=autem comm=\"systemd\""
+    ]
+  }
+}

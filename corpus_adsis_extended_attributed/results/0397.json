@@ -1,0 +1,82 @@
+{
+  "event_id": "2ccbc67fc06abdd3e640b406a7b7ffa1628825d60d3f20876b04adb4f154f1bb",
+  "alert_id": "2ccbc67fc06abdd3e640b406a7b7ffa1628825d60d3f20876b04adb4f154f1bb",
+  "input_sha256": "a46167cb6146921a228cbdc9a520be2cabe54c887774d13f301b178c7ea8d02b",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 10:59:26 UTC the mail submission flow involved client 192.168.226.71 and server 10.182.193.181:587. The scanner attribution draws on the companion probes. The same client 192.168.226.71 sent an Nmap HTTP probe to 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json, line 152317).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 587 locates the mail submission service interrogated by 192.168.226.71. The same client 192.168.226.71 sent an Nmap HTTP probe to 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json, line 152317).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP invalid reply"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.193.181\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 192.168.226.71 sent an Nmap HTTP probe to 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json, line 152317).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.226.71\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP invalid reply"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.193.181\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [],
+    "ait_event_label": "service_scan"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA SMTP invalid reply",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"10.182.193.181\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labeled this flow service_scan. It captures the mail submission server on 10.182.193.181:587 responding to 192.168.226.71, where Suricata reported SMTP invalid reply. The same client 192.168.226.71 sent an Nmap HTTP probe to 192.168.224.4:80 at 10:59:33 UTC (wilson_wazuh.json, line 152317).",
+    "evidence": [
+      "SURICATA SMTP invalid reply",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"10.182.193.181\""
+    ]
+  }
+}

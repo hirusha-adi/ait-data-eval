@@ -1,0 +1,103 @@
+{
+  "event_id": "1a97918a0b45175d07c45ab46a92d690b78ac5cc1358c9bb2fa78811e475eac2",
+  "alert_id": "1a97918a0b45175d07c45ab46a92d690b78ac5cc1358c9bb2fa78811e475eac2",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client at 10.182.193.78 reached TCP 443. The matching TLS event names search.usa.gov (wilson_wazuh.json, line 14917). A malformed handshake does not establish an encrypted command channel.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.182.193.78:38540 -> 54.86.118.58:443"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The client at 10.182.193.78 reached TCP 443. The matching TLS event names search.usa.gov (wilson_wazuh.json, line 14917). A malformed handshake does not establish an encrypted command channel.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:50.447449+00:00",
+      "request_sha256": "ad38e78122be6bee6e5d82ce2b7c5e1191954516fac680be7f9ba6e0d7d7a52d",
+      "id": "gen-1794108710-ratttN1GIUQa9jkxmbGr",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 75,
+        "total_tokens": 704,
+        "cost": 0.001858,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001858,
+          "upstream_inference_prompt_cost": 0.001258,
+          "upstream_inference_completions_cost": 0.0006
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event could be caused by benign protocol errors or misconfigurations. No observable adversarial action or mechanism is present.",
+        "techniques": []
+      },
+      "latency_seconds": 2.051
+    }
+  ],
+  "input_sha256": "dfdb543c31515e8731475593702b2dd9835569196de53bc30162994b64c1aa35",
+  "started_at": "2026-11-08T03:31:47.382789+00:00",
+  "proposal_response": {
+    "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event could be caused by benign protocol errors or misconfigurations. No observable adversarial action or mechanism is present.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.116,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event could be caused by benign protocol errors or misconfigurations. No observable adversarial action or mechanism is present."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "[1:2230003:1] SURICATA TLS invalid handshake message",
+      "TLS invalid handshake message",
+      "10.182.193.78:38540 -> 54.86.118.58:443"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The same TLS handshake is visible at the VPN endpoint and firewall. Both identify search.usa.gov on TCP 443 (wilson_wazuh.json, lines 14917–14921). The parser anomaly occurred during the source-labeled background period.",
+    "evidence": [
+      "TLS invalid handshake message",
+      "10.182.193.78:38540 -> 54.86.118.58:443"
+    ]
+  }
+}

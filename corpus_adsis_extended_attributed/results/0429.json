@@ -1,0 +1,69 @@
+{
+  "event_id": "5e8aa42e6a7eb1e9c046e8a532423b556f886487de70dd4cb38432a133734780",
+  "alert_id": "5e8aa42e6a7eb1e9c046e8a532423b556f886487de70dd4cb38432a133734780",
+  "input_sha256": "6cb10cc963316f731068bbaeb375f642469cf57e225eb1a7fc217439f13e7438",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "Systemd started the per-user session for jwilkinson at the same second as the account switch. wilson_wazuh.json line 581347 records the switch from www-data to jwilkinson on pts/1.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The intranet account jwilkinson was used in the attacker’s identity change. wilson_wazuh.json line 581347 records the switch from www-data to jwilkinson on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user jwilkinson"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The source and destination identities were Unix users on the same intranet host. wilson_wazuh.json line 581347 records the switch from www-data to jwilkinson on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user jwilkinson"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session)"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "attacker_change_user"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "pam_unix(systemd-user:session)",
+      "session opened for user jwilkinson"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this event attacker_change_user. Systemd started the per-user session for jwilkinson at the same second as the account switch. wilson_wazuh.json line 581347 records the switch from www-data to jwilkinson on pts/1.",
+    "evidence": [
+      "pam_unix(systemd-user:session)",
+      "session opened for user jwilkinson"
+    ]
+  }
+}

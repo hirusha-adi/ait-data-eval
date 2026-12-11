@@ -1,0 +1,36 @@
+{
+  "event_id": "23cef4b2a13977b1d91d7e9eca03dd610efca5c36e1ef30a7c9c78ec45fd85a7",
+  "alert_id": "23cef4b2a13977b1d91d7e9eca03dd610efca5c36e1ef30a7c9c78ec45fd85a7",
+  "input_sha256": "6187e4296dd86cf2e76a47cd5ebb91246fad8cb9b608e7c3307e9ab666ca8531",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "mail freshclam[432] started the antivirus database updater at 12:27:31 UTC. This is a startup notice with no observed file transfer.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "mail freshclam[432]",
+      "ClamAV update process started"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "mail freshclam[432] started the antivirus database updater at 12:27:31 UTC. This is a startup notice with no observed file transfer. The same host and updater process also logged the update operation outside attack windows in wardbeck_wazuh.json line 80599 at 2022-01-23 13:27:31 UTC.",
+    "evidence": [
+      "mail freshclam[432]",
+      "ClamAV update process started"
+    ]
+  }
+}

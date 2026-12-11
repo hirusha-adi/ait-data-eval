@@ -1,0 +1,68 @@
+{
+  "event_id": "0c402c3d1c14e9d791d987eff0a3da97f49bfa0e4df8bb7dc05fd247a9f8776a",
+  "alert_id": "0c402c3d1c14e9d791d987eff0a3da97f49bfa0e4df8bb7dc05fd247a9f8776a",
+  "input_sha256": "f2b57e95e9d1449cf65f089ee281ae6d9882d9b11b684f6ed10f9a04c3c03472",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM acquired credentials for jwilkinson via /bin/su on the wilson intranet server. The account switch is corroborated by wilson_aminer.json line 8789.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for jwilkinson on the intranet server associate this session with a host account (wilson_aminer.json line 8789).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "op=PAM:setcred acct=\"jwilkinson\""
+        },
+        {
+          "field": "event_message",
+          "quote": "exe=\"/bin/su\""
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for jwilkinson via /bin/su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"jwilkinson\""
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"jwilkinson\"",
+      "exe=\"/bin/su\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for jwilkinson via /bin/su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in wilson_aminer.json line 8789.",
+    "evidence": [
+      "op=PAM:setcred acct=\"jwilkinson\"",
+      "exe=\"/bin/su\""
+    ]
+  }
+}

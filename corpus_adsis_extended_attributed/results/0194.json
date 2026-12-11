@@ -1,0 +1,108 @@
+{
+  "event_id": "5724374143391fbf760a8819f83440e6f09ce894ca7117a0c8839d5f06085611",
+  "alert_id": "5724374143391fbf760a8819f83440e6f09ce894ca7117a0c8839d5f06085611",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The connection used TCP 443 on the Wilson mail host. Suricata recovered its server name but failed to parse a valid TLS record. The transaction shows no DNS questions or file fragments during the DNSteal window.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"443\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The connection used TCP 443 on the Wilson mail host. Suricata recovered its server name but failed to parse a valid TLS record. The transaction shows no DNS questions or file fragments during the DNSteal window.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:24.047448+00:00",
+      "request_sha256": "37c6b7811c2f9f25f3c7fd6a5a0b300ed96d6e1053e4a0f6ab09dda8e5e28afa",
+      "id": "gen-1794108744-bhrCCRt22n8Vic50Wwt6",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 948,
+        "completion_tokens": 95,
+        "total_tokens": 1043,
+        "cost": 0.002656,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002656,
+          "upstream_inference_prompt_cost": 0.001896,
+          "upstream_inference_completions_cost": 0.00076
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' between two internal IPs, with no explicit evidence of adversarial activity or a specific ATT&CK technique. The event_message describes a TLS anomaly but does not provide details about the nature of the invalid record, exploitation, or adversarial manipulation. There is insufficient context to map this to a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.605
+    }
+  ],
+  "input_sha256": "726bd04d077ee39d8df7b34f0110a53e2b5dec379199b0167437efd69da2bca5",
+  "started_at": "2026-11-08T03:32:20.806379+00:00",
+  "proposal_response": {
+    "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' between two internal IPs, with no explicit evidence of adversarial activity or a specific ATT&CK technique. The event_message describes a TLS anomaly but does not provide details about the nature of the invalid record, exploitation, or adversarial manipulation. There is insufficient context to map this to a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.846,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' between two internal IPs, with no explicit evidence of adversarial activity or a specific ATT&CK technique. The event_message describes a TLS anomaly but does not provide details about the nature of the invalid record, exploitation, or adversarial manipulation. There is insufficient context to map this to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid record/traffic",
+      "mail.dmz.hallbrown.wilson.com",
+      "TLS invalid record/traffic",
+      "\"src_port\":\"443\""
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client and the Wilson mail host exchanged TLS on TCP 443. The same endpoint pair, SNI, fingerprint and decoder alert recur before the DNSteal window (wilson_wazuh.json lines 104 and 129).",
+    "evidence": [
+      "mail.dmz.hallbrown.wilson.com",
+      "\"src_port\":\"443\""
+    ]
+  }
+}

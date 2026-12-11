@@ -1,0 +1,69 @@
+{
+  "event_id": "4cccba86c8b7e0a60684c25cd9540b4ac6eb90533ec71bec1a3cefaf81d3de97",
+  "alert_id": "4cccba86c8b7e0a60684c25cd9540b4ac6eb90533ec71bec1a3cefaf81d3de97",
+  "input_sha256": "96f9dafd85c92828ec76d597a33a683a3d488adc0e5c467d399a935d247bcce2",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM opened a session for gmorgan on the santos intranet server. The account switch is corroborated by santos_aminer.json line 4163.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM opened a session for gmorgan. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user gmorgan by (uid=0)"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su and PAM records for gmorgan on the intranet server associate this session with a host account (santos_aminer.json line 4163).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user gmorgan by (uid=0)"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session)"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "attacker_change_user"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "session opened for user gmorgan by (uid=0)",
+      "pam_unix(systemd-user:session)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM opened a session for gmorgan. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in santos_aminer.json line 4163.",
+    "evidence": [
+      "session opened for user gmorgan by (uid=0)",
+      "pam_unix(systemd-user:session)"
+    ]
+  }
+}

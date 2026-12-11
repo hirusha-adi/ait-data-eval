@@ -1,0 +1,85 @@
+{
+  "event_id": "42a396fe9ec32f56b3c7f3f639059e8fb4c1da52447155d940ac8e229de3c0fa",
+  "alert_id": "42a396fe9ec32f56b3c7f3f639059e8fb4c1da52447155d940ac8e229de3c0fa",
+  "input_sha256": "3e1705a490e7fbc28e6e1bc6b56a218e22587f35f8cb87ee2d1a5b31db2c90cb",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM opened the root sudo session at 13:14:43 UTC. The companion command in fox_wazuh.json line 447154 at 13:14:43 UTC shows that phopkins listed /root/ recursively on pts/1.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The companion command in fox_wazuh.json line 447154 at 13:14:43 UTC shows that phopkins listed /root/ recursively on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "The command enumerated files and directories under /root/. The companion command in fox_wazuh.json line 447154 at 13:14:43 UTC shows that phopkins listed /root/ recursively on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The mechanism was sudo, which ran the command with root authority. The companion command in fox_wazuh.json line 447154 at 13:14:43 UTC shows that phopkins listed /root/ recursively on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. PAM opened the root sudo session at 13:14:43 UTC. The companion command in fox_wazuh.json line 447154 at 13:14:43 UTC shows that phopkins listed /root/ recursively on pts/1.",
+    "evidence": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ]
+  }
+}

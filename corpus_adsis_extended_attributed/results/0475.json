@@ -1,0 +1,99 @@
+{
+  "event_id": "26500d403e7e6ba373c6814efe74ace0e5f97263e44b23aa932d68741c16dd9d",
+  "alert_id": "26500d403e7e6ba373c6814efe74ace0e5f97263e44b23aa932d68741c16dd9d",
+  "input_sha256": "c3b4b2962de6076c0cbdd62a600b6593ab6e1a1600f7c561bf3ce3f35c22ced5",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "phopkins requested the list of sudo privileges available to the account via sudo on pts/1.",
+  "techniques": [
+    {
+      "id": "T1069.001",
+      "name": "Local Groups",
+      "reason": "The query concerns local sudo permissions for phopkins on this host. The output of the query is absent.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "phopkins : TTY=pts/1"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=list"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1069",
+        "name": "Permission Groups Discovery",
+        "reason": "phopkins queried the permission settings delegated by sudo on the intranet host. Command=list records the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "phopkins : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=list"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "phopkins used the acquired account to invoke sudo. fox_wazuh.json line 447148 records www-data switching to phopkins on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "phopkins : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "phopkins invoked sudo from the same terminal as the successful local Unix user change. fox_wazuh.json line 447148 records www-data switching to phopkins on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "phopkins : TTY=pts/1"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "phopkins : TTY=pts/1",
+      "USER=root",
+      "COMMAND=list"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. phopkins requested the list of sudo privileges available to the account via sudo on pts/1.",
+    "evidence": [
+      "phopkins : TTY=pts/1",
+      "USER=root",
+      "COMMAND=list"
+    ]
+  }
+}

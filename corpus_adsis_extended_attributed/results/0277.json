@@ -1,0 +1,69 @@
+{
+  "event_id": "021d307ca259ab9ab52f6bf04e008e1d74b7241e24de31dafc31301e3083feb1",
+  "alert_id": "021d307ca259ab9ab52f6bf04e008e1d74b7241e24de31dafc31301e3083feb1",
+  "input_sha256": "9bdd502924c24eed2b35c4bdc71a57c213440df1a136af36fe04a021a4dab714",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM opened a session for jward on the harrison intranet server. The account switch is corroborated by harrison_aminer.json line 10091.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM opened a session for jward. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user jward by (uid=0)"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su and PAM records for jward on the intranet server associate this session with a host account (harrison_aminer.json line 10091).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user jward by (uid=0)"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(systemd-user:session)"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "attacker_change_user"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "session opened for user jward by (uid=0)",
+      "pam_unix(systemd-user:session)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM opened a session for jward. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in harrison_aminer.json line 10091.",
+    "evidence": [
+      "session opened for user jward by (uid=0)",
+      "pam_unix(systemd-user:session)"
+    ]
+  }
+}

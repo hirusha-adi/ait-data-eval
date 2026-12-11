@@ -1,0 +1,299 @@
+{
+  "event_id": "46b8fbe4ae6f57f4f42a1d611c62c7e94dc71c0e1884a063362d13666f099204",
+  "alert_id": "46b8fbe4ae6f57f4f42a1d611c62c7e94dc71c0e1884a063362d13666f099204",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The queried name carries part of customers_2015.xlsx to the DNS suffix ycgjslfptkev.com. AIT identifies this file transfer as a channel separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "customers_2015.xlsx.ycgjslfptkev.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.772-."
+          }
+        ]
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for customers_2015.xlsx carries fragment 772 in 3 data labels of 61 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.772-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2015.xlsx"
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "DNSteal assigns fragment 772 to customers_2015.xlsx. The same client and resolver logged fragment 540 of the same file and domain earlier that morning (fox_aminer.json line 670). AIT describes a background process that reads and transmits successive file fragments.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.772-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2015.xlsx"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The A-record query carries fragment 772 of customers_2015.xlsx in the DNS name itself. The resolver can read that name, matching the plain DNS transport documented for DNSteal.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "query[A]"
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.772-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2015.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The DNS name for customers_2015.xlsx carries fragment 772 in 3 data labels of 61 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.772-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2015.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "DNSteal assigns fragment 772 to customers_2015.xlsx. The same client and resolver logged fragment 540 of the same file and domain earlier that morning (fox_aminer.json line 670). AIT describes a background process that reads and transmits successive file fragments.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.772-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2015.xlsx"
+        }
+      ]
+    }
+  ],
+  "note": "The DNS query contains fragment 772 of customers_2015.xlsx. The same client and resolver logged fragment 540 of the same file and domain earlier that morning (fox_aminer.json line 670). This sequence corroborates the automated file transfer described by AIT.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:26.447449+00:00",
+      "request_sha256": "8e4a24b33197465ec1d56bdf284592894b29fed3a26244ebaa2755e0d3e043fb",
+      "id": "gen-1794108326-zLGYb6wMXQdqT2eBvX1a",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 718,
+        "completion_tokens": 332,
+        "total_tokens": 1050,
+        "cost": 0.004092,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004092,
+          "upstream_inference_prompt_cost": 0.001436,
+          "upstream_inference_completions_cost": 0.002656
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a filename (customers_2015.xlsx) embedded in the subdomain, which is a common technique for exfiltrating data via DNS queries. There is no evidence of other techniques or successful data transfer, only the DNS query itself.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a filename embedded in the subdomain, which is indicative of data exfiltration over an application layer protocol (DNS)."
+          }
+        ]
+      },
+      "latency_seconds": 2.622
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:31.247449+00:00",
+      "request_sha256": "5810d929356f94a19af65cc423c596638ce1547994e06ffc354676fb81e920f0",
+      "id": "gen-1794108331-ngtEMp5Pu1QXqyWWne9h",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1150,
+        "completion_tokens": 330,
+        "total_tokens": 1480,
+        "cost": 0.00494,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00494,
+          "upstream_inference_prompt_cost": 0.0023,
+          "upstream_inference_completions_cost": 0.00264
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query containing what appears to be a filename ('customers_2015.xlsx') embedded in a subdomain, which is a common pattern for data exfiltration over DNS. The event_message provides direct evidence of this DNS query. However, there is no evidence of a successful exfiltration, only the attempt via DNS. No other ATT&CK techniques are supported by the observable data in this alert.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a filename in the subdomain, which is indicative of an attempt to exfiltrate data over an alternative protocol (DNS), matching the description of T1048."
+          }
+        ]
+      },
+      "latency_seconds": 3.407
+    }
+  ],
+  "input_sha256": "bcba9e172fe9fbaae7945c531aa0a2cf146d3d17ad78f2d9836edb1333ad4b3b",
+  "started_at": "2026-11-08T03:25:24.157111+00:00",
+  "proposal_response": {
+    "note": "The alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a filename (customers_2015.xlsx) embedded in the subdomain, which is a common technique for exfiltrating data via DNS queries. There is no evidence of other techniques or successful data transfer, only the DNS query itself.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a filename embedded in the subdomain, which is indicative of data exfiltration over an application layer protocol (DNS)."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a filename embedded in the subdomain, which is indicative of data exfiltration over an application layer protocol (DNS).",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query containing what appears to be a filename ('customers_2015.xlsx') embedded in a subdomain, which is a common pattern for data exfiltration over DNS. The event_message provides direct evidence of this DNS query. However, there is no evidence of a successful exfiltration, only the attempt via DNS. No other ATT&CK techniques are supported by the observable data in this alert.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a filename in the subdomain, which is indicative of an attempt to exfiltrate data over an alternative protocol (DNS), matching the description of T1048."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048"
+  ],
+  "latency_seconds": 10.498,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 15 09:49:07 dnsmasq[14522]: query[A] 3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqVkJPK7N8qeh*EuMbPK3twlAZvuT1tsMyBh9Mi-.ZsRjvjU8gp5xOlTzsyR1ofqcAtup6wjhWGMUDf1LtoE9kwJ0UNgXPfqsyIyE-.DRYkTiD/y9JMbtiI*30gScrL/EF1/rC1*r4pjY4aFrP7DtmwFpl3Y9i9sDut-.customers_2015.xlsx.ycgjslfptkev.com from 10.35.33.111"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a filename in the subdomain, which is indicative of an attempt to exfiltrate data over an alternative protocol (DNS), matching the description of T1048.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The alert shows a DNS query containing what appears to be a filename ('customers_2015.xlsx') embedded in a subdomain, which is a common pattern for data exfiltration over DNS. The event_message provides direct evidence of this DNS query. However, there is no evidence of a successful exfiltration, only the attempt via DNS. No other ATT&CK techniques are supported by the observable data in this alert."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[A]",
+      "3x6-.772-.JFGbG3fO93MEuGuL3OiOYwqV",
+      "customers_2015.xlsx",
+      "customers_2015.xlsx.ycgjslfptkev.com",
+      "3x6-.772-."
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the dnsteal attack step.",
+    "evidence": [
+      "query[A]"
+    ]
+  }
+}

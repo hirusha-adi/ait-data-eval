@@ -1,0 +1,70 @@
+{
+  "event_id": "6ae8da98e6e717dad5e7659f7643df204666278f9a4c78087a2cb597fb041d67",
+  "alert_id": "6ae8da98e6e717dad5e7659f7643df204666278f9a4c78087a2cb597fb041d67",
+  "input_sha256": "4d557035d46c9287b6dbe491197aceddef42aaa9bbd2d4fee5232cb4aab8b462",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The same client resolved the same internal reverse-address name outside the attack window in santos_aminer.json line 4228. This ordinary PTR lookup differs from the file-bearing A queries in the DNSteal episode.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "This resolver record supplies application-protocol telemetry of the kind examined for C2. The observed fixed name resolves as background traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[PTR] 234.2.229.10.in-addr.arpa"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 10.229.2.25"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observable protocol is DNS. This record supplies a benign comparison for DNS C2 detection without showing commands or data-bearing labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[PTR] 234.2.229.10.in-addr.arpa"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 10.229.2.25"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[PTR] 234.2.229.10.in-addr.arpa",
+      "from 10.229.2.25"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The same client resolved the same internal reverse-address name outside the attack window in santos_aminer.json line 4228. This ordinary PTR lookup differs from the file-bearing A queries in the DNSteal episode.",
+    "evidence": [
+      "query[PTR] 234.2.229.10.in-addr.arpa",
+      "from 10.229.2.25"
+    ]
+  }
+}

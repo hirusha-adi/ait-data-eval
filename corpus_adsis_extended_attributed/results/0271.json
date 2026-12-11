@@ -1,0 +1,68 @@
+{
+  "event_id": "b8541acb2305cfc97d6124f7353c2a656b4c811658f3599469bee4aaa1af22d4",
+  "alert_id": "b8541acb2305cfc97d6124f7353c2a656b4c811658f3599469bee4aaa1af22d4",
+  "input_sha256": "6b653ec41002d3949e1863c5dda78cd5a7b3b29fd8569576964dd0f4cf143bf7",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM opened a session for phopkins on the fox intranet server. The account switch is corroborated by fox_aminer.json line 10416.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for phopkins on the intranet server associate this session with a host account (fox_aminer.json line 10416).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "session opened for user phopkins by (uid=33)"
+        },
+        {
+          "field": "event_message",
+          "quote": "pam_unix(su:session)"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM opened a session for phopkins. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user phopkins by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "session opened for user phopkins by (uid=33)",
+      "pam_unix(su:session)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM opened a session for phopkins. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in fox_aminer.json line 10416.",
+    "evidence": [
+      "session opened for user phopkins by (uid=33)",
+      "pam_unix(su:session)"
+    ]
+  }
+}

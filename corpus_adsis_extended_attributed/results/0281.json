@@ -1,0 +1,72 @@
+{
+  "event_id": "0005b78910c50004e620804cf47184a589fa7df7eab2d7123d5e7a1534f3c6e4",
+  "alert_id": "0005b78910c50004e620804cf47184a589fa7df7eab2d7123d5e7a1534f3c6e4",
+  "input_sha256": "634967b2cb0aeb274e86d4b15fc54a454cfa5010cecce2666465d911c8ca9ca9",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Apache denied the generated directory listing /wp-includes/js/tinymce/utils/ for 10.237.1.238. AIT matched the event to dirb. The same client also requested /wp-includes/js/tinymce/utils/.hta in harrison_aminer.json line 9282.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /wp-includes/js/tinymce/utils/ probe to its directory wordlist run. The same client probed /wp-includes/js/tinymce/utils/.hta in harrison_aminer.json line 9282.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Cannot serve directory /var/www/intranet.mannsmith.harrison.com/wp-includes/js/tinymce/utils/:"
+        },
+        {
+          "field": "event_message",
+          "quote": "[client 10.237.1.238:56374]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache denied the generated directory listing /wp-includes/js/tinymce/utils/ for 10.237.1.238. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Cannot serve directory /var/www/intranet.mannsmith.harrison.com/wp-includes/js/tinymce/utils/:"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 10.237.1.238:56374]"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Cannot serve directory /var/www/intranet.mannsmith.harrison.com/wp-includes/js/tinymce/utils/:",
+      "[client 10.237.1.238:56374]"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "Apache denied the generated directory listing /wp-includes/js/tinymce/utils/ for 10.237.1.238. AIT matched the event to dirb. The same client also requested /wp-includes/js/tinymce/utils/.hta in harrison_aminer.json line 9282.",
+    "evidence": [
+      "Cannot serve directory /var/www/intranet.mannsmith.harrison.com/wp-includes/js/tinymce/utils/:",
+      "[client 10.237.1.238:56374]"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "event_id": "0b0ae4c27564b10ac6c8d2fa7f8ba25f823eefb71e96565aebf538aa215474e8",
+  "alert_id": "0b0ae4c27564b10ac6c8d2fa7f8ba25f823eefb71e96565aebf538aa215474e8",
+  "input_sha256": "79980df4fdefe8970e5796cf043d300a4734112c958fb3818d39f743017fe5f4",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "172.21.128.119 requested the guessed user-directory path /~webmaster and received HTTP 404. AIT matched the event to dirb. The same client also requested /~user in santos_aminer.json line 829.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /~webmaster probe to its directory wordlist run. The same client probed /~user in santos_aminer.json line 829.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /~webmaster"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.21.128.119 requested the guessed user-directory path /~webmaster and received HTTP 404. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /~webmaster"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /~webmaster",
+      "HTTP/1.1\" 404"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "172.21.128.119 requested the guessed user-directory path /~webmaster and received HTTP 404. AIT matched the event to dirb. The same client also requested /~user in santos_aminer.json line 829.",
+    "evidence": [
+      "GET /~webmaster",
+      "HTTP/1.1\" 404"
+    ]
+  }
+}

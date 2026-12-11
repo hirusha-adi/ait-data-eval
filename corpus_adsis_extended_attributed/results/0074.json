@@ -1,0 +1,141 @@
+{
+  "event_id": "3ca200f02ad2d375f730fcbc245530a99a513994e1483d8aaeddc5573f3c84a4",
+  "alert_id": "3ca200f02ad2d375f730fcbc245530a99a513994e1483d8aaeddc5573f3c84a4",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the stop of systemd unit autem to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=autem comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the stop of autem to DNSteal. The numbered file fragments in alert 0067, about 74 hours and 8 minutes earlier, illustrate the scenario’s automated transfer of customers_2016.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=autem comm=\"systemd\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The stop of autem carries AIT’s dnsteal label. The linked query for customers_2016.xlsx, about 74 hours and 8 minutes earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=autem comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "7281fd1fe341f5b710cd9c36065e93cd266e8b6e941287c8923299db0e3128fa",
+          "quote": "customers_2016.xlsx"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Systemd recorded a successful stop of autem on the file share. The stop immediately follows the start of the same unit at audit serial 967 (harrison_aminer.json line 10137). AIT links the unit to DNSteal. The transfer in alert 0067 occurred about 74 hours and 8 minutes earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:43.247453+00:00",
+      "request_sha256": "1227f1fa883d687bff571b0f120054301096d5485848d054061156c05aadf212",
+      "id": "gen-1794108343-4SFQHeK2l1fMaQ6IIiz4",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 604,
+        "completion_tokens": 76,
+        "total_tokens": 680,
+        "cost": 0.001816,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001816,
+          "upstream_inference_prompt_cost": 0.001208,
+          "upstream_inference_completions_cost": 0.000608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a service stop event for the unit 'autem' via systemd, as recorded in the audit log. There is no evidence of adversarial activity, only that a service was stopped. No process creation, credential access, or other ATT&CK techniques are explicitly observable from this single event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.639
+    }
+  ],
+  "input_sha256": "7b63a3fdf633071b4cc684a2856a22a56dce0f8669ae0bb6ab2be4b7b5006b1c",
+  "started_at": "2026-11-08T03:25:39.782940+00:00",
+  "proposal_response": {
+    "note": "The alert shows a service stop event for the unit 'autem' via systemd, as recorded in the audit log. There is no evidence of adversarial activity, only that a service was stopped. No process creation, credential access, or other ATT&CK techniques are explicitly observable from this single event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.103,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event for the unit 'autem' via systemd, as recorded in the audit log. There is no evidence of adversarial activity, only that a service was stopped. No process creation, credential access, or other ATT&CK techniques are explicitly observable from this single event."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=autem comm=\"systemd\"",
+      "res=success"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
+  }
+}

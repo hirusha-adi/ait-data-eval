@@ -1,0 +1,129 @@
+{
+  "event_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
+  "alert_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The resolver-side packet identifies an application exchange. The detector supplies no message content that identifies misuse.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.0.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"38393\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The DNS response came from port 53 on 10.237.0.1. The missing request leaves both the queried domain and the reason for the lookup unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.0.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"38393\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA DNS Unsolicited response"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Suricata saw a DNS response from 10.237.0.1 to UDP port 38393 without the matching request.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:14.447450+00:00",
+      "request_sha256": "727b5ea66dd46240b5d56e652adac370dc317974a83d11ea701ad7ca87bf010e",
+      "id": "gen-1794108674-6CcFff3UK24R8XYyDf2A",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 95,
+        "total_tokens": 781,
+        "cost": 0.002132,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002132,
+          "upstream_inference_prompt_cost": 0.001372,
+          "upstream_inference_completions_cost": 0.00076
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes a DNS unsolicited response from 10.237.0.1:53 to 10.237.2.255:38393. There is no evidence of adversarial activity, command execution, or credential use. The event only shows a network anomaly (unsolicited DNS response), which could be benign or misconfiguration. No ATT&CK technique is justified based on the observable evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.923
+    }
+  ],
+  "input_sha256": "cfd28109b3772caabd6c27d007f2ebe3eb7df0934aa81c86cedfb52d35b6a364",
+  "started_at": "2026-11-08T03:31:11.234233+00:00",
+  "proposal_response": {
+    "note": "The alert describes a DNS unsolicited response from 10.237.0.1:53 to 10.237.2.255:38393. There is no evidence of adversarial activity, command execution, or credential use. The event only shows a network anomaly (unsolicited DNS response), which could be benign or misconfiguration. No ATT&CK technique is justified based on the observable evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.136,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes a DNS unsolicited response from 10.237.0.1:53 to 10.237.2.255:38393. There is no evidence of adversarial activity, command execution, or credential use. The event only shows a network anomaly (unsolicited DNS response), which could be benign or misconfiguration. No ATT&CK technique is justified based on the observable evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA DNS Unsolicited response",
+      "\"src_ip\":\"10.237.0.1\"",
+      "\"dest_port\":\"38393\""
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The DNS decoder saw the internal resolver’s response to the mail host without its corresponding query. The source classification is background. The endpoints and port fit the resolver’s ordinary role, and the record exposes no suspicious answer content.",
+    "evidence": [
+      "SURICATA DNS Unsolicited response",
+      "\"src_ip\":\"10.237.0.1\"",
+      "\"dest_ip\":\"10.237.2.255\""
+    ]
+  }
+}

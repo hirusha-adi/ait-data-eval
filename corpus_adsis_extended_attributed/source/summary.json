@@ -1,0 +1,32 @@
+{
+  "dataset": "AIT Alert Data Set",
+  "available_unique_alerts": 2467828,
+  "inherited": 222,
+  "added": 278,
+  "total_records": 500,
+  "added_by_detector": {
+    "aminer": 92,
+    "suricata": 93,
+    "wazuh": 93
+  },
+  "source_classification_counts": {
+    "malicious": 318,
+    "legitimate": 92,
+    "uncertain": 90
+  },
+  "source_detector_counts": {
+    "aminer": 208,
+    "wazuh": 149,
+    "suricata": 143
+  },
+  "source_scenario_counts": {
+    "shaw": 56,
+    "wilson": 54,
+    "russellmitchell": 61,
+    "wheeler": 59,
+    "harrison": 77,
+    "santos": 79,
+    "fox": 58,
+    "wardbeck": 56
+  }
+}

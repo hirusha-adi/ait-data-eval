@@ -1,0 +1,173 @@
+{
+  "event_id": "a90c9a684f6697321fcdd2197d0e24830b7582702e7ff3136416c18e7355a46f",
+  "alert_id": "a90c9a684f6697321fcdd2197d0e24830b7582702e7ff3136416c18e7355a46f",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The companion command establishes access to the system password-hash database. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "harrison_wazuh.json line 570693 identifies the file that jward read as root on pts/0, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 08:36:57 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ],
+        "related_event": {
+          "event_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:04.847454+00:00",
+      "request_sha256": "e5b82074d3c4ba86d2f43810b6bbc78f8855604124c4d8bdc05bd4c39bcbb505",
+      "id": "gen-1794108364-7ETBADQVGdW5ZXKkogdM",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 68,
+        "total_tokens": 680,
+        "cost": 0.001768,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001768,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000544
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM set credentials operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond normal credential management. No ATT&CK technique is annotated due to insufficient context.",
+        "techniques": []
+      },
+      "latency_seconds": 1.394
+    }
+  ],
+  "input_sha256": "6597c6aee776e3880874c3663ff5399678c1ebdacb8a5df1c17d6570c6ff744f",
+  "started_at": "2026-11-08T03:26:01.388031+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM set credentials operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond normal credential management. No ATT&CK technique is annotated due to insufficient context.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.854,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM set credentials operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond normal credential management. No ATT&CK technique is annotated due to insufficient context."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=CRED_DISP",
+      "acct=\"root\" exe=\"/usr/bin/sudo\"",
+      "pid=28346 uid=0",
+      "terminal=/dev/pts/0 res=success"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "type=CRED_DISP"
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "event_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
+  "alert_id": "dbfe7039c4fab8b5a778e7ae3fb918009bb75146c81f3f09cf372306c73f35ca",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The sensor saw this client on port 51764 request the proxy root and receive 403. The scanner’s service-discovery target list includes that proxy (wilson.zip, webserver EVE line 389024 and attacker sm.log line 74).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "192.168.226.71:51764"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/html/"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The same client actively probed several scanner-specific paths on this proxy within the same second as the root request (wilson_wazuh.json, lines 152300, 152343 and 152353).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "192.168.226.71:51764"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/html/"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The sensor saw this client on port 51764 request the proxy root and receive 403. The scanner’s service-discovery target list includes that proxy (wilson.zip, webserver EVE line 389024 and attacker sm.log line 74).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "192.168.226.71:51764"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The same client actively probed several scanner-specific paths on this proxy within the same second as the root request (wilson_wazuh.json, lines 152300, 152343 and 152353).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "192.168.226.71:51764"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/"
+        }
+      ]
+    }
+  ],
+  "note": "The original web-server EVE record matches client port 51764, GET / and HTTP 403 on the proxy (wilson.zip, gather/webserver/logs/suricata/eve.json, line 389024). The same client sent Nmap test requests to this proxy in the same second (wilson_wazuh.json, lines 152300 and 152343). The attacker’s service-scan log lists this server as a target (wilson.zip, gather/attacker_0/logs/ait.aecid.attacker.wpdiscuz/sm.log, line 74).",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:07.247449+00:00",
+      "request_sha256": "8e1f3f61864ad8cc8a74e7f93e52460096f3c32e50421f07320d990fb632dc2d",
+      "id": "gen-1794108787-J2mYjE0FgdyjcGlpjYtx",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 609,
+        "completion_tokens": 74,
+        "total_tokens": 683,
+        "cost": 0.00181,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00181,
+          "upstream_inference_prompt_cost": 0.001218,
+          "upstream_inference_completions_cost": 0.000592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present.",
+        "techniques": []
+      },
+      "latency_seconds": 1.484
+    }
+  ],
+  "input_sha256": "8243c3f2cdfd3a12cc8b29c1c9b3da7a44c8a55edfdf1caa6604cee75ca07900",
+  "started_at": "2026-11-08T03:33:04.005067+00:00",
+  "proposal_response": {
+    "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.726,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of adversarial activity, exploitation, or a specific ATT&CK technique. The event could be a legitimate user encountering a forbidden resource. No observable adversarial action or mechanism is present."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "client denied by server configuration: /var/www/html/",
+      "192.168.226.71:51764",
+      "/var/www/html/"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The original web-server EVE record matches client port 51764, GET / and HTTP 403 on the proxy (wilson.zip, gather/webserver/logs/suricata/eve.json, line 389024). The same client sent Nmap test requests to this proxy in the same second (wilson_wazuh.json, lines 152300 and 152343). The attacker’s service-scan log lists this server as a target (wilson.zip, gather/attacker_0/logs/ait.aecid.attacker.wpdiscuz/sm.log, line 74).",
+    "evidence": [
+      "192.168.226.71:51764",
+      "client denied by server configuration: /var/www/html/"
+    ]
+  }
+}

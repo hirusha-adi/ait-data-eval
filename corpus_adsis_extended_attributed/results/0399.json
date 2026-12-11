@@ -1,0 +1,150 @@
+{
+  "event_id": "001c00d39a1301888a329119b79b213b3bfe022e4c9972034ce90ab25b147f29",
+  "alert_id": "001c00d39a1301888a329119b79b213b3bfe022e4c9972034ce90ab25b147f29",
+  "input_sha256": "bab71cb21cb8d2b05b4929c6e51a3a2dfcb7b5e425225994e5bf355a10b2a739",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The query from 10.229.0.4 carries 3 data labels of 60 characters in numbered fragment 690 of payroll_2020.xlsx.",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The transport is UDP to port 53. The A query exposes the filename and numbered payload in the plaintext DNS name.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"proto\":\"UDP\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"53\""
+        },
+        {
+          "field": "event_message",
+          "quote": "payroll_2020.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "Fragment 690 divides its data into 3 pieces of exactly 60 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.690-."
+        },
+        {
+          "field": "event_message",
+          "quote": "Bb2*Kaelv5stwnaDhWuesLbMmuoWj2AYG49AQPKJyTf1N2QHZR2ZsWZSZ5q*"
+        },
+        {
+          "field": "event_message",
+          "quote": "3NhoNXncJHFO4PPkLY04nPwmpvnmXEUYSm*tW5IVXcT31iqOb2w3Ywp7L/NE"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. santos_wazuh.json, line 78235, records fragment 689 from the same client to the same resolver for payroll_2020.xlsx.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.690-."
+        },
+        {
+          "field": "event_message",
+          "quote": "payroll_2020.xlsx"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The query places part of payroll_2020.xlsx inside a name under kiirjekuimkpcrcioastvkeodpnimx.biz, using the name-resolution channel to transfer file contents.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "payroll_2020.xlsx"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.690-."
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "Fragment 690 divides its data into 3 pieces of exactly 60 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.690-."
+          },
+          {
+            "field": "event_message",
+            "quote": "Bb2*Kaelv5stwnaDhWuesLbMmuoWj2AYG49AQPKJyTf1N2QHZR2ZsWZSZ5q*"
+          },
+          {
+            "field": "event_message",
+            "quote": "3NhoNXncJHFO4PPkLY04nPwmpvnmXEUYSm*tW5IVXcT31iqOb2w3Ywp7L/NE"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. santos_wazuh.json, line 78235, records fragment 689 from the same client to the same resolver for payroll_2020.xlsx.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.690-."
+          },
+          {
+            "field": "event_message",
+            "quote": "payroll_2020.xlsx"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "3x6-.690-.",
+      "payroll_2020.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz",
+      "\"rrtype\":\"A\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "The AIT dnsteal event label matches fragment 690 of payroll_2020.xlsx embedded in a DNS A query for kiirjekuimkpcrcioastvkeodpnimx.biz. santos_wazuh.json, line 78235, records fragment 689 from the same client to the same resolver for payroll_2020.xlsx.",
+    "evidence": [
+      "3x6-.690-.",
+      "payroll_2020.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz",
+      "\"rrtype\":\"A\""
+    ]
+  }
+}

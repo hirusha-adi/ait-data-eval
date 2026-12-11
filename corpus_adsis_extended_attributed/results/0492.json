@@ -1,0 +1,74 @@
+{
+  "event_id": "018b6fc619b42ed1820541b6383f2b726ab2bcff8223484d86656a92c80b2de0",
+  "alert_id": "018b6fc619b42ed1820541b6383f2b726ab2bcff8223484d86656a92c80b2de0",
+  "input_sha256": "04c9be1b2ddffd42371909f278fe9abbf905daf60f0d3a186b04becd917cda95",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /gettxt as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/gettxt was one entry in the DIRB path search identified by AIT. shaw_wazuh.json lines 46798 and 46800 show the same client testing /get-file and /gfx.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /gettxt HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.24.249.224 actively tested whether /gettxt was exposed on the victim site. Apache returned HTTP 404. shaw_wazuh.json lines 46798 and 46800 show the same client testing /get-file and /gfx.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.24.249.224"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /gettxt HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.24.249.224",
+      "GET /gettxt HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.24.249.224 probed /gettxt on the intranet site. Apache returned HTTP 404. shaw_wazuh.json lines 46798 and 46800 show the same client testing /get-file and /gfx.",
+    "evidence": [
+      "172.24.249.224",
+      "GET /gettxt HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

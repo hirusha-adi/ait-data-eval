@@ -1,0 +1,149 @@
+{
+  "event_id": "c23ef80088854a015465fde6b2995d1741e49333c7320ffe777f0c9e47928066",
+  "alert_id": "c23ef80088854a015465fde6b2995d1741e49333c7320ffe777f0c9e47928066",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The client at 172.24.249.224 actively requested /xmlrpc.php from the web server. AIT classifies the request as part of its Dirb directory scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 405"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. The server rejected GET on the XML-RPC endpoint with HTTP 405. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 405"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "The server rejected GET on the XML-RPC endpoint with HTTP 405. The same client probed three standard WordPress directories in the same second in shaw_aminer.json lines 1533–1535. The sequence corroborates the use of a path wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /xmlrpc.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 405"
+        }
+      ]
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The scan tests the web application’s exposed WordPress components at /xmlrpc.php. The same client probed three standard WordPress directories in the same second in shaw_aminer.json lines 1533–1535. The server rejected GET on the XML-RPC endpoint with HTTP 405.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /xmlrpc.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 405"
+        }
+      ]
+    }
+  ],
+  "note": "The server rejected GET on the XML-RPC endpoint with HTTP 405. The same client probed three standard WordPress directories in the same second in shaw_aminer.json lines 1533–1535. These requests identify the paths tested and the access responses visible to the scanner.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:28.847450+00:00",
+      "request_sha256": "2326a8607bf24ea592e8a5503da0544dfb002e38b77a07c04eeef24b0c9afa2f",
+      "id": "gen-1794108448-KzYgbaamAEiCv28er5xM",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 608,
+        "completion_tokens": 97,
+        "total_tokens": 705,
+        "cost": 0.001992,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001992,
+          "upstream_inference_prompt_cost": 0.001216,
+          "upstream_inference_completions_cost": 0.000776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common endpoint in WordPress but the context does not indicate whether this is a benign or malicious request. The 405 status code indicates the method is not allowed, but this alone does not prove exploitation or adversarial activity. No evidence of credential access, execution, or lateral movement is present. No process or command information is available.",
+        "techniques": []
+      },
+      "latency_seconds": 1.668
+    }
+  ],
+  "input_sha256": "70c85d1eb804a278a346bcd6d15082e011bf0954b784cd4ba42ae7ee7d0c035e",
+  "started_at": "2026-11-08T03:27:25.312312+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common endpoint in WordPress but the context does not indicate whether this is a benign or malicious request. The 405 status code indicates the method is not allowed, but this alone does not prove exploitation or adversarial activity. No evidence of credential access, execution, or lateral movement is present. No process or command information is available.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.203,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common endpoint in WordPress but the context does not indicate whether this is a benign or malicious request. The 405 status code indicates the method is not allowed, but this alone does not prove exploitation or adversarial activity. No evidence of credential access, execution, or lateral movement is present. No process or command information is available."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /xmlrpc.php HTTP/1.1",
+      "HTTP/1.1\" 405"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the dirb attack step.",
+    "evidence": [
+      "GET /xmlrpc.php HTTP/1.1"
+    ]
+  }
+}

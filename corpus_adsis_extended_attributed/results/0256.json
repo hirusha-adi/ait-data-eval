@@ -1,0 +1,108 @@
+{
+  "event_id": "82f4b1ebb7997f4fb5a59196fffe6f522f09f311937330c21a0038beb0e472a1",
+  "alert_id": "82f4b1ebb7997f4fb5a59196fffe6f522f09f311937330c21a0038beb0e472a1",
+  "input_sha256": "edba3307a960991d7da3fe016cdab79be33f049c61816f395945c874cd320ac2",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Sudo discarded the credentials for root. wheeler_aminer.json line 12193 records cat /etc/passwd under the same pid=6909.",
+  "techniques": [
+    {
+      "id": "T1548.003",
+      "name": "Sudo and Sudo Caching",
+      "reason": "The audited elevation mechanism for pid=6909 is /usr/bin/sudo, and the credential target is root.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=6909"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "PAM discarded the credentials for an elevation to root on /dev/pts/2. wheeler_aminer.json line 12193 ties the same process to the elevated command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "type=CRED_DISP"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The successful USER_CMD entry for pid=6909 in wheeler_aminer.json line 12193 shows cat reading the host account list in /etc/passwd.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6909"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1087.001",
+        "name": "Local Account",
+        "reason": "The successful USER_CMD entry for pid=6909 in wheeler_aminer.json line 12193 identifies the local Unix account file /etc/passwd as the source of the enumeration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6909"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "pid=6909",
+      "acct=\"root\" exe=\"/usr/bin/sudo\"",
+      "type=CRED_DISP"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this privileged sudo session escalated_sudo_command. Sudo discarded the credentials for root. wheeler_aminer.json line 12193 records cat /etc/passwd under the same pid=6909.",
+    "evidence": [
+      "pid=6909",
+      "acct=\"root\" exe=\"/usr/bin/sudo\"",
+      "type=CRED_DISP"
+    ]
+  }
+}

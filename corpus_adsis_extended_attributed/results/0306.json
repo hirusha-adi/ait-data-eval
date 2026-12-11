@@ -1,0 +1,70 @@
+{
+  "event_id": "a6bcfaf93c4d3ce883effc8d143d41aeba5b42396bc605c0cd1a59e6bd1c0edf",
+  "alert_id": "a6bcfaf93c4d3ce883effc8d143d41aeba5b42396bc605c0cd1a59e6bd1c0edf",
+  "input_sha256": "dbd043892c4ebadc806ebb1b4d3b74b3068cc68eeb21d76e35235e3f71b08a41",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The client requested an IPv6 address for its own intranet host. The same client and AAAA question recur outside the attack window in wardbeck_aminer.json lines 753–754.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "This resolver record supplies application-protocol telemetry of the kind examined for C2. The observed fixed name resolves as background traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[AAAA] intranet.hurstwong.wardbeck.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.241.88"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The observable protocol is DNS. This record supplies a benign comparison for DNS C2 detection without showing commands or data-bearing labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[AAAA] intranet.hurstwong.wardbeck.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.241.88"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[AAAA] intranet.hurstwong.wardbeck.info",
+      "from 172.21.241.88"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client requested an IPv6 address for its own intranet host. The same client and AAAA question recur outside the attack window in wardbeck_aminer.json lines 753–754.",
+    "evidence": [
+      "query[AAAA] intranet.hurstwong.wardbeck.info",
+      "from 172.21.241.88"
+    ]
+  }
+}

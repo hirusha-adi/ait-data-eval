@@ -1,0 +1,104 @@
+{
+  "event_id": "05733935c59fe63176264ae295e49ba15e036cc8141894baa859cb1ae0048a44",
+  "alert_id": "05733935c59fe63176264ae295e49ba15e036cc8141894baa859cb1ae0048a44",
+  "input_sha256": "bd9a76bdaf2341d8e1da818bd34d69e590e3f7d82b4d9d2127221e332503aa01",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "192.168.230.122 tested the HTTP service during AIT’s service-identification scan. russellmitchell_wazuh.json line 25399 records 192.168.230.122 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+  "techniques": [
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "Apache rejected a request for /var/www/html/HNAP1 from 192.168.230.122. russellmitchell_wazuh.json line 25399 records 192.168.230.122 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second. The corresponding scanner traffic ties the alert to active reconnaissance.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        },
+        {
+          "field": "event_message",
+          "quote": "192.168.230.122"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "192.168.230.122 probed the web service as part of service identification. russellmitchell_wazuh.json line 25399 records 192.168.230.122 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "192.168.230.122"
+        },
+        {
+          "field": "event_message",
+          "quote": "/var/www/html/HNAP1"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache rejected a request for /var/www/html/HNAP1 from 192.168.230.122. russellmitchell_wazuh.json line 25399 records 192.168.230.122 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second. The corresponding scanner traffic ties the alert to active reconnaissance.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          },
+          {
+            "field": "event_message",
+            "quote": "192.168.230.122"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "192.168.230.122 probed the web service as part of service identification. russellmitchell_wazuh.json line 25399 records 192.168.230.122 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "192.168.230.122"
+          },
+          {
+            "field": "event_message",
+            "quote": "/var/www/html/HNAP1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "192.168.230.122",
+      "client denied by server configuration",
+      "/var/www/html/HNAP1"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "Apache rejected a request for /var/www/html/HNAP1 from 192.168.230.122 at 03:57:01 UTC during service_scans. russellmitchell_wazuh.json line 25399 records 192.168.230.122 requesting /HNAP1 with the Nmap Scripting Engine user agent in the same second.",
+    "evidence": [
+      "192.168.230.122",
+      "client denied by server configuration",
+      "/var/www/html/HNAP1"
+    ]
+  }
+}

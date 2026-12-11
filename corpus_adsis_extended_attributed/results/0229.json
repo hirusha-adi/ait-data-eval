@@ -1,0 +1,69 @@
+{
+  "event_id": "7b9ad29c51f2e1ae8e9c5c2b1672953f6c6cee46a7db2371e75082f26ed0250e",
+  "alert_id": "7b9ad29c51f2e1ae8e9c5c2b1672953f6c6cee46a7db2371e75082f26ed0250e",
+  "input_sha256": "db58b6a54311594c2273281925788a44fa358a008716b9791cf44579ed203bdb",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM acquired credentials for jward via /lib/systemd/systemd on the harrison intranet server. The account switch is corroborated by harrison_aminer.json line 10091.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for jward via /lib/systemd/systemd. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"jward\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local su and PAM records for jward on the intranet server associate this session with a host account (harrison_aminer.json line 10091).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"jward\""
+          },
+          {
+            "field": "event_message",
+            "quote": "exe=\"/lib/systemd/systemd\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "attacker_change_user"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"jward\"",
+      "exe=\"/lib/systemd/systemd\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for jward via /lib/systemd/systemd. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in harrison_aminer.json line 10091.",
+    "evidence": [
+      "op=PAM:setcred acct=\"jward\"",
+      "exe=\"/lib/systemd/systemd\""
+    ]
+  }
+}

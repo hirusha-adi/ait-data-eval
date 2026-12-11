@@ -1,0 +1,150 @@
+{
+  "event_id": "001ef9057d7f47746f4978fbc09976005c6842d3e41982cc7a95c4af2c4a37b9",
+  "alert_id": "001ef9057d7f47746f4978fbc09976005c6842d3e41982cc7a95c4af2c4a37b9",
+  "input_sha256": "ce3a2e48414c0a72d7e059b2583212df39a6d20fd16335d525dcac159ccc34ff",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The query from 10.229.0.4 carries 3 data labels of 60 characters in numbered fragment 513 of customers_2014.xlsx.",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The transport is UDP to port 53. The A query exposes the filename and numbered payload in the plaintext DNS name.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"proto\":\"UDP\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"53\""
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2014.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "Fragment 513 divides its data into 3 pieces of exactly 60 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.513-."
+        },
+        {
+          "field": "event_message",
+          "quote": "7VInHgiDyUwok4C/Sv3GIxVXajsld9jAkjeDLJSjAvK*/yaU48cedRO9hln0"
+        },
+        {
+          "field": "event_message",
+          "quote": "xzAzFiEdZba4tuGJ8ZKlostq7jYWa7KTZ57pjTglGRjJZxln0Be8sBMeLb7P"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. santos_wazuh.json, line 39196, records fragment 514 from the same client to the same resolver for customers_2014.xlsx.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.513-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2014.xlsx"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The query places part of customers_2014.xlsx inside a name under kiirjekuimkpcrcioastvkeodpnimx.biz, using the name-resolution channel to transfer file contents.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "customers_2014.xlsx"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.513-."
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "Fragment 513 divides its data into 3 pieces of exactly 60 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.513-."
+          },
+          {
+            "field": "event_message",
+            "quote": "7VInHgiDyUwok4C/Sv3GIxVXajsld9jAkjeDLJSjAvK*/yaU48cedRO9hln0"
+          },
+          {
+            "field": "event_message",
+            "quote": "xzAzFiEdZba4tuGJ8ZKlostq7jYWa7KTZ57pjTglGRjJZxln0Be8sBMeLb7P"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. santos_wazuh.json, line 39196, records fragment 514 from the same client to the same resolver for customers_2014.xlsx.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.513-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2014.xlsx"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "3x6-.513-.",
+      "customers_2014.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz",
+      "\"rrtype\":\"A\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "The AIT dnsteal event label matches fragment 513 of customers_2014.xlsx embedded in a DNS A query for kiirjekuimkpcrcioastvkeodpnimx.biz. santos_wazuh.json, line 39196, records fragment 514 from the same client to the same resolver for customers_2014.xlsx.",
+    "evidence": [
+      "3x6-.513-.",
+      "customers_2014.xlsx.kiirjekuimkpcrcioastvkeodpnimx.biz",
+      "\"rrtype\":\"A\""
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "event_id": "00d7743582cef0d7d432ed0854591bf03c15fc0f0fe6c8d4e1cc7adedc6eb7e9",
+  "alert_id": "00d7743582cef0d7d432ed0854591bf03c15fc0f0fe6c8d4e1cc7adedc6eb7e9",
+  "input_sha256": "2e1c7693ca33e42d966343721875c4f94a9ac99dd6b9c0cc18a7a7ab63f31f03",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /wp-includes/blocks/file/_mem_bin as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/wp-includes/blocks/file/_mem_bin was one entry in the DIRB path search identified by AIT. fox_wazuh.json lines 219101 and 219103 show the same client testing /wp-includes/blocks/file/_layouts and /wp-includes/blocks/file/_net.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/blocks/file/_mem_bin HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.17.130.196 actively tested whether /wp-includes/blocks/file/_mem_bin was exposed on the victim site. Apache returned HTTP 404. fox_wazuh.json lines 219101 and 219103 show the same client testing /wp-includes/blocks/file/_layouts and /wp-includes/blocks/file/_net.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.17.130.196"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/blocks/file/_mem_bin HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.17.130.196",
+      "GET /wp-includes/blocks/file/_mem_bin HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.17.130.196 probed /wp-includes/blocks/file/_mem_bin on the intranet site. Apache returned HTTP 404. fox_wazuh.json lines 219101 and 219103 show the same client testing /wp-includes/blocks/file/_layouts and /wp-includes/blocks/file/_net.",
+    "evidence": [
+      "172.17.130.196",
+      "GET /wp-includes/blocks/file/_mem_bin HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

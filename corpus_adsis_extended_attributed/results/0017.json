@@ -1,0 +1,125 @@
+{
+  "event_id": "d87f25d334de9be9b41ff70b4c012a507028aecb6a7d0d213f66a1b0e332bb7e",
+  "alert_id": "d87f25d334de9be9b41ff70b4c012a507028aecb6a7d0d213f66a1b0e332bb7e",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "attacker_change_user",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The session manager opens a session for gmarsh on the shaw intranet host. AIT labels the account change, and alert 0001 records successful use of this account’s credentials.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "auid=1001 ses=417"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The successful systemd USER_START assigned audit session 417 and audit user 1001 to gmarsh. The earlier su authentication on pts/0 ties this session to the labeled account switch. The linked authentication identifies the account as the local su target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "auid=1001 ses=417"
+          }
+        ],
+        "related_event": {
+          "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+          "quote": "acct=\"gmarsh\" exe=\"/bin/su\""
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The successful systemd USER_START assigned audit session 417 and audit user 1001 to gmarsh. The earlier su authentication on pts/0 ties this session to the labeled account switch.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:45.647447+00:00",
+      "request_sha256": "37f76e5d671428aa37ba5ad08905868239a53c8e8b24710426637419b74c23b5",
+      "id": "gen-1794108165-pn8w961EOADnKAxW60Vj",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 605,
+        "completion_tokens": 77,
+        "total_tokens": 682,
+        "cost": 0.001826,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001826,
+          "upstream_inference_prompt_cost": 0.00121,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM session open for user 'gmarsh' via systemd, as recorded in the audit logs. There is no evidence of adversarial activity, credential abuse, or any specific ATT&CK technique. The event is a generic session start and does not indicate malicious behavior on its own.",
+        "techniques": []
+      },
+      "latency_seconds": 1.457
+    }
+  ],
+  "input_sha256": "585c4535d8fbf2bf5a26f0f684597c23b0e09fc9c1f33b06d2d7c1752e3144b9",
+  "started_at": "2026-11-08T03:22:42.183624+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM session open for user 'gmarsh' via systemd, as recorded in the audit logs. There is no evidence of adversarial activity, credential abuse, or any specific ATT&CK technique. The event is a generic session start and does not indicate malicious behavior on its own.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.921,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM session open for user 'gmarsh' via systemd, as recorded in the audit logs. There is no evidence of adversarial activity, credential abuse, or any specific ATT&CK technique. The event is a generic session start and does not indicate malicious behavior on its own."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
+      "auid=1001 ses=417"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:session_open acct=\"gmarsh\" exe=\"/lib/systemd/systemd\" hostname=? addr=? termin"
+    ]
+  }
+}

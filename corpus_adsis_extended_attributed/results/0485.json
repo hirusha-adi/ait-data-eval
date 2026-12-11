@@ -1,0 +1,55 @@
+{
+  "event_id": "01b68d1cd0a179186e4c7a5addf00a9b75300ec42ba2d7a4758be7f2379293f5",
+  "alert_id": "01b68d1cd0a179186e4c7a5addf00a9b75300ec42ba2d7a4758be7f2379293f5",
+  "input_sha256": "2a06a4250d72232babe8ec93900d39cfd1b726671ac6e6540d9b5c3cc44ad1db",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The account dorothy.ellis successfully signed in to IMAP. This is a valid-account telemetry candidate for comparison with malicious logins. The observed behavior matches the mail service baseline.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The named mailbox dorothy.ellis authenticated successfully. This supplies an example of account use, and the repeated local activity supports legitimate access.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "imap-login: Login: user=<dorothy.ellis>"
+          },
+          {
+            "field": "event_message",
+            "quote": "rip=172.19.130.4, lip=172.19.130.4"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "imap-login: Login: user=<dorothy.ellis>",
+      "rip=172.19.130.4, lip=172.19.130.4",
+      "TLS, session="
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Dovecot authenticated the mailbox dorothy.ellis over TLS. Both addresses are 172.19.130.4, indicating a connection local to the mail service. The account and addresses recur outside attack windows in russellmitchell_wazuh.json line 40097 at 2022-01-24 16:05:59 UTC.",
+    "evidence": [
+      "imap-login: Login: user=<dorothy.ellis>",
+      "rip=172.19.130.4, lip=172.19.130.4",
+      "TLS, session="
+    ]
+  }
+}

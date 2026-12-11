@@ -1,0 +1,96 @@
+{
+  "event_id": "310d7266368c2a3eee9ec5906fa66112b533f902884d1cc67d9f6ac0236a8db4",
+  "alert_id": "310d7266368c2a3eee9ec5906fa66112b533f902884d1cc67d9f6ac0236a8db4",
+  "input_sha256": "3c19fe1200f7cb353f9b993629cfeb1bb273c4dc0728f4c872b7bbd6f7f7311b",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "AIT matched the sudo request by jward to escalated_sudo_command. The selected command lists the contents of /home as root.",
+  "techniques": [
+    {
+      "id": "T1548.003",
+      "name": "Sudo and Sudo Caching",
+      "reason": "The auth log identifies sudo as the mechanism that ran the selected command under the root identity.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "sudo:    jward"
+        },
+        {
+          "field": "event_message",
+          "quote": "USER=root ; COMMAND=/bin/ls -l /home"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1083",
+      "name": "File and Directory Discovery",
+      "reason": "The logged ls command enumerates the contents of the /home directory.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "USER=root ; COMMAND=/bin/ls -l /home"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "jward used a privileged execution policy to run a directory listing as root.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "sudo:    jward"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/ls -l /home"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "The logged ls command enumerates the contents of the /home directory.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=/bin/ls -l /home"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "sudo:    jward",
+      "USER=root ; COMMAND=/bin/ls -l /home"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched the sudo request by jward to escalated_sudo_command. The selected command lists the contents of /home as root.",
+    "evidence": [
+      "sudo:    jward",
+      "USER=root ; COMMAND=/bin/ls -l /home"
+    ]
+  }
+}

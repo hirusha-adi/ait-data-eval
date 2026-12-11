@@ -1,0 +1,102 @@
+{
+  "event_id": "0598053e7a131d92fa8fd33ecafca7ff7fe1c8d845c57054ba913ff7964ffd01",
+  "alert_id": "0598053e7a131d92fa8fd33ecafca7ff7fe1c8d845c57054ba913ff7964ffd01",
+  "input_sha256": "747660318b6e5b90713d64d23621794c1557ad948f4dd84177a613eb2d5c2230",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The user agent explicitly identifies the Nmap Scripting Engine. The generated probe path and the same client’s /sdk request in russellmitchell_aminer.json line 508 identify an active web service scan.",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The observed HTTP exchange belongs to the service-enumeration sequence. The user agent explicitly identifies the Nmap Scripting Engine. The generated probe path and the same client’s /sdk request in russellmitchell_aminer.json line 508 identify an active web service scan.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /nmaplowercheck1642996621"
+        },
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The direct interaction with the HTTP service is a probe of a live target during the scenario’s active reconnaissance phase.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /nmaplowercheck1642996621"
+        },
+        {
+          "field": "event_message",
+          "quote": "Nmap Scripting Engine"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The observed HTTP exchange belongs to the service-enumeration sequence. The user agent explicitly identifies the Nmap Scripting Engine. The generated probe path and the same client’s /sdk request in russellmitchell_aminer.json line 508 identify an active web service scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /nmaplowercheck1642996621"
+          },
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The direct interaction with the HTTP service is a probe of a live target during the scenario’s active reconnaissance phase.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /nmaplowercheck1642996621"
+          },
+          {
+            "field": "event_message",
+            "quote": "Nmap Scripting Engine"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /nmaplowercheck1642996621",
+      "Nmap Scripting Engine"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The user agent explicitly identifies the Nmap Scripting Engine. The generated probe path and the same client’s /sdk request in russellmitchell_aminer.json line 508 identify an active web service scan.",
+    "evidence": [
+      "GET /nmaplowercheck1642996621",
+      "Nmap Scripting Engine"
+    ]
+  }
+}

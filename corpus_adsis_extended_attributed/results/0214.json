@@ -1,0 +1,144 @@
+{
+  "event_id": "8392a467e0d505df4d299a8503aed2bbd8603e50f7d39fa94732f05f1f8ca731",
+  "alert_id": "8392a467e0d505df4d299a8503aed2bbd8603e50f7d39fa94732f05f1f8ca731",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "service_scan",
+    "corroboration": {
+      "event_id": "f04d14f9a0a893e1c2bc99fa2d6498eeffe0fabcd8438f039fd459cf1efac3b3",
+      "shared_quotes": [
+        "SURICATA SMTP no server welcome message",
+        "172.21.131.50",
+        "587",
+        "172.21.128.119",
+        "34318"
+      ]
+    },
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "This Wazuh record repeats the same Suricata SMTP alert as AIT-labeled record 0113. The timestamp, endpoints, ports and signature match. The service_scan label supplies Network Service Discovery.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.21.131.50:587 -> 172.21.128.119:34318"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The sensor reports a missing SMTP greeting. The matching Suricata event carries AIT's service_scan label. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.21.131.50:587 -> 172.21.128.119:34318"
+          }
+        ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The paired service_scan record identifies this SMTP exchange as part of the scan used to learn which services were reachable. AIT Table 4 maps the scan to network-information gathering. This sensor alone reports a missing greeting.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.21.131.50:587 -> 172.21.128.119:34318"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The same SMTP exchange appears in AIT-labeled alert 0113. The matching endpoints and timestamp place the missing greeting within the service probes used to select a target.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:16.847446+00:00",
+      "request_sha256": "57a044b906e74c73aec73ed1b95d58f12482dce70269a740ac59bb9ecf7d1cdc",
+      "id": "gen-1794108796-XcluGf68hUnkTSEPCCOm",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 631,
+        "completion_tokens": 74,
+        "total_tokens": 705,
+        "cost": 0.001854,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001854,
+          "upstream_inference_prompt_cost": 0.001262,
+          "upstream_inference_completions_cost": 0.000592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert describes an SMTP connection where no server welcome message was observed. This is a protocol anomaly but does not, by itself, indicate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or other malicious behavior in this single event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.668
+    }
+  ],
+  "input_sha256": "982362023eaca696346d6f74be0db3094d0873edc045ad894b6b60ff4b41e7eb",
+  "started_at": "2026-11-08T03:33:13.606991+00:00",
+  "proposal_response": {
+    "note": "The alert describes an SMTP connection where no server welcome message was observed. This is a protocol anomaly but does not, by itself, indicate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or other malicious behavior in this single event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.909,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert describes an SMTP connection where no server welcome message was observed. This is a protocol anomaly but does not, by itself, indicate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or other malicious behavior in this single event."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "[1:2220006:1] SURICATA SMTP no server welcome message",
+      "SURICATA SMTP no server welcome message",
+      "172.21.131.50:587 -> 172.21.128.119:34318"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The EVE alert on the same mail host matches this fast-log alert’s timestamp, endpoints, ports and SMTP signature. AIT labels that EVE observation, sampled as 0113, service_scan (santos_wazuh.json, lines 108058–108059).",
+    "evidence": [
+      "SMTP no server welcome message",
+      "172.21.131.50:587 -> 172.21.128.119:34318"
+    ]
+  }
+}

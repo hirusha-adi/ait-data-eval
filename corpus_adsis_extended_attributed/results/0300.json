@@ -1,0 +1,98 @@
+{
+  "event_id": "d2fa94949ba01cd5127cdd421d2acac94fe6b422cce289f8ffa4b7c7804f0f55",
+  "alert_id": "d2fa94949ba01cd5127cdd421d2acac94fe6b422cce289f8ffa4b7c7804f0f55",
+  "input_sha256": "c9732ae83463e6604ea6100b1b7e13026baf93b5fd2ed2377084a8a75a2a4faa",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The resolver handled the special version.bind TXT name during the service scan. The original Shaw DNS log (gather/inet-dns/logs/dnsmasq.log, lines 223113–223114) identifies the client as 10.70.33.202. The same client probed SSH on this host six seconds earlier (shaw_aminer.json line 735).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The observed DNS exchange belongs to the service-enumeration sequence. The resolver handled the special version.bind TXT name during the service scan. The original Shaw DNS log (gather/inet-dns/logs/dnsmasq.log, lines 223113–223114) identifies the client as 10.70.33.202. The same client probed SSH on this host six seconds earlier (shaw_aminer.json line 735).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "config version.bind is <TXT>"
+          },
+          {
+            "field": "event_message",
+            "quote": "dnsmasq[21690]"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The direct interaction with the DNS service is a probe of a live target during the scenario’s active reconnaissance phase.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "config version.bind is <TXT>"
+          },
+          {
+            "field": "event_message",
+            "quote": "dnsmasq[21690]"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "Requesting a DNS implementation version sought information about the target host during the recorded service scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "config version.bind is <TXT>"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1592.002",
+        "name": "Software",
+        "reason": "The special version.bind name requests DNS software version information. This line identifies the question and configured TXT record type.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "config version.bind is <TXT>"
+          },
+          {
+            "field": "event_message",
+            "quote": "dnsmasq[21690]"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "config version.bind is <TXT>",
+      "dnsmasq[21690]"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The resolver handled the special version.bind TXT name during the service scan. The original Shaw DNS log (gather/inet-dns/logs/dnsmasq.log, lines 223113–223114) identifies the client as 10.70.33.202. The same client probed SSH on this host six seconds earlier (shaw_aminer.json line 735).",
+    "evidence": [
+      "config version.bind is <TXT>",
+      "dnsmasq[21690]"
+    ]
+  }
+}

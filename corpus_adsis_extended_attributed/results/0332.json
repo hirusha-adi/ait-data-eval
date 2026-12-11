@@ -1,0 +1,76 @@
+{
+  "event_id": "03f1cba0648657ea4ddba00e1f64e15187e8f914652ab1bb51646c1e4966ec7b",
+  "alert_id": "03f1cba0648657ea4ddba00e1f64e15187e8f914652ab1bb51646c1e4966ec7b",
+  "input_sha256": "e8fbf40b888a6937db5e0b9415825d0409e9744013e4239a09d6e34df60d0b62",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The A lookup for p.cpx.to documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for p.cpx.to. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "p.cpx.to"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit A DNS question for p.cpx.to addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "p.cpx.to"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "p.cpx.to",
+      "\"rrtype\":\"A\"",
+      "ET DNS Query for .to TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.70.32.4 asked 10.70.63.254 for A p.cpx.to. The .to rule matched a single short service name. Another client looked up exactly p.cpx.to in wardbeck_wazuh.json, line 18702.",
+    "evidence": [
+      "p.cpx.to",
+      "\"rrtype\":\"A\"",
+      "ET DNS Query for .to TLD"
+    ]
+  }
+}

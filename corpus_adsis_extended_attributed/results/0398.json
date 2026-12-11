@@ -1,0 +1,55 @@
+{
+  "event_id": "04ff80f10ca6f9b095c0d7d2c04cef8e3dd716e2a77f9afa98383aff8f6e7e3d",
+  "alert_id": "04ff80f10ca6f9b095c0d7d2c04cef8e3dd716e2a77f9afa98383aff8f6e7e3d",
+  "input_sha256": "86e49f3aeb65d63e2982e5f912e850d40ee1021748a2473c34d1799b876a05f4",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI hbopenbid.pubmatic.com identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name hbopenbid.pubmatic.com during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "hbopenbid.pubmatic.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "hbopenbid.pubmatic.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names hbopenbid.pubmatic.com. The same client used the same server IP for hbopenbid.pubmatic.com three days earlier (shaw_wazuh.json, line 14797). A connection to g2.gumgum.com in line 49484 places the alert among other advertising traffic.",
+    "evidence": [
+      "hbopenbid.pubmatic.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

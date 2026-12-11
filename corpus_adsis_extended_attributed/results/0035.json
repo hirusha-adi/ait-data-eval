@@ -1,0 +1,140 @@
+{
+  "event_id": "bad821a7c6ee6cfddb952061f8e42850c3aa2db12337b6b0fe0032bbb3280abc",
+  "alert_id": "bad821a7c6ee6cfddb952061f8e42850c3aa2db12337b6b0fe0032bbb3280abc",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "online_cracking",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The Santos firewall saw transaction 1 from the attacker host, 10.229.2.216, to port 44636. Alert 0046 saw the corresponding response at the intranet server. AIT’s online_cracking flow label links the traffic to the brute-force episode. Neither observation contains the initiating request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at inet-firewall precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.229.2.216\""
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Santos firewall saw transaction 1 from the attacker host, 10.229.2.216, to port 44636. Alert 0046 saw the corresponding response at the intranet server. AIT links the flow to the cracking episode. Suricata could not reconstruct the request, so the flow does not identify a password trial or transferred file.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:38.447449+00:00",
+      "request_sha256": "dbe3da6f61f8378b652aafa2c5e51c636926f5349e89cfe4d002dcff736af559",
+      "id": "gen-1794108218-jehk7Ohm8M9aop22ehCa",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 83,
+        "total_tokens": 901,
+        "cost": 0.0023,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0023,
+          "upstream_inference_prompt_cost": 0.001636,
+          "upstream_inference_completions_cost": 0.000664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, specific commands, or process execution. The event is a generic protocol anomaly and does not map directly to a MITRE ATT&CK technique without further context about the nature of the traffic or intent.",
+        "techniques": []
+      },
+      "latency_seconds": 1.507
+    }
+  ],
+  "input_sha256": "6270b8e08f067f0df75c1df8ad408250111e826da051fec976f1d9feba793842",
+  "started_at": "2026-11-08T03:23:35.319114+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, specific commands, or process execution. The event is a generic protocol anomaly and does not map directly to a MITRE ATT&CK technique without further context about the nature of the traffic or intent.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.636,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, specific commands, or process execution. The event is a generic protocol anomaly and does not map directly to a MITRE ATT&CK technique without further context about the nature of the traffic or intent."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/libhtp::request_uri_not_seen",
+      "SURICATA HTTP unable to match response to request",
+      "\"tx_id\":\"1\""
+    ],
+    "ait_event_labels": [
+      "online_cracking"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "9ae03b77fa27fa664f207926b65862d0145ca916108ed4c50e031768ab157fbc",
+        "shared_quote": "\"dest_port\":\"44636\""
+      },
+      {
+        "event_id": "9ae03b77fa27fa664f207926b65862d0145ca916108ed4c50e031768ab157fbc",
+        "shared_quote": "\"src_ip\":\"10.229.2.216\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the online_cracking attack step.",
+    "evidence": [
+      "/libhtp::request_uri_not_seen"
+    ]
+  }
+}

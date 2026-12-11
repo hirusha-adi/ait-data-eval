@@ -1,0 +1,105 @@
+{
+  "event_id": "05968e7c17cf7a235a26f42edca03cff7bf06390adbe261545cfd8dabd40f1e4",
+  "alert_id": "05968e7c17cf7a235a26f42edca03cff7bf06390adbe261545cfd8dabd40f1e4",
+  "input_sha256": "f7962025489e2d7a8bac913a3956b9876f09f6340b264f1b49ff94fcbb650f39",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Apache denied access to the status endpoint /server-status for 10.132.56.81. AIT matched the event to dirb. The same client also requested /server-status in wardbeck_aminer.json line 2943.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /server-status probe to its directory wordlist run. The same client probed /server-status in wardbeck_aminer.json line 2943.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/intranet.hurstwong.wardbeck.info/server-status"
+        },
+        {
+          "field": "event_message",
+          "quote": "[client 10.132.56.81:49666]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache denied access to the status endpoint /server-status for 10.132.56.81. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.hurstwong.wardbeck.info/server-status"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 10.132.56.81:49666]"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "Probing the Apache status endpoint sought information about a feature exposed by the web host. The response documents the attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.hurstwong.wardbeck.info/server-status"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 10.132.56.81:49666]"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1592.002",
+        "name": "Software",
+        "reason": "The guessed path /server-status tests for the Apache status endpoint, a fingerprint of server software or an enabled component.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/intranet.hurstwong.wardbeck.info/server-status"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 10.132.56.81:49666]"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "client denied by server configuration: /var/www/intranet.hurstwong.wardbeck.info/server-status",
+      "[client 10.132.56.81:49666]"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "Apache denied access to the status endpoint /server-status for 10.132.56.81. AIT matched the event to dirb. The same client also requested /server-status in wardbeck_aminer.json line 2943.",
+    "evidence": [
+      "client denied by server configuration: /var/www/intranet.hurstwong.wardbeck.info/server-status",
+      "[client 10.132.56.81:49666]"
+    ]
+  }
+}

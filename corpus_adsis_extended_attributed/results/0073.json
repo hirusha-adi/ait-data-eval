@@ -1,0 +1,141 @@
+{
+  "event_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
+  "alert_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the start of systemd unit magnam to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=magnam comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the start of magnam to DNSteal. The numbered file fragments in alert 0066, about 47 hours and 45 minutes earlier, illustrate the scenario’s automated transfer of payroll_2016.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=magnam comm=\"systemd\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The start of magnam carries AIT’s dnsteal label. The linked query for payroll_2016.xlsx, about 47 hours and 45 minutes earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=magnam comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "a41b012286b1c8c3bf4c7f7ee30d6d5660641852015eb7a8ff297df336d868f5",
+          "quote": "payroll_2016.xlsx"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Systemd recorded a successful start of magnam on the file share. The following audit serial records the same unit stopping (wheeler_aminer.json line 735). AIT links the unit to DNSteal. The transfer in alert 0066 occurred about 47 hours and 45 minutes earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:40.847450+00:00",
+      "request_sha256": "f97da01079644baa11ec493bd9ce044af664b7a54fac5addda8d63b914a78562",
+      "id": "gen-1794108340-sOihBGYnKrumE3dQokeA",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 604,
+        "completion_tokens": 79,
+        "total_tokens": 683,
+        "cost": 0.00184,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00184,
+          "upstream_inference_prompt_cost": 0.001208,
+          "upstream_inference_completions_cost": 0.000632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a systemd service start event for a unit named 'magnam'. There is no evidence of adversarial activity, abuse, or suspicious mechanism in this isolated event. The event_message only confirms a service start, which is a common administrative action. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.419
+    }
+  ],
+  "input_sha256": "88de5623552508e67fb48a49277b58f3d5e79ae3cfaa7555bced3c8b8fcb54c7",
+  "started_at": "2026-11-08T03:25:37.640449+00:00",
+  "proposal_response": {
+    "note": "The alert shows a systemd service start event for a unit named 'magnam'. There is no evidence of adversarial activity, abuse, or suspicious mechanism in this isolated event. The event_message only confirms a service start, which is a common administrative action. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.627,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a systemd service start event for a unit named 'magnam'. There is no evidence of adversarial activity, abuse, or suspicious mechanism in this isolated event. The event_message only confirms a service start, which is a common administrative action. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_START",
+      "unit=magnam comm=\"systemd\"",
+      "res=success"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_START"
+    ]
+  }
+}

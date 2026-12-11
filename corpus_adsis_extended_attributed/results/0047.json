@@ -1,0 +1,140 @@
+{
+  "event_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
+  "alert_id": "bedeb3474f3a041b238d8ec64cab17bd6472cf811ddf673f37e290230c705d3e",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "online_cracking",
+    "mappings": [
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "reason": "The Santos intranet sensor saw transaction 2 on the connection in alert 0046. Alert 0043 captured the corresponding second response at the firewall. AIT’s online_cracking flow label links the traffic to the brute-force episode. Neither observation contains the initiating request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP unable to match response to request"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1110.002",
+        "name": "Password Cracking",
+        "reason": "This unmatched HTTP response at intranet_server precedes the santos intranet server's recorded hash-cracking request by 5.5 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"2\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.229.2.216\""
+          }
+        ],
+        "related_event": {
+          "event_id": "1dc49fb48d23adf5f89c296896a94fa403b61120a286415590fece78bb2a06db",
+          "quote": "wp_meta=WyIuL3dwaGFzaG"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Santos intranet sensor saw transaction 2 on the connection in alert 0046. Alert 0043 captured the corresponding second response at the firewall. AIT links the flow to the cracking episode. Suricata could not reconstruct the request, so the flow does not identify a password trial or transferred file.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:07.247447+00:00",
+      "request_sha256": "4cb09873d4c1f8bf18f70037f0292495681c10e818643efdd5f664cf3672d2d2",
+      "id": "gen-1794108247-4pku7HgdJ4jmBJbmoDXP",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 102,
+        "total_tokens": 920,
+        "cost": 0.002452,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002452,
+          "upstream_inference_prompt_cost": 0.001636,
+          "upstream_inference_completions_cost": 0.000816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show a protocol decoding issue, not a clear adversarial technique. There is no evidence of specific ATT&CK techniques such as exploitation, credential access, or command execution. The anomaly could be due to benign network issues or malformed traffic, but there is insufficient context to attribute this to a specific adversarial technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.888
+    }
+  ],
+  "input_sha256": "4594728c1e50a341cff2cf0a762891df56211d240f88a9eacf1c6ed0ddddd517",
+  "started_at": "2026-11-08T03:24:03.812061+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show a protocol decoding issue, not a clear adversarial technique. There is no evidence of specific ATT&CK techniques such as exploitation, credential access, or command execution. The anomaly could be due to benign network issues or malformed traffic, but there is insufficient context to attribute this to a specific adversarial technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.324,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. The event message and URL show a protocol decoding issue, not a clear adversarial technique. There is no evidence of specific ATT&CK techniques such as exploitation, credential access, or command execution. The anomaly could be due to benign network issues or malformed traffic, but there is insufficient context to attribute this to a specific adversarial technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "/libhtp::request_uri_not_seen",
+      "SURICATA HTTP unable to match response to request",
+      "\"tx_id\":\"2\""
+    ],
+    "ait_event_labels": [
+      "online_cracking"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "f290cf22a73ce5b87a660df181e896baf81eb99e423114414b838c548a0c3f94",
+        "shared_quote": "\"dest_port\":\"44636\""
+      },
+      {
+        "event_id": "f290cf22a73ce5b87a660df181e896baf81eb99e423114414b838c548a0c3f94",
+        "shared_quote": "\"src_ip\":\"10.229.2.216\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the online_cracking attack step.",
+    "evidence": [
+      "/libhtp::request_uri_not_seen"
+    ]
+  }
+}

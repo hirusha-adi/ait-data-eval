@@ -1,0 +1,146 @@
+{
+  "event_id": "ef4938349f5a7a35a993154d0211e2b3156844ce6c6998e75624f54ef60a4163",
+  "alert_id": "ef4938349f5a7a35a993154d0211e2b3156844ce6c6998e75624f54ef60a4163",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the stop of systemd unit put to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=put comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "Alert 0065 recorded DNS fragment 880 of customers_2021.xlsx 2 days, 6 hours, 50 minutes and 34.30 seconds earlier. AIT’s dnsteal label associates the stop of put with the automated transfer. The earlier query identifies a file-transfer sequence in this scenario. The audit event names only systemd and the unit.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=put comm=\"systemd\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "Alert 0065 recorded DNS fragment 880 of customers_2021.xlsx 2 days, 6 hours, 50 minutes and 34.30 seconds earlier. The query establishes the DNS transport used in this scenario. AIT’s dnsteal label links the separate put lifecycle record to that transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=put comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "fd9d786a5abdc61dc3a094ba0d9d9d76da4b02e60b464a4622c93e198eacf723",
+          "quote": "customers_2021.xlsx"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The russellmitchell file share records the stop of put. Alert 0065 recorded DNS fragment 880 of customers_2021.xlsx 2 days, 6 hours, 50 minutes and 34.30 seconds earlier. AIT supplies the connection between the service transition and the transfer.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:48.047439+00:00",
+      "request_sha256": "9623e51905b736004a02aa0700350ad7d506014b2722aa36dea7c67013763321",
+      "id": "gen-1794108288-W92ysv8z2j19FmIiwnIe",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 73,
+        "total_tokens": 676,
+        "cost": 0.00179,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00179,
+          "upstream_inference_prompt_cost": 0.001206,
+          "upstream_inference_completions_cost": 0.000584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful stop of a service (unit=put) by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or modification—only that a service was stopped. No ATT&CK technique is justified based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.678
+    }
+  ],
+  "input_sha256": "06223f1d3dbe13121ac13f954720b7391dcd0a622c85ca6b294fd8318b04e81a",
+  "started_at": "2026-11-08T03:24:45.697142+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful stop of a service (unit=put) by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or modification—only that a service was stopped. No ATT&CK technique is justified based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.029,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful stop of a service (unit=put) by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or modification—only that a service was stopped. No ATT&CK technique is justified based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=put comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "7c6dc2f1fc5f50b87081e4b6238bec75810fbde2e42c4cbc03cf1690c3861979",
+        "shared_quote": "unit=put comm=\"systemd\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
+  }
+}

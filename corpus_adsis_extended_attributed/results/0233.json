@@ -1,0 +1,72 @@
+{
+  "event_id": "00134e3b3a6e09c6231dd06ebe797c731f57bd2d7c3b7d2edb0fd97082763051",
+  "alert_id": "00134e3b3a6e09c6231dd06ebe797c731f57bd2d7c3b7d2edb0fd97082763051",
+  "input_sha256": "82bd58768c3b93bdf458d9c144002ac172016dcafd5be6676fbe640bd949e928",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "10.237.1.238 requested the guessed user-directory path /wp-includes/blocks/code/~amanda and received HTTP 404. AIT matched the event to dirb. The same client also requested /wp-includes/blocks/code/~administrator in harrison_aminer.json line 7438.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /wp-includes/blocks/code/~amanda probe to its directory wordlist run. The same client probed /wp-includes/blocks/code/~administrator in harrison_aminer.json line 7438.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/blocks/code/~amanda"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.237.1.238 requested the guessed user-directory path /wp-includes/blocks/code/~amanda and received HTTP 404. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/blocks/code/~amanda"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /wp-includes/blocks/code/~amanda",
+      "HTTP/1.1\" 404"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "10.237.1.238 requested the guessed user-directory path /wp-includes/blocks/code/~amanda and received HTTP 404. AIT matched the event to dirb. The same client also requested /wp-includes/blocks/code/~administrator in harrison_aminer.json line 7438.",
+    "evidence": [
+      "GET /wp-includes/blocks/code/~amanda",
+      "HTTP/1.1\" 404"
+    ]
+  }
+}

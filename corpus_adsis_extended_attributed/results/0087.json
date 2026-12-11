@@ -1,0 +1,143 @@
+{
+  "event_id": "9ae15192be2d55eb32650d92222a3535396696cd3f72652034f0191cb0cdf0b7",
+  "alert_id": "9ae15192be2d55eb32650d92222a3535396696cd3f72652034f0191cb0cdf0b7",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/1 authentication in alert 0002 records a successful su to jwilkinson from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records jwilkinson listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names jwilkinson on pts/1. The matching pts/1 authentication in alert 0002 records a successful su to jwilkinson from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          }
+        ],
+        "related_event": {
+          "event_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+          "quote": "acct=\"jwilkinson\" exe=\"/bin/su\""
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "jwilkinson queried local sudo permissions from pts/1 after the account switch recorded in alert 0002. The later root command is recorded separately in wilson_wazuh.json line 581362.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:16.847449+00:00",
+      "request_sha256": "45289c252ddec0566e14c1b433c7573697d98aa2355db99f148918ec60c0ee62",
+      "id": "gen-1794108376-1lwHF4Lp00emT15U9qK5",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 591,
+        "completion_tokens": 100,
+        "total_tokens": 691,
+        "cost": 0.001982,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001982,
+          "upstream_inference_prompt_cost": 0.001182,
+          "upstream_inference_completions_cost": 0.0008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user 'jwilkinson' executing the 'sudo' command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is 'list', which is not a standard Linux command, and there is no indication of what it does. No ATT&CK technique can be confidently assigned based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.385
+    }
+  ],
+  "input_sha256": "f077d2e4f62fa71e7e13e5c2a36602715449a50fb080d1a85d67827d32899a34",
+  "started_at": "2026-11-08T03:26:13.441017+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user 'jwilkinson' executing the 'sudo' command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is 'list', which is not a standard Linux command, and there is no indication of what it does. No ATT&CK technique can be confidently assigned based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.792,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'jwilkinson' executing the 'sudo' command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is 'list', which is not a standard Linux command, and there is no indication of what it does. No ATT&CK technique can be confidently assigned based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "USER=root ; COMMAND=list",
+      "jwilkinson : TTY=pts/1"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
+  }
+}

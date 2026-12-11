@@ -1,0 +1,108 @@
+{
+  "event_id": "ac5b234c65d24352fb93904a9ac635d72ee2e4eff3fccb80fb36817dddd3bc7f",
+  "alert_id": "ac5b234c65d24352fb93904a9ac635d72ee2e4eff3fccb80fb36817dddd3bc7f",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "10.182.194.5 attempted TLS to mail.dmz.hallbrown.wilson.com on TCP 443. The decoder could not establish the TLS version. This mail-host connection supplies no DNS record or data-bearing name to tie it to the DNSteal window.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.194.5\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "10.182.194.5 attempted TLS to mail.dmz.hallbrown.wilson.com on TCP 443. The decoder could not establish the TLS version. This mail-host connection supplies no DNS record or data-bearing name to tie it to the DNSteal window.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:33:26.447451+00:00",
+      "request_sha256": "7508dd3b11de4c845f6079f0fd6af419f1d1f40f5d06d8a07756017750d0a5ee",
+      "id": "gen-1794108806-IldEk1kDPDExtH5zEHsY",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 80,
+        "total_tokens": 1026,
+        "cost": 0.002532,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002532,
+          "upstream_inference_prompt_cost": 0.001892,
+          "upstream_inference_completions_cost": 0.00064
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert reports a Suricata detection of an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique.",
+        "techniques": []
+      },
+      "latency_seconds": 1.695
+    }
+  ],
+  "input_sha256": "2f68aac7a0a86c7ea47fcec7312b683cfed222ce2566e0730a8432eba02dae7e",
+  "started_at": "2026-11-08T03:33:23.279759+00:00",
+  "proposal_response": {
+    "note": "This alert reports a Suricata detection of an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.863,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert reports a Suricata detection of an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid handshake message",
+      "mail.dmz.hallbrown.wilson.com",
+      "\"src_ip\":\"10.182.194.5\"",
+      "TLS invalid handshake message"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The web server was contacting the internal mail host on TCP 443. The same two addresses, TLS client fingerprint, hostname and decoder error occur three days before the DNSteal window (wilson_wazuh.json, line 111). This is recurring internal service traffic.",
+    "evidence": [
+      "mail.dmz.hallbrown.wilson.com",
+      "e0ff89ed9185dfb09184797a4c3f2e1c"
+    ]
+  }
+}

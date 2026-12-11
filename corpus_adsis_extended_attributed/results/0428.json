@@ -1,0 +1,36 @@
+{
+  "event_id": "155037a5810abea31aa0e43053c5f50b4cf72080bcbbefc2ff44b8a12a576f6b",
+  "alert_id": "155037a5810abea31aa0e43053c5f50b4cf72080bcbbefc2ff44b8a12a576f6b",
+  "input_sha256": "cd3bd2f343a57d5d9b5f30e6268da412e1cd870340e93dc84d5ec35c3c627cdd",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "collinsbecker-mail freshclam[28558] started the antivirus database updater at 15:07:30 UTC. This is a startup notice with no observed file transfer.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "collinsbecker-mail freshclam[28558]",
+      "ClamAV update process started"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "collinsbecker-mail freshclam[28558] started the antivirus database updater at 15:07:30 UTC. This is a startup notice with no observed file transfer. The same host and updater process also logged the update operation outside attack windows in shaw_wazuh.json line 50383 at 2022-01-29 16:07:30 UTC.",
+    "evidence": [
+      "collinsbecker-mail freshclam[28558]",
+      "ClamAV update process started"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "event_id": "0001f675f6bd7079fc07b2977f555d324088807b5d760e4731cdcff0d1adbef3",
+  "alert_id": "0001f675f6bd7079fc07b2977f555d324088807b5d760e4731cdcff0d1adbef3",
+  "input_sha256": "9f0d4a9da7c3c1435b3d9182c1560f85e6b55b30cbdb05c79c636696729868dc",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The query from 192.168.131.109 carries 2 data labels of 62 characters in numbered fragment 788 of customers_2013.xlsx.",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The transport is UDP to port 53. The A query exposes the filename and numbered payload in the plaintext DNS name.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"proto\":\"UDP\""
+        },
+        {
+          "field": "event_message",
+          "quote": "\"dest_port\":\"53\""
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx.db-21.greer.biz"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "Fragment 788 divides its data into 2 pieces of exactly 62 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.788-."
+        },
+        {
+          "field": "event_message",
+          "quote": "WDV2Pf8NTt9q4ElZPdFDxwtZ**rmitmLzvxFR0wpbQUGPMdzkpJDiiLjikVBxA"
+        },
+        {
+          "field": "event_message",
+          "quote": "NVqrnvojVAMSiAnyT7A3WS9xAQ3JiqGABQRADgXMC2fjrqT5lZAG4s48PW1YIL"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. harrison_wazuh.json, line 1873, records fragment 787 from the same client to the same resolver for customers_2013.xlsx.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.788-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The query places part of customers_2013.xlsx inside a name under db-21.greer.biz, using the name-resolution channel to transfer file contents.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.788-."
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "Fragment 788 divides its data into 2 pieces of exactly 62 characters each before the filename suffix. These bounded pieces fit the transfer into DNS labels.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.788-."
+          },
+          {
+            "field": "event_message",
+            "quote": "WDV2Pf8NTt9q4ElZPdFDxwtZ**rmitmLzvxFR0wpbQUGPMdzkpJDiiLjikVBxA"
+          },
+          {
+            "field": "event_message",
+            "quote": "NVqrnvojVAMSiAnyT7A3WS9xAQ3JiqGABQRADgXMC2fjrqT5lZAG4s48PW1YIL"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The embedded sequence counter and consecutive file fragments identify a repeated, automated transfer. harrison_wazuh.json, line 1873, records fragment 787 from the same client to the same resolver for customers_2013.xlsx.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.788-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "3x6-.788-.",
+      "customers_2013.xlsx.db-21.greer.biz",
+      "\"rrtype\":\"A\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "The AIT dnsteal event label matches fragment 788 of customers_2013.xlsx embedded in a DNS A query for db-21.greer.biz. harrison_wazuh.json, line 1873, records fragment 787 from the same client to the same resolver for customers_2013.xlsx.",
+    "evidence": [
+      "3x6-.788-.",
+      "customers_2013.xlsx.db-21.greer.biz",
+      "\"rrtype\":\"A\""
+    ]
+  }
+}

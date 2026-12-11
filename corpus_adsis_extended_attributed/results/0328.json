@@ -1,0 +1,76 @@
+{
+  "event_id": "0061bb4f96643e624224455d5b9bc047fa1c92592583a98d9785f1830bb5813c",
+  "alert_id": "0061bb4f96643e624224455d5b9bc047fa1c92592583a98d9785f1830bb5813c",
+  "input_sha256": "abf9a23c3c363146f9d8e5a4cb06b0f6347b3c468ab0d27162888b6af503498b",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The AAAA lookup for jp.popin.cc documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for jp.popin.cc. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "jp.popin.cc"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit AAAA DNS question for jp.popin.cc addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jp.popin.cc"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "jp.popin.cc",
+      "\"rrtype\":\"AAAA\"",
+      "ET DNS Query for .cc TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.229.0.4 asked 10.229.255.254 for AAAA jp.popin.cc. The query requests the IPv6 address of a named popin.cc host. Other baseline records in the sample resolve the api and log hosts in this domain.",
+    "evidence": [
+      "jp.popin.cc",
+      "\"rrtype\":\"AAAA\"",
+      "ET DNS Query for .cc TLD"
+    ]
+  }
+}

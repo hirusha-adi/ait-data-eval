@@ -1,0 +1,143 @@
+{
+  "event_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
+  "alert_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/0 authentication in alert 0001 records a successful su to gmarsh from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records gmarsh listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names gmarsh on pts/0. The matching pts/0 authentication in alert 0001 records a successful su to gmarsh from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          }
+        ],
+        "related_event": {
+          "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+          "quote": "acct=\"gmarsh\" exe=\"/bin/su\""
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "gmarsh queried local sudo permissions from pts/0 after the account switch recorded in alert 0001. The later root command is recorded separately in shaw_wazuh.json line 50079.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:14.447448+00:00",
+      "request_sha256": "1d268e31e90eaf574f5e1f3d60dafc592b1dff31322125bec824696319dc6209",
+      "id": "gen-1794108374-3ROBFS75ucRLlm0pThIn",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 591,
+        "completion_tokens": 79,
+        "total_tokens": 670,
+        "cost": 0.001814,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001814,
+          "upstream_inference_prompt_cost": 0.001182,
+          "upstream_inference_completions_cost": 0.000632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user 'gmarsh' executing a sudo command for the first time, but the command executed is simply 'list'. There is no evidence of adversarial or suspicious activity, privilege escalation, or credential abuse based solely on this event. The use of sudo alone does not indicate malicious behavior without further context.",
+        "techniques": []
+      },
+      "latency_seconds": 1.374
+    }
+  ],
+  "input_sha256": "764155311842a1d44f6e74a51b6c335bd6154daf879fa4a2f59d11bd9cf3b1f4",
+  "started_at": "2026-11-08T03:26:10.952332+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user 'gmarsh' executing a sudo command for the first time, but the command executed is simply 'list'. There is no evidence of adversarial or suspicious activity, privilege escalation, or credential abuse based solely on this event. The use of sudo alone does not indicate malicious behavior without further context.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.87,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'gmarsh' executing a sudo command for the first time, but the command executed is simply 'list'. There is no evidence of adversarial or suspicious activity, privilege escalation, or credential abuse based solely on this event. The use of sudo alone does not indicate malicious behavior without further context."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "USER=root ; COMMAND=list",
+      "gmarsh : TTY=pts/0"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
+  }
+}

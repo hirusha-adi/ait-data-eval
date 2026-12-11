@@ -1,0 +1,74 @@
+{
+  "event_id": "2e2521c116e404c4cb47c12823651929c0f2233038516727b788d80fafcb4b53",
+  "alert_id": "2e2521c116e404c4cb47c12823651929c0f2233038516727b788d80fafcb4b53",
+  "input_sha256": "c9f44b4f9263559e0bd2901a7b33d1bdf500d82d9b48c71aa57433ebf3e89b24",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /_mem_bin as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/_mem_bin was one entry in the DIRB path search identified by AIT. shaw_wazuh.json lines 45108 and 45110 show the same client testing /_includes and /_mmserverscripts.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /_mem_bin HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.24.249.224 actively tested whether /_mem_bin was exposed on the victim site. Apache returned HTTP 404. shaw_wazuh.json lines 45108 and 45110 show the same client testing /_includes and /_mmserverscripts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.24.249.224"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /_mem_bin HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.24.249.224",
+      "GET /_mem_bin HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.24.249.224 probed /_mem_bin on the intranet site. Apache returned HTTP 404. shaw_wazuh.json lines 45108 and 45110 show the same client testing /_includes and /_mmserverscripts.",
+    "evidence": [
+      "172.24.249.224",
+      "GET /_mem_bin HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

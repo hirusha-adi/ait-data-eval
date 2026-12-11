@@ -1,0 +1,55 @@
+{
+  "event_id": "03c6fb93a461d6df9a05aa8e37c7a7a18e184b71285973e61626120c498504ef",
+  "alert_id": "03c6fb93a461d6df9a05aa8e37c7a7a18e184b71285973e61626120c498504ef",
+  "input_sha256": "a173a14142442d362eb555aa6eda74fc4a358e967963c715c3e3607393d1a7f5",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI www.nicovideo.jp identifies the named service on this legitimate TLS connection. Suricata matched ET HUNTING Possible COVID-19 Domain in SSL Certificate M2.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name www.nicovideo.jp during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "www.nicovideo.jp"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "www.nicovideo.jp",
+      "ET HUNTING Possible COVID-19 Domain in SSL Certificate M2",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names www.nicovideo.jp. The server presented a *.nicovideo.jp certificate issued to DWANGO. The client also looked up nicovideo.cdn.nimg.jp and res.ads.nicovideo.jp in santos_wazuh.json, lines 76714 and 76717. These transactions identify a visit to the video site.",
+    "evidence": [
+      "www.nicovideo.jp",
+      "ET HUNTING Possible COVID-19 Domain in SSL Certificate M2",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

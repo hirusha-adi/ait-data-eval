@@ -1,0 +1,141 @@
+{
+  "event_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
+  "alert_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the stop of systemd unit officia to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=officia comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the stop of officia to DNSteal. The numbered file fragments in alert 0077, about 46 hours and 12 minutes earlier, illustrate the scenario’s automated transfer of customers_2018.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=officia comm=\"systemd\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The stop of officia carries AIT’s dnsteal label. The linked query for customers_2018.xlsx, about 46 hours and 12 minutes earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=officia comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
+          "quote": "customers_2018.xlsx"
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Systemd recorded a successful stop of officia on the file share. The events in wardbeck_aminer.json lines 739 and 740 record the same unit starting and stopping four milliseconds apart. AIT links the unit to DNSteal. The transfer in alert 0077 occurred about 46 hours and 12 minutes earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:04.847448+00:00",
+      "request_sha256": "2619749d7e7c220e589bbd5f23d012d8c4b4d8cb394a17aea707a01cdc47b20d",
+      "id": "gen-1794108304-iiZeNuFd8vIRDEERW7Vs",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 604,
+        "completion_tokens": 77,
+        "total_tokens": 681,
+        "cost": 0.001824,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001824,
+          "upstream_inference_prompt_cost": 0.001208,
+          "upstream_inference_completions_cost": 0.000616
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.35
+    }
+  ],
+  "input_sha256": "ffe52e82083dff15b1252563b6b3ec52b966291daf304629dbe7fb02a2e616d6",
+  "started_at": "2026-11-08T03:25:01.798063+00:00",
+  "proposal_response": {
+    "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.4,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=officia comm=\"systemd\"",
+      "res=success"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wardbeck scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
+  }
+}

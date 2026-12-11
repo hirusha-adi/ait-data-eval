@@ -1,0 +1,262 @@
+{
+  "event_id": "0bce19b4e55386f96c33d5add54f2e2928ec458e57b3bf492bcff1693aad0647",
+  "alert_id": "0bce19b4e55386f96c33d5add54f2e2928ec458e57b3bf492bcff1693aad0647",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The client at 172.17.130.196 actively requested /wp-content/themes/go/dist/images/.hta_ from the web server. AIT classifies the request as part of its Dirb directory scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 in the WordPress theme’s images subtree. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "Apache returned 403 in the WordPress theme’s images subtree. The requests in fox_aminer.json lines 9697–9701 show the directory probe followed by guesses for hidden access-control filenames. The sequence corroborates the use of a path wordlist.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The request tests which paths the intranet server exposes. Apache returned 403 in the WordPress theme’s images subtree. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    }
+  ],
+  "note": "Apache returned 403 in the WordPress theme’s images subtree. The requests in fox_aminer.json lines 9697–9701 show the directory probe followed by guesses for hidden access-control filenames. These requests identify the paths tested and the access responses visible to the scanner.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:14.447449+00:00",
+      "request_sha256": "4f575240b5f229674b84a41e0f2d14abc882b03c16dd8981cb749138614d59b6",
+      "id": "gen-1794108494-5DGTd1BGWAXxzamg0e7D",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 614,
+        "completion_tokens": 173,
+        "total_tokens": 787,
+        "cost": 0.002612,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002612,
+          "upstream_inference_prompt_cost": 0.001228,
+          "upstream_inference_completions_cost": 0.001384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a single HTTP GET request for a suspiciously named file \".hta_\" within a WordPress theme directory, resulting in a 403 Forbidden response. There is no evidence of successful exploitation, command execution, or credential use. The event is limited to a web request for a potentially malicious or probing file.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+              }
+            ],
+            "id": "T1595",
+            "reason": "The request for a hidden or suspicious file (.hta_) in a web-accessible directory may indicate reconnaissance or probing for files that could be used for further exploitation."
+          }
+        ]
+      },
+      "latency_seconds": 1.989
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:28:19.247450+00:00",
+      "request_sha256": "58f681333bf124cbe72df2babbc8b4c12f43303b8d27b09f9599d800322c2525",
+      "id": "gen-1794108499-L0fDryDBsmCbbEVYLBsw",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 999,
+        "completion_tokens": 229,
+        "total_tokens": 1228,
+        "cost": 0.00383,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00383,
+          "upstream_inference_prompt_cost": 0.001998,
+          "upstream_inference_completions_cost": 0.001832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows an HTTP GET request for a suspicious file path (\"/wp-content/themes/go/dist/images/.hta_\") that resulted in a 403 Forbidden response. The request uses an outdated user agent string, which is sometimes used in automated scanning. There is no evidence of successful exploitation or further activity. The evidence supports only the possibility of active scanning or probing for files, not exploitation or other techniques. No process or command information is present.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "172.17.130.196 - - [18/Jan/2022:12:34:39 +0000] \"GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+              }
+            ],
+            "id": "T1595",
+            "reason": "The HTTP GET request for a hidden or suspicious file path (\".hta_\") is consistent with active scanning or probing for files or vulnerabilities on a web server."
+          }
+        ]
+      },
+      "latency_seconds": 2.459
+    }
+  ],
+  "input_sha256": "d54526283f32bb0fb73b024ab813408cef2ad49a546e706278cca4a5b725cb2b",
+  "started_at": "2026-11-08T03:28:11.949850+00:00",
+  "proposal_response": {
+    "note": "The alert shows a single HTTP GET request for a suspiciously named file \".hta_\" within a WordPress theme directory, resulting in a 403 Forbidden response. There is no evidence of successful exploitation, command execution, or credential use. The event is limited to a web request for a potentially malicious or probing file.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+          }
+        ],
+        "id": "T1595",
+        "reason": "The request for a hidden or suspicious file (.hta_) in a web-accessible directory may indicate reconnaissance or probing for files that could be used for further exploitation."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+        }
+      ],
+      "id": "T1595",
+      "reason": "The request for a hidden or suspicious file (.hta_) in a web-accessible directory may indicate reconnaissance or probing for files that could be used for further exploitation.",
+      "name": "Active Scanning"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows an HTTP GET request for a suspicious file path (\"/wp-content/themes/go/dist/images/.hta_\") that resulted in a 403 Forbidden response. The request uses an outdated user agent string, which is sometimes used in automated scanning. There is no evidence of successful exploitation or further activity. The evidence supports only the possibility of active scanning or probing for files, not exploitation or other techniques. No process or command information is present.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.17.130.196 - - [18/Jan/2022:12:34:39 +0000] \"GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The HTTP GET request for a hidden or suspicious file path (\".hta_\") is consistent with active scanning or probing for files or vulnerabilities on a web server."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1595"
+  ],
+  "latency_seconds": 9.757,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.17.130.196 - - [18/Jan/2022:12:34:39 +0000] \"GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1\" 403 366 \"-\" \"Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)\""
+          }
+        ],
+        "id": "T1595",
+        "reason": "The HTTP GET request for a hidden or suspicious file path (\".hta_\") is consistent with active scanning or probing for files or vulnerabilities on a web server.",
+        "name": "Active Scanning"
+      }
+    ],
+    "note": "The alert shows an HTTP GET request for a suspicious file path (\"/wp-content/themes/go/dist/images/.hta_\") that resulted in a 403 Forbidden response. The request uses an outdated user agent string, which is sometimes used in automated scanning. There is no evidence of successful exploitation or further activity. The evidence supports only the possibility of active scanning or probing for files, not exploitation or other techniques. No process or command information is present."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1",
+      "HTTP/1.1\" 403"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the dirb attack step.",
+    "evidence": [
+      "GET /wp-content/themes/go/dist/images/.hta_ HTTP/1.1"
+    ]
+  }
+}

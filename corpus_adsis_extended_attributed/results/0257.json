@@ -1,0 +1,72 @@
+{
+  "event_id": "01f5bb113620f58b618c6abd3f130317edbec57f6aa479b93b144940c9be5efe",
+  "alert_id": "01f5bb113620f58b618c6abd3f130317edbec57f6aa479b93b144940c9be5efe",
+  "input_sha256": "26ce0a95b7bd4d7f76746dd05f6369e7912171ba84c271194139141019f5dae5",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "10.132.56.81 requested the guessed user-directory path /~guest and received HTTP 404. AIT matched the event to dirb. The same client also requested /~ftp in wardbeck_aminer.json line 2911.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /~guest probe to its directory wordlist run. The same client probed /~ftp in wardbeck_aminer.json line 2911.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /~guest"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.132.56.81 requested the guessed user-directory path /~guest and received HTTP 404. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /~guest"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /~guest",
+      "HTTP/1.1\" 404"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "10.132.56.81 requested the guessed user-directory path /~guest and received HTTP 404. AIT matched the event to dirb. The same client also requested /~ftp in wardbeck_aminer.json line 2911.",
+    "evidence": [
+      "GET /~guest",
+      "HTTP/1.1\" 404"
+    ]
+  }
+}

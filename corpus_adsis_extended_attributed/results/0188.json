@@ -1,0 +1,130 @@
+{
+  "event_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
+  "alert_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The response served a JavaScript resource requested by a browser. The decoded flow supplies no evidence of endpoint commands or adversarial execution.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/kayak-i-frame-loader.js"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"gaps\":true"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"protocol\":\"HTTP/1.1\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "HTTP/1.1 and the named JavaScript resource identify a web transfer. Suricata marked gaps for the file, limiting what can be inferred about its contents.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/kayak-i-frame-loader.js"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"gaps\":true"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"protocol\":\"HTTP/1.1\""
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Firefox made an HTTP GET for the Kayak affiliate loader. Suricata reported a chunk-length anomaly and gaps in the file observation.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:09.647450+00:00",
+      "request_sha256": "2980dfa6f63509ca9b2e1c330db40f6593b6d059f1e6b103180a8d5b69d19fc5",
+      "id": "gen-1794108729-j42G3HypOtU1eDusw1iu",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 88,
+        "total_tokens": 1030,
+        "cost": 0.002588,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002588,
+          "upstream_inference_prompt_cost": 0.001884,
+          "upstream_inference_completions_cost": 0.000704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present.",
+        "techniques": []
+      },
+      "latency_seconds": 1.604
+    }
+  ],
+  "input_sha256": "220a2d15a98f11854d929444de66599e906674d4d985afe021194db86f5da6f4",
+  "started_at": "2026-11-08T03:32:06.421590+00:00",
+  "proposal_response": {
+    "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.83,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique. The HTTP status is 200, and the file transfer has gaps, but this alone does not establish a technique. No explicit adversarial action or mechanism is present."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA HTTP invalid response chunk len",
+      "/kayak-i-frame-loader.js",
+      "\"gaps\":true",
+      "\"protocol\":\"HTTP/1.1\""
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Firefox followed the viagens.com.br referrer to fetch a named affiliate JavaScript resource. The server returned 200. Suricata flagged the HTTP chunk framing on this browsing transaction.",
+    "evidence": [
+      "viagenscombr.affiliate.kayak.com",
+      "/kayak-i-frame-loader.js",
+      "http://viagens.com.br/"
+    ]
+  }
+}

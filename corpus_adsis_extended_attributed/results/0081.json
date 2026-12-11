@@ -1,0 +1,169 @@
+{
+  "event_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
+  "alert_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The companion command establishes access to the system password-hash database. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "wheeler_wazuh.json line 598658 identifies the file that kford read as root on pts/2, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 17:52:10 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:02.447447+00:00",
+      "request_sha256": "7f8db3015fe1bb7571646daa872387a9fa064be4bf4213d583d3686e5d82fe03",
+      "id": "gen-1794108362-reZOZzZJUVxvWYBd49Qx",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 76,
+        "total_tokens": 688,
+        "cost": 0.001832,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001832,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000608
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.354
+    }
+  ],
+  "input_sha256": "ab26734844e5dad401ba49adef022591a71190e64d7378a2e7f9b3cb0a42443b",
+  "started_at": "2026-11-08T03:25:59.401990+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.399,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=CRED_DISP",
+      "acct=\"root\" exe=\"/usr/bin/sudo\"",
+      "pid=6907 uid=0",
+      "terminal=/dev/pts/2 res=success"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "type=CRED_DISP"
+    ]
+  }
+}

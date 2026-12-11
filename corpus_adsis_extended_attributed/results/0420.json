@@ -1,0 +1,68 @@
+{
+  "event_id": "6f0ac4e21a67c3058a237e58e5ca08b1318e8cb41394acb4ef482497ebce923d",
+  "alert_id": "6f0ac4e21a67c3058a237e58e5ca08b1318e8cb41394acb4ef482497ebce923d",
+  "input_sha256": "deaa74b39ebe52ef0161edf70eb0c1f43581bbdc30abc861a74fa3e58b61ccfc",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM recorded su opening the gmarsh account from UID 33. shaw_wazuh.json line 50066 records the switch from www-data to gmarsh on pts/0.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The source and destination identities were Unix users on the same intranet host. shaw_wazuh.json line 50066 records the switch from www-data to gmarsh on pts/0.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "session opened for user gmarsh by (uid=33)"
+        },
+        {
+          "field": "event_message",
+          "quote": "pam_unix(su:session)"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The intranet account gmarsh was used in the attacker’s identity change. shaw_wazuh.json line 50066 records the switch from www-data to gmarsh on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user gmarsh by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "pam_unix(su:session)",
+      "session opened for user gmarsh by (uid=33)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this event attacker_change_user. PAM recorded su opening the gmarsh account from UID 33. shaw_wazuh.json line 50066 records the switch from www-data to gmarsh on pts/0.",
+    "evidence": [
+      "pam_unix(su:session)",
+      "session opened for user gmarsh by (uid=33)"
+    ]
+  }
+}

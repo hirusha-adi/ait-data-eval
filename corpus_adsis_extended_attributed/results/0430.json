@@ -1,0 +1,38 @@
+{
+  "event_id": "5ffb88c578bc4c47621aec9e01e0796468d6aa2bc66278239dcf39f4b920aa83",
+  "alert_id": "5ffb88c578bc4c47621aec9e01e0796468d6aa2bc66278239dcf39f4b920aa83",
+  "input_sha256": "94e3f681d639614826d7a2ffb00fa4927d9facad6c5515d043c2181396d73ec2",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "AppArmor processed the DHCP client policy for /sbin/dhclient on internal_share. The decoded process title names /etc/apparmor.d/sbin.dhclient.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/sbin/dhclient\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "AppArmor processed the DHCP client policy for /sbin/dhclient on internal_share. The decoded process title names /etc/apparmor.d/sbin.dhclient. The status operation is consistent with loading the packaged profile in the AIT background period.",
+    "evidence": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/sbin/dhclient\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ]
+  }
+}

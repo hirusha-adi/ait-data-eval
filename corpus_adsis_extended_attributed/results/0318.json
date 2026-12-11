@@ -1,0 +1,55 @@
+{
+  "event_id": "08ccd909a3a85560724c5c9523fbbda55a50be2e31b920ef8ede92b3d001050d",
+  "alert_id": "08ccd909a3a85560724c5c9523fbbda55a50be2e31b920ef8ede92b3d001050d",
+  "input_sha256": "b198df3acb16bbd986611b1ef672668d6fa8de8dd2811db7660928ba29ecb230",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI fls-eu.amazon.de identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name fls-eu.amazon.de during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "fls-eu.amazon.de"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "fls-eu.amazon.de",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names fls-eu.amazon.de. The client also opened TLS to unagi.amazon.de in fox_wazuh.json, line 446705, and the same fls-eu.amazon.de handshake alert appears during baseline activity in wardbeck_wazuh.json, line 1814. The pattern fits a browsing session on Amazon.",
+    "evidence": [
+      "fls-eu.amazon.de",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

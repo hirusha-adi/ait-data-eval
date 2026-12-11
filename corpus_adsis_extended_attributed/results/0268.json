@@ -1,0 +1,72 @@
+{
+  "event_id": "0fcfa7b246cb154ef7a749a0ca818c7bbbd640b8aaaed74cea88dd09f09e7e0e",
+  "alert_id": "0fcfa7b246cb154ef7a749a0ca818c7bbbd640b8aaaed74cea88dd09f09e7e0e",
+  "input_sha256": "761c64fb0305d457843ae85a999464e73873ba41a8a9c4f7c08cd11374475782",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+  "techniques": [
+    {
+      "id": "T1548.003",
+      "name": "Sudo and Sudo Caching",
+      "reason": "The sudo list operation queries the commands this user may run with elevated privileges.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "sudo:    jhall"
+        },
+        {
+          "field": "event_message",
+          "quote": "USER=root ; COMMAND=list"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "jhall queried the root elevation policy through sudo before a privileged read logged in russellmitchell_aminer.json line 3892.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "sudo:    jhall"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "sudo:    jhall",
+      "USER=root ; COMMAND=list"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched the sudo request by jhall to escalated_sudo_command. The request lists the sudo privileges available to that user.",
+    "evidence": [
+      "sudo:    jhall",
+      "USER=root ; COMMAND=list"
+    ]
+  }
+}

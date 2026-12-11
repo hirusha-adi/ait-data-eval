@@ -1,0 +1,318 @@
+{
+  "event_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
+  "alert_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A]"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx"
+          }
+        ]
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for customers_2017.xlsx carries fragment 596 in 4 data labels of 35 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx"
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The AIT scenario describes a process that reads and sends file chunks. In russellmitchell_aminer.json, lines 31 and 39 show this client sending consecutive fragments 596 and 597 of the same spreadsheet to the same domain.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx.email-19.kennedy-mendoza.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.230.4"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "query[A]"
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2017.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The DNS name for customers_2017.xlsx carries fragment 596 in 4 data labels of 35 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.596-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2017.xlsx"
+        }
+      ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "The AIT scenario describes a process that reads and sends file chunks. In russellmitchell_aminer.json, lines 31 and 39 show this client sending consecutive fragments 596 and 597 of the same spreadsheet to the same domain.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.596-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2017.xlsx.email-19.kennedy-mendoza.info"
+        },
+        {
+          "field": "event_message",
+          "quote": "from 192.168.230.4"
+        }
+      ]
+    }
+  ],
+  "note": "The DNS question carries fragment 596 of customers_2017.xlsx. The same client sent fragment 597 to the same domain 22 seconds later, consistent with AIT’s automated DNSteal transfer.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:28.847450+00:00",
+      "request_sha256": "d7a228cbd485909dab9818e66d8d7d112ef66707cba7f1322606c9e4aee341fb",
+      "id": "gen-1794108688-NkGss4BB9pahImYLCXrb",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 690,
+        "completion_tokens": 329,
+        "total_tokens": 1019,
+        "cost": 0.004012,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004012,
+          "upstream_inference_prompt_cost": 0.00138,
+          "upstream_inference_completions_cost": 0.002632
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a file name (customers_2017.xlsx) and other encoded data. This pattern is often associated with data exfiltration attempts via DNS tunneling, but there is no direct evidence of successful exfiltration or command and control. The evidence is limited to a single DNS query log entry.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a suspiciously long and structured subdomain, including what appears to be a file name, which is indicative of potential data exfiltration over an alternative protocol such as DNS."
+          }
+        ]
+      },
+      "latency_seconds": 2.492
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:31:33.647456+00:00",
+      "request_sha256": "9d9bf74abc8bd65ba3f33dd5a13b277a3a08965e9e5ec453a00839cea4260b40",
+      "id": "gen-1794108693-jFZHCbO2x3ElYFClkccr",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1122,
+        "completion_tokens": 325,
+        "total_tokens": 1447,
+        "cost": 0.004844,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004844,
+          "upstream_inference_prompt_cost": 0.002244,
+          "upstream_inference_completions_cost": 0.0026
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2017.xlsx') and an email-like string. This pattern is consistent with data exfiltration over DNS, as described in T1048. There is no evidence of other techniques or context about the broader activity.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+              }
+            ],
+            "id": "T1048",
+            "reason": "The DNS query contains a suspiciously structured subdomain with what appears to be a filename and email, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol."
+          }
+        ]
+      },
+      "latency_seconds": 2.571
+    }
+  ],
+  "input_sha256": "e84d753bb7654b2375f7c85b27aa045cdc08c8da5fe29eff71a3baadac51ec50",
+  "started_at": "2026-11-08T03:31:25.455115+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a suspiciously crafted domain name containing what appears to be a file name (customers_2017.xlsx) and other encoded data. This pattern is often associated with data exfiltration attempts via DNS tunneling, but there is no direct evidence of successful exfiltration or command and control. The evidence is limited to a single DNS query log entry.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously long and structured subdomain, including what appears to be a file name, which is indicative of potential data exfiltration over an alternative protocol such as DNS."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+        }
+      ],
+      "id": "T1048",
+      "reason": "The DNS query contains a suspiciously long and structured subdomain, including what appears to be a file name, which is indicative of potential data exfiltration over an alternative protocol such as DNS.",
+      "name": "Exfiltration Over Alternative Protocol"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2017.xlsx') and an email-like string. This pattern is consistent with data exfiltration over DNS, as described in T1048. There is no evidence of other techniques or context about the broader activity.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously structured subdomain with what appears to be a filename and email, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1048"
+  ],
+  "latency_seconds": 10.764,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4"
+          }
+        ],
+        "id": "T1048",
+        "reason": "The DNS query contains a suspiciously structured subdomain with what appears to be a filename and email, suggesting possible exfiltration of data over DNS, which matches the definition of Exfiltration Over Alternative Protocol.",
+        "name": "Exfiltration Over Alternative Protocol"
+      }
+    ],
+    "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2017.xlsx') and an email-like string. This pattern is consistent with data exfiltration over DNS, as described in T1048. There is no evidence of other techniques or context about the broader activity."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[A]",
+      "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu",
+      "customers_2017.xlsx",
+      "3x6-.596-.",
+      "customers_2017.xlsx.email-19.kennedy-mendoza.info",
+      "from 192.168.230.4"
+    ],
+    "ait_event_labels": [],
+    "corroboration": [
+      {
+        "event_id": "28fc1bdbdb4237922b2881ce5a474dc96f458d444641b1c74f9152a201f30e1e",
+        "shared_quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info",
+        "same_timestamp": true
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "evidence_review",
+    "reason": "The DNS question carries fragment 596 of customers_2017.xlsx. AIT-labeled alert 0050 records the identical encoded name at the forwarding resolver in the same second. The client sent fragment 597 of the same spreadsheet 22 seconds later (russellmitchell_aminer.json, lines 31, 36 and 39).",
+    "evidence": [
+      "3x6-.596-.",
+      "customers_2017.xlsx.email-19.kennedy-mendoza.info"
+    ]
+  }
+}

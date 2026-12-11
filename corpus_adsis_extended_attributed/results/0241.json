@@ -1,0 +1,68 @@
+{
+  "event_id": "0bb59794e06aaf0d720c893f6976106e330eba1e2c434a6902df28cb35b896f1",
+  "alert_id": "0bb59794e06aaf0d720c893f6976106e330eba1e2c434a6902df28cb35b896f1",
+  "input_sha256": "bc39d51cb4158dafd9093b0cff28317475551a3793a5253a2d6581dfc44a755b",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM acquired credentials for gmorgan via /bin/su on the santos intranet server. The account switch is corroborated by santos_aminer.json line 4163.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for gmorgan on the intranet server associate this session with a host account (santos_aminer.json line 4163).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "op=PAM:setcred acct=\"gmorgan\""
+        },
+        {
+          "field": "event_message",
+          "quote": "exe=\"/bin/su\""
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM acquired credentials for gmorgan via /bin/su. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "op=PAM:setcred acct=\"gmorgan\""
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "op=PAM:setcred acct=\"gmorgan\"",
+      "exe=\"/bin/su\""
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM acquired credentials for gmorgan via /bin/su. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in santos_aminer.json line 4163.",
+    "evidence": [
+      "op=PAM:setcred acct=\"gmorgan\"",
+      "exe=\"/bin/su\""
+    ]
+  }
+}

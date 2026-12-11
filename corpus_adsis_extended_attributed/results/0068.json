@@ -1,0 +1,300 @@
+{
+  "event_id": "a7b15bc2868160115f601887caeface632c16aad390a96b07612673b6473bf7f",
+  "alert_id": "a7b15bc2868160115f601887caeface632c16aad390a96b07612673b6473bf7f",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The queried name carries part of VasquezWangAndFox.docx to the DNS suffix kiirjekuimkpcrcioastvkeodpnimx.biz. AIT identifies this file transfer as a channel separate from command and control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "3x6-.44-."
+          }
+        ]
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The DNS name for VasquezWangAndFox.docx carries fragment 44 in 3 data labels of 61 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.44-."
+          },
+          {
+            "field": "event_message",
+            "quote": "VasquezWangAndFox.docx"
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "DNSteal assigns fragment 44 to VasquezWangAndFox.docx. The same file-share IP 192.168.104.218 sent fragments 43 and 45 of this document immediately before and after this request (santos_wazuh.json lines 85358 and 85367). AIT describes a background process that reads and transmits successive file fragments.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.44-."
+          },
+          {
+            "field": "event_message",
+            "quote": "VasquezWangAndFox.docx"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "The A-record query carries fragment 44 of VasquezWangAndFox.docx in the DNS name itself. The resolver can read that name, matching the plain DNS transport documented for DNSteal.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"rrtype\":\"A\""
+        },
+        {
+          "field": "event_message",
+          "quote": "3x6-.44-."
+        },
+        {
+          "field": "event_message",
+          "quote": "VasquezWangAndFox.docx"
+        }
+      ]
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The DNS name for VasquezWangAndFox.docx carries fragment 44 in 3 data labels of 61 characters each. This matches AIT's documented splitting of a file across DNS requests.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.44-."
+        },
+        {
+          "field": "event_message",
+          "quote": "VasquezWangAndFox.docx"
+        }
+      ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "DNSteal assigns fragment 44 to VasquezWangAndFox.docx. The same file-share IP 192.168.104.218 sent fragments 43 and 45 of this document immediately before and after this request (santos_wazuh.json lines 85358 and 85367). AIT describes a background process that reads and transmits successive file fragments.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.44-."
+        },
+        {
+          "field": "event_message",
+          "quote": "VasquezWangAndFox.docx"
+        }
+      ]
+    }
+  ],
+  "note": "The DNS query contains fragment 44 of VasquezWangAndFox.docx. The same file-share IP 192.168.104.218 sent fragments 43 and 45 of this document immediately before and after this request (santos_wazuh.json lines 85358 and 85367). This sequence corroborates the automated file transfer described by AIT.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:24.047446+00:00",
+      "request_sha256": "c3426729163d402e88c1d91adca2db83c2482193bed377f028ba77970151614a",
+      "id": "gen-1794108324-fCgu1ooN1mkiFtaZ4Mpg",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1031,
+        "completion_tokens": 335,
+        "total_tokens": 1366,
+        "cost": 0.004742,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.004742,
+          "upstream_inference_prompt_cost": 0.002062,
+          "upstream_inference_completions_cost": 0.00268
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a DNS query for a long, suspicious-looking subdomain under a .biz TLD. However, there is no evidence of command execution, process creation, or data exfiltration. The event only shows a DNS query, which could be used for C2 or exfiltration, but there is no proof of such activity in this single alert.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+              }
+            ],
+            "id": "T1071.004",
+            "reason": "A DNS query for a suspicious, long, and seemingly random subdomain under a .biz TLD may indicate use of DNS for command and control or data transfer."
+          }
+        ]
+      },
+      "latency_seconds": 2.563
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:28.847450+00:00",
+      "request_sha256": "096712e224cf7f1a6d448f7bbc2782c82736e70ab6889b70b90a7d5293715095",
+      "id": "gen-1794108328-zf9h5uncCoxdRZua4PPB",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 1668,
+        "completion_tokens": 356,
+        "total_tokens": 2024,
+        "cost": 0.006184,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.006184,
+          "upstream_inference_prompt_cost": 0.003336,
+          "upstream_inference_completions_cost": 0.002848
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a DNS query for a long, suspicious-looking subdomain ending in .biz, which may indicate data encoded in the DNS request. However, there is no direct evidence of command-and-control or tunneling activity, only that a DNS query was made. The alert signature and event_message alone do not confirm adversarial use of DNS for C2.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+              }
+            ],
+            "id": "T1071.004",
+            "reason": "A DNS query with a long, complex subdomain and a .biz TLD may indicate use of DNS for non-standard communication, which aligns with T1071.004. However, there is no direct evidence of C2 or tunneling, only the suspicious DNS query."
+          }
+        ]
+      },
+      "latency_seconds": 2.788
+    }
+  ],
+  "input_sha256": "cd93511b58deeb80a433382b0eaf7dbc22c2f3b296d743a77e043991fe580e08",
+  "started_at": "2026-11-08T03:25:20.784134+00:00",
+  "proposal_response": {
+    "note": "This alert shows a DNS query for a long, suspicious-looking subdomain under a .biz TLD. However, there is no evidence of command execution, process creation, or data exfiltration. The event only shows a DNS query, which could be used for C2 or exfiltration, but there is no proof of such activity in this single alert.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+          }
+        ],
+        "id": "T1071.004",
+        "reason": "A DNS query for a suspicious, long, and seemingly random subdomain under a .biz TLD may indicate use of DNS for command and control or data transfer."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+        }
+      ],
+      "id": "T1071.004",
+      "reason": "A DNS query for a suspicious, long, and seemingly random subdomain under a .biz TLD may indicate use of DNS for command and control or data transfer.",
+      "name": "DNS"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a DNS query for a long, suspicious-looking subdomain ending in .biz, which may indicate data encoded in the DNS request. However, there is no direct evidence of command-and-control or tunneling activity, only that a DNS query was made. The alert signature and event_message alone do not confirm adversarial use of DNS for C2.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+          }
+        ],
+        "id": "T1071.004",
+        "reason": "A DNS query with a long, complex subdomain and a .biz TLD may indicate use of DNS for non-standard communication, which aligns with T1071.004. However, there is no direct evidence of C2 or tunneling, only the suspicious DNS query."
+      }
+    ]
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1071",
+    "T1071.004"
+  ],
+  "latency_seconds": 10.851,
+  "model_assessment": {
+    "status": "suggested",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"rrname\":\"3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAikb0OMI4uK4LRz1CUpFrg2l5PKTrEC6eq1A9/M-.O3xUrF4EyMFYEDBSl4CnA8reSxn2VXMhfrM6FlUm4m9X5A33rVEWMDdUPihH-.NxZRtUErT64KMgda4BoVbsusK8JewXaqc0WCDMAtJPXExKpfweuWh9yGKNQh-.VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz\""
+          }
+        ],
+        "id": "T1071.004",
+        "reason": "A DNS query with a long, complex subdomain and a .biz TLD may indicate use of DNS for non-standard communication, which aligns with T1071.004. However, there is no direct evidence of C2 or tunneling, only the suspicious DNS query.",
+        "name": "DNS"
+      }
+    ],
+    "note": "The alert shows a DNS query for a long, suspicious-looking subdomain ending in .biz, which may indicate data encoded in the DNS request. However, there is no direct evidence of command-and-control or tunneling activity, only that a DNS query was made. The alert signature and event_message alone do not confirm adversarial use of DNS for C2."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"rrtype\":\"A\"",
+      "3x6-.44-.lPadC3Mrq0kDoW6eG6xWvAik",
+      "VasquezWangAndFox.docx",
+      "VasquezWangAndFox.docx.kiirjekuimkpcrcioastvkeodpnimx.biz",
+      "3x6-.44-."
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the dnsteal attack step.",
+    "evidence": [
+      "\"rrtype\":\"A\""
+    ]
+  }
+}

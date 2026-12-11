@@ -1,0 +1,36 @@
+{
+  "event_id": "064fb6869b9956c3697a399bc9913863ed48d85a7dde51456154e0bc7a75956c",
+  "alert_id": "064fb6869b9956c3697a399bc9913863ed48d85a7dde51456154e0bc7a75956c",
+  "input_sha256": "c837091a4e2aec784e23b51312578809c3d88049f7927b14389aec7abea0e69a",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "Metricbeat sampled the fox intranet server at 3.93% CPU use with 96.02% idle. The measurement aggregates activity across the host. The aggregate CPU reading does not identify an ATT&CK behavior.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"cpu\":{\"pct\":0.0393}",
+      "\"type\":\"metricbeat\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Metricbeat sampled the fox intranet server at 3.93% CPU use with 96.02% idle. The measurement aggregates activity across the host. AIT places the measurement outside its attack windows and supplies no event match. The reading identifies neither a resource-consuming process nor a specific adversary action.",
+    "evidence": [
+      "\"cpu\":{\"pct\":0.0393}",
+      "\"type\":\"metricbeat\""
+    ]
+  }
+}

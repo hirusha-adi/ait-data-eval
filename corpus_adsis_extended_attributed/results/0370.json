@@ -1,0 +1,55 @@
+{
+  "event_id": "0428886da1c657376fdd31cc6337a6c3a07e490b8e5e703cf5d57cb311b9b9f9",
+  "alert_id": "0428886da1c657376fdd31cc6337a6c3a07e490b8e5e703cf5d57cb311b9b9f9",
+  "input_sha256": "612727bd717cff35e380796b163260026ca30b53b1363c926faa4a8ab619d988",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI mma.prnewswire.com identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name mma.prnewswire.com during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mma.prnewswire.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "mma.prnewswire.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names mma.prnewswire.com. The same client also contacted www.prnewswire.com (wardbeck_wazuh.json, line 80023) and prnewswireassociationllc.demdex.net (line 80105). A connection to mma.prnewswire.com already appears on January 21 (line 42302). These requests place the alert in a browsing session.",
+    "evidence": [
+      "mma.prnewswire.com",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

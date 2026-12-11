@@ -1,0 +1,74 @@
+{
+  "event_id": "00355a433a348ec97be85270c372e7d793f900635eb2870dd94d06312013688f",
+  "alert_id": "00355a433a348ec97be85270c372e7d793f900635eb2870dd94d06312013688f",
+  "input_sha256": "1a0ba9fab537e5d9ec131b0f697b73395d85c6c07ed0e7002e205c90d1c475fd",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /employment as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/employment was one entry in the DIRB path search identified by AIT. santos_wazuh.json lines 109305 and 109307 show the same client testing /employee and /en.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /employment HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.21.128.119 actively tested whether /employment was exposed on the victim site. Apache returned HTTP 404. santos_wazuh.json lines 109305 and 109307 show the same client testing /employee and /en.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.21.128.119"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /employment HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "172.21.128.119",
+      "GET /employment HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 172.21.128.119 probed /employment on the intranet site. Apache returned HTTP 404. santos_wazuh.json lines 109305 and 109307 show the same client testing /employee and /en.",
+    "evidence": [
+      "172.21.128.119",
+      "GET /employment HTTP/1.1",
+      "404 363"
+    ]
+  }
+}

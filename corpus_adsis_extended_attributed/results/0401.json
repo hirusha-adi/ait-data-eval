@@ -1,0 +1,82 @@
+{
+  "event_id": "3f0534aeb4c90a867a24816252d0f4bee01c6e3eb228ee38a1bb5bb606882f25",
+  "alert_id": "3f0534aeb4c90a867a24816252d0f4bee01c6e3eb228ee38a1bb5bb606882f25",
+  "input_sha256": "16e201c154070527bb3c4517a2fd51d2740347e4b25e56ebbf479d76d10b0fc9",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "At 12:17:29 UTC the mail submission flow involved client 192.168.130.77 and server 172.17.131.81:587. The scanner attribution draws on the companion probes. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The response from TCP port 587 locates the mail submission service interrogated by 192.168.130.77. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.17.131.81\""
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The connection belongs to a sequence of active requests that tested services on this network. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"192.168.130.77\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA TLS invalid SSLv2 header"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.17.131.81\""
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [],
+    "ait_event_label": "service_scan"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid SSLv2 header",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"172.17.131.81\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labeled this flow service_scan. It captures the mail submission server on 172.17.131.81:587 responding to 192.168.130.77, where Suricata reported TLS invalid SSLv2 header. The same client 192.168.130.77 sent an Nmap HTTP probe to 192.168.128.4:80 at 12:17:29 UTC (fox_wazuh.json, line 35688).",
+    "evidence": [
+      "SURICATA TLS invalid SSLv2 header",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"172.17.131.81\""
+    ]
+  }
+}

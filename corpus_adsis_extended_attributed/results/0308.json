@@ -1,0 +1,126 @@
+{
+  "event_id": "1b72b2c474f2065ada14e98987dd82c268462d57f59a979081c2d0aee16c7233",
+  "alert_id": "1b72b2c474f2065ada14e98987dd82c268462d57f59a979081c2d0aee16c7233",
+  "input_sha256": "92c635ebfc0b4e79a27461c100e112e3251544e11989ac2aeba6346a2ff04b9d",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "dnsmasq logged a numbered, data-bearing query name for customers_2013.xlsx under jagwgfpkvsawgaysmkwcilvqcp.com. wilson_aminer.json line 37 carries a different numbered fragment for customers_2017.xlsx.",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "dnsmasq received the visible file-bearing name under jagwgfpkvsawgaysmkwcilvqcp.com in a conventional DNS lookup.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "query[A] 3x6-.141-.LlyQOBbWuMAb"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com"
+        },
+        {
+          "field": "event_message",
+          "quote": "from 172.26.240.200"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The 3x6-.141-. header and 3 bounded payload labels identify a fragment of customers_2013.xlsx. wilson_aminer.json line 37 shows another numbered query in this transfer format.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "query[A] 3x6-.141-.LlyQOBbWuMAb"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The query name carries bytes associated with customers_2013.xlsx to the lab’s DNSteal domain, using a separate transfer protocol.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] 3x6-.141-.LlyQOBbWuMAb"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The 3x6-.141-. header and 3 bounded payload labels identify a fragment of customers_2013.xlsx. wilson_aminer.json line 37 shows another numbered query in this transfer format.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] 3x6-.141-.LlyQOBbWuMAb"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The repeated machine-generated fragment format in this query and wilson_aminer.json line 37 is characteristic of the scenario’s automated DNSteal file transfers.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] 3x6-.141-.LlyQOBbWuMAb"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[A] 3x6-.141-.LlyQOBbWuMAb",
+      "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com",
+      "from 172.26.240.200"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT assigned the dnsteal event label. The embedded workbook name, fragment number and opaque DNS labels identify the file-transfer format. wilson_aminer.json line 37 confirms its recurrence.",
+    "evidence": [
+      "query[A] 3x6-.141-.LlyQOBbWuMAb",
+      "customers_2013.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com",
+      "from 172.26.240.200"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "event_id": "19c1b59907f1ed0cee1bd1d9010d3fdd39d7829f3aa7d4290aaf8856983857a3",
+  "alert_id": "19c1b59907f1ed0cee1bd1d9010d3fdd39d7829f3aa7d4290aaf8856983857a3",
+  "input_sha256": "830baafd3aba50818a9ae106b1b4515c37366adf92e8405125a8d0bd778d5e76",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "172.19.131.174 requested the guessed user-directory path /~administrator and received HTTP 404. AIT matched the event to dirb. The same client also requested /~admin in russellmitchell_aminer.json line 634.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /~administrator probe to its directory wordlist run. The same client probed /~admin in russellmitchell_aminer.json line 634.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /~administrator"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.19.131.174 requested the guessed user-directory path /~administrator and received HTTP 404. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /~administrator"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /~administrator",
+      "HTTP/1.1\" 404"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "172.19.131.174 requested the guessed user-directory path /~administrator and received HTTP 404. AIT matched the event to dirb. The same client also requested /~admin in russellmitchell_aminer.json line 634.",
+    "evidence": [
+      "GET /~administrator",
+      "HTTP/1.1\" 404"
+    ]
+  }
+}

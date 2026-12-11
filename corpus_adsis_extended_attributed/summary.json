@@ -1,0 +1,124 @@
+{
+  "total_records": 500,
+  "processed_records": 500,
+  "reviewed_on": "2026-12-11",
+  "classification_review": {
+    "counts": {
+      "malicious": 350,
+      "legitimate": 150,
+      "uncertain": 0
+    },
+    "source_to_reviewed": {
+      "malicious": {
+        "malicious": 318
+      },
+      "legitimate": {
+        "legitimate": 90,
+        "malicious": 2
+      },
+      "uncertain": {
+        "legitimate": 60,
+        "malicious": 30
+      }
+    }
+  },
+  "attack_category_counts": {
+    "account_switching": 50,
+    "brute_force": 17,
+    "data_exfiltration": 72,
+    "privilege_escalation": 66,
+    "reconnaissance": 113,
+    "web_attacks": 32
+  },
+  "attributions": {
+    "records": 500,
+    "assignments": 1472,
+    "distinct_ids": 48,
+    "assignments_by_basis": {
+      "supported": 909,
+      "scenario_context": 399,
+      "telemetry_candidate": 164
+    },
+    "records_by_basis": {
+      "supported": 222,
+      "scenario_context": 128,
+      "telemetry_candidate": 99,
+      "insufficient_evidence": 51
+    },
+    "records_with_multiple": 410,
+    "records_without_assignments": 51,
+    "parent_assignments": 927,
+    "subtechnique_assignments": 545
+  },
+  "added_alerts": {
+    "records": 278,
+    "assignments": 647,
+    "distinct_ids": 31,
+    "assignments_by_basis": {
+      "supported": 392,
+      "scenario_context": 173,
+      "telemetry_candidate": 82
+    },
+    "records_by_basis": {
+      "supported": 118,
+      "insufficient_evidence": 51,
+      "scenario_context": 58,
+      "telemetry_candidate": 51
+    },
+    "records_with_multiple": 207,
+    "records_without_assignments": 51,
+    "parent_assignments": 419,
+    "subtechnique_assignments": 228
+  },
+  "technique_counts": {
+    "T1003": 29,
+    "T1003.008": 29,
+    "T1005": 1,
+    "T1016": 1,
+    "T1018": 3,
+    "T1020": 72,
+    "T1030": 56,
+    "T1046": 61,
+    "T1048": 72,
+    "T1048.003": 72,
+    "T1059": 32,
+    "T1059.004": 14,
+    "T1069": 1,
+    "T1069.001": 1,
+    "T1071": 120,
+    "T1071.001": 50,
+    "T1071.004": 40,
+    "T1078": 78,
+    "T1078.003": 72,
+    "T1083": 17,
+    "T1087": 18,
+    "T1087.001": 9,
+    "T1095": 2,
+    "T1105": 10,
+    "T1110": 24,
+    "T1110.002": 24,
+    "T1132": 32,
+    "T1132.001": 32,
+    "T1213": 9,
+    "T1213.006": 9,
+    "T1496": 11,
+    "T1496.001": 11,
+    "T1505": 32,
+    "T1505.003": 32,
+    "T1518": 3,
+    "T1518.001": 3,
+    "T1548": 65,
+    "T1548.003": 65,
+    "T1552": 1,
+    "T1552.001": 1,
+    "T1555": 9,
+    "T1590": 16,
+    "T1590.002": 2,
+    "T1592": 39,
+    "T1592.002": 21,
+    "T1595": 113,
+    "T1595.002": 3,
+    "T1595.003": 55
+  },
+  "independent_mitre_accuracy": null
+}

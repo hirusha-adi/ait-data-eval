@@ -1,0 +1,70 @@
+{
+  "event_id": "8c8366c71173a964d62fa47efb53f8f5d8942ac0523faf27c3f91eef298d0941",
+  "alert_id": "8c8366c71173a964d62fa47efb53f8f5d8942ac0523faf27c3f91eef298d0941",
+  "input_sha256": "a9c6315c98041018cc7b0fa70e4149e4eb9e51ea1c8ceed64bcaa90bdb8eb853",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The successful su transition on pts/1 changed the web-service identity to blord.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The source and destination identities were Unix users on the same intranet host. wardbeck_wazuh.json line 80381 records the switch from www-data to blord on pts/1.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "www-data:blord"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[28708]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The intranet account blord was used in the attacker’s identity change. wardbeck_wazuh.json line 80381 records the switch from www-data to blord on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "www-data:blord"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "su[28708]",
+      "/dev/pts/1",
+      "www-data:blord"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this event attacker_change_user. The successful su transition on pts/1 changed the web-service identity to blord.",
+    "evidence": [
+      "su[28708]",
+      "/dev/pts/1",
+      "www-data:blord"
+    ]
+  }
+}

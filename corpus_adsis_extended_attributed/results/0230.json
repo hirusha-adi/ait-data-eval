@@ -1,0 +1,126 @@
+{
+  "event_id": "a29866b9cd8e5e5dad6ccdf4cf61a8a8787e9a167cb2c036a9b6ea16c8c92b48",
+  "alert_id": "a29866b9cd8e5e5dad6ccdf4cf61a8a8787e9a167cb2c036a9b6ea16c8c92b48",
+  "input_sha256": "4b6ccb95c73c5aac5b9b24eeab1ee6beeedf6f09f00e3985c543287f8804742a",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "dnsmasq logged a numbered, data-bearing query name for customers_2013.xlsx under db-21.greer.biz. harrison_aminer.json line 451 carries a different numbered fragment for customers_2018.xlsx.",
+  "techniques": [
+    {
+      "id": "T1048.003",
+      "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+      "reason": "dnsmasq received the visible file-bearing name under db-21.greer.biz in a conventional DNS lookup.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "query[A] 3x6-.323-.c0MajfoD6d1c"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx.db-21.greer.biz"
+        },
+        {
+          "field": "event_message",
+          "quote": "from 192.168.131.109"
+        }
+      ],
+      "basis": "supported"
+    },
+    {
+      "id": "T1030",
+      "name": "Data Transfer Size Limits",
+      "reason": "The 3x6-.323-. header and 2 bounded payload labels identify a fragment of customers_2013.xlsx. harrison_aminer.json line 451 shows another numbered query in this transfer format.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "query[A] 3x6-.323-.c0MajfoD6d1c"
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx.db-21.greer.biz"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "The query name carries bytes associated with customers_2013.xlsx to the lab’s DNSteal domain, using a separate transfer protocol.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] 3x6-.323-.c0MajfoD6d1c"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.db-21.greer.biz"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1030",
+        "name": "Data Transfer Size Limits",
+        "reason": "The 3x6-.323-. header and 2 bounded payload labels identify a fragment of customers_2013.xlsx. harrison_aminer.json line 451 shows another numbered query in this transfer format.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] 3x6-.323-.c0MajfoD6d1c"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.db-21.greer.biz"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The repeated machine-generated fragment format in this query and harrison_aminer.json line 451 is characteristic of the scenario’s automated DNSteal file transfers.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] 3x6-.323-.c0MajfoD6d1c"
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.db-21.greer.biz"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "query[A] 3x6-.323-.c0MajfoD6d1c",
+      "customers_2013.xlsx.db-21.greer.biz",
+      "from 192.168.131.109"
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT assigned the dnsteal event label. The embedded workbook name, fragment number and opaque DNS labels identify the file-transfer format. harrison_aminer.json line 451 confirms its recurrence.",
+    "evidence": [
+      "query[A] 3x6-.323-.c0MajfoD6d1c",
+      "customers_2013.xlsx.db-21.greer.biz",
+      "from 192.168.131.109"
+    ]
+  }
+}

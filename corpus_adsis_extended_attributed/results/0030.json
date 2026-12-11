@@ -1,0 +1,204 @@
+{
+  "event_id": "cea2da6af0afd2fc91783ee31c79d06c0eb1a068d6e36d18b6234fe632438c27",
+  "alert_id": "cea2da6af0afd2fc91783ee31c79d06c0eb1a068d6e36d18b6234fe632438c27",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The successful su entry records www-data gaining access as gmorgan. AIT labels the event attacker_change_user, and alert 0006 confirms the authentication.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[20749]: + /dev/pts/1 www-data:gmorgan"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[20749"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The positive su entry names the transition from www-data to gmorgan on pts/1. The audit record confirms that process 20749 authenticated the target account. The operation took place on the intranet server during AIT’s labeled account change.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[20749]: + /dev/pts/1 www-data:gmorgan"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[20749"
+        }
+      ]
+    }
+  ],
+  "note": "The positive su entry names the transition from www-data to gmorgan on pts/1. The audit record confirms that process 20749 authenticated the target account.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:24.047449+00:00",
+      "request_sha256": "0b43cfebf6901e7cf867c0d6e79cf5b5fbb87d8f97d3f156f3852a6a29f27a49",
+      "id": "gen-1794108204-lLwoOuIhf8tJxRdczx8C",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 195,
+        "total_tokens": 759,
+        "cost": 0.002688,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002688,
+          "upstream_inference_prompt_cost": 0.001128,
+          "upstream_inference_completions_cost": 0.00156
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user, as indicated by the event_message. There is no evidence of adversarial intent or further context about the source or purpose of the action. No explicit malicious technique can be inferred from a single successful 'su' event.",
+        "techniques": [
+          {
+            "evidence": [
+              {
+                "field": "event_message",
+                "quote": "Jan 17 11:58:17 intranet-server su[20749]: + /dev/pts/1 www-data:gmorgan"
+              }
+            ],
+            "id": "T1136",
+            "reason": "The event shows a user switching to the 'www-data' account using 'su', which may relate to creating or using a new account for access, but there is no evidence of adversarial creation or abuse."
+          }
+        ]
+      },
+      "latency_seconds": 2.263
+    },
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:23:28.847447+00:00",
+      "request_sha256": "fa73864224ff73cb3c7bb093cbcf6f307f6d91952e247d61a32ae4c562e8bbcb",
+      "id": "gen-1794108209-ic93Vez5skXkh00nWofM",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 825,
+        "completion_tokens": 67,
+        "total_tokens": 892,
+        "cost": 0.002186,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.002186,
+          "upstream_inference_prompt_cost": 0.00165,
+          "upstream_inference_completions_cost": 0.000536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. There is no evidence of account creation; the action is a user switching to an existing account, not creating a new one. No technique is supported by the evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.848
+    }
+  ],
+  "input_sha256": "a51ce975354206c2f69e06e9b0083aa96b11e5f38b1adfce5fc0122b04fc7b61",
+  "started_at": "2026-11-08T03:23:20.903815+00:00",
+  "proposal_response": {
+    "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user, as indicated by the event_message. There is no evidence of adversarial intent or further context about the source or purpose of the action. No explicit malicious technique can be inferred from a single successful 'su' event.",
+    "techniques": [
+      {
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Jan 17 11:58:17 intranet-server su[20749]: + /dev/pts/1 www-data:gmorgan"
+          }
+        ],
+        "id": "T1136",
+        "reason": "The event shows a user switching to the 'www-data' account using 'su', which may relate to creating or using a new account for access, but there is no evidence of adversarial creation or abuse."
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "Jan 17 11:58:17 intranet-server su[20749]: + /dev/pts/1 www-data:gmorgan"
+        }
+      ],
+      "id": "T1136",
+      "reason": "The event shows a user switching to the 'www-data' account using 'su', which may relate to creating or using a new account for access, but there is no evidence of adversarial creation or abuse.",
+      "name": "Create Account"
+    }
+  ],
+  "proposal_validation_rejections": [],
+  "review_response": {
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. There is no evidence of account creation; the action is a user switching to an existing account, not creating a new one. No technique is supported by the evidence.",
+    "techniques": []
+  },
+  "review_validation_rejections": [],
+  "review_candidates": [
+    "T1136"
+  ],
+  "latency_seconds": 9.792,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a successful UID change using 'su' to the 'www-data' user, as indicated by the event_message. There is no evidence of account creation; the action is a user switching to an existing account, not creating a new one. No technique is supported by the evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "su[20749]: + /dev/pts/1 www-data:gmorgan",
+      "su[20749"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
+        "shared_quote": "gmorgan"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[20749]: + /dev/pts/1 www-data:gmorgan"
+    ]
+  }
+}

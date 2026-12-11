@@ -1,0 +1,70 @@
+{
+  "event_id": "2c1a1e847ae4a1301533e1d15cffbc57eabe38ebb9930780c36486fb8737cf0c",
+  "alert_id": "2c1a1e847ae4a1301533e1d15cffbc57eabe38ebb9930780c36486fb8737cf0c",
+  "input_sha256": "d6293867894a528925ca34e714ba2fd6d5b37f91300c36c66c7968d3aed15ebe",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "The successful su transition on pts/1 changed the web-service identity to phopkins.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The source and destination identities were Unix users on the same intranet host. fox_wazuh.json line 447148 records the switch from www-data to phopkins on pts/1.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "www-data:phopkins"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[28816]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The intranet account phopkins was used in the attacker’s identity change. fox_wazuh.json line 447148 records the switch from www-data to phopkins on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "www-data:phopkins"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "su[28816]",
+      "/dev/pts/1",
+      "www-data:phopkins"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this event attacker_change_user. The successful su transition on pts/1 changed the web-service identity to phopkins.",
+    "evidence": [
+      "su[28816]",
+      "/dev/pts/1",
+      "www-data:phopkins"
+    ]
+  }
+}

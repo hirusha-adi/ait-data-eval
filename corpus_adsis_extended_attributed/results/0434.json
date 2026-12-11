@@ -1,0 +1,38 @@
+{
+  "event_id": "03fe4d3c6979e9fde42af21de99365c84a6c4cc8255115e0658fc065f31efb07",
+  "alert_id": "03fe4d3c6979e9fde42af21de99365c84a6c4cc8255115e0658fc065f31efb07",
+  "input_sha256": "87e708488b61a1d35d450964b91828250feed1236004093e423e4900e49e9a80",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "AppArmor processed the DHCP client policy for /sbin/dhclient on vpn. The decoded process title names /etc/apparmor.d/sbin.dhclient.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/sbin/dhclient\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "AppArmor processed the DHCP client policy for /sbin/dhclient on vpn. The decoded process title names /etc/apparmor.d/sbin.dhclient. The status operation is consistent with loading the packaged profile in the AIT background period. The parser explicitly skipped an identical profile.",
+    "evidence": [
+      "apparmor=\"STATUS\" operation=\"profile_replace\"",
+      "name=\"/sbin/dhclient\"",
+      "exe=\"/sbin/apparmor_parser\""
+    ]
+  }
+}

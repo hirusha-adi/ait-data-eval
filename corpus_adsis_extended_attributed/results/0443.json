@@ -1,0 +1,38 @@
+{
+  "event_id": "0036ad7d8a5bbba0ddbd47a7d03a4c58167746d03a4987ce5c7f07102f55d4cb",
+  "alert_id": "0036ad7d8a5bbba0ddbd47a7d03a4c58167746d03a4987ce5c7f07102f55d4cb",
+  "input_sha256": "bb72a35afe50c913305ee62f5e8b05272eb9731d4b1414344e5cdb2084abca9c",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "HeadlessChrome/95.0.4638.69 submitted the WordPress login form from 172.17.130.196. Apache returned 302. The request discloses neither the account nor credential abuse.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "POST /wp-login.php HTTP/1.1",
+      "HeadlessChrome/95.0.4638.69",
+      "HTTP/1.1\" 302"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome/95.0.4638.69 submitted the WordPress login form from 172.17.130.196. Apache returned 302. The request discloses neither the account nor credential abuse. The same source and browser submitted the same form outside all attack windows in fox_wazuh.json line 15189 at 2022-01-16 12:45:18 UTC.",
+    "evidence": [
+      "POST /wp-login.php HTTP/1.1",
+      "HeadlessChrome/95.0.4638.69",
+      "HTTP/1.1\" 302"
+    ]
+  }
+}

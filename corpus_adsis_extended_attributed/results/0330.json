@@ -1,0 +1,76 @@
+{
+  "event_id": "a9db70301834a684d86e3ff8a280083a6ba1299aeb336c0c36dbf279fb22828c",
+  "alert_id": "a9db70301834a684d86e3ff8a280083a6ba1299aeb336c0c36dbf279fb22828c",
+  "input_sha256": "c7206c409d6e47d90ea7c3e4f4377e1cd3328963ef98787b96e3a9f8017ccd5d",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The AAAA lookup for overlay-track.sailthru.cloud documents DNS use on this legitimate connection. Its ATT&CK entries describe protocol telemetry.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The alert records application-layer name resolution for overlay-track.sailthru.cloud. This protocol observation has no demonstrated command-and-control purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"dns\""
+          },
+          {
+            "field": "event_message",
+            "quote": "overlay-track.sailthru.cloud"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The request contains an explicit AAAA DNS question for overlay-track.sailthru.cloud addressed to port 53. This is a DNS telemetry candidate.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "overlay-track.sailthru.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"53\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "overlay-track.sailthru.cloud",
+      "\"rrtype\":\"AAAA\"",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "10.229.0.4 asked 10.229.255.254 for AAAA overlay-track.sailthru.cloud. The client also contacted t.pubmatic.com seconds earlier (santos_wazuh.json, line 116561). The exact Sailthru tracking hostname appears in baseline DNS in harrison_wazuh.json, line 7566. These are ordinary browsing-related requests.",
+    "evidence": [
+      "overlay-track.sailthru.cloud",
+      "\"rrtype\":\"AAAA\"",
+      "ET INFO Observed DNS Query to .cloud TLD"
+    ]
+  }
+}

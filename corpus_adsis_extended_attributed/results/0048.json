@@ -1,0 +1,142 @@
+{
+  "event_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
+  "alert_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "dnsteal",
+    "mappings": [
+      {
+        "id": "T1048",
+        "name": "Exfiltration Over Alternative Protocol",
+        "reason": "AIT links the stop of systemd unit hic to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=hic comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The Shaw file share records the stop of hic. Alert 0056 records the other transition at the same timestamp. AIT’s dnsteal label links the unit to the exercise’s automated file transfer. The two audit messages contain no filename, network activity or process that sent a query.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=hic comm=\"systemd\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "AIT labels the hic lifecycle event dnsteal. Its scenario documentation identifies ordinary DNS as the transport. Both records at this timestamp describe service state only.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=hic comm=\"systemd\""
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The Shaw file share records the stop of hic. Alert 0056 records the other transition at the same timestamp. AIT’s dnsteal label links the unit to the exercise’s automated file transfer. The two audit messages contain no filename, network activity or process that sent a query.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:24:09.647447+00:00",
+      "request_sha256": "93c412f5268daad6abcedf325ada8a8ed9dd078c53342aafd4a59cf7dadd31c0",
+      "id": "gen-1794108249-JZTg2RCJL5Y0YOBhpfXk",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 64,
+        "total_tokens": 667,
+        "cost": 0.001718,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001718,
+          "upstream_inference_prompt_cost": 0.001206,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.347
+    }
+  ],
+  "input_sha256": "89430420f6e91822af249a1f7b5c122fb1f94e44747c7823426deb5cebb37a06",
+  "started_at": "2026-11-08T03:24:06.391142+00:00",
+  "proposal_response": {
+    "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.603,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "type=SERVICE_STOP",
+      "unit=hic comm=\"systemd\""
+    ],
+    "ait_event_labels": [
+      "dnsteal"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
+        "shared_quote": "unit=hic comm=\"systemd\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
+  }
+}

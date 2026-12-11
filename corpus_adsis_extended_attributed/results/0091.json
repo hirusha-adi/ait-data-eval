@@ -1,0 +1,143 @@
+{
+  "event_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
+  "alert_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/1 authentication in alert 0006 records a successful su to gmorgan from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmorgan : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The sudo log records gmorgan listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names gmorgan on pts/1. The matching pts/1 authentication in alert 0006 records a successful su to gmorgan from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmorgan : TTY=pts/1"
+          }
+        ],
+        "related_event": {
+          "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
+          "quote": "acct=\"gmorgan\" exe=\"/bin/su\""
+        }
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "gmorgan queried local sudo permissions from pts/1 after the account switch recorded in alert 0006. The later root command is recorded separately in santos_wazuh.json line 116672.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:26:26.447450+00:00",
+      "request_sha256": "1c6ca6e33c04ef87125c251adbdf4647e2165d24c5e3016bb2851d02dcba3434",
+      "id": "gen-1794108386-3ZMyj4C5kLpmuwzE82n6",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 587,
+        "completion_tokens": 96,
+        "total_tokens": 683,
+        "cost": 0.001942,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001942,
+          "upstream_inference_prompt_cost": 0.001174,
+          "upstream_inference_completions_cost": 0.000768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event.",
+        "techniques": []
+      },
+      "latency_seconds": 1.555
+    }
+  ],
+  "input_sha256": "0b294ef48ba8f2726b22ab61961753860cb9d83dc2b7a293a5fad2b57a474743",
+  "started_at": "2026-11-08T03:26:23.209345+00:00",
+  "proposal_response": {
+    "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.794,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "USER=root ; COMMAND=list",
+      "gmorgan : TTY=pts/1"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
+  }
+}

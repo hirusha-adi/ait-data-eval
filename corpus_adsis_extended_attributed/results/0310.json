@@ -1,0 +1,72 @@
+{
+  "event_id": "004acc32a39056bea679f12ba83d3201f9018bc60d91badf98937b1ddf5cece4",
+  "alert_id": "004acc32a39056bea679f12ba83d3201f9018bc60d91badf98937b1ddf5cece4",
+  "input_sha256": "ba80d9e07b75aa34eab5c2c4891344ed62e598ae221a58614c6379e740c24af8",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "Apache could not locate the guessed PHP script /wp-includes/css/dist/xmlrpc.php for 10.38.243.125. AIT matched the event to dirb. The same client also requested /wp-includes/images/media/~www in wheeler_aminer.json line 3865.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /wp-includes/css/dist/xmlrpc.php probe to its directory wordlist run. The same client probed /wp-includes/images/media/~www in wheeler_aminer.json line 3865.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "script '/var/www/intranet.flores.wheeler.biz/wp-includes/css/dist/xmlrpc.php'"
+        },
+        {
+          "field": "event_message",
+          "quote": "[client 10.38.243.125:59084]"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "Apache could not locate the guessed PHP script /wp-includes/css/dist/xmlrpc.php for 10.38.243.125. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "script '/var/www/intranet.flores.wheeler.biz/wp-includes/css/dist/xmlrpc.php'"
+          },
+          {
+            "field": "event_message",
+            "quote": "[client 10.38.243.125:59084]"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "script '/var/www/intranet.flores.wheeler.biz/wp-includes/css/dist/xmlrpc.php'",
+      "[client 10.38.243.125:59084]"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "Apache could not locate the guessed PHP script /wp-includes/css/dist/xmlrpc.php for 10.38.243.125. AIT matched the event to dirb. The same client also requested /wp-includes/images/media/~www in wheeler_aminer.json line 3865.",
+    "evidence": [
+      "script '/var/www/intranet.flores.wheeler.biz/wp-includes/css/dist/xmlrpc.php'",
+      "[client 10.38.243.125:59084]"
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "event_id": "ea2a77056631a8070b040aba09e7e596d373c7f549815ea679d798c6d45d7918",
+  "alert_id": "ea2a77056631a8070b040aba09e7e596d373c7f549815ea679d798c6d45d7918",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "service_scan",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "AIT labels the TCP exchange between 172.19.130.4:587 and 172.19.131.174:53440 as a service scan. Suricata identified an SMTP exchange with a missing server greeting, which locates one service that the scan probed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.19.130.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "This missing SMTP greeting occurred during the russellmitchell service scan. AIT describes active probes of reachable services before selecting the intranet target.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.19.130.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA SMTP no server welcome message"
+          }
+        ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The flow identifies an SMTP endpoint at 172.19.130.4:587. AIT Table 4 identifies the service scan as reconnaissance to learn which services were reachable on the victim network. The endpoint pair locates one such probe.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.19.130.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.19.131.174\""
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "Suricata flagged the missing SMTP greeting on the 172.19.130.4:587 exchange with 172.19.131.174:53440. The mail sensor recorded the exchange on eth0. AIT’s service_scan label identifies the purpose of the probe.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:27:33.647448+00:00",
+      "request_sha256": "71fd735fa28930d8cda61bf1803d60258321a3e70d797eeaedc41926144bb959",
+      "id": "gen-1794108453-fjvwBe7esVI19RTSBv4b",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 70,
+        "total_tokens": 761,
+        "cost": 0.001942,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001942,
+          "upstream_inference_prompt_cost": 0.001382,
+          "upstream_inference_completions_cost": 0.00056
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates that an SMTP connection was observed without a server welcome message, which may suggest a protocol anomaly or misconfiguration, but there is no clear evidence of adversarial activity or a specific ATT&CK technique. No explicit malicious action or mechanism is present in the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.366
+    }
+  ],
+  "input_sha256": "b47c738292dc940fa90a0bb6e7b2d832b96e6666b83279a206e805c7a695a6a2",
+  "started_at": "2026-11-08T03:27:30.515206+00:00",
+  "proposal_response": {
+    "note": "The alert indicates that an SMTP connection was observed without a server welcome message, which may suggest a protocol anomaly or misconfiguration, but there is no clear evidence of adversarial activity or a specific ATT&CK technique. No explicit malicious action or mechanism is present in the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.498,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates that an SMTP connection was observed without a server welcome message, which may suggest a protocol anomaly or misconfiguration, but there is no clear evidence of adversarial activity or a specific ATT&CK technique. No explicit malicious action or mechanism is present in the provided evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA SMTP no server welcome message",
+      "\"src_ip\":\"172.19.130.4\"",
+      "\"src_port\":\"587\""
+    ],
+    "ait_event_labels": [
+      "service_scan"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the service_scan attack step.",
+    "evidence": [
+      "SURICATA SMTP no server welcome message"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "event_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
+  "alert_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "scenario_context",
+    "ait_event_label": "escalated_sudo_command",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "At 11:48:51 UTC the kernel audit records the module loader already running as root. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wilson_wazuh.json line 581365 records that jwilkinson listed the host firewall rules as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          }
+        ]
+      },
+      {
+        "id": "T1518",
+        "name": "Software Discovery",
+        "reason": "The AIT-labelled root activity includes an inspection of the host’s firewall configuration. wilson_wazuh.json line 581365 records a rule listing one second before the kernel-module event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=0 gid=0 euid=0"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "At 11:48:51 UTC the kernel audit records the module loader already running as root. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wilson_wazuh.json line 581365 records that jwilkinson listed the host firewall rules as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          }
+        ]
+      },
+      {
+        "id": "T1518.001",
+        "name": "Security Software Discovery",
+        "reason": "In wilson_wazuh.json line 581365, jwilkinson lists the iptables rules at 11:48:50 UTC. That command establishes discovery of the configured firewall. The adjacent module-loader record supplies timing only.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          },
+          {
+            "field": "event_message",
+            "quote": "syscall=313 success=yes"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "At 11:48:51 UTC the kernel audit records the module loader already running as root. The sudo entry in wilson_wazuh.json line 581365 records that jwilkinson listed the host firewall rules as root on pts/1.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:25:57.647447+00:00",
+      "request_sha256": "72ec2ca4a1fd8f2bac4a88d97fee3df4e0e5c398915bc750f064b4bb16b9683a",
+      "id": "gen-1794108357-hHQjz8gu7TFAqKxNvy6K",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 668,
+        "completion_tokens": 128,
+        "total_tokens": 796,
+        "cost": 0.00236,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00236,
+          "upstream_inference_prompt_cost": 0.001336,
+          "upstream_inference_completions_cost": 0.001024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity.",
+        "techniques": []
+      },
+      "latency_seconds": 1.754
+    }
+  ],
+  "input_sha256": "4fce0effa4eca42f7795d55eaf37b234a76d8077284361d6dbd5a809cb6052e1",
+  "started_at": "2026-11-08T03:25:54.299654+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.102,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful use of the modprobe command (comm=\"modprobe\") executed as root (uid=0) via /bin/kmod. The syscall number 313 corresponds to finit_module, which is used to load a kernel module from a file descriptor. However, there is no evidence of adversarial intent or malicious module loading from this single event. The context does not indicate whether the module loaded is legitimate or malicious, nor does it show persistence or privilege escalation beyond the fact that root executed the command. No ATT&CK technique is assigned due to insufficient evidence of adversarial activity."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "comm=\"modprobe\" exe=\"/bin/kmod\""
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "comm=\"modprobe\" exe=\"/bin/kmod\""
+    ]
+  }
+}

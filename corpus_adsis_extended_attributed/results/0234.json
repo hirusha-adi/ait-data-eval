@@ -1,0 +1,36 @@
+{
+  "event_id": "3af3f4b2f8af4bd72cb4625850cb71264481c3ef303f7e0761efacd2633f7217",
+  "alert_id": "3af3f4b2f8af4bd72cb4625850cb71264481c3ef303f7e0761efacd2633f7217",
+  "input_sha256": "97149b2eb534d207200feae2e5071664267795c45b077ff7433735eb3760ff72",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "Metricbeat sampled the harrison intranet server at 11.29% CPU use with 88.66% idle. The measurement aggregates activity across the host. The aggregate CPU reading does not identify an ATT&CK behavior.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "\"cpu\":{\"pct\":0.1129}",
+      "\"dataset\":\"system.cpu\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Metricbeat sampled the harrison intranet server at 11.29% CPU use with 88.66% idle. The measurement aggregates activity across the host. The dnsteal window concerned the file share and DNS infrastructure, while the monitored machine here was the intranet server. Its CPU use was comparable to background samples in harrison_aminer.json lines 26 and 10136.",
+    "evidence": [
+      "\"cpu\":{\"pct\":0.1129}",
+      "\"dataset\":\"system.cpu\""
+    ]
+  }
+}

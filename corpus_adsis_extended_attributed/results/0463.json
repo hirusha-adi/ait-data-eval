@@ -1,0 +1,85 @@
+{
+  "event_id": "315cbd0f939f52455d0220ecf9f5a7ef378ab87abd34a2dbc146b41cf2731c9f",
+  "alert_id": "315cbd0f939f52455d0220ecf9f5a7ef378ab87abd34a2dbc146b41cf2731c9f",
+  "input_sha256": "08631500d1439984cfd697a147e9de73e28d876c541ee1bac9200a61bcf741c5",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "PAM opened the root sudo session at 12:55:19 UTC. The companion command in wardbeck_wazuh.json line 80393 at 12:55:19 UTC shows that blord listed /root/ recursively on pts/1.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "reason": "The labelled root session used privilege delegation on the intranet host. The companion command in wardbeck_wazuh.json line 80393 at 12:55:19 UTC shows that blord listed /root/ recursively on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "The command enumerated files and directories under /root/. The companion command in wardbeck_wazuh.json line 80393 at 12:55:19 UTC shows that blord listed /root/ recursively on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1548.003",
+        "name": "Sudo and Sudo Caching",
+        "reason": "The mechanism was sudo, which ran the command with root authority. The companion command in wardbeck_wazuh.json line 80393 at 12:55:19 UTC shows that blord listed /root/ recursively on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "intranet-server sudo:"
+          },
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "ait_event_label": "escalated_sudo_command"
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ],
+    "ait_event_labels": [
+      "escalated_sudo_command"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this action escalated_sudo_command. PAM opened the root sudo session at 12:55:19 UTC. The companion command in wardbeck_wazuh.json line 80393 at 12:55:19 UTC shows that blord listed /root/ recursively on pts/1.",
+    "evidence": [
+      "intranet-server sudo:",
+      "pam_unix(sudo:session): session opened for user root"
+    ]
+  }
+}

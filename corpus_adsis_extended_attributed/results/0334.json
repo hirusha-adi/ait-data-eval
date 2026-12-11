@@ -1,0 +1,55 @@
+{
+  "event_id": "015058c7bddd85e3eb026def7fb38884ec983bde169c2f949fb3f1d7dc660d25",
+  "alert_id": "015058c7bddd85e3eb026def7fb38884ec983bde169c2f949fb3f1d7dc660d25",
+  "input_sha256": "4c1a720e9f47cab32c4f4de656d1c10816e34f72a541ba9e1b67ffaa8a704dcf",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The SNI tvtopic.goo.ne.jp identifies the named service on this legitimate TLS connection. Suricata matched SURICATA TLS invalid handshake message.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client supplied the service name tvtopic.goo.ne.jp during TLS negotiation. It identifies an application connection for protocol-level triage. The alert supplies no command-and-control content.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "tvtopic.goo.ne.jp"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"app_proto\":\"tls\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "tvtopic.goo.ne.jp",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS connection names tvtopic.goo.ne.jp. The same client also connected to bwb101.goo.ne.jp in the preceding second (shaw_wazuh.json, line 49767). The paired sessions to the goo.ne.jp site are evidence of web browsing during the overlapping password-cracking phase.",
+    "evidence": [
+      "tvtopic.goo.ne.jp",
+      "SURICATA TLS invalid handshake message",
+      "\"app_proto\":\"tls\""
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "event_id": "003f8af33dd7f4470769cbab71bccef5e3659ec62742cfd695f3980eafd2398e",
+  "alert_id": "003f8af33dd7f4470769cbab71bccef5e3659ec62742cfd695f3980eafd2398e",
+  "input_sha256": "4b57dac1f05d921832ba9c86dc895d61f68e70d4d1cde0221088c2375991ea09",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "mail freshclam[31216] started the antivirus database updater at 03:00:44 UTC. This is a startup notice with no observed file transfer.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "mail freshclam[31216]",
+      "ClamAV update process started"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "mail freshclam[31216] started the antivirus database updater at 03:00:44 UTC. This is a startup notice with no observed file transfer. The same host and updater process also logged the update operation outside attack windows in wheeler_wazuh.json line 72502 at 2022-01-28 03:00:49 UTC.",
+    "evidence": [
+      "mail freshclam[31216]",
+      "ClamAV update process started"
+    ]
+  }
+}

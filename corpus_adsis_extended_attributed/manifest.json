@@ -1,0 +1,15 @@
+{
+  "base_corpus": "corpus_adsis_attributed",
+  "base_commit": "2eb003863e255e7c27a45353dea62e30173ec88b",
+  "base_events_sha256": "49ce6302b130c76f885887a5f3ab03c1598022f5d3f35bd20c40f43957d59730",
+  "source_labels_sha256": "39e74c2ea930c7b801c76be98c8a2be663d26beb41b921e3d24cdf6b13c08069",
+  "attack_catalog": "Enterprise ATT&CK v19.2",
+  "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+  "reviewed_on": "2026-12-11",
+  "inherited_reviews": 222,
+  "direct_reviews": 278,
+  "direct_reviewer_model": "gpt-6",
+  "new_provider_proposal_requests": 0,
+  "selection_script": "scripts/select_adsis_extension.py",
+  "rebuild_script": "scripts/build_adsis_extension.py"
+}

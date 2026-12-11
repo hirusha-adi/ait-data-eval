@@ -60,6 +60,8 @@ context. The DNS example shows a different case where the file name, fragment
 number and equal-length data labels are visible in the alert itself.
 [Brute-force alerts](corpus_adsis_attributed/malicious/brute_force/events.json) · [Hash-cracking request](corpus_adsis_attributed/results/0140.json) · [DNS evidence](corpus_adsis_attributed/results/0066.json)
 
+The extended corpus contains **500 unique alerts**. It preserves these 222 reviews and adds 278 individually reviewed alerts across AMiner, Wazuh and Suricata. [Extended corpus](corpus_adsis_extended_attributed/README.md) · [Technique frequencies and per-alert index](corpus_adsis_extended_attributed/stats.md)
+
 ### Reproduce the export
 
 The original OpenRouter run proposed techniques from the clean event alone and

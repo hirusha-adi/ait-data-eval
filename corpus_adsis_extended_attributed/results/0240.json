@@ -1,0 +1,69 @@
+{
+  "event_id": "0424cc90ca98d3eb0ebe2818481c4aaf8a7581037bb71fbfecd636f0fb157341",
+  "alert_id": "0424cc90ca98d3eb0ebe2818481c4aaf8a7581037bb71fbfecd636f0fb157341",
+  "input_sha256": "e6e060f84848c532e20792cf60c75122e44a854207db24493b6d0a220bcc8d1c",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "An SSH connection ended before identification. The same client probed HTTP on the same host with the Nmap Scripting Engine 14 seconds later (russellmitchell_aminer.json lines 606–607).",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "scenario_context",
+    "mappings": [
+      {
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The observed SSH exchange belongs to the service-enumeration sequence. An SSH connection ended before identification. The same client probed HTTP on the same host with the Nmap Scripting Engine 14 seconds later (russellmitchell_aminer.json lines 606–607).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Did not receive identification string"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 port 47390"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The direct interaction with the SSH service is a probe of a live target during the scenario’s active reconnaissance phase.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "Did not receive identification string"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174 port 47390"
+          }
+        ],
+        "basis": "scenario_context"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "Did not receive identification string",
+      "172.19.131.174 port 47390"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "An SSH connection ended before identification. The same client probed HTTP on the same host with the Nmap Scripting Engine 14 seconds later (russellmitchell_aminer.json lines 606–607).",
+    "evidence": [
+      "Did not receive identification string",
+      "172.19.131.174 port 47390"
+    ]
+  }
+}

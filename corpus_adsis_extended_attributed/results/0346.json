@@ -1,0 +1,76 @@
+{
+  "event_id": "1f3035749d0debfe4765b553a94158236dd4f7bd5f21167aa78d2bc4c21b7e60",
+  "alert_id": "1f3035749d0debfe4765b553a94158236dd4f7bd5f21167aa78d2bc4c21b7e60",
+  "input_sha256": "ee845103d9d6c255ae28f9f4d2ff62f79646f4e3975517b8e37ee9d8f1a88bce",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The APT request checks the bionic-backports release metadata on archive.ubuntu.com.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The connection to archive.ubuntu.com carries an application-layer package-repository request. The protocol is visible on an ordinary maintenance flow.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "archive.ubuntu.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "Debian APT-HTTP/1.3 (1.6.12ubuntu0.2)"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP/1.1 GET for /ubuntu/dists/bionic-backports/InRelease specifically identifies the web protocol used by the APT client.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"http_method\":\"GET\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/ubuntu/dists/bionic-backports/InRelease"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"protocol\":\"HTTP/1.1\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ]
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "archive.ubuntu.com",
+      "/ubuntu/dists/bionic-backports/InRelease",
+      "Debian APT-HTTP/1.3 (1.6.12ubuntu0.2)"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The Debian APT client sent an HTTP GET for /ubuntu/dists/bionic-backports/InRelease on archive.ubuntu.com. The repository name, release-manifest path and package-manager user agent identify a routine update check.",
+    "evidence": [
+      "archive.ubuntu.com",
+      "/ubuntu/dists/bionic-backports/InRelease",
+      "Debian APT-HTTP/1.3 (1.6.12ubuntu0.2)"
+    ]
+  }
+}

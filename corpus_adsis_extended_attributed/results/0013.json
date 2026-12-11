@@ -1,0 +1,125 @@
+{
+  "event_id": "103a601a821055c221104206b174dfdfaa5ddd739328d5c3c941e436ee7f9020",
+  "alert_id": "103a601a821055c221104206b174dfdfaa5ddd739328d5c3c941e436ee7f9020",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The su process opens a session for jward from UID 33. AIT labels this use of the system account attacker_change_user, and alert 0029 corroborates the switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[28321"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The session opened for jward in PID 28321. The corresponding positive su entry identifies www-data as the source on pts/0. The operation took place on the intranet server during AIT’s labeled account change.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[28321"
+        }
+      ]
+    }
+  ],
+  "note": "The session opened for jward in PID 28321. The corresponding positive su entry identifies www-data as the source on pts/0.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:22:36.047447+00:00",
+      "request_sha256": "c8cb55ebca1d9deeb9a48d688a77c4c3ae650cd1b74a79cfe892477d368cf2e6",
+      "id": "gen-1794108156-0poCJtPmDbYVg1VsC3pt",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 64,
+        "total_tokens": 639,
+        "cost": 0.001662,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001662,
+          "upstream_inference_prompt_cost": 0.00115,
+          "upstream_inference_completions_cost": 0.000512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a session opened for user 'jward' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an informational log of a session start, not an attack.",
+        "techniques": []
+      },
+      "latency_seconds": 1.594
+    }
+  ],
+  "input_sha256": "8e8bab013f9cce0b260e875dfd20991bec5b86f7ae6030ccb04901180644fb53",
+  "started_at": "2026-11-08T03:22:32.587802+00:00",
+  "proposal_response": {
+    "note": "This alert shows a session opened for user 'jward' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an informational log of a session start, not an attack.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 5.054,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a session opened for user 'jward' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an informational log of a session start, not an attack."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)",
+      "su[28321"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
+        "shared_quote": "jward"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[28321]: pam_unix(su:session): session opened for user jward by (uid=33)"
+    ]
+  }
+}

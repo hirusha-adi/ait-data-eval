@@ -1,0 +1,38 @@
+{
+  "event_id": "0010aabcb3188658fe440b7005fb6585fd9af3adb4effbc788f1f667f80cc172",
+  "alert_id": "0010aabcb3188658fe440b7005fb6585fd9af3adb4effbc788f1f667f80cc172",
+  "input_sha256": "2cfb1b60d1ab1b35a4a5ccf4aac49bae67e3c0f7f55b6dfbb8ddb054b7e4b132",
+  "review_method": "direct_evidence_review",
+  "status": "insufficient_evidence",
+  "note": "The parser flagged server-to-client TLS records during the simulated employee’s web browsing. A TLS decoding warning provides no evidence of command exchange.",
+  "techniques": [],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "insufficient_evidence",
+    "mappings": [],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA TLS invalid record/traffic",
+      "114.179.184.144:443",
+      "10.70.32.4:34802"
+    ],
+    "ait_event_labels": []
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The matching endpoint pair, timestamp and alert in shaw_wazuh.json line 49845 identify the TLS server name tvtopic.goo.ne.jp. The employee browser opened a search.goo.ne.jp page six seconds earlier during a sequence of visits to goo.ne.jp (shaw.zip, gather/internal_employee_0/logs/sm.log, lines 8159, 8162 and 8165). This corroborates ordinary browsing during the cracking window.",
+    "evidence": [
+      "SURICATA TLS invalid record/traffic",
+      "114.179.184.144:443",
+      "10.70.32.4:34802"
+    ]
+  }
+}

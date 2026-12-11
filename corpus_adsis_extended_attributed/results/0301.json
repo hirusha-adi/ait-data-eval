@@ -1,0 +1,68 @@
+{
+  "event_id": "439a2fba67321f75d63d52fa61797519214c7cc57f5c1f0c79c39ae8aac32e6a",
+  "alert_id": "439a2fba67321f75d63d52fa61797519214c7cc57f5c1f0c79c39ae8aac32e6a",
+  "input_sha256": "b3d24f39db07d8bb86b8824343147ec50382a04a7ab0c53e46797b89bf34a930",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "PAM opened a session for blord on the wardbeck intranet server. The account switch is corroborated by wardbeck_aminer.json line 2967.",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local su and PAM records for blord on the intranet server associate this session with a host account (wardbeck_aminer.json line 2967).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "session opened for user blord by (uid=33)"
+        },
+        {
+          "field": "event_message",
+          "quote": "pam_unix(su:session)"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "PAM opened a session for blord. AIT identifies this use of an existing account as the attacker’s identity switch.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "session opened for user blord by (uid=33)"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "session opened for user blord by (uid=33)",
+      "pam_unix(su:session)"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "PAM opened a session for blord. AIT linked this event to attacker_change_user. The same host recorded the corresponding su activity in wardbeck_aminer.json line 2967.",
+    "evidence": [
+      "session opened for user blord by (uid=33)",
+      "pam_unix(su:session)"
+    ]
+  }
+}

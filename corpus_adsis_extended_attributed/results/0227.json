@@ -1,0 +1,72 @@
+{
+  "event_id": "00031e581fb3015423179dc14424d922976741293c945ffc43324fda64669a5b",
+  "alert_id": "00031e581fb3015423179dc14424d922976741293c945ffc43324fda64669a5b",
+  "input_sha256": "7f1ebdb6914fe883815af08733e90450e51c36d8edf49a95933cb969abdd9584",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "172.17.130.196 requested the guessed user-directory path /javascript/~adm and received HTTP 404. AIT matched the event to dirb. The same client also requested /javascript/~admin in fox_aminer.json line 6006.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "AIT matched the /javascript/~adm probe to its directory wordlist run. The same client probed /javascript/~admin in fox_aminer.json line 6006.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /javascript/~adm"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "172.17.130.196 requested the guessed user-directory path /javascript/~adm and received HTTP 404. This active request tested which resources the target exposed.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /javascript/~adm"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "GET /javascript/~adm",
+      "HTTP/1.1\" 404"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "172.17.130.196 requested the guessed user-directory path /javascript/~adm and received HTTP 404. AIT matched the event to dirb. The same client also requested /javascript/~admin in fox_aminer.json line 6006.",
+    "evidence": [
+      "GET /javascript/~adm",
+      "HTTP/1.1\" 404"
+    ]
+  }
+}

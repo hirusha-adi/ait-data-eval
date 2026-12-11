@@ -1,0 +1,134 @@
+{
+  "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+  "alert_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "UID 33 successfully authenticates as gmarsh using su. AIT identifies the switch to that existing user as part of the intrusion on the shaw intranet server.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28625"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6"
+  },
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The su process numbered 28625 authenticated gmarsh on pts/0. The matching auth.log entry identifies www-data as the account making the switch. The operation took place on the intranet server during AIT’s labeled account change.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'"
+        },
+        {
+          "field": "event_message",
+          "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=28625"
+        }
+      ]
+    }
+  ],
+  "note": "The su process numbered 28625 authenticated gmarsh on pts/0. The matching auth.log entry identifies www-data as the account making the switch.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:21:53.023283+00:00",
+      "request_sha256": "68abe002e95ce35b710aff260c1a483c6f25e8156ba6e9737d383225522e71f6",
+      "id": "gen-1794108113-gkblEXF37jdE6jMlziRX",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 612,
+        "completion_tokens": 67,
+        "total_tokens": 679,
+        "cost": 0.00176,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00176,
+          "upstream_inference_prompt_cost": 0.001224,
+          "upstream_inference_completions_cost": 0.000536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "This alert shows a successful authentication using /bin/su for the account 'gmarsh' as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence.",
+        "techniques": []
+      },
+      "latency_seconds": 1.622
+    }
+  ],
+  "input_sha256": "c05804e9e593b79e90cbd3463f3ae659bb258821c87b2ac41a861fd8b0cc4b71",
+  "started_at": "2026-11-08T03:21:53.023234+00:00",
+  "proposal_response": {
+    "note": "This alert shows a successful authentication using /bin/su for the account 'gmarsh' as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 1.622,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "This alert shows a successful authentication using /bin/su for the account 'gmarsh' as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
+      "uid=33",
+      "pid=28625"
+    ],
+    "ait_event_labels": [
+      "attacker_change_user"
+    ],
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "58e1c6f3c48a8071ae5d88a3a1e0c1d8c80afa06dc759c63d1674faaeb10815f",
+        "shared_quote": "gmarsh"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts"
+    ]
+  }
+}

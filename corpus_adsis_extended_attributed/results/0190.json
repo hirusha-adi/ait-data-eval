@@ -1,0 +1,130 @@
+{
+  "event_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
+  "alert_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "basis": "telemetry_candidate",
+    "mappings": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The server and client exchanged application data. An earlier request on this connection was for Ubuntu release metadata, while this response lacks a matched request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "1621104235384759.000000"
+          }
+        ]
+      }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "Suricata marks the URI as missing on HTTP transaction 1. The known APT activity on the same flow helps explain the connection but cannot identify the content of this transaction.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "1621104235384759.000000"
+          }
+        ]
+      }
+    ]
+  },
+  "status": "insufficient_evidence",
+  "techniques": [],
+  "note": "The HTTP parser lost the request for this response. An earlier transaction on the same Suricata flow (wheeler_wazuh.json, line 109579) was an APT check at security.ubuntu.com.",
+  "calls": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-08T03:32:14.447494+00:00",
+      "request_sha256": "292cfcb29de11dcb7d1cd10cac628ab54de0e6bde71f7b914fda139c586a7dd7",
+      "id": "gen-1794108734-RHH28TuKHkkgDLvRKB9Y",
+      "model": "openai/gpt-4.1",
+      "provider": "OpenAI",
+      "usage": {
+        "prompt_tokens": 818,
+        "completion_tokens": 83,
+        "total_tokens": 901,
+        "cost": 0.0023,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0023,
+          "upstream_inference_prompt_cost": 0.001636,
+          "upstream_inference_completions_cost": 0.000664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "response": {
+        "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. This is a generic protocol decoding issue and does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of a specific attack, exploitation, or adversarial action in the provided data.",
+        "techniques": []
+      },
+      "latency_seconds": 1.462
+    }
+  ],
+  "input_sha256": "1a90f8a70dc49f35afe487e8f1d924ee4006eccb6518d5917f7acb3c32f32c08",
+  "started_at": "2026-11-08T03:32:11.251274+00:00",
+  "proposal_response": {
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. This is a generic protocol decoding issue and does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of a specific attack, exploitation, or adversarial action in the provided data.",
+    "techniques": []
+  },
+  "proposals": [],
+  "proposal_validation_rejections": [],
+  "latency_seconds": 4.658,
+  "model_assessment": {
+    "status": "abstained",
+    "techniques": [],
+    "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. This is a generic protocol decoding issue and does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of a specific attack, exploitation, or adversarial action in the provided data."
+  },
+  "evidence_review": {
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "SURICATA HTTP unable to match response to request",
+      "/libhtp::request_uri_not_seen",
+      "\"tx_id\":\"1\"",
+      "1621104235384759.000000"
+    ],
+    "ait_event_labels": [],
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The preceding transaction on the same flow identifies a Debian APT GET for the Ubuntu security release manifest (wheeler_wazuh.json, line 109579). The response anomaly in line 109584 belongs to that package-repository connection.",
+    "evidence": [
+      "1621104235384759.000000",
+      "/libhtp::request_uri_not_seen",
+      "91.189.88.142"
+    ]
+  }
+}

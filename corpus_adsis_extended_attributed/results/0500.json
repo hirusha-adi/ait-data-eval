@@ -1,0 +1,74 @@
+{
+  "event_id": "002403335a824e7021dab9da0ba39aee439c27daa83e295f84af96e8ec865ce9",
+  "alert_id": "002403335a824e7021dab9da0ba39aee439c27daa83e295f84af96e8ec865ce9",
+  "input_sha256": "ae560aaea4406c007ad99362263f148b59c0d76b9d5eaf7ea95e339bfd18a359",
+  "review_method": "direct_evidence_review",
+  "status": "supported",
+  "note": "DIRB tested /wp-includes/blocks/list/_mem_bin as part of an enumeration sequence. Apache returned HTTP 404.",
+  "techniques": [
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "/wp-includes/blocks/list/_mem_bin was one entry in the DIRB path search identified by AIT. wheeler_wazuh.json lines 347338 and 347340 show the same client testing /wp-includes/blocks/list/_includes and /wp-includes/blocks/list/_mmserverscripts.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/blocks/list/_mem_bin HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ],
+      "basis": "supported"
+    }
+  ],
+  "parent_attribution": {
+    "reviewed_on": "2026-12-11",
+    "model": "gpt-6",
+    "basis": "supported",
+    "mappings": [
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "10.38.243.125 actively tested whether /wp-includes/blocks/list/_mem_bin was exposed on the victim site. Apache returned HTTP 404. wheeler_wazuh.json lines 347338 and 347340 show the same client testing /wp-includes/blocks/list/_includes and /wp-includes/blocks/list/_mmserverscripts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125"
+          },
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/blocks/list/_mem_bin HTTP/1.1"
+          }
+        ],
+        "basis": "supported"
+      }
+    ],
+    "subtechniques": []
+  },
+  "evidence_review": {
+    "model": "gpt-6",
+    "reviewed_on": "2026-12-11",
+    "observations": [
+      "10.38.243.125",
+      "GET /wp-includes/blocks/list/_mem_bin HTTP/1.1",
+      "404 363"
+    ],
+    "ait_event_labels": [
+      "dirb"
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT labels this request dirb. Client 10.38.243.125 probed /wp-includes/blocks/list/_mem_bin on the intranet site. Apache returned HTTP 404. wheeler_wazuh.json lines 347338 and 347340 show the same client testing /wp-includes/blocks/list/_includes and /wp-includes/blocks/list/_mmserverscripts.",
+    "evidence": [
+      "10.38.243.125",
+      "GET /wp-includes/blocks/list/_mem_bin HTTP/1.1",
+      "404 363"
+    ]
+  }
+}
