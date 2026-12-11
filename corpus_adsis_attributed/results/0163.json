@@ -2,39 +2,47 @@
   "event_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
   "alert_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The application exchange is identifiable from the named JavaScript object and the HTTP response. The chunk-length alert supplies no evidence of remote control.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "/kayak-i-frame-loader.js"
           },
           {
             "field": "event_message",
-            "quote": "viagenscombr.affiliate.kayak.com"
+            "quote": "\"http_content_type\":\"application/javascript\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The GET for /kayak-i-frame-loader.js received status 200 with JavaScript content. This identifies a web transfer and leaves the script’s execution or intent unobserved.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "/kayak-i-frame-loader.js"
           },
           {
             "field": "event_message",
-            "quote": "viagenscombr.affiliate.kayak.com"
+            "quote": "\"http_content_type\":\"application/javascript\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "HeadlessChrome requested a JavaScript loader from the Kayak affiliate host. Suricata flagged how the HTTP response was framed.",
   "calls": [
     {
       "attempt": 1,
@@ -97,11 +105,26 @@
     "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event involves a GET request for a JavaScript file, and the HTTP status is 200. There is no evidence of adversarial activity, exploitation, or explicit attack technique. The anomaly is related to protocol decoding, not a confirmed attack."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA HTTP invalid response chunk len"
+      "SURICATA HTTP invalid response chunk len",
+      "/kayak-i-frame-loader.js",
+      "\"http_content_type\":\"application/javascript\"",
+      "\"status\":\"200\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome fetched the Kayak affiliate site’s JavaScript loader from a travel-page referral and received HTTP 200. The warning concerns response framing. The same resource was requested four seconds earlier (shaw_wazuh.json line 8133).",
+    "evidence": [
+      "viagenscombr.affiliate.kayak.com",
+      "/kayak-i-frame-loader.js",
+      "\"http_refer\":\"http://viagens.com.br/\""
+    ]
   }
 }

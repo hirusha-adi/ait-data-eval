@@ -2,38 +2,46 @@
   "event_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
   "alert_id": "6f853178bc191b55b0ab8db3d2b9a009e608f52148ed868e6b86920ae5c9c682",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The successful su entry records www-data gaining access as jwilkinson. AIT labels the event attacker_change_user, and alert 0002 confirms the authentication.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[6084"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su entry on the wilson intranet server names www-data as the source account and jwilkinson as the local account it switches to.",
+      "reason": "On pts/1, the su entry records www-data switching to jwilkinson. The audit record for PID 6084 independently reports successful authentication for the target account. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[6084"
         }
       ]
     }
   ],
-  "note": "The successful su entry on the wilson intranet server names www-data as the source account and jwilkinson as the local account it switches to.",
+  "note": "On pts/1, the su entry records www-data switching to jwilkinson. The audit record for PID 6084 independently reports successful authentication for the target account.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +96,30 @@
     "note": "The alert shows a successful UID change using 'su' to switch to the 'www-data' user by 'jwilkinson'. There is no evidence of adversarial activity or abuse, only a successful user switch. No ATT&CK technique is annotated because the context does not establish malicious use or abuse of credentials."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+      "su[6084]: + /dev/pts/1 www-data:jwilkinson",
+      "su[6084"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+        "shared_quote": "jwilkinson"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[6084]: + /dev/pts/1 www-data:jwilkinson"
+    ]
   }
 }

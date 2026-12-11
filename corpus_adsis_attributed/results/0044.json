@@ -2,14 +2,14 @@
   "event_id": "e16c7d6e6b0759bb1d0cf164222f04c578c6f9ba02e216224f350e0cf1807b35",
   "alert_id": "e16c7d6e6b0759bb1d0cf164222f04c578c6f9ba02e216224f350e0cf1807b35",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "online_cracking",
     "mappings": [
       {
         "id": "T1110",
         "name": "Brute Force",
-        "reason": "AIT labels this alert online_cracking. The packet decoder saw an unmatched HTTP response. The Brute Force parent comes from the event label, since the authentication request is absent.",
+        "reason": "The Fox intranet sensor observed transaction 1 from 192.168.130.77 to 10.35.35.206. The firewall saw the same ports and response length in alert 0036. AIT’s online_cracking flow label links the traffic to the brute-force episode. Neither observation contains the initiating request.",
         "evidence": [
           {
             "field": "event_message",
@@ -22,7 +22,7 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1110.002",
@@ -31,11 +31,15 @@
         "evidence": [
           {
             "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
             "quote": "/libhtp::request_uri_not_seen"
           },
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP unable to match response to request"
+            "quote": "\"src_ip\":\"192.168.130.77\""
           }
         ],
         "related_event": {
@@ -47,7 +51,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "This unmatched HTTP response at intranet_server precedes the fox intranet server's recorded hash-cracking request by 4.2 seconds. AIT groups online_cracking with crack_passwords. The child describes the episode and the packet contains no password attempt.",
+  "note": "The Fox intranet sensor observed transaction 1 from 192.168.130.77 to 10.35.35.206. The firewall saw the same ports and response length in alert 0036. AIT links the flow to the cracking episode. Suricata could not reconstruct the request, so the flow does not identify a password trial or transferred file.",
   "calls": [
     {
       "attempt": 1,
@@ -102,14 +106,35 @@
     "note": "The alert indicates an HTTP protocol anomaly where Suricata was unable to match a response to a request. There is no evidence of adversarial activity, exploitation, or specific MITRE ATT&CK techniques. The event appears to be a protocol parsing issue or network anomaly, not a confirmed attack."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "/libhtp::request_uri_not_seen",
-      "SURICATA HTTP unable to match response to request"
+      "SURICATA HTTP unable to match response to request",
+      "\"tx_id\":\"1\""
     ],
     "ait_event_labels": [
       "online_cracking"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
+        "shared_quote": "\"dest_port\":\"55754\""
+      },
+      {
+        "event_id": "64d80c49d30fcc67a2affa1c225022208ddfeef46edf52dfe494f05adb993b22",
+        "shared_quote": "\"src_ip\":\"192.168.130.77\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the online_cracking attack step.",
+    "evidence": [
+      "/libhtp::request_uri_not_seen"
+    ]
   }
 }

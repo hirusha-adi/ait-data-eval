@@ -2,17 +2,21 @@
   "event_id": "b7573ec16d64c13caa92246f935f2f17d6d7957d6caae389cb5a71f6bbb2ce26",
   "alert_id": "b7573ec16d64c13caa92246f935f2f17d6d7957d6caae389cb5a71f6bbb2ce26",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1087",
         "name": "Account Discovery",
-        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "reason": "The audit command field decodes to a read of /etc/passwd. The file enumerates user accounts defined on this host.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
           }
         ]
       },
@@ -30,16 +34,31 @@
             "quote": "terminal=pts/2"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wheeler_wazuh.json line 598662 identifies kford as the account that issued this command on pts/2. Alert 0004 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1087.001",
       "name": "Local Account",
-      "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+      "reason": "The audit command field decodes to a read of /etc/passwd. The Linux passwd file provides local usernames and account metadata.",
       "evidence": [
         {
           "field": "event_message",
@@ -61,9 +80,24 @@
           "quote": "terminal=pts/2"
         }
       ]
+    },
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local account authenticated by su in wheeler_aminer.json line 12174 is kford. The sudo command in wheeler_wazuh.json line 598662 names kford on that same terminal, pts/2, during this file read.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "pid=6909 uid=1003"
+        },
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F706173737764"
+        }
+      ]
     }
   ],
-  "note": "The audited /etc/passwd read matches a sudo command logged as root on the same host, terminal pts/2, working directory and second (wheeler_wazuh.json, line 598662).",
+  "note": "The audit command field decodes to a read of /etc/passwd. The sudo entry in wheeler_wazuh.json line 598662 links the read to kford running as root on pts/2 after the local account switch in alert 0004.",
   "calls": [
     {
       "attempt": 1,
@@ -243,13 +277,24 @@
     "note": "The alert shows a user command execution event from audit logs. The command executed is 'cat /etc/passwd', which is a standard way to read the contents of the /etc/passwd file on Linux systems. This action is consistent with accessing data from the local system. There is no evidence of exfiltration or further malicious activity in this single event. The context of why the command was run is not provided, so only the observable action is annotated."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "cmd=636174202F6574632F706173737764"
+      "cmd=636174202F6574632F706173737764",
+      "pid=6909 uid=1003"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "cmd=636174202F6574632F706173737764"
+    ]
   }
 }

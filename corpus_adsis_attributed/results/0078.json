@@ -2,40 +2,67 @@
   "event_id": "389f0d44430a0a8587797ee1547cdb10893b081334d97c66f744ec8e3dff0e94",
   "alert_id": "389f0d44430a0a8587797ee1547cdb10893b081334d97c66f744ec8e3dff0e94",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in shaw_wazuh.json line 50079 records that gmarsh recursively listed /root/ as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28649 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The file-discovery evidence is the recursive listing of the root home directory by gmarsh in shaw_wazuh.json line 50079. The audit trail ties it to the labelled sudo episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28649 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 28649. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+        "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in shaw_wazuh.json line 50079 records that gmarsh recursively listed /root/ as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28649 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
           }
         ]
       }
@@ -43,7 +70,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Audit records sudo disposing of root credentials for PID 28649. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+  "note": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The sudo entry in shaw_wazuh.json line 50079 records that gmarsh recursively listed /root/ as root on pts/0.",
   "calls": [
     {
       "attempt": 1,
@@ -98,14 +125,26 @@
     "note": "The alert shows a successful PAM set credentials operation for the root account via sudo, but there is no evidence of adversarial activity or abuse. The event alone does not establish credential access or privilege escalation, as it could be a legitimate administrative action. No ATT&CK technique is annotated due to insufficient context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=CRED_DISP",
-      "acct=\"root\" exe=\"/usr/bin/sudo\""
+      "acct=\"root\" exe=\"/usr/bin/sudo\"",
+      "pid=28649 uid=0",
+      "terminal=/dev/pts/0 res=success"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "type=CRED_DISP"
+    ]
   }
 }

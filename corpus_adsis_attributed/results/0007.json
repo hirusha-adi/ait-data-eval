@@ -2,13 +2,13 @@
   "event_id": "97d7dbe70f99bd9d15ba89adf2920c66726975e5a608ef0b7cf014b05a5fe20a",
   "alert_id": "97d7dbe70f99bd9d15ba89adf2920c66726975e5a608ef0b7cf014b05a5fe20a",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "UID 33 successfully authenticates as phopkins using su. AIT identifies the switch to that existing user as part of the intrusion on the fox intranet server.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28816"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The local su process authenticates phopkins successfully from UID 33 on the fox intranet server. AIT identifies this as the attacker's account switch.",
+      "reason": "The authentication for phopkins succeeded in PID 28816 on pts/1. The subsequent PAM session-open audit record repeats the same process, terminal and target account. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=28816"
         }
       ]
     }
   ],
-  "note": "The local su process authenticates phopkins successfully from UID 33 on the fox intranet server. AIT identifies this as the attacker's account switch.",
+  "note": "The authentication for phopkins succeeded in PID 28816 on pts/1. The subsequent PAM session-open audit record repeats the same process, terminal and target account.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful authentication using /bin/su for the account 'phopkins'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is annotated due to insufficient evidence of malicious or adversarial behavior."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=28816"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
+        "shared_quote": "phopkins"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/p"
+    ]
   }
 }

@@ -151,6 +151,14 @@ class AttributionTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "structure"):
                 attribute.validate_response(value, event(), catalog())
 
+    def test_offline_review_can_validate_more_than_five_distinct_techniques(self):
+        definitions = {tid: {"name": tid} for tid in ("T1016", "T1018", "T1046", "T1059", "T1082", "T1087")}
+        reviewed = [suggestion(tid) | {"name": tid} for tid in definitions]
+        attribute.validate_reviewed_mappings(reviewed, event(), definitions)
+        reviewed[-1]["evidence"][0]["quote"] = "unobserved"
+        with self.assertRaisesRegex(ValueError, "evidence quote"):
+            attribute.validate_reviewed_mappings(reviewed, event(), definitions)
+
     def test_reviewer_receives_clean_alert_and_definitions_without_proposal_reason(self):
         proposed = suggestion()
         proposed["reason"] = "PROPOSAL_REASON_MUST_NOT_LEAK"
@@ -271,6 +279,53 @@ class AttributionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "evidence quote"):
                     attribute.main(args)
                 self.assertEqual(attribute.file_hashes(output)["events.json"], snapshot["events.json"])
+
+    def test_reviewed_groups_follow_each_decision_and_preserve_source_groups(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, events, catalog_path = self.make_source(root)
+            source_classes = ["legitimate", "uncertain"]
+            labels = []
+            for group, e in zip(source_classes, events):
+                attribute.write_json(source / group / "events.json", [e])
+                labels.append({"event_id": e["event_id"], "additional_fields": {
+                    "event_labels": [], "scenario": "test", "classification": group}})
+            for path in (source / "malicious").rglob("events.json"):
+                attribute.write_json(path, [])
+            (source / "labels.jsonl").write_text("".join(json.dumps(r) + "\n" for r in labels))
+            output = root / "reviewed"
+            self.assertEqual(self.run_main(source, output, catalog_path, FakeClient([response(), response()])), 0)
+            for i, (before, after) in enumerate(zip(source_classes, ("malicious", "legitimate")), 1):
+                path = output / "results" / f"{i:04d}.json"
+                row = json.loads(path.read_bytes())
+                row["model_assessment"] = {k: row[k] for k in ("status", "note", "techniques")}
+                row.update(status="insufficient_evidence", note="Fixture decision",
+                           evidence_review={"model": "fixture-review-model", "reviewed_on": "2026-12-11",
+                                            "observations": ["whoami"], "ait_event_labels": []},
+                           classification_review={"classification": after, "source_classification": before,
+                                                  "attack_category": "example" if after == "malicious" else None,
+                                                  "basis": "evidence_review", "reason": "Fixture rationale",
+                                                  "evidence": ["whoami"]})
+                attribute.write_json(path, row)
+            def rebuild():
+                return attribute.rebuild_reviewed(source, output, catalog_path, events, attribute.load_catalog(catalog_path))
+            self.assertEqual(rebuild()["classification_review"]["counts"], {"malicious": 1, "legitimate": 1, "uncertain": 0})
+            enriched = json.loads((output / "events.json").read_bytes())
+            for group, expected in (("malicious", enriched[:1]), ("malicious/example", enriched[:1]),
+                                    ("legitimate", enriched[1:]), ("uncertain", [])):
+                self.assertEqual(json.loads((output / group / "events.json").read_bytes()), expected)
+            self.assertEqual(json.loads((source / "uncertain/events.json").read_bytes()), events[1:])
+            self.assertEqual((output / "events.clean.json").read_bytes(), (source / "events.json").read_bytes())
+            path = output / "results/0001.json"
+            row = json.loads(path.read_bytes())
+            row["classification_review"]["evidence"] = ["absent quote"]
+            attribute.write_json(path, row)
+            with self.assertRaisesRegex(ValueError, "Classification evidence"):
+                rebuild()
+            del row["classification_review"]
+            attribute.write_json(path, row)
+            with self.assertRaisesRegex(ValueError, "Missing classification review"):
+                rebuild()
 
     def test_parent_attributions_validate_resolution_basis_and_corroborating_sources(self):
         first, peer = event(1), event(2)

@@ -2,15 +2,34 @@
   "event_id": "3afedc7818aed2077a7e149bcaabbe7bc10a1bc8d9d55e1962f95db12c33b8df",
   "alert_id": "3afedc7818aed2077a7e149bcaabbe7bc10a1bc8d9d55e1962f95db12c33b8df",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "crack_passwords",
     "mappings": [
       {
         "id": "T1110",
         "name": "Brute Force",
-        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "reason": "AIT labels this system.cpu sample crack_passwords. The linked request in alert 0140 identifies the brute-force job on the measured intranet host.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      },
+      {
+        "id": "T1496",
+        "name": "Resource Hijacking",
+        "reason": "Alert 0140 records the cracker request on this server. AIT documents that the attacker used the compromised server to perform the computation. The host metric records utilization during that job.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"pct\":0.964,\"norm\":{\"pct\":0.964}}"
+          },
           {
             "field": "event_message",
             "quote": "\"dataset\":\"system.cpu\""
@@ -18,12 +37,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1110.002",
         "name": "Password Cracking",
-        "reason": "The CPU sample measures the russellmitchell intranet server 79.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "reason": "The CPU sample measures the russellmitchell intranet server 79.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. In russellmitchell’s early sample the host reports zero idle time and 96.4% in nice-priority processes.",
         "evidence": [
           {
             "field": "event_message",
@@ -38,12 +57,31 @@
           "event_id": "bb179e3806df187866cd1bfbcd033853dfaa55a32df052663807de4be0c30207",
           "quote": "wp_meta=WyIuL3dwaGFzaG"
         }
+      },
+      {
+        "id": "T1496.001",
+        "name": "Compute Hijacking",
+        "reason": "In russellmitchell’s early sample the host reports zero idle time and 96.4% in nice-priority processes. AIT’s crack_passwords label and the cracker launch in alert 0140 link this load to use of the victim’s processor. The host metric gives no per-process CPU or service-availability measurement.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"pct\":0.964,\"norm\":{\"pct\":0.964}}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ]
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The CPU sample measures the russellmitchell intranet server 79.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+  "note": "In russellmitchell’s early sample the host reports zero idle time and 96.4% in nice-priority processes. Alert 0140 records the hash-cracking job on this host. AIT links the utilization to that job, while Metricbeat reports only host totals.",
   "calls": [
     {
       "attempt": 1,
@@ -98,13 +136,25 @@
     "note": "This alert is a system monitoring log entry reporting CPU usage statistics from a host. There is no evidence of adversarial activity, execution, persistence, or lateral movement. The alert only contains telemetry data and a signature indicating an out-of-range CPU value, but no observable malicious action or mechanism."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "\"dataset\":\"system.cpu\""
+      "\"dataset\":\"system.cpu\"",
+      "\"nice\":{\"pct\":0.964,\"norm\":{\"pct\":0.964}}",
+      "\"cores\":1"
     ],
     "ait_event_labels": [
       "crack_passwords"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the crack_passwords attack step.",
+    "evidence": [
+      "\"dataset\":\"system.cpu\""
+    ]
   }
 }

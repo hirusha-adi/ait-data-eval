@@ -2,13 +2,13 @@
   "event_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
   "alert_id": "d7a44898712bcaf68f216756497c37e2619ac7f848d2e4a272259ff70d8c6cc1",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The su process opens a session for phopkins from UID 33. AIT labels this use of the system account attacker_change_user, and alert 0007 corroborates the switch.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28816"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The su session opens for the local account phopkins from UID 33 on the fox intranet server during AIT's account-switch event.",
+      "reason": "The audit entry opens phopkins’s session on pts/1 under PID 28816. The same PID authenticated phopkins just before the session began. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=28816"
         }
       ]
     }
   ],
-  "note": "The su session opens for the local account phopkins from UID 33 on the fox intranet server during AIT's account-switch event.",
+  "note": "The audit entry opens phopkins’s session on pts/1 under PID 28816. The same PID authenticated phopkins just before the session began.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful PAM session open via /bin/su for user 'phopkins', but there is no evidence of adversarial behavior, credential abuse, or lateral movement. The event is a generic session start and does not by itself indicate a MITRE ATT&CK technique. No explicit malicious or suspicious action is observable from the provided evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=28816"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "97d7dbe70f99bd9d15ba89adf2920c66726975e5a608ef0b7cf014b05a5fe20a",
+        "shared_quote": "phopkins"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:session_open acct=\"phopkins\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts"
+    ]
   }
 }

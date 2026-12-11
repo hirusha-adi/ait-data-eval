@@ -2,40 +2,86 @@
   "event_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
   "alert_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=6907 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The companion command establishes access to the system password-hash database. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 6907. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=6907 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ]
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "wheeler_wazuh.json line 598658 identifies the file that kford read as root on pts/2, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 17:52:10 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
           }
         ]
       }
@@ -43,7 +89,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Audit records sudo disposing of root credentials for PID 6907. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+  "note": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
   "calls": [
     {
       "attempt": 1,
@@ -98,14 +144,26 @@
     "note": "This alert shows a successful PAM setcred operation for the root account via sudo, as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or malicious modification—only that credentials were set for root using sudo. No ATT&CK technique is justified based on this isolated event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=CRED_DISP",
-      "acct=\"root\" exe=\"/usr/bin/sudo\""
+      "acct=\"root\" exe=\"/usr/bin/sudo\"",
+      "pid=6907 uid=0",
+      "terminal=/dev/pts/2 res=success"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "type=CRED_DISP"
+    ]
   }
 }

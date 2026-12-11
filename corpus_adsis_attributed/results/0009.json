@@ -2,14 +2,14 @@
   "event_id": "e8a918be479d5fc7a4ca29efde231d64504d0de95cf89354b939d4d33a802720",
   "alert_id": "e8a918be479d5fc7a4ca29efde231d64504d0de95cf89354b939d4d33a802720",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "attacker_change_user",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "reason": "The session manager opens a session for gmarsh on the shaw intranet host. AIT labels the account change, and alert 0001 records successful use of this account’s credentials.",
         "evidence": [
           {
             "field": "event_message",
@@ -18,12 +18,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1078.003",
         "name": "Local Accounts",
-        "reason": "On the shaw intranet server, systemd opens the session for gmarsh. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "reason": "systemd opened gmarsh’s user session. Its UID 0 identifies the session manager. The matching su authentication names UID 33 as the caller on pts/0. The linked authentication identifies the account as the local su target.",
         "evidence": [
           {
             "field": "event_message",
@@ -39,7 +39,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "On the shaw intranet server, systemd opens the session for gmarsh. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+  "note": "systemd opened gmarsh’s user session. Its UID 0 identifies the session manager. The matching su authentication names UID 33 as the caller on pts/0.",
   "calls": [
     {
       "attempt": 1,
@@ -94,13 +94,23 @@
     "note": "This alert only shows a session opened for user 'gmarsh' via PAM on systemd, with no evidence of adversarial activity or technique. There is no indication of credential abuse, privilege escalation, or lateral movement. The event could be a normal user login."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "pam_unix(systemd-user:session): session opened for user gmarsh by (uid=0)"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "pam_unix(systemd-user:session): session opened for user gmarsh by (uid=0)"
+    ]
   }
 }

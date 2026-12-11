@@ -2,13 +2,13 @@
   "event_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
   "alert_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for c2shb.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "An address lookup explains the application exchange. Neither the hostname prefix nor the cracking window identifies an exchange of instructions.",
         "evidence": [
           {
             "field": "event_message",
@@ -16,17 +16,21 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for c2shb.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The A-record question triggered the .cloud rule. Only one packet to the resolver and zero bytes back were counted, leaving no DNS answer to inspect.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +38,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The observed lookup for c2shb.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "172.28.192.4 asked for an IPv4 address for c2shb.one-mobile-prod.aws.oath.cloud. The .cloud rule matches the suffix, and the alert has no reply.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +105,25 @@
     "note": "This alert shows a DNS query for a domain in the .cloud TLD, which is sometimes associated with suspicious activity, but there is no evidence of command and control, exfiltration, or other adversarial behavior. The alert is informational and does not provide enough context to map to a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "c2shb.one-mobile-prod.aws.oath.cloud",
-      "ET INFO Observed DNS Query to .cloud TLD"
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"A\"",
+      "\"bytes_toclient\":\"0\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client sent an A question for a fixed service hostname. The same client queried that name before the cracking window, triggering the same .cloud rule (harrison_wazuh.json lines 34080 and 61664).",
+    "evidence": [
+      "c2shb.one-mobile-prod.aws.oath.cloud",
+      "\"rrtype\":\"A\""
+    ]
   }
 }

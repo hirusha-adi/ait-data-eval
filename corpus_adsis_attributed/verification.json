@@ -1,69 +1,100 @@
 {
   "status": "passed",
-  "reviewed_on": "2026-12-04",
+  "reviewed_on": "2026-12-11",
   "records": 222,
   "attributions": {
-    "assignments": 605,
-    "subtechnique_assignments": 260,
-    "records_with_multiple": 193,
+    "assignments": 825,
+    "subtechnique_assignments": 317,
+    "records_with_multiple": 203,
     "assignments_by_basis": {
-      "scenario_context": 140,
-      "supported": 386,
-      "telemetry_candidate": 79
+      "scenario_context": 226,
+      "supported": 517,
+      "telemetry_candidate": 82
     }
   },
   "attribution_models": {
-    "gpt-6.2-astra": 222
+    "gpt-6": 222
   },
   "parent_attribution": {
     "records_with_parent": 222,
-    "assignments": 345,
+    "assignments": 508,
     "records_by_basis": {
       "scenario_context": 70,
-      "supported": 98,
-      "telemetry_candidate": 54
+      "supported": 104,
+      "telemetry_candidate": 48
     },
     "technique_counts": {
-      "T1003": 7,
+      "T1003": 15,
+      "T1005": 1,
       "T1016": 1,
       "T1018": 3,
+      "T1020": 32,
       "T1030": 18,
-      "T1046": 22,
+      "T1046": 24,
       "T1048": 32,
-      "T1059": 2,
-      "T1071": 68,
-      "T1078": 30,
-      "T1087": 2,
+      "T1059": 27,
+      "T1071": 69,
+      "T1078": 46,
+      "T1083": 5,
+      "T1087": 12,
+      "T1095": 2,
       "T1105": 10,
       "T1110": 24,
       "T1132": 27,
       "T1213": 9,
+      "T1496": 11,
       "T1505": 27,
+      "T1518": 1,
       "T1548": 30,
       "T1552": 1,
-      "T1595": 32
+      "T1555": 9,
+      "T1590": 16,
+      "T1592": 18,
+      "T1595": 38
     }
   },
   "malicious_alerts": {
-    "records": 162,
-    "records_with_multiple_ids": 162,
+    "records": 174,
+    "records_with_multiple_ids": 174,
     "minimum_ids": 2,
-    "maximum_ids": 8,
+    "maximum_ids": 12,
     "records_by_basis": {
-      "scenario_context": 69,
-      "supported": 93
+      "scenario_context": 70,
+      "supported": 104
     }
   },
+  "classification_review": {
+    "records": 222,
+    "counts": {
+      "malicious": 174,
+      "legitimate": 48,
+      "uncertain": 0
+    },
+    "source_to_reviewed": {
+      "malicious": {
+        "malicious": 162
+      },
+      "legitimate": {
+        "legitimate": 28,
+        "malicious": 2
+      },
+      "uncertain": {
+        "legitimate": 20,
+        "malicious": 10
+      }
+    }
+  },
+  "classification_evidence_quotes_checked": 300,
   "original_model_receipts_replayed": 222,
   "review_outcomes": {
-    "supported": 98,
-    "insufficient_evidence": 124
+    "supported": 104,
+    "insufficient_evidence": 118
   },
-  "supported_technique_assignments": 208,
-  "review_observation_quotes_checked": 361,
-  "technique_evidence_quotes_checked": 396,
-  "attribution_evidence_quotes_checked": 1051,
-  "related_event_quotes_checked": 22,
+  "supported_technique_assignments": 316,
+  "review_observation_quotes_checked": 723,
+  "technique_evidence_quotes_checked": 686,
+  "attribution_evidence_quotes_checked": 1776,
+  "related_event_quotes_checked": 47,
   "subtechnique_parents": {
     "T1003.008": "T1003",
     "T1048.003": "T1048",
@@ -75,28 +106,32 @@
     "T1110.002": "T1110",
     "T1132.001": "T1132",
     "T1213.006": "T1213",
+    "T1496.001": "T1496",
     "T1505.003": "T1505",
+    "T1518.001": "T1518",
     "T1548.003": "T1548",
     "T1552.001": "T1552",
+    "T1590.002": "T1590",
+    "T1592.002": "T1592",
     "T1595.002": "T1595",
     "T1595.003": "T1595"
   },
   "alternate_views": {
-    "legitimate/events.json": 30,
+    "legitimate/events.json": 48,
     "malicious/account_switching/events.json": 30,
     "malicious/brute_force/events.json": 17,
-    "malicious/data_exfiltration/events.json": 30,
-    "malicious/events.json": 162,
+    "malicious/data_exfiltration/events.json": 32,
+    "malicious/events.json": 174,
     "malicious/privilege_escalation/events.json": 30,
-    "malicious/reconnaissance/events.json": 30,
-    "malicious/web_attacks/events.json": 25,
-    "uncertain/events.json": 30
+    "malicious/reconnaissance/events.json": 38,
+    "malicious/web_attacks/events.json": 27,
+    "uncertain/events.json": 0
   },
   "source_files_match_manifest": true,
   "clean_copy_byte_identical": true,
   "catalog_sha256": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
-  "events_sha256": "6c1f30627b5e583f46046ebd2629a636b799431bb1630117ba7c6789c3590dc0",
-  "annotations_sha256": "86c07e565e28a0b58588eda3082e0c8f867befdf6dee23747ad09784e517c74d",
-  "summary_sha256": "431a2e3403ac6ec643fe296e7ef1b26aac40b398035d43297f04f3d4a28677e4",
+  "events_sha256": "49ce6302b130c76f885887a5f3ab03c1598022f5d3f35bd20c40f43957d59730",
+  "annotations_sha256": "0f879b3e64d1e2d76eb2e0a08cf8e1349f7f08530c5369bbedb31dc28660838e",
+  "summary_sha256": "b8bf0449636d369ad1ce21538127f0724f5260c5af004010b145bcf5b0f24990",
   "scope": "Source identities, original model outputs, evidence quotes, catalog relationships and reviewed export consistency."
 }

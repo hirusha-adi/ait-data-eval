@@ -22,6 +22,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"151.101.193.29\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221004\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP invalid response chunk len\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"946028411151220.000000\",\"dest_ip\":\"10.70.32.4\",\"proto\":\"TCP\",\"http\":{\"hostname\":\"viagenscombr.affiliate.kayak.com\",\"protocol\":\"HTTP/1.1\",\"http_method\":\"GET\",\"http_content_type\":\"application/javascript\",\"http_refer\":\"http://viagens.com.br/\",\"length\":\"8926\",\"url\":\"/kayak-i-frame-loader.js?_=1643145\",\"http_user_agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/97.0.4692.71 Safari/537.36\",\"status\":\"200\"},\"files\":[{\"filename\":\"/kayak-i-frame-loader.js\",\"size\":9545,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":1,\"gaps\":false,\"sid\":[]}],\"dest_port\":\"35888\",\"flow\":{\"pkts_toserver\":\"27\",\"start\":\"2022-01-25T21:11:00.582516+0000\",\"bytes_toclient\":\"13339\",\"bytes_toserver\":\"3383\",\"pkts_toclient\":\"32\"},\"timestamp\":\"2022-01-25T21:11:03.440721+0000\"}",
     "alert_id": "2a446f599bdd3f4ed5afaae6f7e52f4c6384764babfe4222d633802a87d9052a",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "HeadlessChrome fetched the Kayak affiliate site’s JavaScript loader from a travel-page referral and received HTTP 200. The warning concerns response framing. The same resource was requested four seconds earlier (shaw_wazuh.json line 8133).",
+      "evidence": [
+        "viagenscombr.affiliate.kayak.com",
+        "/kayak-i-frame-loader.js",
+        "\"http_refer\":\"http://viagens.com.br/\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -33,15 +45,19 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The application exchange is identifiable from the named JavaScript object and the HTTP response. The chunk-length alert supplies no evidence of remote control.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "/kayak-i-frame-loader.js"
           },
           {
             "field": "event_message",
-            "quote": "viagenscombr.affiliate.kayak.com"
+            "quote": "\"http_content_type\":\"application/javascript\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ],
         "basis": "telemetry_candidate"
@@ -49,26 +65,30 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The GET for /kayak-i-frame-loader.js received status 200 with JavaScript content. This identifies a web transfer and leaves the script’s execution or intent unobserved.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "/kayak-i-frame-loader.js"
           },
           {
             "field": "event_message",
-            "quote": "viagenscombr.affiliate.kayak.com"
+            "quote": "\"http_content_type\":\"application/javascript\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "HeadlessChrome requested a JavaScript loader from the Kayak affiliate host. Suricata flagged how the HTTP response was framed.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -95,6 +115,18 @@
     "severity": "informational",
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"10.182.192.1\",\"src_port\":\"53\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2240001\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA DNS Unsolicited response\",\"action\":\"allowed\"},\"flow_id\":\"2222722201662889.000000\",\"dest_ip\":\"10.182.193.181\",\"proto\":\"UDP\",\"tx_id\":\"1\",\"dest_port\":\"58442\",\"timestamp\":\"2022-02-08T11:43:04.703858+0000\"}",
     "alert_id": "f181a79ce1f03cc074d1e28d9d3de8999fbd490571ff6fa4ee6879396f7a7503",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "A UDP reply traveled from the configured resolver on port 53 to the mail host. The parser could not pair it with a request. AIT marks the observation as background, and the record contains no conflicting name, answer or transfer evidence.",
+      "evidence": [
+        "SURICATA DNS Unsolicited response",
+        "\"src_ip\":\"10.182.192.1\"",
+        "\"dest_ip\":\"10.182.193.181\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -106,8 +138,16 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "reason": "The DNS decoder identifies an application protocol on traffic from the resolver. The missing transaction prevents attributing a purpose to it.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.192.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"58442\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -118,8 +158,16 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "Source port 53 and the unsolicited-response signature identify the DNS side of the exchange. The alert records neither a question name nor an answer value.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.192.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"58442\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -129,11 +177,11 @@
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "A UDP packet from 10.182.192.1:53 reached client port 58442. Suricata could not pair the DNS response with a query.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -160,6 +208,17 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"real.rotation.guce.aws.oath.cloud\",\"id\":16924,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"AAAA\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"192.168.230.4\",\"src_port\":\"13737\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1717243365951577.000000\",\"dest_ip\":\"192.168.231.254\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-22T10:47:46.329817+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"104\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-22T10:47:46.329817+0000\"}",
     "alert_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The .cloud suffix triggered the informational rule on an AAAA question for a fixed service hostname. The same hostname was queried in Shaw background traffic (shaw_wazuh.json line 6073); there is no changing payload or file identifier.",
+      "evidence": [
+        "real.rotation.guce.aws.oath.cloud",
+        "\"rrtype\":\"AAAA\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -171,7 +230,7 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The single outgoing address lookup is observable application traffic. Its domain suffix gives no indication of an adversary exchanging commands.",
         "evidence": [
           {
             "field": "event_message",
@@ -179,7 +238,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ],
         "basis": "telemetry_candidate"
@@ -187,7 +250,7 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The AAAA record type and the named host identify a DNS address lookup. The flow has one outbound packet and zero bytes back from the resolver at alert time.",
         "evidence": [
           {
             "field": "event_message",
@@ -195,18 +258,22 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "192.168.230.4 asked for an IPv6 address for real.rotation.guce.aws.oath.cloud. Suricata matched the .cloud suffix.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -233,6 +300,17 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud\",\"id\":30034,\"type\":\"query\",\"tx_id\":2,\"rrtype\":\"AAAA\"}]},\"tx_id\":\"2\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"10.38.243.125\",\"src_port\":\"45236\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1910087052544707.000000\",\"dest_ip\":\"10.38.242.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"2\",\"start\":\"2022-01-27T16:45:53.379587+0000\",\"bytes_toclient\":\"116\",\"bytes_toserver\":\"200\",\"pkts_toclient\":\"1\"},\"timestamp\":\"2022-01-27T16:46:01.981968+0000\"}",
     "alert_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client looked up the IPv6 address of a named service endpoint. The same client repeated this lookup outside attack windows in wheeler_wazuh.json lines 66341 and 100984.",
+      "evidence": [
+        "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud",
+        "\"rrtype\":\"AAAA\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -244,7 +322,7 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The client used its resolver to look up a named service. Neither the long service name nor the .cloud suffix establishes control traffic.",
         "evidence": [
           {
             "field": "event_message",
@@ -252,7 +330,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"pkts_toclient\":\"1\""
           }
         ],
         "basis": "telemetry_candidate"
@@ -260,7 +342,7 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The question requests an AAAA record for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud. The flow includes one packet to the client, without a decoded instruction or file fragment.",
         "evidence": [
           {
             "field": "event_message",
@@ -268,18 +350,22 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"pkts_toclient\":\"1\""
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "The DNS rule matched the .cloud suffix on an IPv6 lookup for the EU service host. The flow counters include a response.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -306,6 +392,18 @@
     "severity": "informational",
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"10.237.0.1\",\"src_port\":\"53\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2240001\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA DNS Unsolicited response\",\"action\":\"allowed\"},\"flow_id\":\"1487582714190592.000000\",\"dest_ip\":\"10.237.2.255\",\"proto\":\"UDP\",\"tx_id\":\"1\",\"dest_port\":\"38393\",\"timestamp\":\"2022-02-08T11:43:01.389507+0000\"}",
     "alert_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The DNS decoder saw the internal resolver’s response to the mail host without its corresponding query. The source classification is background. The endpoints and port fit the resolver’s ordinary role, and the record exposes no suspicious answer content.",
+      "evidence": [
+        "SURICATA DNS Unsolicited response",
+        "\"src_ip\":\"10.237.0.1\"",
+        "\"dest_ip\":\"10.237.2.255\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -317,8 +415,16 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "reason": "The resolver-side packet identifies an application exchange. The detector supplies no message content that identifies misuse.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.0.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"38393\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -329,8 +435,16 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The DNS response came from port 53 on 10.237.0.1. The missing request leaves both the queried domain and the reason for the lookup unknown.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.0.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"38393\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -340,11 +454,11 @@
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "Suricata saw a DNS response from 10.237.0.1 to UDP port 38393 without the matching request.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -371,6 +485,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.0.4\",\"src_port\":\"48380\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230027\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS certificate invalid der\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1791546747690452.000000\",\"dest_ip\":\"46.51.179.82\",\"proto\":\"TCP\",\"tls\":{\"ja3s\":{\"string\":\"771,49199,65281-11\",\"hash\":\"303951d4c50efb2e991652225a6f02b1\"},\"session_resumed\":\"true\",\"version\":\"TLS 1.2\",\"ja3\":{\"string\":\"771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-13-18-51-45-43-27-17513-21,29-23-24,0\",\"hash\":\"cd08e31494f9531f560d64c695473da9\"},\"sni\":\"euasync01.admantx.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"15\",\"start\":\"2022-01-16T11:03:26.892372+0000\",\"bytes_toclient\":\"7071\",\"bytes_toserver\":\"1515\",\"pkts_toclient\":\"10\"},\"timestamp\":\"2022-01-16T11:03:27.011464+0000\"}",
     "alert_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client resumed a TLS 1.2 session for euasync01.admantx.com. The same host pair, SNI and client handshake fingerprint appear about three minutes earlier in santos_wazuh.json line 93881. The decoder flagged the certificate encoding.",
+      "evidence": [
+        "euasync01.admantx.com",
+        "\"session_resumed\":\"true\"",
+        "TLS certificate invalid der"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -381,25 +507,29 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata flagged certificate encoding on a resumed TLS 1.2 session for euasync01.admantx.com. The handshake identifies an application connection, with no command or separate encryption scheme visible.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS certificate invalid der"
+            "quote": "euasync01.admantx.com"
           },
           {
             "field": "event_message",
-            "quote": "euasync01.admantx.com"
+            "quote": "\"session_resumed\":\"true\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS certificate invalid der"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+    "reason": "Suricata flagged certificate encoding on a resumed TLS 1.2 session for euasync01.admantx.com. The handshake identifies an application connection, with no command or separate encryption scheme visible.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -426,6 +556,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"104.26.6.37\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221004\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP invalid response chunk len\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1731678227238492.000000\",\"dest_ip\":\"192.168.128.4\",\"proto\":\"TCP\",\"http\":{\"hostname\":\"hugedomains.com\",\"protocol\":\"HTTP/1.1\",\"http_method\":\"GET\",\"http_content_type\":\"text/html\",\"length\":\"561\",\"url\":\"/\",\"http_user_agent\":\"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\",\"status\":\"200\"},\"files\":[{\"filename\":\"/\",\"size\":553,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}],\"dest_port\":\"35000\",\"flow\":{\"pkts_toserver\":\"10\",\"start\":\"2022-01-18T13:33:13.233052+0000\",\"bytes_toclient\":\"3219\",\"bytes_toserver\":\"894\",\"pkts_toclient\":\"5\"},\"timestamp\":\"2022-01-18T13:33:13.797625+0000\"}",
     "alert_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "Firefox fetched the root page of hugedomains.com and received HTML with HTTP 200. The alert identifies a chunk-length error in that response.",
+      "evidence": [
+        "hugedomains.com",
+        "\"http_content_type\":\"text/html\"",
+        "\"status\":\"200\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -437,15 +579,23 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The named host and HTML response identify a browser exchange. The detector describes a framing error and supplies no command content.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"url\":\"/\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_content_type\":\"text/html\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ],
         "basis": "telemetry_candidate"
@@ -453,26 +603,34 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The request for the root URL used HTTP/1.1. Its 200 HTML response documents web browsing, with no recorded script or control message.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"url\":\"/\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_content_type\":\"text/html\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "Firefox fetched the root page of hugedomains.com. The server returned HTML with status 200 and Suricata flagged the response chunk length.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -499,6 +657,17 @@
     "severity": "informational",
     "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"prod-tp.sumo.mozit.cloud\",\"id\":34589,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"AAAA\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"10.132.56.81\",\"src_port\":\"47578\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"975570292816941.000000\",\"dest_ip\":\"10.132.56.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-22T06:48:33.441389+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"95\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-22T06:48:33.441389+0000\"}",
     "alert_id": "588fb0d430487b89f6b67cafd4f21a109ffe04c87f77c0cc33dcd10d6b93a100",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "An AAAA lookup for the fixed name prod-tp.sumo.mozit.cloud triggered a suffix rule. This named lookup also occurs outside attack windows in Fox (fox_wazuh.json line 7627).",
+      "evidence": [
+        "prod-tp.sumo.mozit.cloud",
+        "\"rrtype\":\"AAAA\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -510,7 +679,7 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The observed application traffic is name resolution for a named host. A match on its top-level domain alone cannot establish command and control.",
         "evidence": [
           {
             "field": "event_message",
@@ -518,7 +687,15 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"95\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ],
         "basis": "telemetry_candidate"
@@ -526,7 +703,7 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The question requests an IPv6 address. The recorded flow contains 95 bytes to the resolver and zero back to the client, with no response data available for inspection.",
         "evidence": [
           {
             "field": "event_message",
@@ -534,18 +711,26 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"95\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "10.132.56.81 sent an AAAA question for prod-tp.sumo.mozit.cloud to its resolver. Only the outbound packet was counted.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -572,6 +757,17 @@
     "severity": "unknown",
     "event_message": "Jan 25 00:12:58 dnsmasq[14635]: query[A] motd.ubuntu.com from 10.70.35.55",
     "alert_id": "09d5b1fdfcfac4cb992faf82b349bea02c0a6e8428e08e13e4165d9fc05114ef",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The host asked its resolver for the address of Ubuntu’s message-of-the-day service. AIT marks the event as background and the line has no data-bearing labels or transfer.",
+      "evidence": [
+        "query[A] motd.ubuntu.com",
+        "from 10.70.35.55"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -583,11 +779,15 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS is observable, with no indication of a control channel.",
+        "reason": "The client used the resolver to locate Ubuntu’s message-of-the-day service. The named service explains the application traffic without requiring a control channel.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[A] motd.ubuntu.com from 10.70.35.55"
+            "quote": "query[A] motd.ubuntu.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 10.70.35.55"
           }
         ],
         "basis": "telemetry_candidate"
@@ -595,22 +795,26 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The query[A] marker establishes an IPv4 address question. It contains a fixed hostname and no embedded command or numbered data labels.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[A] motd.ubuntu.com from 10.70.35.55"
+            "quote": "query[A] motd.ubuntu.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 10.70.35.55"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The resolver looked up Ubuntu's message-of-the-day host. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "10.70.35.55 asked dnsmasq for the IPv4 address of motd.ubuntu.com. No response or subsequent connection appears in this line.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -637,6 +841,17 @@
     "severity": "unknown",
     "event_message": "Feb  3 05:06:17 dnsmasq[14306]: query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198",
     "alert_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client issued a single reverse lookup of a private IP address. The same client and reverse name recur later outside attack windows (wilson_aminer.json lines 523 and 707).",
+      "evidence": [
+        "query[PTR] 209.225.168.192.in-addr.arpa",
+        "from 192.168.226.198"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1018"
     ],
@@ -647,219 +862,25 @@
       {
         "id": "T1018",
         "name": "Remote System Discovery",
-        "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+        "reason": "The PTR question seeks the name associated with one internal address, an observable host-discovery operation. The line gives no evidence of adversarial enumeration.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198"
+            "quote": "query[PTR] 209.225.168.192.in-addr.arpa"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.226.198"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+    "reason": "192.168.226.198 issued a single reverse lookup of 192.168.225.209. The resolver line shows no sweep of nearby hosts.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
-      "proposal_model": "openai/gpt-4.1"
-    }
-  },
-  {
-    "event_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
-    "timestamp": "2022-01-21T00:00:09.000000Z",
-    "index": "ait_ads",
-    "source": "/var/log/dnsmasq.log",
-    "sourcetype": "aminer",
-    "host": "inet-dns",
-    "source_ip": null,
-    "destination_ip": null,
-    "source_port": null,
-    "destination_port": null,
-    "username": null,
-    "http_method": null,
-    "url": null,
-    "uri_path": null,
-    "status_code": null,
-    "command": null,
-    "process": null,
-    "parent_process": null,
-    "signature": "AMiner: New query record in DNS logs.",
-    "severity": "unknown",
-    "event_message": "Jan 21 00:00:09 dnsmasq[3326]: query[A] 3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBun1zAf*Wgpq-.YarqcF7oovex5JXZQp35nThgDU1Q3p3lT/-.DM6Vx/vcq3AkrO4Xh2kjojk8RCiDE2wjSv-.gY6ONv8eNmDck8gGwJ8fU3PPctbthfeDZT-.customers_2017.xlsx.email-19.kennedy-mendoza.info from 192.168.230.4",
-    "alert_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
-    "mitre_parent_techniques": [
-      "T1048",
-      "T1030"
-    ],
-    "mitre_techniques": [
-      "T1048",
-      "T1030",
-      "T1048.003"
-    ],
-    "mitre_attributions": [
-      {
-        "id": "T1048",
-        "name": "Exfiltration Over Alternative Protocol",
-        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
-        "evidence": [
-          {
-            "field": "event_message",
-            "quote": "query[A]"
-          },
-          {
-            "field": "event_message",
-            "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2017.xlsx"
-          }
-        ],
-        "basis": "supported"
-      },
-      {
-        "id": "T1030",
-        "name": "Data Transfer Size Limits",
-        "reason": "The DNS name for customers_2017.xlsx carries fragment 596 in 4 data labels of 35 characters each. This matches AIT's documented splitting of a file across DNS requests.",
-        "evidence": [
-          {
-            "field": "event_message",
-            "quote": "3x6-.596-."
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2017.xlsx"
-          }
-        ],
-        "basis": "supported"
-      },
-      {
-        "id": "T1048.003",
-        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
-        "evidence": [
-          {
-            "field": "event_message",
-            "quote": "query[A]"
-          },
-          {
-            "field": "event_message",
-            "quote": "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu"
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2017.xlsx"
-          }
-        ],
-        "basis": "supported",
-        "parent_id": "T1048"
-      }
-    ],
-    "reason": "The DNS record carries a numbered fragment of customers_2017.xlsx. The 4 equal-length data labels show how the file was divided for transfer.",
-    "mitre_label_provenance": {
-      "source": "ai_evidence_review",
-      "status": "supported",
-      "model": "gpt-6.2-astra",
-      "proposal_model": "openai/gpt-4.1"
-    }
-  },
-  {
-    "event_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
-    "timestamp": "2022-01-26T00:00:07.000000Z",
-    "index": "ait_ads",
-    "source": "/var/log/dnsmasq.log",
-    "sourcetype": "aminer",
-    "host": "inet-dns",
-    "source_ip": null,
-    "destination_ip": null,
-    "source_port": null,
-    "destination_port": null,
-    "username": null,
-    "http_method": null,
-    "url": null,
-    "uri_path": null,
-    "status_code": null,
-    "command": null,
-    "process": null,
-    "parent_process": null,
-    "signature": "AMiner: New query record in DNS logs.",
-    "severity": "unknown",
-    "event_message": "Jan 26 00:00:07 dnsmasq[12225]: query[A] 3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0Ry7uaIMMBHjNhJabS2dTPkYuNde-.cnx6a2DyC1oUo7*834aZH6PddSWOwiBUNrMw/u*FLBoaw/XBCGQ-.aL0xyMPzZRYIB/xXCTiadeX2vT2SSZBI9LbJT20Iv0SO0zYb1bx-.customers_2013.xlsx.mttydlmfikviqpumsexff.info from 172.27.180.4",
-    "alert_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
-    "mitre_parent_techniques": [
-      "T1048",
-      "T1030"
-    ],
-    "mitre_techniques": [
-      "T1048",
-      "T1030",
-      "T1048.003"
-    ],
-    "mitre_attributions": [
-      {
-        "id": "T1048",
-        "name": "Exfiltration Over Alternative Protocol",
-        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
-        "evidence": [
-          {
-            "field": "event_message",
-            "quote": "query[A]"
-          },
-          {
-            "field": "event_message",
-            "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2013.xlsx"
-          }
-        ],
-        "basis": "supported"
-      },
-      {
-        "id": "T1030",
-        "name": "Data Transfer Size Limits",
-        "reason": "The DNS name for customers_2013.xlsx carries fragment 212 in 3 data labels of 52 characters each. This matches AIT's documented splitting of a file across DNS requests.",
-        "evidence": [
-          {
-            "field": "event_message",
-            "quote": "3x6-.212-."
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2013.xlsx"
-          }
-        ],
-        "basis": "supported"
-      },
-      {
-        "id": "T1048.003",
-        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
-        "evidence": [
-          {
-            "field": "event_message",
-            "quote": "query[A]"
-          },
-          {
-            "field": "event_message",
-            "quote": "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0"
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2013.xlsx"
-          }
-        ],
-        "basis": "supported",
-        "parent_id": "T1048"
-      }
-    ],
-    "reason": "The DNS record carries a numbered fragment of customers_2013.xlsx. The 3 equal-length data labels show how the file was divided for transfer.",
-    "mitre_label_provenance": {
-      "source": "ai_evidence_review",
-      "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -886,6 +907,17 @@
     "severity": "unknown",
     "event_message": "Feb  4 00:05:23 dnsmasq[14453]: query[TXT] current.cvd.clamav.net from 172.28.192.4",
     "alert_id": "624809118f0256a195a8f9f62383d306cfce706e9c1aca799b7a96369072a1aa",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client requests the ClamAV update service’s TXT record. The same source repeats the fixed lookup on different days (harrison_aminer.json, lines 35, 479 and 540), consistent with antivirus version checks.",
+      "evidence": [
+        "query[TXT] current.cvd.clamav.net",
+        "from 172.28.192.4"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -897,11 +929,15 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TXT lookup checks the ClamAV update domain. The DNS exchange provides protocol context only and supplies no evidence of commands.",
+        "reason": "The client contacted its resolver for an update-related name. The logged operation is consistent with software maintenance.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[TXT] current.cvd.clamav.net from 172.28.192.4"
+            "quote": "query[TXT] current.cvd.clamav.net"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.28.192.4"
           }
         ],
         "basis": "telemetry_candidate"
@@ -909,22 +945,26 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The TXT question targets the fixed name current.cvd.clamav.net. The log contains no TXT answer or sequence of changing payload labels.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[TXT] current.cvd.clamav.net from 172.28.192.4"
+            "quote": "query[TXT] current.cvd.clamav.net"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.28.192.4"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "The Harrison client at 172.28.192.4 requested a TXT record for ClamAV’s update service. This is consistent with an antivirus version check.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -951,6 +991,17 @@
     "severity": "unknown",
     "event_message": "Jan 14 05:39:40 dnsmasq[14919]: query[PTR] 50.131.21.172.in-addr.arpa from 172.21.131.50",
     "alert_id": "d36673ca4658c60726b60a2891d0d110216b39db74089ddfd5848ae5d69e973e",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The mail server asked for the reverse name of its own address, 172.21.131.50. The resolver forwarded that single question locally (santos_aminer.json, lines 205–207).",
+      "evidence": [
+        "query[PTR] 50.131.21.172.in-addr.arpa",
+        "from 172.21.131.50"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1018"
     ],
@@ -961,21 +1012,25 @@
       {
         "id": "T1018",
         "name": "Remote System Discovery",
-        "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+        "reason": "The PTR record is the kind of lookup used to name a host. Reversing 50.131.21.172 gives the query origin, 172.21.131.50, which makes a local self-lookup a better explanation than remote enumeration.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[PTR] 50.131.21.172.in-addr.arpa from 172.21.131.50"
+            "quote": "query[PTR] 50.131.21.172.in-addr.arpa"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.131.50"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+    "reason": "172.21.131.50 requested the reverse mapping of its own IP address. The record supplies no evidence of a search for other hosts.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1002,31 +1057,74 @@
     "severity": "unknown",
     "event_message": "Jan 15 06:30:27 dnsmasq[14460]: query[MX] taylorcruz.fox.org from 192.168.128.4",
     "alert_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The MX lookup coincides with an actual mail submission. Exim recorded an encrypted message from the same IP, and Horde recorded sendMessage in the same second (fox_aminer.json, lines 412 and 415–416).",
+      "evidence": [
+        "query[MX] taylorcruz.fox.org",
+        "from 192.168.128.4"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1590"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1590",
+      "T1590.002"
     ],
     "mitre_attributions": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
+        "reason": "An MX question seeks the hosts providing a domain’s mail service. This is service-discovery telemetry consistent with routine mail routing.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[MX] taylorcruz.fox.org from 192.168.128.4"
+            "quote": "query[MX] taylorcruz.fox.org"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.128.4"
           }
         ],
         "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The question requests a detail of the domain’s mail infrastructure that could inform targeting. Client intent and any subsequent reconnaissance are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[MX] taylorcruz.fox.org"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1590.002",
+        "name": "DNS",
+        "reason": "MX records identify mail exchangers via DNS. This specific record type makes DNS infrastructure reconnaissance a candidate, although normal mail clients also need it.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[MX] taylorcruz.fox.org"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1590"
       }
     ],
-    "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
+    "reason": "192.168.128.4 requested the mail exchangers for taylorcruz.fox.org. The sensor recorded the question only.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1053,31 +1151,74 @@
     "severity": "unknown",
     "event_message": "Jan 19 01:02:04 dnsmasq[14529]: query[SRV] _https._tcp.artifacts.elastic.co from 192.168.96.4",
     "alert_id": "164b1e9f9bb0e7bca5dbb693e14ab8cc384210f8e8c44175167371f57b955e30",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The resolver looked up the HTTPS service for the Elastic artifact repository. The same client looked up the Launchpad package repository in the same second, consistent with locating software sources (wardbeck_aminer.json, lines 107–110).",
+      "evidence": [
+        "query[SRV] _https._tcp.artifacts.elastic.co",
+        "from 192.168.96.4"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1046"
+      "T1046",
+      "T1590"
     ],
     "mitre_techniques": [
-      "T1046"
+      "T1046",
+      "T1590",
+      "T1590.002"
     ],
     "mitre_attributions": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The SRV query requests the advertised HTTPS service endpoint for the Elastic artifacts domain. It offers a service-discovery comparison without evidence of scanning.",
+        "reason": "The SRV question asks which endpoint offers HTTPS over TCP for the named domain. Ordinary service location also issues this query.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[SRV] _https._tcp.artifacts.elastic.co from 192.168.96.4"
+            "quote": "query[SRV] _https._tcp.artifacts.elastic.co"
           }
         ],
         "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The requested service advertisement could supply network details for target selection. The single question gives no evidence of an attacker gathering them.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "_https._tcp.artifacts.elastic.co"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.96.4"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1590.002",
+        "name": "DNS",
+        "reason": "An SRV lookup can reveal a target server and port for a named service. This line records the question only, with no answer or follow-up probe.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[SRV] _https._tcp.artifacts.elastic.co"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1590"
       }
     ],
-    "reason": "The SRV query requests the advertised HTTPS service endpoint for the Elastic artifacts domain. It offers a service-discovery comparison without evidence of scanning.",
+    "reason": "192.168.96.4 queried the SRV record for HTTPS over TCP at artifacts.elastic.co. This requests an advertised service endpoint.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1104,6 +1245,17 @@
     "severity": "medium",
     "event_message": "01/30/2022-09:16:54.452295  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.70.32.4:50452 -> 217.74.70.162:443",
     "alert_id": "2d53a1cedfdfb270255f58a4385b62f6863df8c43bcb51c9928e7ae2e14ad0e4",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The matching TLS records name iwa.hit.interia.pl on the same TCP connection, followed within milliseconds by traffic to sport.interia.pl (shaw_wazuh.json, lines 59166–59170). This fits web browsing during the source-labeled background period.",
+      "evidence": [
+        "TLS invalid handshake message",
+        "10.70.32.4:50452 -> 217.74.70.162:443"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1114,21 +1266,25 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The handshake alert covers a connection from 10.70.32.4 to TCP 443. The corresponding TLS event names iwa.hit.interia.pl (shaw_wazuh.json, line 59166). It provides no application command or negotiated protocol above TLS.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.70.32.4:50452 -> 217.74.70.162:443"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+    "reason": "The handshake alert covers a connection from 10.70.32.4 to TCP 443. The corresponding TLS event names iwa.hit.interia.pl (shaw_wazuh.json, line 59166). It provides no application command or negotiated protocol above TLS.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1155,6 +1311,17 @@
     "severity": "medium",
     "event_message": "02/03/2022-11:27:02.181632  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.182.193.78:38540 -> 54.86.118.58:443",
     "alert_id": "1a97918a0b45175d07c45ab46a92d690b78ac5cc1358c9bb2fa78811e475eac2",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The same TLS handshake is visible at the VPN endpoint and firewall. Both identify search.usa.gov on TCP 443 (wilson_wazuh.json, lines 14917–14921). The parser anomaly occurred during the source-labeled background period.",
+      "evidence": [
+        "TLS invalid handshake message",
+        "10.182.193.78:38540 -> 54.86.118.58:443"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1165,21 +1332,25 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The client at 10.182.193.78 reached TCP 443. The matching TLS event names search.usa.gov (wilson_wazuh.json, line 14917). A malformed handshake does not establish an encrypted command channel.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.182.193.78:38540 -> 54.86.118.58:443"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+    "reason": "The client at 10.182.193.78 reached TCP 443. The matching TLS event names search.usa.gov (wilson_wazuh.json, line 14917). A malformed handshake does not establish an encrypted command channel.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1206,31 +1377,82 @@
     "severity": "medium",
     "event_message": "01/21/2022-00:14:21.369537  [**] [1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management [**] [Classification: Not Suspicious Traffic] [Priority: 3] {TCP} 10.143.0.103:38112 -> 91.189.88.142:80",
     "alert_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The matching HTTP transaction shows Debian APT fetching the Ubuntu Bionic InRelease metadata. The repository returned 304 with no response content (russellmitchell_wazuh.json, line 16).",
+      "evidence": [
+        "GNU/Linux APT User-Agent Outbound",
+        "10.143.0.103:38112 -> 91.189.88.142:80"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1105"
+      "T1105",
+      "T1071"
     ],
     "mitre_techniques": [
-      "T1105"
+      "T1105",
+      "T1071",
+      "T1071.001"
     ],
     "mitre_attributions": [
       {
         "id": "T1105",
         "name": "Ingress Tool Transfer",
-        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "reason": "APT is capable of fetching packages. The same connection in russellmitchell_wazuh.json, line 16, identifies an InRelease check with status 304. This leaves tool transfer as a candidate only.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.143.0.103:38112 -> 91.189.88.142:80"
           }
         ],
         "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The APT user-agent rule matched an application request to a repository server. The matching transaction identifies an ordinary package-metadata check.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "91.189.88.142:80"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The matching EVE transaction identifies an HTTP/1.1 GET for /ubuntu/dists/bionic/InRelease on port 80. It reports no message body carrying commands.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.143.0.103:38112 -> 91.189.88.142:80"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
       }
     ],
-    "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+    "reason": "APT contacted archive.ubuntu.com for the Bionic InRelease metadata. The EVE record for this connection reports HTTP 304 and zero response content.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1257,6 +1479,17 @@
     "severity": "medium",
     "event_message": "01/30/2022-10:43:38.956331  [**] [1:2221010:1] SURICATA HTTP unable to match response to request [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 172.67.70.191:80 -> 172.27.180.4:47004",
     "alert_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The source designates this period as background. The corresponding EVE transaction reports three bytes of HTTP content and a missing request URI (wheeler_wazuh.json, line 579068). This is consistent with a parser anomaly; the requested resource is unknown.",
+      "evidence": [
+        "HTTP unable to match response to request",
+        "172.67.70.191:80 -> 172.27.180.4:47004"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1268,11 +1501,15 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "reason": "The response decoder identifies an application exchange with 172.27.180.4. Its missing request prevents identifying what the client asked for.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.67.70.191:80 -> 172.27.180.4:47004"
           }
         ],
         "basis": "telemetry_candidate"
@@ -1280,22 +1517,26 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The fast log explicitly identifies HTTP. The companion EVE event records only a three-byte response length, which gives no evidence of a command or download.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.67.70.191:80 -> 172.27.180.4:47004"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "Suricata saw a response from 172.67.70.191:80. The same transaction in wheeler_wazuh.json, line 579068, has an HTTP length of three bytes and no original request URI.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1322,6 +1563,17 @@
     "severity": "medium",
     "event_message": "02/04/2022-05:29:54.700818  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.237.0.166:51610 -> 10.237.2.255:443",
     "alert_id": "925a40af0b9d3f5d8ed732f1e49b2e78987ff4192e0d53fb52690a5b6bfd1c8c",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The internal web server contacted its mail service on TCP 443. The companion EVE records in harrison_wazuh.json, lines 4985–4989, name the mail host on this connection and report the same TLS framing anomaly in both directions. This web-to-mail traffic recurs throughout the scenario.",
+      "evidence": [
+        "TLS invalid record/traffic",
+        "10.237.0.166:51610 -> 10.237.2.255:443"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1332,21 +1584,25 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata flagged TLS framing between two internal addresses. The EVE record names mail.dmz.mannsmith.harrison.com (harrison_wazuh.json, line 4989). The hostname and TCP 443 identify a mail host connection without establishing the application above TLS.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230010:1] SURICATA TLS invalid record/traffic"
+            "quote": "TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.237.0.166:51610 -> 10.237.2.255:443"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+    "reason": "Suricata flagged TLS framing between two internal addresses. The EVE record names mail.dmz.mannsmith.harrison.com (harrison_wazuh.json, line 4989). The hostname and TCP 443 identify a mail host connection without establishing the application above TLS.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1373,31 +1629,82 @@
     "severity": "medium",
     "event_message": "01/14/2022-00:00:23.976670  [**] [1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management [**] [Classification: Not Suspicious Traffic] [Priority: 3] {TCP} 10.229.0.4:60526 -> 91.189.88.142:80",
     "alert_id": "a13177625209a889bcc520da3fa53b89b0a621b4de9b8409c537287b975ab259",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The time, addresses and ports match santos_wazuh.json, line 6, where Debian APT queried archive.ubuntu.com for repository metadata and received HTTP 304 with a zero-length response. This is a package-update check.",
+      "evidence": [
+        "GNU/Linux APT User-Agent Outbound",
+        "10.229.0.4:60526 -> 91.189.88.142:80"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1105"
+      "T1105",
+      "T1071"
     ],
     "mitre_techniques": [
-      "T1105"
+      "T1105",
+      "T1071",
+      "T1071.001"
     ],
     "mitre_attributions": [
       {
         "id": "T1105",
         "name": "Ingress Tool Transfer",
-        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "reason": "The APT signature identifies a client capable of retrieving packages. The matching EVE transaction in santos_wazuh.json, line 6, returned 304 with a zero-length body for the release metadata.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.229.0.4:60526 -> 91.189.88.142:80"
           }
         ],
         "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The outbound package-manager request reached a repository on TCP 80. Its matching transaction identifies package maintenance and gives no indication of remote control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "91.189.88.142:80"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The EVE record at this timestamp and endpoint pair identifies an HTTP GET by Debian APT-HTTP/1.3 for /ubuntu/dists/bionic/InRelease. The sensor recorded a cache-validation response.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.229.0.4:60526 -> 91.189.88.142:80"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
       }
     ],
-    "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+    "reason": "The Santos APT client checked archive.ubuntu.com. The companion EVE record returned HTTP 304 for the repository’s Bionic release metadata.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1424,6 +1731,17 @@
     "severity": "medium",
     "event_message": "01/16/2022-17:56:32.365747  [**] [1:2221010:1] SURICATA HTTP unable to match response to request [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 54.36.111.118:80 -> 192.168.128.4:46114",
     "alert_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The original Fox firewall EVE log shows a Firefox GET for www.histats.com on this exact connection, followed six milliseconds later by the parser alert (fox.zip, gather/inet-firewall/logs/suricata/eve.json, lines 145716 and 145721). The missing URI in the individual alert belongs to a browsing flow.",
+      "evidence": [
+        "HTTP unable to match response to request",
+        "54.36.111.118:80 -> 192.168.128.4:46114"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1435,11 +1753,15 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "reason": "The alert identified an application response. The original firewall log records Firefox requesting www.histats.com on the same connection (fox.zip, firewall EVE lines 145716 and 145721). This is ordinary browsing.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "54.36.111.118:80 -> 192.168.128.4:46114"
           }
         ],
         "basis": "telemetry_candidate"
@@ -1447,22 +1769,26 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The matching EVE records show a browser’s HTTP GET on the same flow just before the HTTP parser warning. Web Protocols describes the visible transport as a candidate only.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "54.36.111.118:80 -> 192.168.128.4:46114"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "The original Fox firewall EVE log shows a Firefox GET for www.histats.com on this exact connection, followed six milliseconds later by the parser alert (fox.zip, gather/inet-firewall/logs/suricata/eve.json, lines 145716 and 145721). The missing URI in the individual alert belongs to a browsing flow.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1489,6 +1815,17 @@
     "severity": "medium",
     "event_message": "01/19/2022-17:32:18.908101  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 151.101.192.239:443 -> 10.132.56.81:37568",
     "alert_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The matching flow in wardbeck_wazuh.json, line 16769, names www.allure.com. A second sensor records the same server, client port and TLS alert at the firewall in line 16764. This is baseline public-web traffic outside the attack windows.",
+      "evidence": [
+        "TLS invalid handshake message",
+        "151.101.192.239:443 -> 10.132.56.81:37568"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1499,21 +1836,25 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata observed an invalid TLS handshake from TCP 443 to client 10.132.56.81. The matching EVE record names www.allure.com (wardbeck_wazuh.json, line 16769), with the TLS version undetermined and no command data.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "151.101.192.239:443 -> 10.132.56.81:37568"
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+    "reason": "Suricata observed an invalid TLS handshake from TCP 443 to client 10.132.56.81. The matching EVE record names www.allure.com (wardbeck_wazuh.json, line 16769), with the TLS version undetermined and no command data.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1540,6 +1881,18 @@
     "severity": "informational",
     "event_message": "{\"in_iface\":\"ens3\",\"src_ip\":\"172.24.249.212\",\"src_port\":\"55418\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2001569\",\"rev\":\"15\",\"metadata\":{\"updated_at\":[\"2017_05_11\"],\"former_category\":[\"SCAN\"],\"created_at\":[\"2010_07_30\"]},\"gid\":\"1\",\"signature\":\"ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection\",\"action\":\"allowed\",\"category\":\"Misc activity\"},\"flow_id\":\"1540930336910193.000000\",\"dest_ip\":\"192.168.188.120\",\"proto\":\"TCP\",\"dest_port\":\"445\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-30T17:39:38.912241+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"74\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-30T17:39:38.912241+0000\"}",
     "alert_id": "d0b21f2521737fe916580ecef6e8c9ace77ab44f6bed990e2f6186c6b82cb9f2",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "Shaw’s file-share sensor later identified WilliamsLtd.docx returning to the client on this exact TCP/445 flow. The closing record totals 18 packets to the server and 31 to the client. The one-packet alert was emitted at the start of a file-share transfer (shaw.zip, gather/internal_share/logs/suricata/eve.json, lines 162536 and 162678–162679).",
+      "evidence": [
+        "1540930336910193.000000",
+        "\"dest_port\":\"445\"",
+        "\"pkts_toserver\":\"1\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1046"
     ],
@@ -1550,21 +1903,29 @@
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "Suricata flagged a possible scan after a connection to SMB port 445. This single connection does not show enumeration across ports or hosts.",
+        "reason": "The rule flagged the first packet to port 445 as a possible service probe. Later records on the identical flow show a completed file-share transfer of WilliamsLtd.docx (shaw.zip, file-share EVE lines 162678–162679). The full transaction supplies a benign explanation for the alert.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "ET SCAN Behavioral Unusual Port 445 traffic Potential Scan or Infection"
+            "quote": "\"dest_port\":\"445\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"pkts_toserver\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ],
         "basis": "telemetry_candidate"
       }
     ],
-    "reason": "Suricata flagged a possible scan after a connection to SMB port 445. This single connection does not show enumeration across ports or hosts.",
+    "reason": "Shaw’s file-share sensor later identified WilliamsLtd.docx returning to the client on this exact TCP/445 flow. The closing record totals 18 packets to the server and 31 to the client. The one-packet alert was emitted at the start of a file-share transfer (shaw.zip, gather/internal_share/logs/suricata/eve.json, lines 162536 and 162678–162679).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1591,6 +1952,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"151.101.193.29\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221004\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP invalid response chunk len\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1526006126288035.000000\",\"dest_ip\":\"192.168.224.4\",\"proto\":\"TCP\",\"http\":{\"hostname\":\"viagenscombr.affiliate.kayak.com\",\"protocol\":\"HTTP/1.1\",\"http_method\":\"GET\",\"http_content_type\":\"application/javascript\",\"http_refer\":\"http://viagens.com.br/\",\"length\":\"7270\",\"url\":\"/kayak-i-frame-loader.js?_=1643969\",\"http_user_agent\":\"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:86.0) Gecko/20100101 Firefox/86.0\",\"status\":\"200\"},\"files\":[{\"filename\":\"/kayak-i-frame-loader.js\",\"size\":7723,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":0,\"gaps\":true,\"sid\":[]}],\"dest_port\":\"58502\",\"flow\":{\"pkts_toserver\":\"24\",\"start\":\"2022-02-04T10:16:53.859299+0000\",\"bytes_toclient\":\"10189\",\"bytes_toserver\":\"2704\",\"pkts_toclient\":\"20\"},\"timestamp\":\"2022-02-04T10:16:54.696391+0000\"}",
     "alert_id": "3a24b127cf6c5aeb3fb7cf9c1df331c41a106288559cef1befd421b85fa61c39",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "Firefox followed the viagens.com.br referrer to fetch a named affiliate JavaScript resource. The server returned 200. Suricata flagged the HTTP chunk framing on this browsing transaction.",
+      "evidence": [
+        "viagenscombr.affiliate.kayak.com",
+        "/kayak-i-frame-loader.js",
+        "http://viagens.com.br/"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1602,15 +1975,19 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The response served a JavaScript resource requested by a browser. The decoded flow supplies no evidence of endpoint commands or adversarial execution.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "/kayak-i-frame-loader.js"
           },
           {
             "field": "event_message",
-            "quote": "viagenscombr.affiliate.kayak.com"
+            "quote": "\"gaps\":true"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"protocol\":\"HTTP/1.1\""
           }
         ],
         "basis": "telemetry_candidate"
@@ -1618,26 +1995,30 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "HTTP/1.1 and the named JavaScript resource identify a web transfer. Suricata marked gaps for the file, limiting what can be inferred about its contents.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "/kayak-i-frame-loader.js"
           },
           {
             "field": "event_message",
-            "quote": "viagenscombr.affiliate.kayak.com"
+            "quote": "\"gaps\":true"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"protocol\":\"HTTP/1.1\""
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The HTTP response from viagenscombr.affiliate.kayak.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "Firefox made an HTTP GET for the Kayak affiliate loader. Suricata reported a chunk-length anomaly and gaps in the file observation.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1664,6 +2045,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"0\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"144.217.146.12\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1017301035770488.000000\",\"dest_ip\":\"192.168.230.4\",\"proto\":\"TCP\",\"http\":{\"http_content_type\":\"text/html\",\"length\":\"91\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\",\"status\":\"400\"},\"files\":[{\"filename\":\"/libhtp::request_uri_not_seen\",\"size\":91,\"stored\":false,\"state\":\"CLOSED\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}],\"dest_port\":\"57780\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-01-21T16:10:05.451192+0000\",\"bytes_toclient\":\"402\",\"bytes_toserver\":\"400\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-21T16:13:41.721731+0000\"}",
     "alert_id": "95e03ce7559693624487fad10135a706ab1fca4f8c50bbaebc8f0b77aad167d1",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "This 91-byte HTTP 400 was returned on a connection opened at 16:10:05. In that same second the same client fetched newspaper thumbnails from static.milibris.com at the same server IP. The raw firewall EVE records locate this error within that browsing activity without recovering its individual URI (russellmitchell.zip, gather/inet-firewall/logs/suricata/eve.json, lines 71980–71985 and 72900–72903).",
+      "evidence": [
+        "\"length\":\"91\"",
+        "\"status\":\"400\"",
+        "\"start\":\"2022-01-21T16:10:05.451192+0000\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1675,11 +2068,19 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "reason": "The captured response identifies an application exchange. Its status and length provide no evidence of what operation the absent request attempted.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP unable to match response to request"
+            "quote": "\"status\":\"400\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"length\":\"91\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
           }
         ],
         "basis": "telemetry_candidate"
@@ -1687,22 +2088,30 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The HTML 400 response and libhtp placeholder identify a web transaction with a missing request. The placeholder is generated by the parser.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP unable to match response to request"
+            "quote": "\"status\":\"400\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"length\":\"91\""
+          },
+          {
+            "field": "event_message",
+            "quote": "/libhtp::request_uri_not_seen"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "This 91-byte HTTP 400 was returned on a connection opened at 16:10:05. In that same second the same client fetched newspaper thumbnails from static.milibris.com at the same server IP. The raw firewall EVE records locate this error within that browsing activity without recovering its individual URI (russellmitchell.zip, gather/inet-firewall/logs/suricata/eve.json, lines 71980–71985 and 72900–72903).",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1729,6 +2138,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"1\"}}}},\"tx_id\":\"1\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"91.189.88.142\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP unable to match response to request\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1621104235384759.000000\",\"dest_ip\":\"192.168.2.114\",\"proto\":\"TCP\",\"http\":{\"length\":\"42693\",\"http_port\":\"0\",\"url\":\"/libhtp::request_uri_not_seen\"},\"dest_port\":\"36960\",\"flow\":{\"pkts_toserver\":\"12\",\"start\":\"2022-01-29T04:10:00.266167+0000\",\"bytes_toclient\":\"6910\",\"bytes_toserver\":\"1026\",\"pkts_toclient\":\"7\"},\"timestamp\":\"2022-01-29T04:10:00.345182+0000\"}",
     "alert_id": "44bdb53609de641a5e0c9331897a6a0bfea50fbf914604efe25831992fc41a6f",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The preceding transaction on the same flow identifies a Debian APT GET for the Ubuntu security release manifest (wheeler_wazuh.json, line 109579). The response anomaly in line 109584 belongs to that package-repository connection.",
+      "evidence": [
+        "1621104235384759.000000",
+        "/libhtp::request_uri_not_seen",
+        "91.189.88.142"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1740,11 +2161,19 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "reason": "The server and client exchanged application data. An earlier request on this connection was for Ubuntu release metadata, while this response lacks a matched request.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP unable to match response to request"
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "1621104235384759.000000"
           }
         ],
         "basis": "telemetry_candidate"
@@ -1752,22 +2181,30 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "Suricata marks the URI as missing on HTTP transaction 1. The known APT activity on the same flow helps explain the connection but cannot identify the content of this transaction.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP unable to match response to request"
+            "quote": "/libhtp::request_uri_not_seen"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"tx_id\":\"1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "1621104235384759.000000"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "The HTTP parser lost the request for this response. An earlier transaction on the same Suricata flow (wheeler_wazuh.json, line 109579) was an APT check at security.ubuntu.com.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1794,6 +2231,18 @@
     "severity": "informational",
     "event_message": "{\"metadata\":{\"flowints\":{\"http\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"http\",\"in_iface\":\"ens3\",\"src_ip\":\"172.67.70.191\",\"src_port\":\"80\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2221004\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA HTTP invalid response chunk len\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"214280167364854.000000\",\"dest_ip\":\"172.28.192.4\",\"proto\":\"TCP\",\"http\":{\"hostname\":\"hugedomains.com\",\"protocol\":\"HTTP/1.1\",\"http_method\":\"GET\",\"http_content_type\":\"text/html\",\"length\":\"309\",\"url\":\"/\",\"http_user_agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/97.0.4692.71 Safari/537.36\",\"status\":\"200\"},\"files\":[{\"filename\":\"/\",\"size\":1,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}],\"dest_port\":\"38518\",\"flow\":{\"pkts_toserver\":\"7\",\"start\":\"2022-02-08T05:18:58.137462+0000\",\"bytes_toclient\":\"2985\",\"bytes_toserver\":\"820\",\"pkts_toclient\":\"5\"},\"timestamp\":\"2022-02-08T05:18:58.639721+0000\"}",
     "alert_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The browser fetched the root page of hugedomains.com. The HTTP 200 and HTML content type place the chunk-framing alert on an ordinary page response.",
+      "evidence": [
+        "hugedomains.com",
+        "HeadlessChrome/97.0.4692.71",
+        "\"http_content_type\":\"text/html\""
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1805,15 +2254,19 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The application exchange has a browser user agent, named host and HTML response. The decoder anomaly alone supplies no evidence of control traffic.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"length\":\"309\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
           }
         ],
         "basis": "telemetry_candidate"
@@ -1821,26 +2274,30 @@
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The recorded web operation is a GET for the root URL. Its response length is 309 and the detector flagged HTTP chunk framing.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"length\":\"309\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
           }
         ],
         "basis": "telemetry_candidate",
         "parent_id": "T1071"
       }
     ],
-    "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+    "reason": "HeadlessChrome requested the root page at hugedomains.com. The server returned HTML with status 200 and Suricata raised a chunk-length alert.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1867,6 +2324,18 @@
     "severity": "informational",
     "event_message": "{\"in_iface\":\"eth0\",\"src_ip\":\"172.21.128.1\",\"src_port\":\"53\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2240001\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA DNS Unsolicited response\",\"action\":\"allowed\"},\"flow_id\":\"674302179853116.000000\",\"dest_ip\":\"172.21.131.50\",\"proto\":\"UDP\",\"tx_id\":\"1\",\"dest_port\":\"56549\",\"timestamp\":\"2022-01-14T08:36:00.848183+0000\"}",
     "alert_id": "4ebf3ac3cb40ae9ed5b1f410fa1284b187c3b4b2f6ded9a0d6f46b4bf99534d2",
+    "classification_review": {
+      "source_classification": "legitimate",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The original Santos mail sensor identifies the client’s A and AAAA lookups for database.clamav.net on this flow, followed by answers for the ClamAV update domain. See santos.zip, gather/mail/logs/suricata/eve.json.1, lines 26466–26472 and 26475–26481.",
+      "evidence": [
+        "674302179853116.000000",
+        "\"dest_port\":\"56549\"",
+        "SURICATA DNS Unsolicited response"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1071"
     ],
@@ -1878,8 +2347,16 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "reason": "The sampled DNS packet triggered an unsolicited-response rule. The original flow records ordinary address queries and answers for ClamAV’s update service (santos.zip, mail EVE log eve.json.1, lines 26466–26481).",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.128.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"56549\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -1890,8 +2367,16 @@
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The original resolver exchange contains A and AAAA queries for database.clamav.net on this flow. The DNS protocol is visible, and the questions and answers are consistent with antivirus maintenance.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.21.128.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"56549\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -1901,11 +2386,1577 @@
         "parent_id": "T1071"
       }
     ],
-    "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+    "reason": "The original Santos mail sensor identifies the client’s A and AAAA lookups for database.clamav.net on this flow, followed by answers for the ClamAV update domain. See santos.zip, gather/mail/logs/suricata/eve.json.1, lines 26466–26472 and 26475–26481.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "telemetry_candidate",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
+    "timestamp": "2022-01-29T14:44:43.839989Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "inet-firewall",
+    "source_ip": "52.68.40.210",
+    "destination_ip": "10.70.32.4",
+    "source_port": 443,
+    "destination_port": 37720,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"52.68.40.210\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"335401828633498.000000\",\"dest_ip\":\"10.70.32.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"pb.ladsp.com\"},\"dest_port\":\"37720\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-01-29T14:44:42.936858+0000\",\"bytes_toclient\":\"464\",\"bytes_toserver\":\"1237\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-29T14:44:43.839989+0000\"}",
+    "alert_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The TLS response names pb.ladsp.com. The same endpoint pair, SNI, client fingerprint and parser alert were present the previous day outside the cracking window (shaw_wazuh.json lines 35307 and 35315).",
+      "evidence": [
+        "pb.ladsp.com",
+        "52.68.40.210",
+        "TLS invalid record/traffic"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The TLS response from 52.68.40.210:443 names pb.ladsp.com. Suricata could not determine the version. The overlapping cracking window gives no link between this flow and a password operation.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pb.ladsp.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"version\":\"UNDETERMINED\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"52.68.40.210\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The TLS response from 52.68.40.210:443 names pb.ladsp.com. Suricata could not determine the version. The overlapping cracking window gives no link between this flow and a password operation.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "5724374143391fbf760a8819f83440e6f09ce894ca7117a0c8839d5f06085611",
+    "timestamp": "2022-02-06T10:50:47.678267Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "webserver",
+    "source_ip": "10.182.193.181",
+    "destination_ip": "10.182.194.5",
+    "source_port": 443,
+    "destination_port": 50376,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.182.193.181\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1713106359622435.000000\",\"dest_ip\":\"10.182.194.5\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.hallbrown.wilson.com\"},\"dest_port\":\"50376\",\"flow\":{\"pkts_toserver\":\"5\",\"start\":\"2022-02-06T10:50:47.662307+0000\",\"bytes_toclient\":\"496\",\"bytes_toserver\":\"981\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-02-06T10:50:47.678267+0000\"}",
+    "alert_id": "5724374143391fbf760a8819f83440e6f09ce894ca7117a0c8839d5f06085611",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client and the Wilson mail host exchanged TLS on TCP 443. The same endpoint pair, SNI, fingerprint and decoder alert recur before the DNSteal window (wilson_wazuh.json lines 104 and 129).",
+      "evidence": [
+        "mail.dmz.hallbrown.wilson.com",
+        "\"src_port\":\"443\""
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The connection used TCP 443 on the Wilson mail host. Suricata recovered its server name but failed to parse a valid TLS record. The transaction shows no DNS questions or file fragments during the DNSteal window.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"443\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The connection used TCP 443 on the Wilson mail host. Suricata recovered its server name but failed to parse a valid TLS record. The transaction shows no DNS questions or file fragments during the DNSteal window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "07ef4f8a9b2d4903ba2f563ee4b9ba8d5dba478fa82470f77af9071accc0b553",
+    "timestamp": "2022-01-30T07:36:27.351026Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "inet-firewall",
+    "source_ip": "54.199.182.128",
+    "destination_ip": "172.27.180.4",
+    "source_port": 443,
+    "destination_port": 36938,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"54.199.182.128\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"305856431976294.000000\",\"dest_ip\":\"172.27.180.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"i.smartnews-ads.com\"},\"dest_port\":\"36938\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-01-30T07:36:26.388966+0000\",\"bytes_toclient\":\"464\",\"bytes_toserver\":\"1237\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-30T07:36:27.351026+0000\"}",
+    "alert_id": "07ef4f8a9b2d4903ba2f563ee4b9ba8d5dba478fa82470f77af9071accc0b553",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The TLS server name and client fingerprint match the Wheeler client’s communication with i.smartnews-ads.com four days before the network scan (wheeler_wazuh.json line 7675). This is one external service connection.",
+      "evidence": [
+        "i.smartnews-ads.com",
+        "aa7744226c695c0b2e440419848cf700",
+        "\"src_port\":\"443\""
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "Suricata saw a TLS response from 54.199.182.128:443 associated with i.smartnews-ads.com. The named host and parser error identify one connection during the scan window, with no evidence of port or host enumeration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "i.smartnews-ads.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"54.199.182.128\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"version\":\"UNDETERMINED\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "Suricata saw a TLS response from 54.199.182.128:443 associated with i.smartnews-ads.com. The named host and parser error identify one connection during the scan window, with no evidence of port or host enumeration.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
+    "timestamp": "2022-02-08T08:28:41.953697Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "inet-firewall",
+    "source_ip": "172.28.192.4",
+    "destination_ip": "172.28.255.254",
+    "source_port": 49961,
+    "destination_port": 53,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD",
+    "severity": "informational",
+    "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"c2shb.one-mobile-prod.aws.oath.cloud\",\"id\":52209,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"172.28.192.4\",\"src_port\":\"49961\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"563128894590305.000000\",\"dest_ip\":\"172.28.255.254\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-02-08T08:28:41.953697+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"107\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-02-08T08:28:41.953697+0000\"}",
+    "alert_id": "967d0d913926303005c2e60e21c4326e127f102eef5f68f45b9db6e192fdc927",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client sent an A question for a fixed service hostname. The same client queried that name before the cracking window, triggering the same .cloud rule (harrison_wazuh.json lines 34080 and 61664).",
+      "evidence": [
+        "c2shb.one-mobile-prod.aws.oath.cloud",
+        "\"rrtype\":\"A\""
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.004"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "An address lookup explains the application exchange. Neither the hostname prefix nor the cracking window identifies an exchange of instructions.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "c2shb.one-mobile-prod.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The A-record question triggered the .cloud rule. Only one packet to the resolver and zero bytes back were counted, leaving no DNS answer to inspect.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "c2shb.one-mobile-prod.aws.oath.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "172.28.192.4 asked for an IPv4 address for c2shb.one-mobile-prod.aws.oath.cloud. The .cloud rule matches the suffix, and the alert has no reply.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
+    "timestamp": "2022-01-17T11:51:45.509271Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "inet-firewall",
+    "source_ip": "10.229.0.4",
+    "destination_ip": "10.229.255.254",
+    "source_port": 43487,
+    "destination_port": 53,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD",
+    "severity": "informational",
+    "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"overlay-track.sailthru.cloud\",\"id\":23712,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"A\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"10.229.0.4\",\"src_port\":\"43487\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1139299539076439.000000\",\"dest_ip\":\"10.229.255.254\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-17T11:51:45.509271+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"88\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-17T11:51:45.509271+0000\"}",
+    "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The resolver received a single IPv4 address question for overlay-track.sailthru.cloud. This same fixed name and record type occur in Harrison background traffic (harrison_wazuh.json line 7566). The event shows a suffix match and contains no credential operation.",
+      "evidence": [
+        "overlay-track.sailthru.cloud",
+        "\"rrtype\":\"A\""
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.004"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The named host and question type identify a resolver exchange. No credential or cracking operation appears in this traffic.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "overlay-track.sailthru.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"88\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The rule matched an A query for a .cloud domain. The record counts 88 bytes to the resolver and zero bytes back, without an embedded instruction or a data fragment.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "overlay-track.sailthru.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"88\""
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "10.229.0.4 sent an A query for overlay-track.sailthru.cloud. The one-way DNS observation falls in the cracking window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
+    "timestamp": "2022-01-17T09:08:00.700070Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "vpn",
+    "source_ip": "172.17.130.196",
+    "destination_ip": "172.17.128.1",
+    "source_port": 35954,
+    "destination_port": 53,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD",
+    "severity": "informational",
+    "event_message": "{\"dns\":{\"query\":[{\"rrname\":\"prod-tp.sumo.mozit.cloud\",\"id\":6495,\"type\":\"query\",\"tx_id\":0,\"rrtype\":\"AAAA\"}]},\"tx_id\":\"0\",\"app_proto\":\"dns\",\"in_iface\":\"ens3\",\"src_ip\":\"172.17.130.196\",\"src_port\":\"35954\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"2\",\"signature_id\":\"2027865\",\"rev\":\"4\",\"metadata\":{\"affected_product\":[\"Any\"],\"attack_target\":[\"Client_Endpoint\"],\"updated_at\":[\"2020_09_17\"],\"former_category\":[\"INFO\"],\"created_at\":[\"2019_08_13\"],\"signature_severity\":[\"Major\"],\"deployment\":[\"Perimeter\"]},\"gid\":\"1\",\"signature\":\"ET INFO Observed DNS Query to .cloud TLD\",\"action\":\"allowed\",\"category\":\"Potentially Bad Traffic\"},\"flow_id\":\"1024567433801382.000000\",\"dest_ip\":\"172.17.128.1\",\"proto\":\"UDP\",\"dest_port\":\"53\",\"flow\":{\"pkts_toserver\":\"1\",\"start\":\"2022-01-17T09:08:00.700070+0000\",\"bytes_toclient\":\"0\",\"bytes_toserver\":\"95\",\"pkts_toclient\":\"0\"},\"timestamp\":\"2022-01-17T09:08:00.700070+0000\"}",
+    "alert_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "This AAAA lookup for prod-tp.sumo.mozit.cloud recurs from the same client outside DNSteal activity (fox_wazuh.json lines 7627 and 28350). Its fixed hostname contains no filename or numbered fragment.",
+      "evidence": [
+        "prod-tp.sumo.mozit.cloud",
+        "\"rrtype\":\"AAAA\""
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.004"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used an application protocol to resolve a named host. A concurrent exfiltration window does not tie this lookup to the transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The AAAA question requests the IPv6 address of prod-tp.sumo.mozit.cloud. The rule matched its top-level domain and the flow shows zero response bytes.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "prod-tp.sumo.mozit.cloud"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The Fox resolver received an IPv6 lookup for prod-tp.sumo.mozit.cloud during DNSteal activity. This question names a fixed host and carries no numbered fragment.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
+    "timestamp": "2022-01-23T12:25:04.353064Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "vpn",
+    "source_ip": "10.132.56.81",
+    "destination_ip": "104.16.100.29",
+    "source_port": 42142,
+    "destination_port": 443,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.132.56.81\",\"src_port\":\"42142\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1727033346391364.000000\",\"dest_ip\":\"104.16.100.29\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"cfl.dropboxstatic.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"8\",\"start\":\"2022-01-23T12:25:04.294212+0000\",\"bytes_toclient\":\"609\",\"bytes_toserver\":\"1058\",\"pkts_toclient\":\"5\"},\"timestamp\":\"2022-01-23T12:25:04.353064+0000\"}",
+    "alert_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "TLS negotiation names cfl.dropboxstatic.com. Wardbeck traffic also reaches that hostname outside attack windows (wardbeck_wazuh.json line 36787); Santos background traffic reaches the same IP and SNI with the same client fingerprint (santos_wazuh.json line 60111). The alert reports a TLS framing error.",
+      "evidence": [
+        "cfl.dropboxstatic.com",
+        "104.16.100.29",
+        "TLS invalid record/traffic"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The flow from 10.132.56.81 names cfl.dropboxstatic.com and contains malformed TLS records. The hostname identifies the service the client requested. The alert records neither an upload nor an application command.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "cfl.dropboxstatic.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.132.56.81\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The flow from 10.132.56.81 names cfl.dropboxstatic.com and contains malformed TLS records. The hostname identifies the service the client requested. The alert records neither an upload nor an application command.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
+    "timestamp": "2022-01-29T15:20:15.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/apache2/proxy-access-access.log",
+    "sourcetype": "aminer",
+    "host": "webserver",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+    "severity": "unknown",
+    "event_message": "::1 - - [29/Jan/2022:15:20:15 +0000] \"OPTIONS * HTTP/1.0\" 200 110 \"-\" \"Apache/2.4.29 (Ubuntu) OpenSSL/1.1.1 (internal dummy connection)\"",
+    "alert_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "Apache made an OPTIONS request to itself over IPv6 loopback and identified it as an internal dummy connection. The same housekeeping request appears outside the reverse-shell window (shaw_aminer.json line 166).",
+      "evidence": [
+        "::1 - -",
+        "OPTIONS * HTTP/1.0",
+        "internal dummy connection"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.001"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The request used a local application endpoint. Apache identifies the activity as internal housekeeping, with no remote peer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "::1 - -"
+          },
+          {
+            "field": "event_message",
+            "quote": "OPTIONS * HTTP/1.0"
+          },
+          {
+            "field": "event_message",
+            "quote": "internal dummy connection"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The loopback request used HTTP/1.0 OPTIONS * and received status 200. The server’s dummy-connection marker explains this web transaction.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "::1 - -"
+          },
+          {
+            "field": "event_message",
+            "quote": "OPTIONS * HTTP/1.0"
+          },
+          {
+            "field": "event_message",
+            "quote": "internal dummy connection"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "Apache sent OPTIONS * from IPv6 loopback using its own internal dummy-connection user agent. This explains the request during the reverse-shell window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
+    "timestamp": "2022-02-07T11:00:11.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/apache2/other_vhosts_access.log",
+    "sourcetype": "aminer",
+    "host": "cloud_share",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+    "severity": "unknown",
+    "event_message": "cloud.dmz.hallbrown.wilson.com:443 10.182.194.5 - - [07/Feb/2022:11:00:11 +0000] \"GET /ocs/v2.php/apps/notifications/api/v1/notifications?format=json HTTP/1.1\" 200 3876 \"-\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/97.0.4692.71 Safari/537.36\"",
+    "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "HeadlessChrome polled the cloud application’s notification endpoint, receiving HTTP 200. The same client and endpoint appear in routine polling before the directory scan (wilson_aminer.json line 38).",
+      "evidence": [
+        "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json",
+        "HTTP/1.1\" 200 3876",
+        "HeadlessChrome"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.001"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The request polls one known API method. There is no sequence of guessed paths or instruction sent to an implant in this line.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200 3876"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The HTTP/1.1 GET asks the notifications API for JSON and received a 200 response. This identifies a browser-to-application web transaction.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200 3876"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The client polled the cloud application’s notifications API and received 3,876 bytes. This path supplies an ordinary application explanation for the GET during the directory-scan window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
+    "timestamp": "2022-01-29T05:50:12.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/dnsmasq.log",
+    "sourcetype": "aminer",
+    "host": "inet-dns",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "AMiner: Unusual occurrence frequencies of DNS log events.",
+    "severity": "unknown",
+    "event_message": "Jan 29 05:50:12 dnsmasq[12225]: query[TXT] current.cvd.clamav.net from 172.27.182.4",
+    "alert_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The source repeatedly requests the ClamAV update service’s TXT record before and after this lookup (wheeler_aminer.json, lines 565, 738 and 777). The fixed question fits an antivirus check during the DNSteal window.",
+      "evidence": [
+        "query[TXT] current.cvd.clamav.net",
+        "from 172.27.182.4"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.004"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client used the resolver for a software-update check. The event’s timing alone cannot connect that activity to exfiltration.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[TXT] current.cvd.clamav.net"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.27.182.4"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The fixed name current.cvd.clamav.net and TXT record type fit an antivirus version check. There is no reply content or encoded file data in the line.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[TXT] current.cvd.clamav.net"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.27.182.4"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The Wheeler resolver received a TXT question for ClamAV’s update hostname during the DNSteal window. The name carries neither a file identifier nor a fragment number.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+    "timestamp": "2022-02-08T08:00:37.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/horde/horde-access-access.log",
+    "sourcetype": "aminer",
+    "host": "taylor_mail",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "AMiner: Unusual occurrence frequencies of Apache Access logs.",
+    "severity": "unknown",
+    "event_message": "172.28.195.222 - - [08/Feb/2022:08:00:37 +0000] \"POST /services/ajax.php/imp/sendMessage HTTP/1.1\" 200 669 \"https://mailserver.smith.harrison.com/imp/dynamic.php?page=compose&type=new&token=PsR5lrYPm2Rc-qQ_DLH7-Vv&uniq=1644307126823\" \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/97.0.4692.71 Safari/537.36\"",
+    "alert_id": "b9fe64ce58fc0abd9f38dbe71c9858570adaf61e083f9208aef02309fd9e8007",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The configured external user host submitted a message from Horde’s compose page using a browser. The concurrent cracking request came from a different client and targeted the intranet PHP endpoint (harrison_aminer.json, lines 10086 and 10089; server_configs/harrison.yaml, lines 184–192).",
+      "evidence": [
+        "POST /services/ajax.php/imp/sendMessage HTTP/1.1",
+        "page=compose&type=new",
+        "HeadlessChrome/97.0.4692.71"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.001"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The browser used the webmail application’s send operation. The fields identify the operation without revealing the message’s content or purpose.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "POST /services/ajax.php/imp/sendMessage HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "200 669"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The POST used HTTP/1.1 to reach the Horde AJAX endpoint. The 200 and 669-byte response document the web request. SMTP traffic and message contents are outside this access log.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "POST /services/ajax.php/imp/sendMessage HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "200 669"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "The Horde client submitted a webmail sendMessage request and received a 200 response. The access log contains no recipient or message body.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
+    "timestamp": "2022-01-17T09:26:34.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/dnsmasq.log",
+    "sourcetype": "aminer",
+    "host": "inet-firewall",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "AMiner: High entropy in DNS domain.",
+    "severity": "unknown",
+    "event_message": "Jan 17 09:26:34 dnsmasq[14522]: reply youtu.be is 172.217.20.14",
+    "alert_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The firewall and upstream DNS resolver recorded an ordinary IPv4 lookup for youtu.be and the matching address reply one second later (fox_aminer.json, lines 828–832). The DNS messages contain the public hostname and its address.",
+      "evidence": [
+        "reply youtu.be is 172.217.20.14"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071",
+      "T1071.004"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The resolver answered an address query for one named public host. The alert gives no evidence of a command or transfer involving the returned address.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "reply youtu.be is 172.217.20.14"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The DNS reply maps youtu.be to an IPv4 address. The answer contains neither a control message nor the numbered file labels seen in the DNSteal records.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "reply youtu.be is 172.217.20.14"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "dnsmasq returned 172.217.20.14 for youtu.be. This answer appeared during DNSteal activity and contains no file fragment.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
+    "timestamp": "2022-01-20T22:31:12.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/dnsmasq.log",
+    "sourcetype": "aminer",
+    "host": "inet-firewall",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "AMiner: Unusual occurrence frequencies of DNS log events.",
+    "severity": "unknown",
+    "event_message": "Jan 20 22:31:12 dnsmasq[14755]: query[A] intranet.hurstwong.wardbeck.info from 172.21.240.147",
+    "alert_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The configured internal employee workstation resolved its organization’s intranet host. It repeated the same address question two days later (wardbeck_aminer.json, lines 741 and 1903; server_configs/wardbeck.yaml, lines 477–492).",
+      "evidence": [
+        "query[A] intranet.hurstwong.wardbeck.info",
+        "from 172.21.240.147"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1018",
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1018",
+      "T1071",
+      "T1071.004"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1018",
+        "name": "Remote System Discovery",
+        "reason": "An internal client sought the address of a named intranet system. The lookup could help locate that host, but one name is also consistent with ordinary application access.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] intranet.hurstwong.wardbeck.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.240.147"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observable application exchange is an address lookup. No instruction, reply or connection to the resolved host is recorded.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] intranet.hurstwong.wardbeck.info"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      },
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The A-record question identifies DNS. Its fixed internal hostname gives no evidence of encoded control data or a fragment transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] intranet.hurstwong.wardbeck.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.240.147"
+          }
+        ],
+        "basis": "telemetry_candidate",
+        "parent_id": "T1071"
+      }
+    ],
+    "reason": "172.21.240.147 asked for the IPv4 address of an internal intranet name. The line records one named-host lookup during the DNSteal window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
+    "timestamp": "2022-01-28T22:07:18.000000Z",
+    "index": "ait_ads",
+    "source": "/var/log/syslog",
+    "sourcetype": "wazuh",
+    "host": "butcherrowe_mail",
+    "source_ip": null,
+    "destination_ip": null,
+    "source_port": null,
+    "destination_port": null,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Wazuh: ClamAV database update",
+    "severity": "informational",
+    "event_message": "Jan 28 22:07:18 collinsbecker-mail freshclam[28558]: Fri Jan 28 22:07:18 2022 -> ClamAV update process started at Fri Jan 28 22:07:18 2022",
+    "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "FreshClam logged the start of a signature update on collinsbecker-mail. Other simulated mail hosts logged the same updater startup in the surrounding interval (shaw_wazuh.json, lines 38278–38281).",
+      "evidence": [
+        "collinsbecker-mail freshclam[28558]",
+        "ClamAV update process started"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1105"
+    ],
+    "mitre_techniques": [
+      "T1105"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1105",
+        "name": "Ingress Tool Transfer",
+        "reason": "FreshClam normally retrieves signature updates, which makes file-transfer telemetry relevant. The entry records updater startup on collinsbecker-mail and identifies no retrieved file, remote source or attacker-supplied tool.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "collinsbecker-mail freshclam[28558]"
+          },
+          {
+            "field": "event_message",
+            "quote": "ClamAV update process started"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "On collinsbecker-mail, FreshClam process 28558 logged the start of its antivirus update. The line contains no download result.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
+    "timestamp": "2022-01-29T14:44:43.454989Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "inet-firewall",
+    "source_ip": "10.70.32.4",
+    "destination_ip": "54.73.165.101",
+    "source_port": 45516,
+    "destination_port": 443,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid handshake message",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.70.32.4\",\"src_port\":\"45516\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230003\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid handshake message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"838793470632223.000000\",\"dest_ip\":\"54.73.165.101\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-16-5-51-43-13-28-21,29-23-24-25-256-257,0\",\"hash\":\"a75de44db3e351bbd8d38b64c41f444e\"},\"sni\":\"g2.gumgum.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"7\",\"start\":\"2022-01-29T14:44:43.287007+0000\",\"bytes_toclient\":\"392\",\"bytes_toserver\":\"1303\",\"pkts_toclient\":\"4\"},\"timestamp\":\"2022-01-29T14:44:43.454989+0000\"}",
+    "alert_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The same client requested g2.gumgum.com with the same TLS fingerprint and handshake anomaly three days before cracking (shaw_wazuh.json, line 14008). Lines 49516–49540 show this connection amid requests to other advertising hosts. This is recurring web traffic.",
+      "evidence": [
+        "g2.gumgum.com",
+        "a75de44db3e351bbd8d38b64c41f444e"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The Shaw client initiated TLS toward g2.gumgum.com on TCP 443. Suricata counted four TLS anomalies and reported an invalid handshake. It recorded no operation connecting this hostname to the concurrent cracking activity.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "g2.gumgum.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"count\":\"4\""
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The Shaw client initiated TLS toward g2.gumgum.com on TCP 443. Suricata counted four TLS anomalies and reported an invalid handshake. It recorded no operation connecting this hostname to the concurrent cracking activity.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "ac5b234c65d24352fb93904a9ac635d72ee2e4eff3fccb80fb36817dddd3bc7f",
+    "timestamp": "2022-02-06T11:20:41.927128Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "webserver",
+    "source_ip": "10.182.194.5",
+    "destination_ip": "10.182.193.181",
+    "source_port": 51808,
+    "destination_port": 443,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid handshake message",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.182.194.5\",\"src_port\":\"51808\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230003\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid handshake message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"250906336157935.000000\",\"dest_ip\":\"10.182.193.181\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.hallbrown.wilson.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-02-06T11:20:41.909551+0000\",\"bytes_toclient\":\"496\",\"bytes_toserver\":\"2054\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-02-06T11:20:41.927128+0000\"}",
+    "alert_id": "ac5b234c65d24352fb93904a9ac635d72ee2e4eff3fccb80fb36817dddd3bc7f",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The web server was contacting the internal mail host on TCP 443. The same two addresses, TLS client fingerprint, hostname and decoder error occur three days before the DNSteal window (wilson_wazuh.json, line 111). This is recurring internal service traffic.",
+      "evidence": [
+        "mail.dmz.hallbrown.wilson.com",
+        "e0ff89ed9185dfb09184797a4c3f2e1c"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "10.182.194.5 attempted TLS to mail.dmz.hallbrown.wilson.com on TCP 443. The decoder could not establish the TLS version. This mail-host connection supplies no DNS record or data-bearing name to tie it to the DNSteal window.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.hallbrown.wilson.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.182.194.5\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "10.182.194.5 attempted TLS to mail.dmz.hallbrown.wilson.com on TCP 443. The decoder could not establish the TLS version. This mail-host connection supplies no DNS record or data-bearing name to tie it to the DNSteal window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
+    "timestamp": "2022-01-24T14:49:53.362562Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "vpn",
+    "source_ip": "172.19.131.174",
+    "destination_ip": "20.50.105.246",
+    "source_port": 37924,
+    "destination_port": 443,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"172.19.131.174\",\"src_port\":\"37924\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1854935114265561.000000\",\"dest_ip\":\"20.50.105.246\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4866-4867-49195-49199-49196-49200-52393-52392-49171-49172-156-157-47-53,0-23-65281-10-11-35-16-5-13-18-51-45-43-27-17513-21,29-23-24,0\",\"hash\":\"cd08e31494f9531f560d64c695473da9\"},\"sni\":\"content.uplynk.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"11\",\"start\":\"2022-01-24T14:49:53.275417+0000\",\"bytes_toclient\":\"806\",\"bytes_toserver\":\"1855\",\"pkts_toclient\":\"7\"},\"timestamp\":\"2022-01-24T14:49:53.362562+0000\"}",
+    "alert_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "On the original VPN sensor, the same client contacted content.uplynk.com, resolved two related Uplynk media hosts and negotiated TLS with one of them in the same second (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 256987 and 256997–257001). The same media host appears in baseline web traffic in shaw_wazuh.json, line 9932.",
+      "evidence": [
+        "content.uplynk.com",
+        "\"dest_port\":\"443\""
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The client at 172.19.131.174 connected to content.uplynk.com on TCP 443. Suricata flagged TLS framing. No decoded upload, DNS question or file fragment identifies exfiltration on this connection.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "content.uplynk.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.19.131.174\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "On the original VPN sensor, the same client contacted content.uplynk.com, resolved two related Uplynk media hosts and negotiated TLS with one of them in the same second (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 256987 and 256997–257001). The same media host appears in baseline web traffic in shaw_wazuh.json, line 9932.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
+    "timestamp": "2022-01-30T07:48:10.410789Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "webserver",
+    "source_ip": "10.38.242.195",
+    "destination_ip": "10.38.243.24",
+    "source_port": 443,
+    "destination_port": 59244,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid handshake message",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.38.242.195\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230003\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid handshake message\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2237990465896250.000000\",\"dest_ip\":\"10.38.243.24\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.flores.wheeler.biz\"},\"dest_port\":\"59244\",\"flow\":{\"pkts_toserver\":\"5\",\"start\":\"2022-01-30T07:48:10.393018+0000\",\"bytes_toclient\":\"496\",\"bytes_toserver\":\"981\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-30T07:48:10.410789+0000\"}",
+    "alert_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The response comes from the internal mail host to its web server. The same endpoints, mail hostname, TLS client fingerprint and handshake anomaly appear four days before the directory scan in wheeler_wazuh.json, line 253. This is a recurrent internal web-to-mail connection.",
+      "evidence": [
+        "mail.dmz.flores.wheeler.biz",
+        "e0ff89ed9185dfb09184797a4c3f2e1c"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The response from 10.38.242.195:443 was associated with mail.dmz.flores.wheeler.biz. A TLS handshake error cannot identify an HTTP path or connect the transaction to the simultaneous directory scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.flores.wheeler.biz"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"443\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The response from 10.38.242.195:443 was associated with mail.dmz.flores.wheeler.biz. A TLS handshake error cannot identify an HTTP path or connect the transaction to the simultaneous directory scan.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
+    "timestamp": "2022-02-08T08:02:16.797619Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "webserver",
+    "source_ip": "10.237.0.166",
+    "destination_ip": "10.237.2.255",
+    "source_port": 56144,
+    "destination_port": 443,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"4\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"10.237.0.166\",\"src_port\":\"56144\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"1428433704375935.000000\",\"dest_ip\":\"10.237.2.255\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4866-4867-4865-49196-49200-159-52393-52392-52394-49195-49199-158-49188-49192-107-49187-49191-103-49162-49172-57-49161-49171-51-157-156-61-60-53-47-255,0-11-10-35-22-23-49-13-43-45-51-21,29-23-30-25-24,0-1-2\",\"hash\":\"e0ff89ed9185dfb09184797a4c3f2e1c\"},\"sni\":\"mail.dmz.mannsmith.harrison.com\"},\"dest_port\":\"443\",\"flow\":{\"pkts_toserver\":\"6\",\"start\":\"2022-02-08T08:02:16.710271+0000\",\"bytes_toclient\":\"562\",\"bytes_toserver\":\"1887\",\"pkts_toclient\":\"4\"},\"timestamp\":\"2022-02-08T08:02:16.797619+0000\"}",
+    "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "Harrison’s web server contacted the internal mail service. The same endpoints, hostname, client fingerprint and TLS framing alert are present four days before cracking in harrison_wazuh.json, lines 4985–4989. This is routine traffic between the two servers.",
+      "evidence": [
+        "mail.dmz.mannsmith.harrison.com",
+        "e0ff89ed9185dfb09184797a4c3f2e1c"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The Harrison client contacted mail.dmz.mannsmith.harrison.com on TCP 443 and triggered a TLS record error. The parser saw a server name, with no authentication attempt or evidence of cracking in the flow.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "mail.dmz.mannsmith.harrison.com"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"56144\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The Harrison client contacted mail.dmz.mannsmith.harrison.com on TCP 443 and triggered a TLS record error. The parser saw a server name, with no authentication attempt or evidence of cracking in the flow.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
+      "proposal_model": "openai/gpt-4.1"
+    }
+  },
+  {
+    "event_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
+    "timestamp": "2022-01-17T11:18:44.796976Z",
+    "index": "ait_ads",
+    "source": "/var/log/suricata/eve.json",
+    "sourcetype": "suricata",
+    "host": "inet-firewall",
+    "source_ip": "185.54.150.85",
+    "destination_ip": "10.229.0.4",
+    "source_port": 443,
+    "destination_port": 51256,
+    "username": null,
+    "http_method": null,
+    "url": null,
+    "uri_path": null,
+    "status_code": null,
+    "command": null,
+    "process": null,
+    "parent_process": null,
+    "signature": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+    "severity": "informational",
+    "event_message": "{\"metadata\":{\"flowints\":{\"tls\":{\"anomaly\":{\"count\":\"2\"}}}},\"tx_id\":\"0\",\"app_proto\":\"tls\",\"in_iface\":\"ens3\",\"src_ip\":\"185.54.150.85\",\"src_port\":\"443\",\"event_type\":\"alert\",\"alert\":{\"severity\":\"3\",\"signature_id\":\"2230010\",\"rev\":\"1\",\"gid\":\"1\",\"signature\":\"SURICATA TLS invalid record/traffic\",\"action\":\"allowed\",\"category\":\"Generic Protocol Command Decode\"},\"flow_id\":\"2169967006187685.000000\",\"dest_ip\":\"10.229.0.4\",\"proto\":\"TCP\",\"tls\":{\"version\":\"UNDETERMINED\",\"ja3\":{\"string\":\"771,4865-4867-4866-49195-49199-52393-52392-49196-49200-49162-49161-49171-49172-156-157-47-53-10,0-23-65281-10-11-35-16-5-51-43-13-45-28-21,29-23-24-25-256-257,0\",\"hash\":\"aa7744226c695c0b2e440419848cf700\"},\"sni\":\"a.gedidigital.it\"},\"dest_port\":\"51256\",\"flow\":{\"pkts_toserver\":\"5\",\"start\":\"2022-01-17T11:18:44.721061+0000\",\"bytes_toclient\":\"202\",\"bytes_toserver\":\"977\",\"pkts_toclient\":\"3\"},\"timestamp\":\"2022-01-17T11:18:44.796976+0000\"}",
+    "alert_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
+    "classification_review": {
+      "source_classification": "uncertain",
+      "classification": "legitimate",
+      "attack_category": null,
+      "basis": "evidence_review",
+      "reason": "The client received TLS traffic from a.gedidigital.it on TCP 443. The same public service, server IP, client IP and record-framing anomaly occurred the preceding day in santos_wazuh.json, line 93849. An adjacent connection names secure-it.imrworldwide.com (line 107972), consistent with background browsing.",
+      "evidence": [
+        "a.gedidigital.it",
+        "185.54.150.85",
+        "TLS invalid record/traffic"
+      ]
+    },
+    "mitre_parent_techniques": [
+      "T1071"
+    ],
+    "mitre_techniques": [
+      "T1071"
+    ],
+    "mitre_attributions": [
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The response from TCP 443 was associated with a.gedidigital.it. Suricata recorded 202 bytes to the client and flagged TLS framing. A single named connection supplies no evidence of a sweep during the network-scan window.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "a.gedidigital.it"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"202\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
+          }
+        ],
+        "basis": "telemetry_candidate"
+      }
+    ],
+    "reason": "The response from TCP 443 was associated with a.gedidigital.it. Suricata recorded 202 bytes to the client and flagged TLS framing. A single named connection supplies no evidence of a sweep during the network-scan window.",
+    "mitre_label_provenance": {
+      "source": "ai_evidence_review",
+      "status": "telemetry_candidate",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   }

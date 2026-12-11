@@ -2,26 +2,30 @@
   "event_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
   "alert_id": "797f6465c1442b17a290fc9610eefe807043310b942a7ad32e490e21a832b413",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata observed an invalid TLS handshake from TCP 443 to client 10.132.56.81. The matching EVE record names www.allure.com (wardbeck_wazuh.json, line 16769), with the TLS version undetermined and no command data.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "151.101.192.239:443 -> 10.132.56.81:37568"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "Suricata observed an invalid TLS handshake from TCP 443 to client 10.132.56.81. The matching EVE record names www.allure.com (wardbeck_wazuh.json, line 16769), with the TLS version undetermined and no command data.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +80,24 @@
     "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of a successful or attempted adversarial technique, only that a malformed or unexpected TLS handshake was observed. No process, command, or explicit adversarial action is provided. This could be benign or a misconfiguration, and does not by itself indicate a MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2230003:1] SURICATA TLS invalid handshake message"
+      "[1:2230003:1] SURICATA TLS invalid handshake message",
+      "TLS invalid handshake message",
+      "151.101.192.239:443 -> 10.132.56.81:37568"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The matching flow in wardbeck_wazuh.json, line 16769, names www.allure.com. A second sensor records the same server, client port and TLS alert at the firewall in line 16764. This is baseline public-web traffic outside the attack windows.",
+    "evidence": [
+      "TLS invalid handshake message",
+      "151.101.192.239:443 -> 10.132.56.81:37568"
+    ]
   }
 }

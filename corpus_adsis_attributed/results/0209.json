@@ -2,14 +2,18 @@
   "event_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
   "alert_id": "e1df2d972e9bde7358c7e26e91d079fdab34ceef8b5dd6a9f921e44cfe460146",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1105",
         "name": "Ingress Tool Transfer",
-        "reason": "FreshClam starts its signature updater, a client that normally retrieves files. This row records only the start of the update. It supplies no evidence of a transferred adversary tool.",
+        "reason": "FreshClam normally retrieves signature updates, which makes file-transfer telemetry relevant. The entry records updater startup on collinsbecker-mail and identifies no retrieved file, remote source or attacker-supplied tool.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "collinsbecker-mail freshclam[28558]"
+          },
           {
             "field": "event_message",
             "quote": "ClamAV update process started"
@@ -17,11 +21,11 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "FreshClam starts its signature updater, a client that normally retrieves files. This row records only the start of the update. It supplies no evidence of a transferred adversary tool.",
+  "note": "On collinsbecker-mail, FreshClam process 28558 logged the start of its antivirus update. The line contains no download result.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +80,23 @@
     "note": "This alert describes the start of a ClamAV update process, as indicated by the event message. There is no evidence of adversarial activity or any MITRE ATT&CK technique being used. The event appears to be a routine antivirus update."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "ClamAV update process started"
+      "ClamAV update process started",
+      "collinsbecker-mail freshclam[28558]"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "FreshClam logged the start of a signature update on collinsbecker-mail. Other simulated mail hosts logged the same updater startup in the surrounding interval (shaw_wazuh.json, lines 38278–38281).",
+    "evidence": [
+      "collinsbecker-mail freshclam[28558]",
+      "ClamAV update process started"
+    ]
   }
 }

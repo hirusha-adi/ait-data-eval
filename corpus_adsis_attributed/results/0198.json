@@ -2,13 +2,13 @@
   "event_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
   "alert_id": "f9377b0e5a164b25b0db02bfe496b9a449807f5d6bf0a7daa87ffd7b91d5b7d3",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for overlay-track.sailthru.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The named host and question type identify a resolver exchange. No credential or cracking operation appears in this traffic.",
         "evidence": [
           {
             "field": "event_message",
@@ -16,17 +16,21 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"88\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for overlay-track.sailthru.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The rule matched an A query for a .cloud domain. The record counts 88 bytes to the resolver and zero bytes back, without an embedded instruction or a data fragment.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +38,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"A\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"88\""
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The observed lookup for overlay-track.sailthru.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "10.229.0.4 sent an A query for overlay-track.sailthru.cloud. The one-way DNS observation falls in the cracking window.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +105,25 @@
     "note": "This alert only shows a DNS query for the domain overlay-track.sailthru.cloud, which is a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS lookup. The alert signature and category alone do not prove malicious activity or a specific ATT&CK technique. No further context is provided to establish intent or follow-on actions."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "overlay-track.sailthru.cloud",
-      "ET INFO Observed DNS Query to .cloud TLD"
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"A\"",
+      "\"bytes_toserver\":\"88\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The resolver received a single IPv4 address question for overlay-track.sailthru.cloud. This same fixed name and record type occur in Harrison background traffic (harrison_wazuh.json line 7566). The event shows a suffix match and contains no credential operation.",
+    "evidence": [
+      "overlay-track.sailthru.cloud",
+      "\"rrtype\":\"A\""
+    ]
   }
 }

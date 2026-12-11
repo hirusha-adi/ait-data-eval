@@ -2,26 +2,30 @@
   "event_id": "2d53a1cedfdfb270255f58a4385b62f6863df8c43bcb51c9928e7ae2e14ad0e4",
   "alert_id": "2d53a1cedfdfb270255f58a4385b62f6863df8c43bcb51c9928e7ae2e14ad0e4",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The handshake alert covers a connection from 10.70.32.4 to TCP 443. The corresponding TLS event names iwa.hit.interia.pl (shaw_wazuh.json, line 59166). It provides no application command or negotiated protocol above TLS.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.70.32.4:50452 -> 217.74.70.162:443"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The handshake alert covers a connection from 10.70.32.4 to TCP 443. The corresponding TLS event names iwa.hit.interia.pl (shaw_wazuh.json, line 59166). It provides no application command or negotiated protocol above TLS.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +80,24 @@
     "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of adversarial activity, only that a malformed or unexpected TLS handshake was observed. No explicit adversarial technique or intent is demonstrated by this single protocol anomaly."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2230003:1] SURICATA TLS invalid handshake message"
+      "[1:2230003:1] SURICATA TLS invalid handshake message",
+      "TLS invalid handshake message",
+      "10.70.32.4:50452 -> 217.74.70.162:443"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The matching TLS records name iwa.hit.interia.pl on the same TCP connection, followed within milliseconds by traffic to sport.interia.pl (shaw_wazuh.json, lines 59166–59170). This fits web browsing during the source-labeled background period.",
+    "evidence": [
+      "TLS invalid handshake message",
+      "10.70.32.4:50452 -> 217.74.70.162:443"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "event_id": "e9eff3729e2f7ff2e776ac6cceac51117c544a16a2c97dc0c933980bdef063a0",
   "alert_id": "e9eff3729e2f7ff2e776ac6cceac51117c544a16a2c97dc0c933980bdef063a0",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
@@ -19,9 +19,28 @@
             "quote": "WPScan v3.8.20"
           }
         ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "WPScan probed the intranet host for a backup of its WordPress configuration. The HTTP response gave the scanner information about what the host exposes at that path.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config-sample.php.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 404"
+          },
+          {
+            "field": "event_message",
+            "quote": "WPScan v3.8.20"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
@@ -39,9 +58,47 @@
           "quote": "WPScan v3.8.20"
         }
       ]
+    },
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "Other HEAD requests by this WPScan client in the same second try several different backup filenames (shaw_wazuh.json lines 44616–44620). This request is one entry in that filename sweep.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "HEAD /wp-config-sample.php.bak HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        },
+        {
+          "field": "event_message",
+          "quote": "WPScan v3.8.20"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "WPScan probed the intranet host for a backup of its WordPress configuration. The HTTP response gave the scanner information about what the host exposes at that path.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "HEAD /wp-config-sample.php.bak HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 404"
+        },
+        {
+          "field": "event_message",
+          "quote": "WPScan v3.8.20"
+        }
+      ]
     }
   ],
-  "note": "WPScan sends a HEAD request for /wp-config-sample.php.bak while checking the WordPress installation for exposed backup files.",
+  "note": "WPScan received HTTP 404 for a proposed WordPress backup filename. The same client tested multiple such filenames in the same second (shaw_wazuh.json lines 44616–44620), linking this configuration exposure check to a wordlist sweep.",
   "calls": [
     {
       "attempt": 1,
@@ -233,14 +290,25 @@
     "note": "The alert shows a HEAD request to \"/wp-config-sample.php.bak\" from a user agent identified as \"WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)\", which is a known web vulnerability scanner. This is direct evidence of active scanning activity targeting a potentially sensitive backup file on a web server. The 404 status indicates the file was not found, but the scanning attempt itself is clear."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "HEAD /wp-config-sample.php.bak HTTP/1.1",
-      "WPScan v3.8.20"
+      "WPScan v3.8.20",
+      "HTTP/1.1\" 404"
     ],
     "ait_event_labels": [
       "wpscan"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the wpscan attack step.",
+    "evidence": [
+      "HEAD /wp-config-sample.php.bak HTTP/1.1"
+    ]
   }
 }

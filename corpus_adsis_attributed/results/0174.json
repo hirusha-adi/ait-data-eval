@@ -2,7 +2,7 @@
   "event_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
   "alert_id": "cf0f77de36f5a1af5286b533ddbadbd9910da3a9f65f92b8f02f2db93be80250",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
@@ -38,9 +38,28 @@
             "quote": "customers_2013.xlsx"
           }
         ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "Wheeler’s AMiner records show the same client and spreadsheet in successive DNS queries with increasing chunk numbers. Lines 31, 39 and 40 of wheeler_aminer.json correspond to fragments 212 through 214 of AIT’s automated transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.212-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2013.xlsx.mttydlmfikviqpumsexff.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.27.180.4"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
@@ -77,9 +96,28 @@
           "quote": "customers_2013.xlsx"
         }
       ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "Wheeler’s AMiner records show the same client and spreadsheet in successive DNS queries with increasing chunk numbers. Lines 31, 39 and 40 of wheeler_aminer.json correspond to fragments 212 through 214 of AIT’s automated transfer.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.212-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2013.xlsx.mttydlmfikviqpumsexff.info"
+        },
+        {
+          "field": "event_message",
+          "quote": "from 172.27.180.4"
+        }
+      ]
     }
   ],
-  "note": "The DNS record carries a numbered fragment of customers_2013.xlsx. The 3 equal-length data labels show how the file was divided for transfer.",
+  "note": "The DNS question carries fragment 212 of customers_2013.xlsx. The resolver then recorded fragments 213 and 214 from the same client over the next 26 seconds.",
   "calls": [
     {
       "attempt": 1,
@@ -247,11 +285,14 @@
     "note": "The alert shows a DNS query for a suspiciously long and structured domain name containing what appears to be a file name ('customers_2013.xlsx'), which may indicate data exfiltration via DNS. The event_message provides direct evidence of this DNS query. However, there is no direct evidence of successful exfiltration or adversarial control, only that such a query was made. No other context is available."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "query[A]",
       "3x6-.212-.oPaQCRL5IzKKrCRSP1py8/B0",
-      "customers_2013.xlsx"
+      "customers_2013.xlsx",
+      "3x6-.212-.",
+      "customers_2013.xlsx.mttydlmfikviqpumsexff.info",
+      "from 172.27.180.4"
     ],
     "ait_event_labels": [],
     "corroboration": [
@@ -261,6 +302,17 @@
         "same_timestamp": true
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "evidence_review",
+    "reason": "AIT-labeled alert 0051 saw the same spreadsheet fragment 212 at the forwarding resolver in the same second. The client then sent fragments 213 and 214 of customers_2013.xlsx (wheeler_aminer.json, lines 31, 36 and 39–40).",
+    "evidence": [
+      "3x6-.212-.",
+      "customers_2013.xlsx.mttydlmfikviqpumsexff.info"
+    ]
   }
 }

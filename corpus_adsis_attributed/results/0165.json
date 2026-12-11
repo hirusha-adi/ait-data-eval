@@ -2,13 +2,13 @@
   "event_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
   "alert_id": "9e844487c58bc9e43ba8df357fd1e4f327546703524b16dffe5dcaea466dd269",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The single outgoing address lookup is observable application traffic. Its domain suffix gives no indication of an adversary exchanging commands.",
         "evidence": [
           {
             "field": "event_message",
@@ -16,17 +16,21 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The AAAA record type and the named host identify a DNS address lookup. The flow has one outbound packet and zero bytes back from the resolver at alert time.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +38,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The observed lookup for real.rotation.guce.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "192.168.230.4 asked for an IPv6 address for real.rotation.guce.aws.oath.cloud. Suricata matched the .cloud suffix.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +105,25 @@
     "note": "This alert shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, or adversarial activity. The event is informational and does not by itself indicate adversarial use of DNS for command and control or exfiltration. No ATT&CK technique is justified based on this isolated DNS query."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "real.rotation.guce.aws.oath.cloud",
-      "ET INFO Observed DNS Query to .cloud TLD"
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"AAAA\"",
+      "\"bytes_toclient\":\"0\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The .cloud suffix triggered the informational rule on an AAAA question for a fixed service hostname. The same hostname was queried in Shaw background traffic (shaw_wazuh.json line 6073); there is no changing payload or file identifier.",
+    "evidence": [
+      "real.rotation.guce.aws.oath.cloud",
+      "\"rrtype\":\"AAAA\""
+    ]
   }
 }

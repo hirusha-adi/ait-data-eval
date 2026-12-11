@@ -2,26 +2,54 @@
   "event_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
   "alert_id": "f9e2ea57567faf7d561f90d7333b0062b313e3f7cb40c332a0a4b241332943a1",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
+        "reason": "An MX question seeks the hosts providing a domain’s mail service. This is service-discovery telemetry consistent with routine mail routing.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[MX] taylorcruz.fox.org from 192.168.128.4"
+            "quote": "query[MX] taylorcruz.fox.org"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.128.4"
+          }
+        ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The question requests a detail of the domain’s mail infrastructure that could inform targeting. Client intent and any subsequent reconnaissance are unknown.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[MX] taylorcruz.fox.org"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1590.002",
+        "name": "DNS",
+        "reason": "MX records identify mail exchangers via DNS. This specific record type makes DNS infrastructure reconnaissance a candidate, although normal mail clients also need it.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[MX] taylorcruz.fox.org"
+          }
+        ]
+      }
+    ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The MX query looks up the mail service for a domain. That lookup is compatible with service discovery and also occurs in ordinary mail routing.",
+  "note": "192.168.128.4 requested the mail exchangers for taylorcruz.fox.org. The sensor recorded the question only.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +104,24 @@
     "note": "This alert shows a DNS MX record query for 'taylorcruz.fox.org' from a local IP. There is no evidence of adversarial activity, only a DNS query log. No ATT&CK technique is justified based on this single event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "query[MX] taylorcruz.fox.org from 192.168.128.4"
+      "query[MX] taylorcruz.fox.org from 192.168.128.4",
+      "query[MX] taylorcruz.fox.org",
+      "from 192.168.128.4"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The MX lookup coincides with an actual mail submission. Exim recorded an encrypted message from the same IP, and Horde recorded sendMessage in the same second (fox_aminer.json, lines 412 and 415–416).",
+    "evidence": [
+      "query[MX] taylorcruz.fox.org",
+      "from 192.168.128.4"
+    ]
   }
 }

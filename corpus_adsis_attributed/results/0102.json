@@ -2,14 +2,25 @@
   "event_id": "d58e9a3641f3c7e72e06e8c4c960d6c59f15d9c63e13668796835dc3f6f8a3cf",
   "alert_id": "d58e9a3641f3c7e72e06e8c4c960d6c59f15d9c63e13668796835dc3f6f8a3cf",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ]
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The companion command establishes access to the system password-hash database. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
@@ -18,24 +29,39 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 15:21:09 UTC (shaw_wazuh.json, line 50082).",
+        "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "pam_unix(sudo:session): session closed for user root"
           }
         ]
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "shaw_wazuh.json line 50082 identifies the file that gmarsh read as root on pts/0, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 15:21:09 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "related_event": {
+          "event_id": "e304c59a201276513f536f3e0f531304d9bf0160ad78e53836c24f5237e8e9b4",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 15:21:09 UTC (shaw_wazuh.json, line 50082).",
+  "note": "PAM records the root sudo session closing at 15:21:09 UTC. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
   "calls": [
     {
       "attempt": 1,
@@ -90,13 +116,23 @@
     "note": "This alert only shows that a sudo session was closed for user root. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "pam_unix(sudo:session): session closed for user root"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "pam_unix(sudo:session): session closed for user root"
+    ]
   }
 }

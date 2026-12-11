@@ -22,26 +22,62 @@
     "severity": "unknown",
     "event_message": "type=CRED_DISP msg=audit(1643469665.040:2951): pid=28649 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
     "alert_id": "389f0d44430a0a8587797ee1547cdb10893b081334d97c66f744ec8e3dff0e94",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "type=CRED_DISP"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1083"
     ],
     "mitre_techniques": [
       "T1548",
+      "T1083",
       "T1548.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in shaw_wazuh.json line 50079 records that gmarsh recursively listed /root/ as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28649 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The file-discovery evidence is the recursive listing of the root home directory by gmarsh in shaw_wazuh.json line 50079. The audit trail ties it to the labelled sudo episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28649 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
           }
         ],
         "basis": "scenario_context"
@@ -49,26 +85,30 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 28649. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+        "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in shaw_wazuh.json line 50079 records that gmarsh recursively listed /root/ as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28649 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
           }
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
       }
     ],
-    "reason": "Audit records sudo disposing of root credentials for PID 28649. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+    "reason": "Audit records sudo releasing root credentials for PID 28649 on pts/0 at 15:21:05 UTC. The sudo entry in shaw_wazuh.json line 50079 records that gmarsh recursively listed /root/ as root on pts/0.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -96,18 +136,31 @@
     "severity": "unknown",
     "event_message": "type=SYSCALL msg=audit(1644234531.050:3039): arch=c000003e syscall=313 success=yes exit=0 a0=0 a1=556b5f6aecee a2=0 a3=0 items=0 ppid=6054 pid=6120 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm=\"modprobe\" exe=\"/bin/kmod\" key=(null)",
     "alert_id": "c983d545b23c5964c6cacb4225df36ab2353bb2ff0e4ceb6f7eb7b91da01d532",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "comm=\"modprobe\" exe=\"/bin/kmod\""
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1518"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1518",
+      "T1548.003",
+      "T1518.001"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The system call records a kernel utility already running as root. It omits how that process obtained privileges.",
+        "reason": "At 11:48:51 UTC the kernel audit records the module loader already running as root. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wilson_wazuh.json line 581365 records that jwilkinson listed the host firewall rules as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -117,9 +170,25 @@
         "basis": "scenario_context"
       },
       {
+        "id": "T1518",
+        "name": "Software Discovery",
+        "reason": "The AIT-labelled root activity includes an inspection of the host’s firewall configuration. wilson_wazuh.json line 581365 records a rule listing one second before the kernel-module event.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          },
+          {
+            "field": "event_message",
+            "quote": "uid=0 gid=0 euid=0"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "The kernel audit records modprobe already running as root. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the firewall rules as root at 11:48:50 UTC (wilson_wazuh.json, line 581365).",
+        "reason": "At 11:48:51 UTC the kernel audit records the module loader already running as root. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wilson_wazuh.json line 581365 records that jwilkinson listed the host firewall rules as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -128,13 +197,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1518.001",
+        "name": "Security Software Discovery",
+        "reason": "In wilson_wazuh.json line 581365, jwilkinson lists the iptables rules at 11:48:50 UTC. That command establishes discovery of the configured firewall. The adjacent module-loader record supplies timing only.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "comm=\"modprobe\" exe=\"/bin/kmod\""
+          },
+          {
+            "field": "event_message",
+            "quote": "syscall=313 success=yes"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1518"
       }
     ],
-    "reason": "The kernel audit records modprobe already running as root. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the firewall rules as root at 11:48:50 UTC (wilson_wazuh.json, line 581365).",
+    "reason": "At 11:48:51 UTC the kernel audit records the module loader already running as root. The sudo entry in wilson_wazuh.json line 581365 records that jwilkinson listed the host firewall rules as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -162,26 +248,63 @@
     "severity": "unknown",
     "event_message": "type=CRED_DISP msg=audit(1642999086.247:2234): pid=27966 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
     "alert_id": "71f9a56c15d4ffad938aab5f50ee7fddfe73096b937b360262955c8569bd0667",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the russellmitchell scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "type=CRED_DISP"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 27966 on pts/1 at 04:38:06 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=27966 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 27966 on pts/1 at 04:38:06 UTC. The companion command establishes access to the system password-hash database. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=27966 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
           }
         ],
         "basis": "scenario_context"
@@ -189,26 +312,55 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 27966. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+        "reason": "Audit records sudo releasing root credentials for PID 27966 on pts/1 at 04:38:06 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=27966 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
           }
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "russellmitchell_wazuh.json line 33191 identifies the file that jhall read as root on pts/1, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 04:38:06 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=27966 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
+          }
+        ],
+        "related_event": {
+          "event_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "Audit records sudo disposing of root credentials for PID 27966. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+    "reason": "Audit records sudo releasing root credentials for PID 27966 on pts/1 at 04:38:06 UTC. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -236,26 +388,63 @@
     "severity": "unknown",
     "event_message": "type=CRED_DISP msg=audit(1643565130.347:3102): pid=6907 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/2 res=success'",
     "alert_id": "bd8eeea43f527468777b0e8b2a939d75df5928b1916f2f48900ba7b707f65a74",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "type=CRED_DISP"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=6907 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The companion command establishes access to the system password-hash database. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
           }
         ],
         "basis": "scenario_context"
@@ -263,26 +452,51 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 6907. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+        "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=6907 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
           }
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "wheeler_wazuh.json line 598658 identifies the file that kford read as root on pts/2, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 17:52:10 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6907 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/2 res=success"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "Audit records sudo disposing of root credentials for PID 6907. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+    "reason": "Audit records sudo releasing root credentials for PID 6907 on pts/2 at 17:52:10 UTC. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -310,26 +524,63 @@
     "severity": "unknown",
     "event_message": "type=CRED_DISP msg=audit(1644309417.324:2923): pid=28346 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
     "alert_id": "a90c9a684f6697321fcdd2197d0e24830b7582702e7ff3136416c18e7355a46f",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "type=CRED_DISP"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28346 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The companion command establishes access to the system password-hash database. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
           }
         ],
         "basis": "scenario_context"
@@ -337,26 +588,55 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 28346. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+        "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28346 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
           }
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "harrison_wazuh.json line 570693 identifies the file that jward read as root on pts/0, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 08:36:57 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/0 res=success"
+          }
+        ],
+        "related_event": {
+          "event_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "Audit records sudo disposing of root credentials for PID 28346. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+    "reason": "Audit records sudo releasing root credentials for PID 28346 on pts/0 at 08:36:57 UTC. The sudo entry in harrison_wazuh.json line 570693 records that jward read /etc/shadow as root on pts/0.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -384,26 +664,63 @@
     "severity": "unknown",
     "event_message": "type=CRED_DISP msg=audit(1642420709.096:2287): pid=20772 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
     "alert_id": "3cf466d1b80bb3072d1937abb7855c7ebb3938c53c4c59964a51e85bd8186055",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the santos scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "type=CRED_DISP"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 20772 on pts/1 at 11:58:29 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in santos_wazuh.json line 116672 records that gmorgan read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=20772 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "Audit records sudo releasing root credentials for PID 20772 on pts/1 at 11:58:29 UTC. The companion command establishes access to the system password-hash database. The sudo entry in santos_wazuh.json line 116672 records that gmorgan read /etc/shadow as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=20772 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
           }
         ],
         "basis": "scenario_context"
@@ -411,26 +728,55 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 20772. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+        "reason": "Audit records sudo releasing root credentials for PID 20772 on pts/1 at 11:58:29 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in santos_wazuh.json line 116672 records that gmorgan read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=20772 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
           }
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "santos_wazuh.json line 116672 identifies the file that gmorgan read as root on pts/1, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 11:58:29 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=20772 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
+          }
+        ],
+        "related_event": {
+          "event_id": "af1c7939193f1722e454534ff023a8cf305393666024261de445cfa1723dd0aa",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "Audit records sudo disposing of root credentials for PID 20772. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+    "reason": "Audit records sudo releasing root credentials for PID 20772 on pts/1 at 11:58:29 UTC. The sudo entry in santos_wazuh.json line 116672 records that gmorgan read /etc/shadow as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -458,18 +804,42 @@
     "severity": "informational",
     "event_message": "Jan 18 13:14:43 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "319d949aa68e0cfa25051fca9b9bd58358ba8ecb2e6a651f6ca359f66fbc1b8a",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the fox scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1083"
     ],
     "mitre_techniques": [
       "T1548",
+      "T1083",
       "T1548.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 13:14:43 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in fox_wazuh.json line 447154 records that phopkins recursively listed /root/ as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "PAM records the root sudo session closing at 13:14:43 UTC. The file-discovery evidence is the recursive listing of the root home directory by phopkins in fox_wazuh.json line 447154. The audit trail ties it to the labelled sudo episode.",
         "evidence": [
           {
             "field": "event_message",
@@ -481,7 +851,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 13:14:43 UTC (fox_wazuh.json, line 447154).",
+        "reason": "PAM records the root sudo session closing at 13:14:43 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in fox_wazuh.json line 447154 records that phopkins recursively listed /root/ as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -492,11 +862,11 @@
         "parent_id": "T1548"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 13:14:43 UTC (fox_wazuh.json, line 447154).",
+    "reason": "PAM records the root sudo session closing at 13:14:43 UTC. The sudo entry in fox_wazuh.json line 447154 records that phopkins recursively listed /root/ as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -524,26 +894,62 @@
     "severity": "unknown",
     "event_message": "type=CRED_DISP msg=audit(1642942519.499:2994): pid=28734 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:setcred acct=\"root\" exe=\"/usr/bin/sudo\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
     "alert_id": "a85714ce4685d8a89e5f1c2fa2e7b121a732449db592844737f19cbaf2f0014f",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wardbeck scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "type=CRED_DISP"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1083"
     ],
     "mitre_techniques": [
       "T1548",
+      "T1083",
       "T1548.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. The audit record shows PAM disposing of root credentials in a sudo process. It omits the originating command.",
+        "reason": "Audit records sudo releasing root credentials for PID 28734 on pts/1 at 12:55:19 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wardbeck_wazuh.json line 80393 records that blord recursively listed /root/ as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28734 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "Audit records sudo releasing root credentials for PID 28734 on pts/1 at 12:55:19 UTC. The file-discovery evidence is the recursive listing of the root home directory by blord in wardbeck_wazuh.json line 80393. The audit trail ties it to the labelled sudo episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28734 uid=0"
+          },
+          {
+            "field": "event_message",
+            "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
           }
         ],
         "basis": "scenario_context"
@@ -551,26 +957,30 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "Audit records sudo disposing of root credentials for PID 28734. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 12:55:19 UTC (wardbeck_wazuh.json, line 80393).",
+        "reason": "Audit records sudo releasing root credentials for PID 28734 on pts/1 at 12:55:19 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wardbeck_wazuh.json line 80393 records that blord recursively listed /root/ as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "type=CRED_DISP"
+            "quote": "pid=28734 uid=0"
           },
           {
             "field": "event_message",
             "quote": "acct=\"root\" exe=\"/usr/bin/sudo\""
+          },
+          {
+            "field": "event_message",
+            "quote": "terminal=/dev/pts/1 res=success"
           }
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
       }
     ],
-    "reason": "Audit records sudo disposing of root credentials for PID 28734. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 12:55:19 UTC (wardbeck_wazuh.json, line 80393).",
+    "reason": "Audit records sudo releasing root credentials for PID 28734 on pts/1 at 12:55:19 UTC. The sudo entry in wardbeck_wazuh.json line 80393 records that blord recursively listed /root/ as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -598,12 +1008,25 @@
     "severity": "low",
     "event_message": "Jan 29 15:21:02 intranet-server sudo:   gmarsh : TTY=pts/0 ; PWD=/var/www/intranet.thomasmurray.shaw.info/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
     "alert_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=list"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
@@ -611,6 +1034,22 @@
         "name": "Abuse Elevation Control Mechanism",
         "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/0 authentication in alert 0001 records a successful su to gmarsh from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
@@ -630,13 +1069,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names gmarsh on pts/0. The matching pts/0 authentication in alert 0001 records a successful su to gmarsh from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          }
+        ],
+        "related_event": {
+          "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+          "quote": "acct=\"gmarsh\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The sudo log records gmarsh listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+    "reason": "gmarsh queried local sudo permissions from pts/0 after the account switch recorded in alert 0001. The later root command is recorded separately in shaw_wazuh.json line 50079.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -664,12 +1120,25 @@
     "severity": "low",
     "event_message": "Feb  7 11:48:32 intranet-server sudo: jwilkinson : TTY=pts/1 ; PWD=/var/www/intranet.hallbrown.wilson.com/wp-content/uploads/2022/02 ; USER=root ; COMMAND=list",
     "alert_id": "9ae15192be2d55eb32650d92222a3535396696cd3f72652034f0191cb0cdf0b7",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=list"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
@@ -677,6 +1146,22 @@
         "name": "Abuse Elevation Control Mechanism",
         "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/1 authentication in alert 0002 records a successful su to jwilkinson from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
@@ -696,13 +1181,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names jwilkinson on pts/1. The matching pts/1 authentication in alert 0002 records a successful su to jwilkinson from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          }
+        ],
+        "related_event": {
+          "event_id": "d7793f2e6a79ba70fb8a03fee46bc82f75b4fb84f07b7f1232a1fd511c66af50",
+          "quote": "acct=\"jwilkinson\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The sudo log records jwilkinson listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
+    "reason": "jwilkinson queried local sudo permissions from pts/1 after the account switch recorded in alert 0002. The later root command is recorded separately in wilson_wazuh.json line 581362.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -730,18 +1232,43 @@
     "severity": "informational",
     "event_message": "Jan 24 04:38:06 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "abd4812bf0ca214aa89eed0560ac2beafaf4109ced1085606b09c3ccd00c9aa8",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the russellmitchell scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 04:38:06 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "PAM records the root sudo session closing at 04:38:06 UTC. The companion command establishes access to the system password-hash database. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -753,7 +1280,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+        "reason": "PAM records the root sudo session closing at 04:38:06 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -762,13 +1289,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "russellmitchell_wazuh.json line 33191 identifies the file that jhall read as root on pts/1, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 04:38:06 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "related_event": {
+          "event_id": "612b147ffda9f7a45d0c99f1292fa798264eb54cb38e9c67f6d58f5a04a3e339",
+          "quote": "COMMAND=/bin/cat /etc/shadow"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 04:38:06 UTC (russellmitchell_wazuh.json, line 33191).",
+    "reason": "PAM records the root sudo session closing at 04:38:06 UTC. The sudo entry in russellmitchell_wazuh.json line 33191 records that jhall read /etc/shadow as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -796,12 +1340,25 @@
     "severity": "low",
     "event_message": "Jan 30 17:52:07 intranet-server sudo:    kford : TTY=pts/2 ; PWD=/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
     "alert_id": "d9698716a4907b78a0afa07111629f9c6428a23f40be74e55ed1efe40edf97d1",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=list"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
@@ -809,6 +1366,22 @@
         "name": "Abuse Elevation Control Mechanism",
         "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/2 authentication in alert 0004 records a successful su to kford from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "kford : TTY=pts/2"
+          },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
@@ -828,13 +1401,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names kford on pts/2. The matching pts/2 authentication in alert 0004 records a successful su to kford from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "kford : TTY=pts/2"
+          }
+        ],
+        "related_event": {
+          "event_id": "92a45a7575576ffe709cbfd12cc30a000224c8f8c5a795538728d16e7a811f01",
+          "quote": "acct=\"kford\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The sudo log records kford listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+    "reason": "kford queried local sudo permissions from pts/2 after the account switch recorded in alert 0004. The later root command is recorded separately in wheeler_wazuh.json line 598658.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -862,12 +1452,25 @@
     "severity": "low",
     "event_message": "Feb  8 08:36:54 intranet-server sudo:    jward : TTY=pts/0 ; PWD=/var/www/intranet.mannsmith.harrison.com/wp-content/uploads/2022/02 ; USER=root ; COMMAND=list",
     "alert_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=list"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
@@ -875,6 +1478,22 @@
         "name": "Abuse Elevation Control Mechanism",
         "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/0 authentication in alert 0005 records a successful su to jward from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jward : TTY=pts/0"
+          },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
@@ -894,13 +1513,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names jward on pts/0. The matching pts/0 authentication in alert 0005 records a successful su to jward from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jward : TTY=pts/0"
+          }
+        ],
+        "related_event": {
+          "event_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+          "quote": "acct=\"jward\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The sudo log records jward listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+    "reason": "jward queried local sudo permissions from pts/0 after the account switch recorded in alert 0005. The later root command is recorded separately in harrison_wazuh.json line 570693.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -928,12 +1564,25 @@
     "severity": "low",
     "event_message": "Jan 17 11:58:27 intranet-server sudo:  gmorgan : TTY=pts/1 ; PWD=/var/www/intranet.smith.santos.com/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
     "alert_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the santos scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=list"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
@@ -941,6 +1590,22 @@
         "name": "Abuse Elevation Control Mechanism",
         "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/1 authentication in alert 0006 records a successful su to gmorgan from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmorgan : TTY=pts/1"
+          },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
@@ -960,13 +1625,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names gmorgan on pts/1. The matching pts/1 authentication in alert 0006 records a successful su to gmorgan from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmorgan : TTY=pts/1"
+          }
+        ],
+        "related_event": {
+          "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
+          "quote": "acct=\"gmorgan\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The sudo log records gmorgan listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+    "reason": "gmorgan queried local sudo permissions from pts/1 after the account switch recorded in alert 0006. The later root command is recorded separately in santos_wazuh.json line 116672.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -994,25 +1676,42 @@
     "severity": "informational",
     "event_message": "Jan 18 13:14:49 intranet-server sudo: phopkins : TTY=pts/1 ; PWD=/var/www/intranet.price.fox.org/wp-content/uploads/2022/01 ; USER=root ; COMMAND=/bin/cat /etc/shadow",
     "alert_id": "a6d7bb82c826a5d09c342de830632cee8477e49a85512ccf5d4c85b1bedd2461",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the fox scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=/bin/cat /etc/shadow"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The sudo command explicitly requests a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "COMMAND=/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "phopkins : TTY=pts/1"
           }
         ],
         "basis": "supported"
@@ -1034,9 +1733,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "fox_wazuh.json line 447155 identifies phopkins as the account that issued this command on pts/1. Alert 0007 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "phopkins : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The sudo command explicitly requests a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -1062,13 +1777,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in fox_aminer.json line 10419 is phopkins. The sudo command in fox_wazuh.json line 447155 names phopkins on that same terminal, pts/1, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "phopkins : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+    "reason": "The sudo command explicitly requests a read of /etc/shadow. The sudo entry in fox_wazuh.json line 447155 links the read to phopkins running as root on pts/1 after the local account switch in alert 0007.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1095,12 +1827,25 @@
     "severity": "low",
     "event_message": "Jan 23 12:55:14 intranet-server sudo:    blord : TTY=pts/1 ; PWD=/var/www/intranet.hurstwong.wardbeck.info/wp-content/uploads/2022/01 ; USER=root ; COMMAND=list",
     "alert_id": "0552cbebe3660c6a34099bfc4aa95c8b64a27be68ae6fef19b4d1a9e87c48bb0",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wardbeck scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=list"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1078",
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
@@ -1108,6 +1853,22 @@
         "name": "Abuse Elevation Control Mechanism",
         "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This command lists the user's sudo permissions. It does not show a command running with elevated privileges.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/1 authentication in alert 0008 records a successful su to blord from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "blord : TTY=pts/1"
+          },
           {
             "field": "event_message",
             "quote": "USER=root ; COMMAND=list"
@@ -1127,13 +1888,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names blord on pts/1. The matching pts/1 authentication in alert 0008 records a successful su to blord from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "blord : TTY=pts/1"
+          }
+        ],
+        "related_event": {
+          "event_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
+          "quote": "acct=\"blord\" exe=\"/bin/su\""
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The sudo log records blord listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 12:55:15 UTC (wardbeck_wazuh.json, line 80388).",
+    "reason": "blord queried local sudo permissions from pts/1 after the account switch recorded in alert 0008. The later root command is recorded separately in wardbeck_wazuh.json line 80388.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -1161,25 +1939,42 @@
     "severity": "unknown",
     "event_message": "type=USER_CMD msg=audit(1643469669.480:2952): pid=28652 uid=1001 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.thomasmurray.shaw.info/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/0 res=success'",
     "alert_id": "e304c59a201276513f536f3e0f531304d9bf0160ad78e53836c24f5237e8e9b4",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "cmd=636174202F6574632F736861646F77"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28652 uid=1001"
           }
         ],
         "basis": "supported"
@@ -1201,9 +1996,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "shaw_wazuh.json line 50082 identifies gmarsh as the account that issued this command on pts/0. Alert 0001 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28652 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -1229,13 +2040,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in shaw_aminer.json line 1663 is gmarsh. The sudo command in shaw_wazuh.json line 50082 names gmarsh on that same terminal, pts/0, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28652 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (shaw_wazuh.json, line 50082).",
+    "reason": "The audit command field decodes to a read of /etc/shadow. The sudo entry in shaw_wazuh.json line 50082 links the read to gmarsh running as root on pts/0 after the local account switch in alert 0001.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1262,18 +2090,43 @@
     "severity": "informational",
     "event_message": "Feb  7 11:48:39 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "15c01a2ab5552361bd5392b64bb72cb83b1568d4ea9ea0f0c7962cb7f2e3d8f3",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1087"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1087",
+      "T1548.003",
+      "T1087.001"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 11:48:39 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wilson_wazuh.json line 581362 records that jwilkinson read /etc/passwd as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "PAM records the root sudo session closing at 11:48:39 UTC. The companion command establishes enumeration of the local account list. The sudo entry in wilson_wazuh.json line 581362 records that jwilkinson read /etc/passwd as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -1285,7 +2138,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
+        "reason": "PAM records the root sudo session closing at 11:48:39 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wilson_wazuh.json line 581362 records that jwilkinson read /etc/passwd as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -1294,13 +2147,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1087.001",
+        "name": "Local Account",
+        "reason": "wilson_wazuh.json line 581362 identifies the file that jwilkinson read as root on pts/1, the Linux passwd account list. This supplies the file evidence for the AIT-labelled sudo session at 11:48:39 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "related_event": {
+          "event_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
+          "quote": "COMMAND=/bin/cat /etc/passwd"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1087"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local account list as root at 11:48:39 UTC (wilson_wazuh.json, line 581362).",
+    "reason": "PAM records the root sudo session closing at 11:48:39 UTC. The sudo entry in wilson_wazuh.json line 581362 records that jwilkinson read /etc/passwd as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -1328,25 +2198,42 @@
     "severity": "unknown",
     "event_message": "type=USER_CMD msg=audit(1642999086.239:2230): pid=27966 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success'",
     "alert_id": "92386d653c8e4c29d0b4eeb2c9564803802b49a433f41f44a890f25ac55004fe",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the russellmitchell scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "cmd=636174202F6574632F736861646F77"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=27966 uid=1002"
           }
         ],
         "basis": "supported"
@@ -1368,9 +2255,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "russellmitchell_wazuh.json line 33191 identifies jhall as the account that issued this command on pts/1. Alert 0003 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=27966 uid=1002"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -1396,13 +2299,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in russellmitchell_aminer.json line 3887 is jhall. The sudo command in russellmitchell_wazuh.json line 33191 names jhall on that same terminal, pts/1, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=27966 uid=1002"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (russellmitchell_wazuh.json, line 33191).",
+    "reason": "The audit command field decodes to a read of /etc/shadow. The sudo entry in russellmitchell_wazuh.json line 33191 links the read to jhall running as root on pts/1 after the local account switch in alert 0003.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1429,25 +2349,42 @@
     "severity": "unknown",
     "event_message": "type=USER_CMD msg=audit(1643565133.767:3103): pid=6909 uid=1003 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.flores.wheeler.biz/wp-content/uploads/2022/01\" cmd=636174202F6574632F706173737764 terminal=pts/2 res=success'",
     "alert_id": "b7573ec16d64c13caa92246f935f2f17d6d7957d6caae389cb5a71f6bbb2ce26",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "cmd=636174202F6574632F706173737764"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1087",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1087",
       "T1548",
+      "T1078",
       "T1087.001",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1087",
         "name": "Account Discovery",
-        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "reason": "The audit command field decodes to a read of /etc/passwd. The file enumerates user accounts defined on this host.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F706173737764"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
           }
         ],
         "basis": "supported"
@@ -1469,9 +2406,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wheeler_wazuh.json line 598662 identifies kford as the account that issued this command on pts/2. Alert 0004 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1087.001",
         "name": "Local Account",
-        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "reason": "The audit command field decodes to a read of /etc/passwd. The Linux passwd file provides local usernames and account metadata.",
         "evidence": [
           {
             "field": "event_message",
@@ -1497,13 +2450,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in wheeler_aminer.json line 12174 is kford. The sudo command in wheeler_wazuh.json line 598662 names kford on that same terminal, pts/2, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=6909 uid=1003"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F706173737764"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The audited /etc/passwd read matches a sudo command logged as root on the same host, terminal pts/2, working directory and second (wheeler_wazuh.json, line 598662).",
+    "reason": "The audit command field decodes to a read of /etc/passwd. The sudo entry in wheeler_wazuh.json line 598662 links the read to kford running as root on pts/2 after the local account switch in alert 0004.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1530,25 +2500,42 @@
     "severity": "unknown",
     "event_message": "type=USER_CMD msg=audit(1644309417.304:2919): pid=28346 uid=1001 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.mannsmith.harrison.com/wp-content/uploads/2022/02\" cmd=636174202F6574632F736861646F77 terminal=pts/0 res=success'",
     "alert_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "cmd=636174202F6574632F736861646F77"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
           }
         ],
         "basis": "supported"
@@ -1570,9 +2557,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "harrison_wazuh.json line 570693 identifies jward as the account that issued this command on pts/0. Alert 0005 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -1598,13 +2601,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in harrison_aminer.json line 10096 is jward. The sudo command in harrison_wazuh.json line 570693 names jward on that same terminal, pts/0, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (harrison_wazuh.json, line 570693).",
+    "reason": "The audit command field decodes to a read of /etc/shadow. The sudo entry in harrison_wazuh.json line 570693 links the read to jward running as root on pts/0 after the local account switch in alert 0005.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1631,25 +2651,42 @@
     "severity": "unknown",
     "event_message": "type=USER_CMD msg=audit(1642420709.056:2283): pid=20772 uid=1002 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.smith.santos.com/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success'",
     "alert_id": "af1c7939193f1722e454534ff023a8cf305393666024261de445cfa1723dd0aa",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the santos scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "cmd=636174202F6574632F736861646F77"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=20772 uid=1002"
           }
         ],
         "basis": "supported"
@@ -1671,9 +2708,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "santos_wazuh.json line 116672 identifies gmorgan as the account that issued this command on pts/1. Alert 0006 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=20772 uid=1002"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -1699,13 +2752,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in santos_aminer.json line 4168 is gmorgan. The sudo command in santos_wazuh.json line 116672 names gmorgan on that same terminal, pts/1, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=20772 uid=1002"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (santos_wazuh.json, line 116672).",
+    "reason": "The audit command field decodes to a read of /etc/shadow. The sudo entry in santos_wazuh.json line 116672 links the read to gmorgan running as root on pts/1 after the local account switch in alert 0006.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1732,18 +2802,43 @@
     "severity": "informational",
     "event_message": "Jan 18 13:14:49 intranet-server sudo: pam_unix(sudo:session): session opened for user root by (uid=0)",
     "alert_id": "1e3b0b5abe4e6e52b8be6fc4e06b7ba2ca3a6cd88eddc3daf807b8282171d602",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the fox scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session opened for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record opens a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session opening at 13:14:49 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in fox_wazuh.json line 447155 records that phopkins read /etc/shadow as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "PAM records the root sudo session opening at 13:14:49 UTC. The companion command establishes access to the system password-hash database. The sudo entry in fox_wazuh.json line 447155 records that phopkins read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -1755,7 +2850,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being opened. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 13:14:49 UTC (fox_wazuh.json, line 447155).",
+        "reason": "PAM records the root sudo session opening at 13:14:49 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in fox_wazuh.json line 447155 records that phopkins read /etc/shadow as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -1764,13 +2859,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "fox_wazuh.json line 447155 identifies the file that phopkins read as root on pts/1, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 13:14:49 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session opened for user root"
+          }
+        ],
+        "related_event": {
+          "event_id": "a6d7bb82c826a5d09c342de830632cee8477e49a85512ccf5d4c85b1bedd2461",
+          "quote": "COMMAND=/bin/cat /etc/shadow"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "PAM records a root sudo session being opened. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 13:14:49 UTC (fox_wazuh.json, line 447155).",
+    "reason": "PAM records the root sudo session opening at 13:14:49 UTC. The sudo entry in fox_wazuh.json line 447155 records that phopkins read /etc/shadow as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -1798,25 +2910,42 @@
     "severity": "unknown",
     "event_message": "type=USER_CMD msg=audit(1642942515.991:2985): pid=28732 uid=1001 auid=4294967295 ses=4294967295 msg='cwd=\"/var/www/intranet.hurstwong.wardbeck.info/wp-content/uploads/2022/01\" cmd=636174202F6574632F736861646F77 terminal=pts/1 res=success'",
     "alert_id": "79f906b09a9b647816d8382e0b77d6d7e87b260c72df23e8347187bb09ddd3d6",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wardbeck scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "cmd=636174202F6574632F736861646F77"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28732 uid=1001"
           }
         ],
         "basis": "supported"
@@ -1838,9 +2967,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wardbeck_wazuh.json line 80388 identifies blord as the account that issued this command on pts/1. Alert 0008 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28732 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -1866,13 +3011,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in wardbeck_aminer.json line 2970 is blord. The sudo command in wardbeck_wazuh.json line 80388 names blord on that same terminal, pts/1, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28732 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (wardbeck_wazuh.json, line 80388).",
+    "reason": "The audit command field decodes to a read of /etc/shadow. The sudo entry in wardbeck_wazuh.json line 80388 links the read to blord running as root on pts/1 after the local account switch in alert 0008.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -1899,18 +3061,43 @@
     "severity": "informational",
     "event_message": "Jan 29 15:21:09 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "d58e9a3641f3c7e72e06e8c4c960d6c59f15d9c63e13668796835dc3f6f8a3cf",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The companion command establishes access to the system password-hash database. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
@@ -1922,7 +3109,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 15:21:09 UTC (shaw_wazuh.json, line 50082).",
+        "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
@@ -1931,13 +3118,30 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "shaw_wazuh.json line 50082 identifies the file that gmarsh read as root on pts/0, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 15:21:09 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "related_event": {
+          "event_id": "e304c59a201276513f536f3e0f531304d9bf0160ad78e53836c24f5237e8e9b4",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        },
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 15:21:09 UTC (shaw_wazuh.json, line 50082).",
+    "reason": "PAM records the root sudo session closing at 15:21:09 UTC. The sudo entry in shaw_wazuh.json line 50082 records that gmarsh read /etc/shadow as root on pts/0.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -1965,25 +3169,42 @@
     "severity": "informational",
     "event_message": "Feb  7 11:48:39 intranet-server sudo: jwilkinson : TTY=pts/1 ; PWD=/var/www/intranet.hallbrown.wilson.com/wp-content/uploads/2022/02 ; USER=root ; COMMAND=/bin/cat /etc/passwd",
     "alert_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=/bin/cat /etc/passwd"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1087",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1087",
       "T1548",
+      "T1078",
       "T1087.001",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1087",
         "name": "Account Discovery",
-        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "reason": "The sudo command explicitly requests a read of /etc/passwd. The file enumerates user accounts defined on this host.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "COMMAND=/bin/cat /etc/passwd"
+          },
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
           }
         ],
         "basis": "supported"
@@ -2005,9 +3226,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wilson_wazuh.json line 581362 identifies jwilkinson as the account that issued this command on pts/1. Alert 0002 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1087.001",
         "name": "Local Account",
-        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "reason": "The sudo command explicitly requests a read of /etc/passwd. The Linux passwd file provides local usernames and account metadata.",
         "evidence": [
           {
             "field": "event_message",
@@ -2033,13 +3270,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in wilson_aminer.json line 8792 is jwilkinson. The sudo command in wilson_wazuh.json line 581362 names jwilkinson on that same terminal, pts/1, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The command reads the local account listing. This event does not show access to a password hash. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+    "reason": "The sudo command explicitly requests a read of /etc/passwd. The sudo entry in wilson_wazuh.json line 581362 links the read to jwilkinson running as root on pts/1 after the local account switch in alert 0002.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -2066,25 +3320,42 @@
     "severity": "informational",
     "event_message": "Jan 24 04:38:06 intranet-server sudo:    jhall : TTY=pts/1 ; PWD=/var/www/intranet.smith.russellmitchell.com/wp-content/uploads/2022/01 ; USER=root ; COMMAND=/bin/cat /etc/shadow",
     "alert_id": "612b147ffda9f7a45d0c99f1292fa798264eb54cb38e9c67f6d58f5a04a3e339",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the russellmitchell scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "USER=root ; COMMAND=/bin/cat /etc/shadow"
+      ]
+    },
     "mitre_parent_techniques": [
       "T1003",
-      "T1548"
+      "T1548",
+      "T1078"
     ],
     "mitre_techniques": [
       "T1003",
       "T1548",
+      "T1078",
       "T1003.008",
-      "T1548.003"
+      "T1548.003",
+      "T1078.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The sudo command explicitly requests a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "COMMAND=/bin/cat /etc/shadow"
+          },
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
           }
         ],
         "basis": "supported"
@@ -2106,9 +3377,25 @@
         "basis": "supported"
       },
       {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "russellmitchell_wazuh.json line 33191 identifies jhall as the account that issued this command on pts/1. Alert 0003 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported"
+      },
+      {
         "id": "T1003.008",
         "name": "/etc/passwd and /etc/shadow",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The sudo command explicitly requests a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
         "evidence": [
           {
             "field": "event_message",
@@ -2134,13 +3421,30 @@
         ],
         "basis": "supported",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "The local account authenticated by su in russellmitchell_aminer.json line 3887 is jhall. The sudo command in russellmitchell_wazuh.json line 33191 names jhall on that same terminal, pts/1, during this file read.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jhall : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/shadow"
+          }
+        ],
+        "basis": "supported",
+        "parent_id": "T1078"
       }
     ],
-    "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+    "reason": "The sudo command explicitly requests a read of /etc/shadow. The sudo entry in russellmitchell_wazuh.json line 33191 links the read to jhall running as root on pts/1 after the local account switch in alert 0003.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "supported",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1"
     }
   },
@@ -2167,18 +3471,43 @@
     "severity": "informational",
     "event_message": "Jan 30 17:52:10 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "b84eb77e1e67dbd3e9df08712e09a6521f3a3a23361be6dafb5a9ced7a55103d",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1003"
     ],
     "mitre_techniques": [
       "T1548",
-      "T1548.003"
+      "T1003",
+      "T1548.003",
+      "T1003.008"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 17:52:10 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1003",
+        "name": "OS Credential Dumping",
+        "reason": "PAM records the root sudo session closing at 17:52:10 UTC. The companion command establishes access to the system password-hash database. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
         "evidence": [
           {
             "field": "event_message",
@@ -2190,7 +3519,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+        "reason": "PAM records the root sudo session closing at 17:52:10 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
         "evidence": [
           {
             "field": "event_message",
@@ -2199,13 +3528,26 @@
         ],
         "basis": "scenario_context",
         "parent_id": "T1548"
+      },
+      {
+        "id": "T1003.008",
+        "name": "/etc/passwd and /etc/shadow",
+        "reason": "wheeler_wazuh.json line 598658 identifies the file that kford read as root on pts/2, the Linux shadow password database. This supplies the file evidence for the AIT-labelled sudo session at 17:52:10 UTC.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context",
+        "parent_id": "T1003"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+    "reason": "PAM records the root sudo session closing at 17:52:10 UTC. The sudo entry in wheeler_wazuh.json line 598658 records that kford read /etc/shadow as root on pts/2.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -2233,18 +3575,42 @@
     "severity": "informational",
     "event_message": "Feb  8 08:36:59 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "5a21546df99bbe851fe601435307185917bbf8fb8655d5806426418f9d2af1a5",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1083"
     ],
     "mitre_techniques": [
       "T1548",
+      "T1083",
       "T1548.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in harrison_wazuh.json line 570698 records that jward recursively listed /root/ as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The file-discovery evidence is the recursive listing of the root home directory by jward in harrison_wazuh.json line 570698. The audit trail ties it to the labelled sudo episode.",
         "evidence": [
           {
             "field": "event_message",
@@ -2256,7 +3622,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
+        "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in harrison_wazuh.json line 570698 records that jward recursively listed /root/ as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
@@ -2267,11 +3633,11 @@
         "parent_id": "T1548"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
+    "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The sudo entry in harrison_wazuh.json line 570698 records that jward recursively listed /root/ as root on pts/0.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }
@@ -2299,18 +3665,42 @@
     "severity": "informational",
     "event_message": "Jan 17 11:58:54 intranet-server sudo: pam_unix(sudo:session): session closed for user root",
     "alert_id": "28cda79eb9979fdd03b0b1e92770d6e4cdfbcc4c86f82359c67e0fb4bf8c5187",
+    "classification_review": {
+      "source_classification": "malicious",
+      "classification": "malicious",
+      "attack_category": "privilege_escalation",
+      "basis": "ait_event_label",
+      "reason": "AIT matched this alert in the santos scenario to the escalated_sudo_command attack step.",
+      "evidence": [
+        "pam_unix(sudo:session): session closed for user root"
+      ]
+    },
     "mitre_parent_techniques": [
-      "T1548"
+      "T1548",
+      "T1083"
     ],
     "mitre_techniques": [
       "T1548",
+      "T1083",
       "T1548.003"
     ],
     "mitre_attributions": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 11:58:54 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in santos_wazuh.json line 116683 records that gmorgan recursively listed /root/ as root on pts/1.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ],
+        "basis": "scenario_context"
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "PAM records the root sudo session closing at 11:58:54 UTC. The file-discovery evidence is the recursive listing of the root home directory by gmorgan in santos_wazuh.json line 116683. The audit trail ties it to the labelled sudo episode.",
         "evidence": [
           {
             "field": "event_message",
@@ -2322,7 +3712,7 @@
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 11:58:54 UTC (santos_wazuh.json, line 116683).",
+        "reason": "PAM records the root sudo session closing at 11:58:54 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in santos_wazuh.json line 116683 records that gmorgan recursively listed /root/ as root on pts/1.",
         "evidence": [
           {
             "field": "event_message",
@@ -2333,11 +3723,11 @@
         "parent_id": "T1548"
       }
     ],
-    "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 11:58:54 UTC (santos_wazuh.json, line 116683).",
+    "reason": "PAM records the root sudo session closing at 11:58:54 UTC. The sudo entry in santos_wazuh.json line 116683 records that gmorgan recursively listed /root/ as root on pts/1.",
     "mitre_label_provenance": {
       "source": "ai_evidence_review",
       "status": "scenario_context",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6",
       "proposal_model": "openai/gpt-4.1",
       "ait_event_label": "escalated_sudo_command"
     }

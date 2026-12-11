@@ -2,13 +2,13 @@
   "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
   "alert_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "UID 33 successfully authenticates as gmarsh using su. AIT identifies the switch to that existing user as part of the intrusion on the shaw intranet server.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28625"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The local su process authenticates gmarsh successfully from UID 33 on the shaw intranet server. AIT identifies this as the attacker's account switch.",
+      "reason": "The su process numbered 28625 authenticated gmarsh on pts/0. The matching auth.log entry identifies www-data as the account making the switch. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=28625"
         }
       ]
     }
   ],
-  "note": "The local su process authenticates gmarsh successfully from UID 33 on the shaw intranet server. AIT identifies this as the attacker's account switch.",
+  "note": "The su process numbered 28625 authenticated gmarsh on pts/0. The matching auth.log entry identifies www-data as the account making the switch.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful authentication using /bin/su for the account 'gmarsh' as recorded in an audit log. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is applicable based on the provided evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=28625"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "58e1c6f3c48a8071ae5d88a3a1e0c1d8c80afa06dc759c63d1674faaeb10815f",
+        "shared_quote": "gmarsh"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"gmarsh\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts"
+    ]
   }
 }

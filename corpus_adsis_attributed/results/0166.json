@@ -2,13 +2,13 @@
   "event_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
   "alert_id": "6724f0c078d2147a4a4b3243febb58934fa750da8b6b83629da4875924e72fd4",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The client used its resolver to look up a named service. Neither the long service name nor the .cloud suffix establishes control traffic.",
         "evidence": [
           {
             "field": "event_message",
@@ -16,17 +16,21 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"pkts_toclient\":\"1\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The question requests an AAAA record for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud. The flow includes one packet to the client, without a decoded instruction or file fragment.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +38,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"pkts_toclient\":\"1\""
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The observed lookup for ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "The DNS rule matched the .cloud suffix on an IPv6 lookup for the EU service host. The flow counters include a response.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +105,25 @@
     "note": "This alert only shows a DNS query for a domain in the .cloud TLD. There is no evidence of command execution, process creation, credential use, or any adversarial action. The alert signature is informational and does not indicate malicious activity by itself. No ATT&CK technique is justified based on the observable evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud",
-      "ET INFO Observed DNS Query to .cloud TLD"
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"AAAA\"",
+      "\"pkts_toclient\":\"1\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client looked up the IPv6 address of a named service endpoint. The same client repeated this lookup outside attack windows in wheeler_wazuh.json lines 66341 and 100984.",
+    "evidence": [
+      "ssp-ats-prod-eu-central-1.one-mobile-prod.aws.oath.cloud",
+      "\"rrtype\":\"AAAA\""
+    ]
   }
 }

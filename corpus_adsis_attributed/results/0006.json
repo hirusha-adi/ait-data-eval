@@ -2,13 +2,13 @@
   "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
   "alert_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "UID 33 successfully authenticates as gmorgan using su. AIT identifies the switch to that existing user as part of the intrusion on the santos intranet server.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=20749"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The local su process authenticates gmorgan successfully from UID 33 on the santos intranet server. AIT identifies this as the attacker's account switch.",
+      "reason": "The local su binary authenticated gmorgan on pts/1. The auth.log record for PID 20749 identifies the caller behind audit UID 33 as www-data. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=20749"
         }
       ]
     }
   ],
-  "note": "The local su process authenticates gmorgan successfully from UID 33 on the santos intranet server. AIT identifies this as the attacker's account switch.",
+  "note": "The local su binary authenticated gmorgan on pts/1. The auth.log record for PID 20749 identifies the caller behind audit UID 33 as www-data.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful authentication using /bin/su for the account 'gmorgan'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is annotated due to insufficient evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=20749"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "cea2da6af0afd2fc91783ee31c79d06c0eb1a068d6e36d18b6234fe632438c27",
+        "shared_quote": "gmorgan"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"gmorgan\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pt"
+    ]
   }
 }

@@ -2,17 +2,17 @@
   "event_id": "616e0b62b5abc55b853dc29a9bd9f5fedf38ad6c94c2adbcb882dc2b8c1b6db9",
   "alert_id": "616e0b62b5abc55b853dc29a9bd9f5fedf38ad6c94c2adbcb882dc2b8c1b6db9",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1505",
         "name": "Server Software Component",
-        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "reason": "Apache served the uploaded PHP component zrhrldsngi-1643467181.254.php on the shaw intranet host. Its request carries an archive download in the web-shell parameter.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+            "quote": "zrhrldsngi-1643467181.254.php"
           },
           {
             "field": "event_message",
@@ -23,7 +23,7 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "reason": "The client used the intranet application’s HTTP channel to send an archive download to the PHP endpoint.",
         "evidence": [
           {
             "field": "event_message",
@@ -31,7 +31,7 @@
           },
           {
             "field": "event_message",
-            "quote": "HTTP/1.1"
+            "quote": "HTTP/1.1\" 200"
           }
         ]
       },
@@ -53,7 +53,7 @@
       {
         "id": "T1132",
         "name": "Data Encoding",
-        "reason": "The web-shell control channel encodes the argument list for a tool download in its HTTP parameter.",
+        "reason": "The control message carries encoded argument text in the HTTP request for an archive download.",
         "evidence": [
           {
             "field": "event_message",
@@ -61,23 +61,38 @@
           },
           {
             "field": "event_message",
-            "quote": "HTTP/1.1"
+            "quote": "zrhrldsngi-1643467181.254.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on shaw as a command interpreter. Its argument list requests that the server download an archive.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJ3Z2V0IiwgIm"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1505.003",
       "name": "Web Shell",
-      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+      "reason": "The PHP file under the uploads directory accepts an archive download via wp_meta. AIT labels this specific request webshell_cmd.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          "quote": "zrhrldsngi-1643467181.254.php"
         },
         {
           "field": "event_message",
@@ -88,15 +103,19 @@
     {
       "id": "T1071.001",
       "name": "Web Protocols",
-      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "reason": "The access line records an HTTP/1.1 GET to zrhrldsngi-1643467181.254.php. Its query string carries the instruction for an archive download.",
       "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zrhrldsngi-1643467181.254.php"
+        },
         {
           "field": "event_message",
           "quote": "wp_meta=WyJ3Z2V0IiwgIm"
         },
         {
           "field": "event_message",
-          "quote": "HTTP/1.1"
+          "quote": "HTTP/1.1\" 200"
         }
       ]
     },
@@ -118,7 +137,7 @@
     {
       "id": "T1132.001",
       "name": "Standard Encoding",
-      "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a tool download. It carries instructions to the PHP web shell.",
+      "reason": "The wp_meta value in the shaw request decodes from Base64 to a JSON argument list for an archive download.",
       "evidence": [
         {
           "field": "event_message",
@@ -129,9 +148,24 @@
           "quote": "HTTP/1.1"
         }
       ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "reason": "The client used the PHP web shell on shaw as a command interpreter. Its argument list requests that the server download an archive.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zrhrldsngi-1643467181.254.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJ3Z2V0IiwgIm"
+        }
+      ]
     }
   ],
-  "note": "The HTTP request carries a tool download to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
+  "note": "The shaw client reused the PHP endpoint from 0138 to request an archive five seconds later. Apache recorded the inbound instruction and its own response.",
   "calls": [
     {
       "attempt": 1,
@@ -311,15 +345,27 @@
     "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious filename and query string, using a non-browser user agent (\"python-requests/2.27.1\"). This suggests possible probing or exploitation of a public-facing web application. However, there is no direct evidence of successful exploitation or post-exploitation activity. The context is limited to a single web request; no process or command execution is shown."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php",
       "wp_meta=WyJ3Z2V0IiwgIm",
-      "NoY3JhY2svYXJjaGl"
+      "NoY3JhY2svYXJjaGl",
+      "zrhrldsngi-1643467181.254.php",
+      "HTTP/1.1\" 200"
     ],
     "ait_event_labels": [
       "webshell_cmd"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+    ]
   }
 }

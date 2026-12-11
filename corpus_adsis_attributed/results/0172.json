@@ -2,26 +2,30 @@
   "event_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
   "alert_id": "bc441ccd0ca3aae8346c53a35ee9077ede4fce865a3f5397397a8d931a6da2d8",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1018",
         "name": "Remote System Discovery",
-        "reason": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+        "reason": "The PTR question seeks the name associated with one internal address, an observable host-discovery operation. The line gives no evidence of adversarial enumeration.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198"
+            "quote": "query[PTR] 209.225.168.192.in-addr.arpa"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.226.198"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "A reverse DNS lookup asks which host name corresponds to one internal address. It resembles a host-discovery query. A single PTR lookup cannot establish enumeration.",
+  "note": "192.168.226.198 issued a single reverse lookup of 192.168.225.209. The resolver line shows no sweep of nearby hosts.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +80,24 @@
     "note": "This alert shows a DNS PTR (reverse lookup) query being logged. There is no evidence of adversarial activity, only a standard DNS query event. No ATT&CK technique is justified based on this single log entry."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198"
+      "query[PTR] 209.225.168.192.in-addr.arpa from 192.168.226.198",
+      "query[PTR] 209.225.168.192.in-addr.arpa",
+      "from 192.168.226.198"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client issued a single reverse lookup of a private IP address. The same client and reverse name recur later outside attack windows (wilson_aminer.json lines 523 and 707).",
+    "evidence": [
+      "query[PTR] 209.225.168.192.in-addr.arpa",
+      "from 192.168.226.198"
+    ]
   }
 }

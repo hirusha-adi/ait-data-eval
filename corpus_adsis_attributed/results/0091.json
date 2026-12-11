@@ -2,7 +2,7 @@
   "event_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
   "alert_id": "ef9ff3e4d9232dc450d04969dade528fd5dbde0c306ceea7a897529f29e1c1e7",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
@@ -16,9 +16,24 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/1 authentication in alert 0006 records a successful su to gmorgan from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmorgan : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
@@ -30,12 +45,27 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names gmorgan on pts/1. The matching pts/1 authentication in alert 0006 records a successful su to gmorgan from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmorgan : TTY=pts/1"
+          }
+        ],
+        "related_event": {
+          "event_id": "ba8326cd721dcd642eca276accdbf7a5737f8111c61b1c59bcdebfb57f1cdc90",
+          "quote": "acct=\"gmorgan\" exe=\"/bin/su\""
+        }
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The sudo log records gmorgan listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 11:58:29 UTC (santos_wazuh.json, line 116672).",
+  "note": "gmorgan queried local sudo permissions from pts/1 after the account switch recorded in alert 0006. The later root command is recorded separately in santos_wazuh.json line 116672.",
   "calls": [
     {
       "attempt": 1,
@@ -90,13 +120,24 @@
     "note": "The alert shows a user 'gmorgan' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious intent. The command executed is simply 'list', and there is no indication of what this command does or if it is abnormal. No ATT&CK technique can be confidently mapped based on this isolated event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "USER=root ; COMMAND=list"
+      "USER=root ; COMMAND=list",
+      "gmorgan : TTY=pts/1"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
   }
 }

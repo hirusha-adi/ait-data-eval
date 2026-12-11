@@ -2,76 +2,106 @@
   "event_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
   "alert_id": "d8007161335f04471d8558291621bfaf6e8c33a8b984b24b1d0de34786d4662d",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+        "reason": "The Nmap Scripting Engine queried an HNAP service path on the wilson intranet host. The HTTP response identifies the port as serving web traffic.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "Nmap Scripting Engine"
+            "quote": "GET /HNAP1 HTTP/1.1"
           },
           {
             "field": "event_message",
-            "quote": "GET /HNAP1"
+            "quote": "Nmap Scripting Engine"
           }
         ]
       },
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+        "reason": "This Nmap request actively tests the host during AIT’s wilson service scan. The scenario documents that scan as part of target selection.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "Nmap Scripting Engine"
+            "quote": "GET /HNAP1 HTTP/1.1"
           },
           {
             "field": "event_message",
-            "quote": "GET /HNAP1"
+            "quote": "Nmap Scripting Engine"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The Nmap user agent and HNAP-specific path show a check for device-management software on the HTTP host. Apache returned 404 for this path.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /HNAP1 HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "404 3277"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1046",
       "name": "Network Service Discovery",
-      "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+      "reason": "The Nmap Scripting Engine queried an HNAP service path on the wilson intranet host. The HTTP response identifies the port as serving web traffic.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Nmap Scripting Engine"
+          "quote": "GET /HNAP1 HTTP/1.1"
         },
         {
           "field": "event_message",
-          "quote": "GET /HNAP1"
+          "quote": "Nmap Scripting Engine"
         }
       ]
     },
     {
       "id": "T1595",
       "name": "Active Scanning",
-      "reason": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+      "reason": "This Nmap request actively tests the host during AIT’s wilson service scan. The scenario documents that scan as part of target selection.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "Nmap Scripting Engine"
+          "quote": "GET /HNAP1 HTTP/1.1"
         },
         {
           "field": "event_message",
-          "quote": "GET /HNAP1"
+          "quote": "Nmap Scripting Engine"
+        }
+      ]
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The Nmap user agent and HNAP-specific path show a check for device-management software on the HTTP host. Apache returned 404 for this path.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /HNAP1 HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 3277"
         }
       ]
     }
   ],
-  "note": "The request contains the scanner marker Nmap Scripting Engine in the wilson service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+  "note": "In wilson, the Nmap client requested the HNAP management endpoint and received 404. The event identifies the service feature being tested but records no vulnerable version.",
   "calls": [
     {
       "attempt": 1,
@@ -263,14 +293,26 @@
     "note": "The alert shows a web request to '/HNAP1' with a user agent indicating the Nmap Scripting Engine, which is commonly used for active scanning. The event message provides direct evidence of a scan attempt. There is no evidence of exploitation or other techniques."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "Nmap Scripting Engine",
-      "GET /HNAP1"
+      "GET /HNAP1",
+      "GET /HNAP1 HTTP/1.1",
+      "404 3277"
     ],
     "ait_event_labels": [
       "service_scan"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the service_scan attack step.",
+    "evidence": [
+      "Nmap Scripting Engine"
+    ]
   }
 }

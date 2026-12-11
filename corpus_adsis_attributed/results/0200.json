@@ -2,30 +2,34 @@
   "event_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
   "alert_id": "59c5075043329962237599c7871bef96040ca59fa36a5c9205c49d9ae63f5e07",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for cfl.dropboxstatic.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The flow from 10.132.56.81 names cfl.dropboxstatic.com and contains malformed TLS records. The hostname identifies the service the client requested. The alert records neither an upload nor an application command.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid record/traffic"
+            "quote": "cfl.dropboxstatic.com"
           },
           {
             "field": "event_message",
-            "quote": "cfl.dropboxstatic.com"
+            "quote": "\"src_ip\":\"10.132.56.81\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for cfl.dropboxstatic.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The flow from 10.132.56.81 names cfl.dropboxstatic.com and contains malformed TLS records. The hostname identifies the service the client requested. The alert records neither an upload nor an application command.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,26 @@
     "note": "This alert reports a Suricata signature for 'TLS invalid record/traffic' involving a connection to cfl.dropboxstatic.com over port 443. The evidence only shows anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid record/traffic"
+      "SURICATA TLS invalid record/traffic",
+      "cfl.dropboxstatic.com",
+      "\"src_ip\":\"10.132.56.81\"",
+      "TLS invalid record/traffic"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "TLS negotiation names cfl.dropboxstatic.com. Wardbeck traffic also reaches that hostname outside attack windows (wardbeck_wazuh.json line 36787); Santos background traffic reaches the same IP and SNI with the same client fingerprint (santos_wazuh.json line 60111). The alert reports a TLS framing error.",
+    "evidence": [
+      "cfl.dropboxstatic.com",
+      "104.16.100.29",
+      "TLS invalid record/traffic"
+    ]
   }
 }

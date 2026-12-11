@@ -2,14 +2,14 @@
   "event_id": "301d29c4d2acb1d65dcdf5cef23b81260dfedd39e6459849ba8aac731fed5d43",
   "alert_id": "301d29c4d2acb1d65dcdf5cef23b81260dfedd39e6459849ba8aac731fed5d43",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "attacker_change_user",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "reason": "The session manager opens a session for phopkins on the fox intranet host. AIT labels the account change, and alert 0007 records successful use of this account’s credentials.",
         "evidence": [
           {
             "field": "event_message",
@@ -18,12 +18,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1078.003",
         "name": "Local Accounts",
-        "reason": "On the fox intranet server, systemd opens the session for phopkins. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "reason": "systemd opened phopkins’s session as UID 0. The separate audit authentication names UID 33 and local su on pts/1, identifying who initiated the change. The linked authentication identifies the account as the local su target.",
         "evidence": [
           {
             "field": "event_message",
@@ -39,7 +39,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "On the fox intranet server, systemd opens the session for phopkins. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+  "note": "systemd opened phopkins’s session as UID 0. The separate audit authentication names UID 33 and local su on pts/1, identifying who initiated the change.",
   "calls": [
     {
       "attempt": 1,
@@ -94,13 +94,23 @@
     "note": "This alert only shows a session opened for user 'phopkins' via PAM on systemd, with no evidence of adversarial activity, technique, or mechanism. There is no indication of credential abuse, lateral movement, or privilege escalation. The event could be a normal user login."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "pam_unix(systemd-user:session): session opened for user phopkins by (uid=0)"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "pam_unix(systemd-user:session): session opened for user phopkins by (uid=0)"
+    ]
   }
 }

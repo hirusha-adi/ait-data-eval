@@ -40,12 +40,18 @@ MITRE technique ground truth.
 
 ## Reviewed MITRE ATT&CK annotations
 
-Open the attributed malicious sample to inspect the 162 alerts. Each carries
-two to eight Enterprise ATT&CK IDs. In each event, `reason` summarizes the
-decision and `mitre_attributions` gives the name, reason and exact log excerpts
-for every ID. A child also has a `parent_id`. All 222 sampled alerts include at
-least one parent. The final attribution model was `gpt-6.2-astra`. The original
-OpenRouter proposals used `openai/gpt-4.1`. [Malicious alerts](corpus_adsis_attributed/malicious/events.json) · [Field guide and counts](corpus_adsis_attributed/README.md)
+The attributed export groups the same 222 alerts into **174 malicious,
+48 legitimate and 0 unresolved**. Of the original 30 uncertain
+alerts, 10 belonged to attacks and 20 to background activity. Two of the original
+30 background candidates carried DNS exfiltration traffic. Each event's
+`classification_review` records its source class, reviewed class and reason.
+[Reviewed alerts](corpus_adsis_attributed/events.json) · [Classification counts and examples](corpus_adsis_attributed/README.md)
+
+The malicious alerts each carry two to twelve Enterprise ATT&CK IDs.
+`mitre_attributions` gives the name, reason and exact log excerpts for every ID.
+A child also has a `parent_id`. All 222 alerts include at least one parent.
+The 11 December 2026 review used Codex (`gpt-6`). The original OpenRouter
+proposals used `openai/gpt-4.1`. [Malicious alerts](corpus_adsis_attributed/malicious/events.json)
 
 All 17 brute-force alerts have **T1110** and **T1110.002**. Each links to a
 web-shell request in the same scenario that identifies the hash-cracking

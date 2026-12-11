@@ -2,32 +2,40 @@
   "event_id": "caabe598eb3ddbb55e49223af5c4170bbb8bf26bf27fd66e559766bb3f7d4d5c",
   "alert_id": "caabe598eb3ddbb55e49223af5c4170bbb8bf26bf27fd66e559766bb3f7d4d5c",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "attacker_change_user",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The session opening belongs to the attacker_change_user event labeled by AIT. Valid Accounts describes the account-use episode. The systemd message records the target session but omits the initiating principal.",
+        "reason": "The session manager opens a session for gmorgan on the santos intranet host. AIT labels the account change, and alert 0006 records successful use of this account’s credentials.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "auid=1002 ses=318"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1078.003",
         "name": "Local Accounts",
-        "reason": "On the santos intranet server, systemd opens the session for gmorgan. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+        "reason": "systemd recorded session 318 with audit user 1002 for gmorgan. Its UID 0 belongs to systemd. The same account was authenticated locally by su from UID 33 on pts/1. The linked authentication identifies the account as the local su target.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+          },
+          {
+            "field": "event_message",
+            "quote": "auid=1002 ses=318"
           }
         ],
         "related_event": {
@@ -39,7 +47,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "On the santos intranet server, systemd opens the session for gmorgan. The linked audit record logs successful local su authentication for that account within one second. AIT labels the session attacker_change_user.",
+  "note": "systemd recorded session 318 with audit user 1002 for gmorgan. Its UID 0 belongs to systemd. The same account was authenticated locally by su from UID 33 on pts/1.",
   "calls": [
     {
       "attempt": 1,
@@ -94,13 +102,24 @@
     "note": "This alert shows a successful PAM session open for user 'gmorgan' via systemd, as recorded in the audit log. There is no evidence of adversarial activity, credential abuse, or technique use. The event is a standard session open and does not indicate an attack technique by itself."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'"
+      "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? terminal=? res=success'",
+      "auid=1002 ses=318"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:session_open acct=\"gmorgan\" exe=\"/lib/systemd/systemd\" hostname=? addr=? termi"
+    ]
   }
 }

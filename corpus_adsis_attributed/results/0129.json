@@ -2,13 +2,13 @@
   "event_id": "ff84c76c3da6626b9e6b7395ee3e657aca3579d0b91211eafc146e84030770da",
   "alert_id": "ff84c76c3da6626b9e6b7395ee3e657aca3579d0b91211eafc146e84030770da",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
+        "reason": "The WPScan user agent and HEAD method identify an active check of a possible WordPress configuration backup on santos.",
         "evidence": [
           {
             "field": "event_message",
@@ -19,16 +19,46 @@
             "quote": "WPScan v3.8.20"
           }
         ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The backup probe tests whether the WordPress host exposes its database configuration through a web-accessible path. The HEAD response returned 404.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "404 146"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.002",
       "name": "Vulnerability Scanning",
-      "reason": "WPScan sends a HEAD request for /wp-config.bak while checking the WordPress installation for exposed backup files.",
+      "reason": "The backup filename specifies the misconfiguration WPScan tested for. The 404 response gives the outcome for that filename on santos.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "HEAD /wp-config.bak HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 146"
+        }
+      ]
+    },
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "This request is one filename in a series of WordPress backup names. In santos_wazuh.json lines 115558–115562, the same WPScan client tests different names in the same second.",
       "evidence": [
         {
           "field": "event_message",
@@ -39,9 +69,24 @@
           "quote": "WPScan v3.8.20"
         }
       ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The backup probe tests whether the WordPress host exposes its database configuration through a web-accessible path. The HEAD response returned 404.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "HEAD /wp-config.bak HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 146"
+        }
+      ]
     }
   ],
-  "note": "WPScan sends a HEAD request for /wp-config.bak while checking the WordPress installation for exposed backup files.",
+  "note": "WPScan checked whether the santos site exposed a configuration backup. Wazuh recorded several alternate filenames from this client within the same second. This variant returned 404.",
   "calls": [
     {
       "attempt": 1,
@@ -233,14 +278,25 @@
     "note": "The alert shows a HEAD request to '/wp-config.bak' from a user agent identifying as 'WPScan', a known WordPress security scanner. This is consistent with active scanning for sensitive backup files. The 404 status indicates the file was not found, but the scanning attempt itself is observable. There is no evidence of exploitation or access beyond scanning."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "HEAD /wp-config.bak HTTP/1.1",
-      "WPScan v3.8.20"
+      "WPScan v3.8.20",
+      "404 146"
     ],
     "ait_event_labels": [
       "wpscan"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the wpscan attack step.",
+    "evidence": [
+      "HEAD /wp-config.bak HTTP/1.1"
+    ]
   }
 }

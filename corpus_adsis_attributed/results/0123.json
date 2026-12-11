@@ -2,38 +2,76 @@
   "event_id": "929d9b1b014b3781b310ec15df2c8bebcd372eaf0387d21dbffc8965baa17079",
   "alert_id": "929d9b1b014b3781b310ec15df2c8bebcd372eaf0387d21dbffc8965baa17079",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The wardbeck server recorded a probe during the directory scan that AIT labels dirb. The path and server response identify this individual attempt.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /xmlrpc.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "405 225"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "AIT identifies directory and application scans as reconnaissance on the target host. The requested component identifies the aspect of the host being tested.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /xmlrpc.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "405 225"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /xmlrpc.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "AIT identifies the wardbeck probe as Dirb activity. The recorded filename or directory is an individual entry tested by that wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /xmlrpc.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "405 225"
+        }
+      ]
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The XML-RPC path tests whether the target exposes the PHP application interface. The 405 response records how wardbeck handled the probe.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /xmlrpc.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "405 225"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /xmlrpc.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "On wardbeck, the Dirb request sought the public XML-RPC handler. Apache refused GET with status 405. This probes an application interface without identifying its version.",
   "calls": [
     {
       "attempt": 1,
@@ -201,13 +239,24 @@
     "note": "The alert shows a single HTTP GET request to /xmlrpc.php, which is a common target for reconnaissance or vulnerability scanning, but there is no evidence of exploitation or further activity. The event_message provides the only observable action. There is insufficient context to determine intent or success beyond the observed scan-like request."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /xmlrpc.php HTTP/1.1"
+      "GET /xmlrpc.php HTTP/1.1",
+      "405 225"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wardbeck scenario to the dirb attack step.",
+    "evidence": [
+      "GET /xmlrpc.php HTTP/1.1"
+    ]
   }
 }

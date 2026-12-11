@@ -2,30 +2,34 @@
   "event_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
   "alert_id": "302e11e4dfe43ec4319b88fd517645eab5f36a7f7f324f21a2e18cf1b71137ce",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for a.gedidigital.it on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The response from TCP 443 was associated with a.gedidigital.it. Suricata recorded 202 bytes to the client and flagged TLS framing. A single named connection supplies no evidence of a sweep during the network-scan window.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid record/traffic"
+            "quote": "a.gedidigital.it"
           },
           {
             "field": "event_message",
-            "quote": "a.gedidigital.it"
+            "quote": "\"bytes_toclient\":\"202\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for a.gedidigital.it on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The response from TCP 443 was associated with a.gedidigital.it. Suricata recorded 202 bytes to the client and flagged TLS framing. A single named connection supplies no evidence of a sweep during the network-scan window.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,26 @@
     "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' between a remote IP and an internal host. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid record/traffic"
+      "SURICATA TLS invalid record/traffic",
+      "a.gedidigital.it",
+      "\"bytes_toclient\":\"202\"",
+      "TLS invalid record/traffic"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client received TLS traffic from a.gedidigital.it on TCP 443. The same public service, server IP, client IP and record-framing anomaly occurred the preceding day in santos_wazuh.json, line 93849. An adjacent connection names secure-it.imrworldwide.com (line 107972), consistent with background browsing.",
+    "evidence": [
+      "a.gedidigital.it",
+      "185.54.150.85",
+      "TLS invalid record/traffic"
+    ]
   }
 }

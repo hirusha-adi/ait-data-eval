@@ -2,31 +2,39 @@
   "event_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
   "alert_id": "a46076b7fc41d7cd71da9660b4b60f02bb2d15ed992feff5d8e778754dd37968",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "reason": "The alert identified an application response. The original firewall log records Firefox requesting www.histats.com on the same connection (fox.zip, firewall EVE lines 145716 and 145721). This is ordinary browsing.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "54.36.111.118:80 -> 192.168.128.4:46114"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The matching EVE records show a browser’s HTTP GET on the same flow just before the HTTP parser warning. Web Protocols describes the visible transport as a candidate only.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "54.36.111.118:80 -> 192.168.128.4:46114"
           }
         ]
       }
@@ -34,7 +42,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "The original Fox firewall EVE log shows a Firefox GET for www.histats.com on this exact connection, followed six milliseconds later by the parser alert (fox.zip, gather/inet-firewall/logs/suricata/eve.json, lines 145716 and 145721). The missing URI in the individual alert belongs to a browsing flow.",
   "calls": [
     {
       "attempt": 1,
@@ -89,11 +97,24 @@
     "note": "The alert indicates that Suricata was unable to match an HTTP response to a request, which may suggest protocol anomalies or misconfigurations, but there is no direct evidence of adversarial activity or a specific ATT&CK technique. No observable action or mechanism in this alert alone is sufficient to map to a MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2221010:1] SURICATA HTTP unable to match response to request"
+      "[1:2221010:1] SURICATA HTTP unable to match response to request",
+      "HTTP unable to match response to request",
+      "54.36.111.118:80 -> 192.168.128.4:46114"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The original Fox firewall EVE log shows a Firefox GET for www.histats.com on this exact connection, followed six milliseconds later by the parser alert (fox.zip, gather/inet-firewall/logs/suricata/eve.json, lines 145716 and 145721). The missing URI in the individual alert belongs to a browsing flow.",
+    "evidence": [
+      "HTTP unable to match response to request",
+      "54.36.111.118:80 -> 192.168.128.4:46114"
+    ]
   }
 }

@@ -2,17 +2,21 @@
   "event_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
   "alert_id": "1d83e220df462902e76adc1a87cb6e637cad6ccb1293c88b0fe6a3a2229ee62d",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
           }
         ]
       },
@@ -30,16 +34,31 @@
             "quote": "terminal=pts/0"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "harrison_wazuh.json line 570693 identifies jward as the account that issued this command on pts/0. Alert 0005 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28346 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1003.008",
       "name": "/etc/passwd and /etc/shadow",
-      "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+      "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
       "evidence": [
         {
           "field": "event_message",
@@ -61,9 +80,24 @@
           "quote": "terminal=pts/0"
         }
       ]
+    },
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local account authenticated by su in harrison_aminer.json line 10096 is jward. The sudo command in harrison_wazuh.json line 570693 names jward on that same terminal, pts/0, during this file read.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "pid=28346 uid=1001"
+        },
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      ]
     }
   ],
-  "note": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/0, working directory and second (harrison_wazuh.json, line 570693).",
+  "note": "The audit command field decodes to a read of /etc/shadow. The sudo entry in harrison_wazuh.json line 570693 links the read to jward running as root on pts/0 after the local account switch in alert 0005.",
   "calls": [
     {
       "attempt": 1,
@@ -231,13 +265,24 @@
     "note": "The event_message shows a user command being executed: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string. Decoding it yields 'cat /etc/shadow', which is a command used to read the /etc/shadow file containing password hashes on Linux systems. This action is directly related to credential dumping. The evidence is explicit in the event_message field. No other context is provided about the user or process, but the command itself is sufficient to map to T1003."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "cmd=636174202F6574632F736861646F77"
+      "cmd=636174202F6574632F736861646F77",
+      "pid=28346 uid=1001"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "cmd=636174202F6574632F736861646F77"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "event_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
   "alert_id": "602571e0e64801b1e5721eb1c77812372de3221a3d201c1cbb6a9191faa43c17",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "dnsteal",
     "mappings": [
@@ -20,14 +20,11 @@
             "quote": "unit=magnam comm=\"systemd\""
           }
         ]
-      }
-    ],
-    "model": "gpt-6.2-astra",
-    "subtechniques": [
+      },
       {
-        "id": "T1048.003",
-        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The wheeler file share records a service start for magnam. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the start of magnam to DNSteal. The numbered file fragments in alert 0066, about 47 hours and 45 minutes earlier, illustrate the scenario’s automated transfer of payroll_2016.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
         "evidence": [
           {
             "field": "event_message",
@@ -39,11 +36,33 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The start of magnam carries AIT’s dnsteal label. The linked query for payroll_2016.xlsx, about 47 hours and 45 minutes earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=magnam comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "a41b012286b1c8c3bf4c7f7ee30d6d5660641852015eb7a8ff297df336d868f5",
+          "quote": "payroll_2016.xlsx"
+        }
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The wheeler file share records a service start for magnam. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+  "note": "Systemd recorded a successful start of magnam on the file share. The following audit serial records the same unit stopping (wheeler_aminer.json line 735). AIT links the unit to DNSteal. The transfer in alert 0066 occurred about 47 hours and 45 minutes earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
   "calls": [
     {
       "attempt": 1,
@@ -98,14 +117,25 @@
     "note": "The alert shows a systemd service start event for a unit named 'magnam'. There is no evidence of adversarial activity, abuse, or suspicious mechanism in this isolated event. The event_message only confirms a service start, which is a common administrative action. No ATT&CK technique is justified based on the available evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=SERVICE_START",
-      "unit=magnam comm=\"systemd\""
+      "unit=magnam comm=\"systemd\"",
+      "res=success"
     ],
     "ait_event_labels": [
       "dnsteal"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_START"
+    ]
   }
 }

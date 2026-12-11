@@ -2,15 +2,34 @@
   "event_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
   "alert_id": "86c4dd2d4c393b2a8411e275d5b8946d261aa095d8e0df7010dc7e7cc117ffa5",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "crack_passwords",
     "mappings": [
       {
         "id": "T1110",
         "name": "Brute Force",
-        "reason": "AIT links this CPU measurement to the crack_passwords event. Brute Force describes the associated password-cracking activity. The metric alone cannot identify the method or a password attempt.",
+        "reason": "AIT labels this system.cpu sample crack_passwords. The linked request in alert 0152 identifies the brute-force job on the measured intranet host.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"dataset\":\"system.cpu\""
+          }
+        ]
+      },
+      {
+        "id": "T1496",
+        "name": "Resource Hijacking",
+        "reason": "Alert 0152 records the cracker request on this server. AIT documents that the attacker used the compromised server to perform the computation. The host metric records utilization during that job.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}}"
+          },
           {
             "field": "event_message",
             "quote": "\"dataset\":\"system.cpu\""
@@ -18,12 +37,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1110.002",
         "name": "Password Cracking",
-        "reason": "The CPU sample measures the fox intranet server 1243.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+        "reason": "The CPU sample measures the fox intranet server 1243.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. Fox’s single CPU reports zero idle time and 93.62% in nice-priority work.",
         "evidence": [
           {
             "field": "event_message",
@@ -38,12 +57,31 @@
           "event_id": "9c068ec63d7987e7691d10656eb20d96af02e8b046248f73913bc0d41ed397e2",
           "quote": "wp_meta=WyIuL3dwaGFzaG"
         }
+      },
+      {
+        "id": "T1496.001",
+        "name": "Compute Hijacking",
+        "reason": "Fox’s single CPU reports zero idle time and 93.62% in nice-priority work. AIT’s crack_passwords label and the cracker launch in alert 0152 link this load to use of the victim’s processor. The host metric gives no per-process CPU or service-availability measurement.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}}"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"cores\":1"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"name\":\"intranet-server\""
+          }
+        ]
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The CPU sample measures the fox intranet server 1243.3 seconds after the linked request invokes a password-hash cracker on that server. AIT labels the sample crack_passwords. CPU usage alone cannot identify the process.",
+  "note": "Fox’s single CPU reports zero idle time and 93.62% in nice-priority work. Alert 0152 records the hash-cracking job on this host. AIT links the utilization to that job, while Metricbeat reports only host totals.",
   "calls": [
     {
       "attempt": 1,
@@ -98,13 +136,25 @@
     "note": "This alert is based on a monitoring log showing CPU usage statistics from a system metric collection agent. The event message contains only normal system and CPU metrics, with no evidence of adversarial activity or explicit malicious mechanism. The signature refers to a deviation in CPU value, but this alone does not indicate a specific ATT&CK technique without further context such as process, command, or network activity. No adversarial technique can be confidently mapped from this evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "\"dataset\":\"system.cpu\""
+      "\"dataset\":\"system.cpu\"",
+      "\"nice\":{\"pct\":0.9362,\"norm\":{\"pct\":0.9362}}",
+      "\"cores\":1"
     ],
     "ait_event_labels": [
       "crack_passwords"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "brute_force",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the crack_passwords attack step.",
+    "evidence": [
+      "\"dataset\":\"system.cpu\""
+    ]
   }
 }

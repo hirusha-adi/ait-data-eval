@@ -2,7 +2,7 @@
   "event_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
   "alert_id": "3430ed9affefcc43d47d769e630127434cb9f63a843991b185a55a0459d8b272",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
@@ -60,9 +60,24 @@
             "quote": "HTTP/1.1"
           }
         ]
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The Santos request’s encoded shell argument selects a direct TCP stream as the return channel. This identifies the requested control protocol, with no observation of a successful connection.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "yvmuplzucm-1642418578.1653.php?wp_meta="
+          },
+          {
+            "field": "event_message",
+            "quote": "ZGV2L3RjcC8x"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
@@ -121,9 +136,24 @@
           "quote": "HTTP/1.1"
         }
       ]
+    },
+    {
+      "id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "reason": "The Santos request’s encoded shell argument selects a direct TCP stream as the return channel. This identifies the requested control protocol, with no observation of a successful connection.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "yvmuplzucm-1642418578.1653.php?wp_meta="
+        },
+        {
+          "field": "event_message",
+          "quote": "ZGV2L3RjcC8x"
+        }
+      ]
     }
   ],
-  "note": "The HTTP request carries a shell invocation to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
+  "note": "At 11:58:04, the Santos PHP web shell received a Base64-encoded request to attach a shell to a direct TCP callback. HTTP 200 confirms the endpoint answered. There is no observation of the requested connection in this row.",
   "calls": [
     {
       "attempt": 1,
@@ -303,10 +333,12 @@
     "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be encoded or obfuscated data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. The event message suggests a possible attempt to exploit a public-facing web application (WordPress uploads directory). However, there is no direct evidence of successful exploitation or code execution, only an attempt. No other techniques are supported by the evidence provided."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php",
-      "wp_meta=WyJiYXNoIiwgIi"
+      "wp_meta=WyJiYXNoIiwgIi",
+      "yvmuplzucm-1642418578.1653.php?wp_meta=",
+      "ZGV2L3RjcC8x"
     ],
     "ait_event_labels": [],
     "corroboration": [
@@ -315,6 +347,17 @@
         "shared_quote": "/wp-content/uploads/2022/01/yvmuplzucm-1642418578.1653.php"
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "evidence_review",
+    "reason": "The argument sent to the uploaded PHP shell requests a TCP callback. Both client and endpoint match the AIT-labeled web-shell command at santos_aminer.json line 4159. The callback request is recorded at line 4162.",
+    "evidence": [
+      "yvmuplzucm-1642418578.1653.php?wp_meta=",
+      "python-requests/2.27.1"
+    ]
   }
 }

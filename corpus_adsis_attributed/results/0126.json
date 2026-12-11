@@ -2,38 +2,76 @@
   "event_id": "2a4b104c861e008dbfd20da9ff1818b156afdcfa876d8be0733c33f4e8c841d2",
   "alert_id": "2a4b104c861e008dbfd20da9ff1818b156afdcfa876d8be0733c33f4e8c841d2",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The russellmitchell server recorded a probe during the directory scan that AIT labels dirb. The path and server response identify this individual attempt.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+            "quote": "client denied by server configuration"
+          },
+          {
+            "field": "event_message",
+            "quote": ".htaccess_"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The targeted basename is a variant of the Apache access configuration filename. Testing whether this file is exposed gathers information about server configuration. Apache records a denial.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          },
+          {
+            "field": "event_message",
+            "quote": ".htaccess_"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /var/www/intranet.smith.russellmitchell.com/.htaccess_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "AIT identifies the russellmitchell probe as Dirb activity. The recorded filename or directory is an individual entry tested by that wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+          "quote": "client denied by server configuration"
+        },
+        {
+          "field": "event_message",
+          "quote": ".htaccess_"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The targeted basename is a variant of the Apache access configuration filename. Testing whether this file is exposed gathers information about server configuration. Apache records a denial.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        },
+        {
+          "field": "event_message",
+          "quote": ".htaccess_"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /var/www/intranet.smith.russellmitchell.com/.htaccess_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "Apache blocked the russellmitchell client at a filename resembling a backup of web access settings. AIT labels the denied path as one entry in the Dirb scan.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +126,25 @@
     "note": "The alert shows an HTTP request was denied by Apache due to server configuration, specifically an attempt to access '/var/www/intranet.smith.russellmitchell.com/.htaccess_'. There is no evidence of successful access, exploitation, or adversarial modification. The event only indicates a denied access attempt to a potentially sensitive file. No ATT&CK technique is annotated because the evidence is insufficient to attribute this to a specific adversarial technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_"
+      "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htaccess_",
+      "client denied by server configuration",
+      ".htaccess_"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the dirb attack step.",
+    "evidence": [
+      "client denied by server configuration: /var/www/intranet.smith.russellmitchell.com/.htacce"
+    ]
   }
 }

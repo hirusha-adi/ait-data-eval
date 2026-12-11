@@ -2,38 +2,76 @@
   "event_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
   "alert_id": "242122968f8236bd7b6ef714875fe6f29fe66a4f2c586c15be0ebbf225a1f610",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The client at 172.19.131.174 actively requested /.htpasswd_ from the web server. AIT classifies the request as part of its Dirb directory scan.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /.htpasswd_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 to a request for a backup-style Apache password filename at the document root. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.htpasswd_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /.htpasswd_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "Apache returned 403 to a request for a backup-style Apache password filename at the document root. The preceding requests tested .htaccess_ and .htpasswd in russellmitchell_aminer.json lines 629–630. The sequence corroborates the use of a path wordlist.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /.htpasswd_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The request tests which paths the intranet server exposes. Apache returned 403 to a request for a backup-style Apache password filename at the document root. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /.htpasswd_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /.htpasswd_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "Apache returned 403 to a request for a backup-style Apache password filename at the document root. The preceding requests tested .htaccess_ and .htpasswd in russellmitchell_aminer.json lines 629–630. These requests identify the paths tested and the access responses visible to the scanner.",
   "calls": [
     {
       "attempt": 1,
@@ -201,13 +239,24 @@
     "note": "The alert shows an HTTP GET request for the file \".htpasswd_\" which is similar to the standard \".htpasswd\" file used for storing user credentials in Apache environments. The 403 status indicates access was denied, but the request itself suggests an attempt to access a file that may contain account information. There is no evidence of successful access or further malicious activity. No process or command context is provided."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /.htpasswd_ HTTP/1.1"
+      "GET /.htpasswd_ HTTP/1.1",
+      "HTTP/1.1\" 403"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the dirb attack step.",
+    "evidence": [
+      "GET /.htpasswd_ HTTP/1.1"
+    ]
   }
 }

@@ -2,30 +2,34 @@
   "event_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
   "alert_id": "75a05850bb517f7f3e27e7ac928c6a9d6346e6810d2c9999a294c88b338f8bb1",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.mannsmith.harrison.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The Harrison client contacted mail.dmz.mannsmith.harrison.com on TCP 443 and triggered a TLS record error. The parser saw a server name, with no authentication attempt or evidence of cracking in the flow.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid record/traffic"
+            "quote": "mail.dmz.mannsmith.harrison.com"
           },
           {
             "field": "event_message",
-            "quote": "mail.dmz.mannsmith.harrison.com"
+            "quote": "\"src_port\":\"56144\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for mail.dmz.mannsmith.harrison.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The Harrison client contacted mail.dmz.mannsmith.harrison.com on TCP 443 and triggered a TLS record error. The parser saw a server name, with no authentication attempt or evidence of cracking in the flow.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,25 @@
     "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on port 443, but provides no evidence of adversarial activity or specific ATT&CK technique. The event_message describes a protocol anomaly, but does not indicate exploitation, credential access, or other malicious behavior. No command, process, parent_process, uri_path, or url is present. The evidence is insufficient to map to a MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid record/traffic"
+      "SURICATA TLS invalid record/traffic",
+      "mail.dmz.mannsmith.harrison.com",
+      "\"src_port\":\"56144\"",
+      "TLS invalid record/traffic"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Harrison’s web server contacted the internal mail service. The same endpoints, hostname, client fingerprint and TLS framing alert are present four days before cracking in harrison_wazuh.json, lines 4985–4989. This is routine traffic between the two servers.",
+    "evidence": [
+      "mail.dmz.mannsmith.harrison.com",
+      "e0ff89ed9185dfb09184797a4c3f2e1c"
+    ]
   }
 }

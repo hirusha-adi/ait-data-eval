@@ -2,17 +2,21 @@
   "event_id": "79f906b09a9b647816d8382e0b77d6d7e87b260c72df23e8347187bb09ddd3d6",
   "alert_id": "79f906b09a9b647816d8382e0b77d6d7e87b260c72df23e8347187bb09ddd3d6",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1003",
         "name": "OS Credential Dumping",
-        "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+        "reason": "The audit command field decodes to a read of /etc/shadow. That file is the host credential store containing account password hashes.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "cmd=636174202F6574632F736861646F77"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28732 uid=1001"
           }
         ]
       },
@@ -30,16 +34,31 @@
             "quote": "terminal=pts/1"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wardbeck_wazuh.json line 80388 identifies blord as the account that issued this command on pts/1. Alert 0008 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pid=28732 uid=1001"
+          },
+          {
+            "field": "event_message",
+            "quote": "cmd=636174202F6574632F736861646F77"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1003.008",
       "name": "/etc/passwd and /etc/shadow",
-      "reason": "The recorded command reads the Linux shadow password file. Linux audit represents the command as hexadecimal in USER_CMD records.",
+      "reason": "The audit command field decodes to a read of /etc/shadow. On Linux, the shadow file is the specific source of protected password hashes.",
       "evidence": [
         {
           "field": "event_message",
@@ -61,9 +80,24 @@
           "quote": "terminal=pts/1"
         }
       ]
+    },
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local account authenticated by su in wardbeck_aminer.json line 2970 is blord. The sudo command in wardbeck_wazuh.json line 80388 names blord on that same terminal, pts/1, during this file read.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "pid=28732 uid=1001"
+        },
+        {
+          "field": "event_message",
+          "quote": "cmd=636174202F6574632F736861646F77"
+        }
+      ]
     }
   ],
-  "note": "The audited /etc/shadow read matches a sudo command logged as root on the same host, terminal pts/1, working directory and second (wardbeck_wazuh.json, line 80388).",
+  "note": "The audit command field decodes to a read of /etc/shadow. The sudo entry in wardbeck_wazuh.json line 80388 links the read to blord running as root on pts/1 after the local account switch in alert 0008.",
   "calls": [
     {
       "attempt": 1,
@@ -243,13 +277,24 @@
     "note": "The only observable action is a user command execution recorded in the audit log: 'cmd=636174202F6574632F736861646F77'. This is a hex-encoded string, which decodes to 'cat /etc/shadow'. This command attempts to read the /etc/shadow file, which contains password hashes on Linux systems. This matches the mechanism for OS Credential Dumping (T1003). There is no evidence of other techniques or context beyond this single command execution."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "cmd=636174202F6574632F736861646F77"
+      "cmd=636174202F6574632F736861646F77",
+      "pid=28732 uid=1001"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wardbeck scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "cmd=636174202F6574632F736861646F77"
+    ]
   }
 }

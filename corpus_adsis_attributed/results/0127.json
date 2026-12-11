@@ -2,38 +2,76 @@
   "event_id": "d40a975a981f62dc6837307d1004393544743f00e9e93ebef12033d3d44197c1",
   "alert_id": "d40a975a981f62dc6837307d1004393544743f00e9e93ebef12033d3d44197c1",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The wheeler server recorded a probe during the directory scan that AIT labels dirb. The path and server response identify this individual attempt.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "500 191"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "AIT identifies directory and application scans as reconnaissance on the target host. The requested component identifies the aspect of the host being tested.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "500 191"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "AIT identifies the wheeler probe as Dirb activity. The recorded filename or directory is an individual entry tested by that wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "500 191"
+        }
+      ]
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The wp-admin library path tests for a recognizable component of the WordPress installation. The 500 response gives no version information.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-admin/includes/admin.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "500 191"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /wp-admin/includes/admin.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "On wheeler, the client probed an administration library at a WordPress-specific path. Apache logged 500. The error gives no indication that an administrative operation succeeded.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +126,24 @@
     "note": "The alert shows a single HTTP GET request to '/wp-admin/includes/admin.php' resulting in a 500 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request targets a WordPress admin PHP file, which could be indicative of reconnaissance or probing, but the evidence is insufficient to confidently assign a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /wp-admin/includes/admin.php HTTP/1.1"
+      "GET /wp-admin/includes/admin.php HTTP/1.1",
+      "500 191"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the dirb attack step.",
+    "evidence": [
+      "GET /wp-admin/includes/admin.php HTTP/1.1"
+    ]
   }
 }

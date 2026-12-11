@@ -2,26 +2,58 @@
   "event_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
   "alert_id": "ffb8d6926356f81634e3337188980bae9a0aab9bc8d9e8ec9dd114472996acb8",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1018",
         "name": "Remote System Discovery",
-        "reason": "An internal client resolves a named intranet host. This is relevant to remote system discovery, although an ordinary application can make the same lookup.",
+        "reason": "An internal client sought the address of a named intranet system. The lookup could help locate that host, but one name is also consistent with ordinary application access.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[A] intranet.hurstwong.wardbeck.info from 172.21.240.147"
+            "quote": "query[A] intranet.hurstwong.wardbeck.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.240.147"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The observable application exchange is an address lookup. No instruction, reply or connection to the resolved host is recorded.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] intranet.hurstwong.wardbeck.info"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.004",
+        "name": "DNS",
+        "reason": "The A-record question identifies DNS. Its fixed internal hostname gives no evidence of encoded control data or a fragment transfer.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "query[A] intranet.hurstwong.wardbeck.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.21.240.147"
+          }
+        ]
+      }
+    ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "An internal client resolves a named intranet host. This is relevant to remote system discovery, although an ordinary application can make the same lookup.",
+  "note": "172.21.240.147 asked for the IPv4 address of an internal intranet name. The line records one named-host lookup during the DNSteal window.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +108,24 @@
     "note": "This alert shows a DNS query for 'intranet.hurstwong.wardbeck.info' from an internal IP, as logged by dnsmasq. There is no evidence of adversarial activity, command execution, or credential use. The alert signature only notes unusual frequency, not a specific attack. No ATT&CK technique is justified based on this isolated DNS query event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "query[A] intranet.hurstwong.wardbeck.info from 172.21.240.147"
+      "query[A] intranet.hurstwong.wardbeck.info from 172.21.240.147",
+      "query[A] intranet.hurstwong.wardbeck.info",
+      "from 172.21.240.147"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The configured internal employee workstation resolved its organization’s intranet host. It repeated the same address question two days later (wardbeck_aminer.json, lines 741 and 1903; server_configs/wardbeck.yaml, lines 477–492).",
+    "evidence": [
+      "query[A] intranet.hurstwong.wardbeck.info",
+      "from 172.21.240.147"
+    ]
   }
 }

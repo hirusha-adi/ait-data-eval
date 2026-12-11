@@ -2,17 +2,21 @@
   "event_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
   "alert_id": "65a2e853f7a5cf6a5cbbe619ed6cd96e989913ab0a74b04bf7653cde9c4eab52",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1087",
         "name": "Account Discovery",
-        "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+        "reason": "The sudo command explicitly requests a read of /etc/passwd. The file enumerates user accounts defined on this host.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "COMMAND=/bin/cat /etc/passwd"
+          },
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
           }
         ]
       },
@@ -30,16 +34,31 @@
             "quote": "sudo:"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "wilson_wazuh.json line 581362 identifies jwilkinson as the account that issued this command on pts/1. Alert 0002 records the successful switch to the same account and terminal immediately beforehand.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jwilkinson : TTY=pts/1"
+          },
+          {
+            "field": "event_message",
+            "quote": "COMMAND=/bin/cat /etc/passwd"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1087.001",
       "name": "Local Account",
-      "reason": "The command reads the local account listing. This event does not show access to a password hash.",
+      "reason": "The sudo command explicitly requests a read of /etc/passwd. The Linux passwd file provides local usernames and account metadata.",
       "evidence": [
         {
           "field": "event_message",
@@ -61,9 +80,24 @@
           "quote": "sudo:"
         }
       ]
+    },
+    {
+      "id": "T1078.003",
+      "name": "Local Accounts",
+      "reason": "The local account authenticated by su in wilson_aminer.json line 8792 is jwilkinson. The sudo command in wilson_wazuh.json line 581362 names jwilkinson on that same terminal, pts/1, during this file read.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "jwilkinson : TTY=pts/1"
+        },
+        {
+          "field": "event_message",
+          "quote": "COMMAND=/bin/cat /etc/passwd"
+        }
+      ]
     }
   ],
-  "note": "The command reads the local account listing. This event does not show access to a password hash. The sudo log identifies a named invoking user and an explicit command submitted as root during AIT's escalation step.",
+  "note": "The sudo command explicitly requests a read of /etc/passwd. The sudo entry in wilson_wazuh.json line 581362 links the read to jwilkinson running as root on pts/1 after the local account switch in alert 0002.",
   "calls": [
     {
       "attempt": 1,
@@ -255,13 +289,25 @@
     "note": "The alert shows the use of 'sudo' to run 'cat /etc/passwd', which reads the system's user account information. While /etc/passwd contains usernames and other account details, it does not contain password hashes on modern systems (those are in /etc/shadow). The evidence supports access to credential-related data, but not direct dumping of password hashes. The context does not confirm malicious intent or further credential access."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "USER=root ; COMMAND=/bin/cat /etc/passwd"
+      "USER=root ; COMMAND=/bin/cat /etc/passwd",
+      "jwilkinson : TTY=pts/1",
+      "COMMAND=/bin/cat /etc/passwd"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=/bin/cat /etc/passwd"
+    ]
   }
 }

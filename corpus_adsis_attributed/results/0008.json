@@ -2,13 +2,13 @@
   "event_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
   "alert_id": "b6b58e4b3371af6ea44a456cf3015c42525a16f81bf62bf8088480e2a8b44941",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "UID 33 successfully authenticates as blord using su. AIT identifies the switch to that existing user as part of the intrusion on the wardbeck intranet server.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28708"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The local su process authenticates blord successfully from UID 33 on the wardbeck intranet server. AIT identifies this as the attacker's account switch.",
+      "reason": "PID 28708 authenticated blord on pts/1. The subsequent session-open audit entry retains that process and terminal, confirming the local account was used. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=28708"
         }
       ]
     }
   ],
-  "note": "The local su process authenticates blord successfully from UID 33 on the wardbeck intranet server. AIT identifies this as the attacker's account switch.",
+  "note": "PID 28708 authenticated blord on pts/1. The subsequent session-open audit entry retains that process and terminal, confirming the local account was used.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful authentication event using PAM with the /bin/su executable for the account 'blord'. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication event. No ATT&CK technique is mapped because the evidence does not indicate malicious or suspicious behavior, only a successful authentication."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:authentication acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/1 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=28708"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "eacd438449dc38f924a4ce3ebd11ed33fd8c6a27f23aa29a7fd76b5df7ea476c",
+        "shared_quote": "blord"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wardbeck scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"blord\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/"
+    ]
   }
 }

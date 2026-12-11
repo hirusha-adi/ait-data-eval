@@ -2,14 +2,25 @@
   "event_id": "5a21546df99bbe851fe601435307185917bbf8fb8655d5806426418f9d2af1a5",
   "alert_id": "5a21546df99bbe851fe601435307185917bbf8fb8655d5806426418f9d2af1a5",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
       {
         "id": "T1548",
         "name": "Abuse Elevation Control Mechanism",
-        "reason": "AIT's escalated_sudo_command label links the event to abuse of an elevation mechanism. This PAM record closes a sudo session for root and omits the initiating command.",
+        "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The AIT escalated_sudo_command label and the companion command identify the elevation mechanism. The sudo entry in harrison_wazuh.json line 570698 records that jward recursively listed /root/ as root on pts/0.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "pam_unix(sudo:session): session closed for user root"
+          }
+        ]
+      },
+      {
+        "id": "T1083",
+        "name": "File and Directory Discovery",
+        "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The file-discovery evidence is the recursive listing of the root home directory by jward in harrison_wazuh.json line 570698. The audit trail ties it to the labelled sudo episode.",
         "evidence": [
           {
             "field": "event_message",
@@ -18,12 +29,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
         "name": "Sudo and Sudo Caching",
-        "reason": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
+        "reason": "PAM records the root sudo session closing at 08:36:59 UTC. The corresponding sudo command names the invoking account, target user and operation. The sudo entry in harrison_wazuh.json line 570698 records that jward recursively listed /root/ as root on pts/0.",
         "evidence": [
           {
             "field": "event_message",
@@ -35,7 +46,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "PAM records a root sudo session being closed. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 08:36:59 UTC (harrison_wazuh.json, line 570698).",
+  "note": "PAM records the root sudo session closing at 08:36:59 UTC. The sudo entry in harrison_wazuh.json line 570698 records that jward recursively listed /root/ as root on pts/0.",
   "calls": [
     {
       "attempt": 1,
@@ -90,13 +101,23 @@
     "note": "This alert only indicates that a sudo session was closed for user root. There is no evidence of adversarial activity, technique, or mechanism beyond a normal session closure. No ATT&CK technique is applicable based on the provided information."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "pam_unix(sudo:session): session closed for user root"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "pam_unix(sudo:session): session closed for user root"
+    ]
   }
 }

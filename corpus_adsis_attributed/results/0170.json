@@ -2,13 +2,13 @@
   "event_id": "588fb0d430487b89f6b67cafd4f21a109ffe04c87f77c0cc33dcd10d6b93a100",
   "alert_id": "588fb0d430487b89f6b67cafd4f21a109ffe04c87f77c0cc33dcd10d6b93a100",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The observed application traffic is name resolution for a named host. A match on its top-level domain alone cannot establish command and control.",
         "evidence": [
           {
             "field": "event_message",
@@ -16,17 +16,25 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"95\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The question requests an IPv6 address. The recorded flow contains 95 bytes to the resolver and zero back to the client, with no response data available for inspection.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +42,15 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toserver\":\"95\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
@@ -42,7 +58,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "10.132.56.81 sent an AAAA question for prod-tp.sumo.mozit.cloud to its resolver. Only the outbound packet was counted.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +113,26 @@
     "note": "This alert shows a DNS query for an AAAA record to a .cloud TLD domain (prod-tp.sumo.mozit.cloud). There is no evidence of command execution, process creation, or other adversarial activity. The alert is informational and only indicates a DNS query, which is not inherently malicious or indicative of a specific ATT&CK technique without further context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "prod-tp.sumo.mozit.cloud",
-      "ET INFO Observed DNS Query to .cloud TLD"
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"AAAA\"",
+      "\"bytes_toserver\":\"95\"",
+      "\"bytes_toclient\":\"0\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "An AAAA lookup for the fixed name prod-tp.sumo.mozit.cloud triggered a suffix rule. This named lookup also occurs outside attack windows in Fox (fox_wazuh.json line 7627).",
+    "evidence": [
+      "prod-tp.sumo.mozit.cloud",
+      "\"rrtype\":\"AAAA\""
+    ]
   }
 }

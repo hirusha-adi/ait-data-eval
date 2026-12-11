@@ -2,14 +2,33 @@
   "event_id": "40a5206732a2561698f9b4c79bde215ee516e688c1bc8760b7a3c254352cfd53",
   "alert_id": "40a5206732a2561698f9b4c79bde215ee516e688c1bc8760b7a3c254352cfd53",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
-    "basis": "telemetry_candidate",
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+        "reason": "The original EVE transaction matches client port 57494 and the proxy’s denied root path. The same client was testing this service with Nmap requests (harrison.zip, webserver EVE line 184100, and harrison_wazuh.json lines 152304 and 152344–152347).",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.28.192.242:57494"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/html/"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The root probe was part of the client’s burst of requests to the proxy, including an Nmap marker and /HNAP1. The surrounding transactions identify the scan even though the root request had no user agent.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.28.192.242:57494"
+          },
           {
             "field": "event_message",
             "quote": "client denied by server configuration: /var/www/html/"
@@ -17,11 +36,42 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
-  "status": "insufficient_evidence",
-  "techniques": [],
-  "note": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The original EVE transaction matches client port 57494 and the proxy’s denied root path. The same client was testing this service with Nmap requests (harrison.zip, webserver EVE line 184100, and harrison_wazuh.json lines 152304 and 152344–152347).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.28.192.242:57494"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The root probe was part of the client’s burst of requests to the proxy, including an Nmap marker and /HNAP1. The surrounding transactions identify the scan even though the root request had no user agent.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.28.192.242:57494"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/"
+        }
+      ]
+    }
+  ],
+  "note": "The exact client port 57494 issued GET / to gateway.mannsmith.harrison.com and received 403 during the scan (harrison.zip, gather/webserver/logs/suricata/eve.json, line 184100). This request has no recorded user agent. The same proxy logged an Nmap test path from the client that second and a neighboring /HNAP1 probe within a millisecond (harrison_wazuh.json, lines 152304 and 152344–152347).",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +126,24 @@
     "note": "The alert shows an Apache error indicating a client was denied access to a directory by server configuration. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "client denied by server configuration: /var/www/html/"
+      "client denied by server configuration: /var/www/html/",
+      "172.28.192.242:57494",
+      "/var/www/html/"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The exact client port 57494 issued GET / to gateway.mannsmith.harrison.com and received 403 during the scan (harrison.zip, gather/webserver/logs/suricata/eve.json, line 184100). This request has no recorded user agent. The same proxy logged an Nmap test path from the client that second and a neighboring /HNAP1 probe within a millisecond (harrison_wazuh.json, lines 152304 and 152344–152347).",
+    "evidence": [
+      "172.28.192.242:57494",
+      "client denied by server configuration: /var/www/html/"
+    ]
   }
 }

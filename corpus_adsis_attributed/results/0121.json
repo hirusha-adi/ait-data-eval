@@ -2,38 +2,76 @@
   "event_id": "3d118f2a42314fc900f7afd286fb1296318e76be8145ea0ffd03ca7a0317133a",
   "alert_id": "3d118f2a42314fc900f7afd286fb1296318e76be8145ea0ffd03ca7a0317133a",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The client at 172.21.128.119 actively requested /.hta_ from the web server. AIT classifies the request as part of its Dirb directory scan.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /.hta_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for a hidden filename tested at the document root. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /.hta_ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "Apache returned 403 for a hidden filename tested at the document root. The four requests in santos_aminer.json lines 800–803 test .hta and .htaccess filename variants. The sequence corroborates the use of a path wordlist.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /.hta_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for a hidden filename tested at the document root. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /.hta_ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /.hta_ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "Apache returned 403 for a hidden filename tested at the document root. The four requests in santos_aminer.json lines 800–803 test .hta and .htaccess filename variants. These requests identify the paths tested and the access responses visible to the scanner.",
   "calls": [
     {
       "attempt": 1,
@@ -201,13 +239,24 @@
     "note": "The alert shows an HTTP GET request for the unusual path '/.hta_' resulting in a 403 error. This could indicate probing for hidden or sensitive files, but there is no evidence of exploitation or successful access. The evidence supports only active scanning, not further techniques."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /.hta_ HTTP/1.1"
+      "GET /.hta_ HTTP/1.1",
+      "HTTP/1.1\" 403"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the dirb attack step.",
+    "evidence": [
+      "GET /.hta_ HTTP/1.1"
+    ]
   }
 }

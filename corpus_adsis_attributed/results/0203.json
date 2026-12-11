@@ -2,7 +2,7 @@
   "event_id": "42734f9c55595e478e0522debf815f2362e9765c92aa29e3f2cbd4e7cfa10cc3",
   "alert_id": "42734f9c55595e478e0522debf815f2362e9765c92aa29e3f2cbd4e7cfa10cc3",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
@@ -60,9 +60,24 @@
             "quote": "HTTP/1.1"
           }
         ]
+      },
+      {
+        "id": "T1095",
+        "name": "Non-Application Layer Protocol",
+        "reason": "The shell argument sent to the Russellmitchell web shell specifies a direct TCP stream for its callback. This supports attempted use of a transport-layer control channel. Apache observed the incoming request only.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "ekmkimzkps-1642996700.9285.php?wp_meta="
+          },
+          {
+            "field": "event_message",
+            "quote": "ZGV2L3RjcC8x"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
@@ -121,9 +136,24 @@
           "quote": "HTTP/1.1"
         }
       ]
+    },
+    {
+      "id": "T1095",
+      "name": "Non-Application Layer Protocol",
+      "reason": "The shell argument sent to the Russellmitchell web shell specifies a direct TCP stream for its callback. This supports attempted use of a transport-layer control channel. Apache observed the incoming request only.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "ekmkimzkps-1642996700.9285.php?wp_meta="
+        },
+        {
+          "field": "event_message",
+          "quote": "ZGV2L3RjcC8x"
+        }
+      ]
     }
   ],
-  "note": "The HTTP request carries a shell invocation to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
+  "note": "At 04:37:25, the Russellmitchell PHP web shell received a Base64-encoded shell invocation requesting a direct TCP callback. Apache’s status 200 covers the HTTP request. The access log cannot confirm a callback connection.",
   "calls": [
     {
       "attempt": 1,
@@ -303,10 +333,12 @@
     "note": "The alert shows an HTTP GET request to a PHP file in the uploads directory with a suspicious query string containing what appears to be base64 or encoded data, and the user agent is 'python-requests/2.27.1', which is commonly used for automated/scripted access. This suggests a possible attempt to exploit a public-facing web application (WordPress). However, there is no direct evidence of successful exploitation or code execution, only the observed request."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php",
-      "wp_meta=WyJiYXNoIiwgIi"
+      "wp_meta=WyJiYXNoIiwgIi",
+      "ekmkimzkps-1642996700.9285.php?wp_meta=",
+      "ZGV2L3RjcC8x"
     ],
     "ait_event_labels": [],
     "corroboration": [
@@ -315,6 +347,17 @@
         "shared_quote": "/wp-content/uploads/2022/01/ekmkimzkps-1642996700.9285.php"
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "evidence_review",
+    "reason": "The encoded request instructs a PHP web shell to open a TCP callback. The client and uploaded endpoint match an earlier AIT-labeled web-shell command (russellmitchell_aminer.json, lines 3878 and 3883). The access log records the instruction.",
+    "evidence": [
+      "ekmkimzkps-1642996700.9285.php?wp_meta=",
+      "python-requests/2.27.1"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "event_id": "0cadc47e443863834b414a5bcd5d371e8867f0fa41f81e284dec8b1205c80e34",
   "alert_id": "0cadc47e443863834b414a5bcd5d371e8867f0fa41f81e284dec8b1205c80e34",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "dnsteal",
     "mappings": [
@@ -20,14 +20,11 @@
             "quote": "unit=yet comm=\"systemd\""
           }
         ]
-      }
-    ],
-    "model": "gpt-6.2-astra",
-    "subtechniques": [
+      },
       {
-        "id": "T1048.003",
-        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The wilson file share records a service start for yet. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the start of yet to DNSteal. The numbered file fragments in alert 0064, about 53 hours earlier, illustrate the scenario’s automated transfer of customers_2014.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
         "evidence": [
           {
             "field": "event_message",
@@ -39,11 +36,33 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The start of yet carries AIT’s dnsteal label. The linked query for customers_2014.xlsx, about 53 hours earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_START"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=yet comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "fb601e2aa475929743cc399ec4ce89394802aa01b06afd34aa5f2bd2e704a1f4",
+          "quote": "customers_2014.xlsx"
+        }
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The wilson file share records a service start for yet. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+  "note": "Systemd recorded a successful start of yet on the file share. The next audit serial records the same unit stopping at the same millisecond (wilson_aminer.json line 783). AIT links the unit to DNSteal. The transfer in alert 0064 occurred about 53 hours earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
   "calls": [
     {
       "attempt": 1,
@@ -98,14 +117,25 @@
     "note": "The alert shows a systemd service start event for a unit named 'yet'. There is no evidence of adversarial activity, suspicious process, or abnormal command. The event_message only indicates a service start by systemd, which is a common system operation. No ATT&CK technique is justified based on the provided evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=SERVICE_START",
-      "unit=yet comm=\"systemd\""
+      "unit=yet comm=\"systemd\"",
+      "res=success"
     ],
     "ait_event_labels": [
       "dnsteal"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_START"
+    ]
   }
 }

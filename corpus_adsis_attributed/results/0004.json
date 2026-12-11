@@ -2,13 +2,13 @@
   "event_id": "92a45a7575576ffe709cbfd12cc30a000224c8f8c5a795538728d16e7a811f01",
   "alert_id": "92a45a7575576ffe709cbfd12cc30a000224c8f8c5a795538728d16e7a811f01",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "UID 33 successfully authenticates as kford using su. AIT identifies the switch to that existing user as part of the intrusion on the wheeler intranet server.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=6892"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The local su process authenticates kford successfully from UID 33 on the wheeler intranet server. AIT identifies this as the attacker's account switch.",
+      "reason": "The audit event identifies kford, UID 33 and pts/2. The matching auth.log entry for su process 6892 confirms the change from www-data. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=6892"
         }
       ]
     }
   ],
-  "note": "The local su process authenticates kford successfully from UID 33 on the wheeler intranet server. AIT identifies this as the attacker's account switch.",
+  "note": "The audit event identifies kford, UID 33 and pts/2. The matching auth.log entry for su process 6892 confirms the change from www-data.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful authentication event using PAM with the /bin/su executable. There is no evidence of adversarial activity, credential abuse, or technique beyond a standard authentication. No ATT&CK technique is annotated due to insufficient evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:authentication acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/2 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=6892"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "e0b16f351638adb684d693a5fd5ee55221635e96076361197c54fd50b340b43e",
+        "shared_quote": "kford"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:authentication acct=\"kford\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/"
+    ]
   }
 }

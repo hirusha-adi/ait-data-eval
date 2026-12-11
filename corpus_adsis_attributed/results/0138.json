@@ -2,17 +2,17 @@
   "event_id": "6a42efb0b1068edea078b68484d65fa7e635a131776fc40993b8f969b3c29ea5",
   "alert_id": "6a42efb0b1068edea078b68484d65fa7e635a131776fc40993b8f969b3c29ea5",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1505",
         "name": "Server Software Component",
-        "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+        "reason": "Apache served the uploaded PHP component zrhrldsngi-1643467181.254.php on the shaw intranet host. Its request carries a query for the WordPress user table in the web-shell parameter.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+            "quote": "zrhrldsngi-1643467181.254.php"
           },
           {
             "field": "event_message",
@@ -23,7 +23,7 @@
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+        "reason": "The client used the intranet application’s HTTP channel to send a query for the WordPress user table to the PHP endpoint.",
         "evidence": [
           {
             "field": "event_message",
@@ -31,7 +31,7 @@
           },
           {
             "field": "event_message",
-            "quote": "HTTP/1.1"
+            "quote": "HTTP/1.1\" 200"
           }
         ]
       },
@@ -53,7 +53,7 @@
       {
         "id": "T1132",
         "name": "Data Encoding",
-        "reason": "The web-shell control channel encodes the argument list for a database query in its HTTP parameter.",
+        "reason": "The control message carries encoded argument text in the HTTP request for a query for the WordPress user table.",
         "evidence": [
           {
             "field": "event_message",
@@ -61,23 +61,68 @@
           },
           {
             "field": "event_message",
-            "quote": "HTTP/1.1"
+            "quote": "zrhrldsngi-1643467181.254.php"
+          }
+        ]
+      },
+      {
+        "id": "T1059",
+        "name": "Command and Scripting Interpreter",
+        "reason": "The client used the PHP web shell on shaw as a command interpreter. Its argument list requests that the server query the WordPress user table.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "zrhrldsngi-1643467181.254.php"
+          },
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          }
+        ]
+      },
+      {
+        "id": "T1087",
+        "name": "Account Discovery",
+        "reason": "The query submitted to the shaw shell asks for the rows in wp_users. Listing those rows requests the application’s accounts. The record does not identify operating-system or domain accounts.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "bSB3cF91c2Vy"
+          }
+        ]
+      },
+      {
+        "id": "T1555",
+        "name": "Credentials from Password Stores",
+        "reason": "The request explicitly targets the WordPress account table on shaw. AIT identifies that table as the application’s store of user password hashes and describes the purpose of the query as obtaining them. The access log records the request.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "wp_meta=WyJteXNxbCIsIC"
+          },
+          {
+            "field": "event_message",
+            "quote": "bSB3cF91c2Vy"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1505.003",
       "name": "Web Shell",
-      "reason": "The request invokes the uploaded PHP endpoint with an encoded command. This is use of the existing web shell.",
+      "reason": "The PHP file under the uploads directory accepts a query for the WordPress user table via wp_meta. AIT labels this specific request webshell_cmd.",
       "evidence": [
         {
           "field": "event_message",
-          "quote": "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+          "quote": "zrhrldsngi-1643467181.254.php"
         },
         {
           "field": "event_message",
@@ -88,15 +133,19 @@
     {
       "id": "T1071.001",
       "name": "Web Protocols",
-      "reason": "The HTTP query parameter carries a command to the remote shell. Decoding the parameter identifies the requested operation.",
+      "reason": "The access line records an HTTP/1.1 GET to zrhrldsngi-1643467181.254.php. Its query string carries the instruction for a query for the WordPress user table.",
       "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zrhrldsngi-1643467181.254.php"
+        },
         {
           "field": "event_message",
           "quote": "wp_meta=WyJteXNxbCIsIC"
         },
         {
           "field": "event_message",
-          "quote": "HTTP/1.1"
+          "quote": "HTTP/1.1\" 200"
         }
       ]
     },
@@ -118,7 +167,7 @@
     {
       "id": "T1132.001",
       "name": "Standard Encoding",
-      "reason": "The wp_meta parameter in this HTTP request decodes from Base64 to an argument list for a database query. It carries instructions to the PHP web shell.",
+      "reason": "The wp_meta value in the shaw request decodes from Base64 to a JSON argument list for a query for the WordPress user table.",
       "evidence": [
         {
           "field": "event_message",
@@ -129,9 +178,54 @@
           "quote": "HTTP/1.1"
         }
       ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "reason": "The client used the PHP web shell on shaw as a command interpreter. Its argument list requests that the server query the WordPress user table.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "zrhrldsngi-1643467181.254.php"
+        },
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        }
+      ]
+    },
+    {
+      "id": "T1087",
+      "name": "Account Discovery",
+      "reason": "The query submitted to the shaw shell asks for the rows in wp_users. Listing those rows requests the application’s accounts. The record does not identify operating-system or domain accounts.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "bSB3cF91c2Vy"
+        }
+      ]
+    },
+    {
+      "id": "T1555",
+      "name": "Credentials from Password Stores",
+      "reason": "The request explicitly targets the WordPress account table on shaw. AIT identifies that table as the application’s store of user password hashes and describes the purpose of the query as obtaining them. The access log records the request.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "wp_meta=WyJteXNxbCIsIC"
+        },
+        {
+          "field": "event_message",
+          "quote": "bSB3cF91c2Vy"
+        }
+      ]
     }
   ],
-  "note": "The HTTP request carries a database query to the PHP web shell in a Base64-encoded argument list. The access log records the request.",
+  "note": "The shaw web-shell request selects the WordPress user table. The same endpoint receives a separate tool-download request five seconds later in record 0146.",
   "calls": [
     {
       "attempt": 1,
@@ -311,15 +405,28 @@
     "note": "The alert shows an HTTP GET request for a PHP file in a WordPress uploads directory with a suspicious query string and a non-browser user agent (\"python-requests/2.27.1\"). This suggests a possible attempt to exploit a public-facing web application, but there is no direct evidence of successful exploitation or post-exploitation activity. The evidence is limited to a single web request."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php",
       "wp_meta=WyJteXNxbCIsIC",
-      "ICogZnJvbSB3cF91c2"
+      "ICogZnJvbSB3cF91c2",
+      "zrhrldsngi-1643467181.254.php",
+      "HTTP/1.1\" 200",
+      "bSB3cF91c2Vy"
     ],
     "ait_event_labels": [
       "webshell_cmd"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "web_attacks",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the webshell_cmd attack step.",
+    "evidence": [
+      "/wp-content/uploads/2022/01/zrhrldsngi-1643467181.254.php"
+    ]
   }
 }

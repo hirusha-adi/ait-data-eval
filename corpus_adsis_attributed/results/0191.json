@@ -2,39 +2,47 @@
   "event_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
   "alert_id": "a78795eba5f245cecf0ebc1bb2473d1732e01cf4e6452b34fc5f52eeefce1828",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The application exchange has a browser user agent, named host and HTML response. The decoder anomaly alone supplies no evidence of control traffic.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"length\":\"309\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The recorded web operation is a GET for the root URL. Its response length is 309 and the detector flagged HTTP chunk framing.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"length\":\"309\""
+          },
+          {
+            "field": "event_message",
+            "quote": "SURICATA HTTP invalid response chunk len"
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "HeadlessChrome requested the root page at hugedomains.com. The server returned HTML with status 200 and Suricata raised a chunk-length alert.",
   "calls": [
     {
       "attempt": 1,
@@ -97,11 +105,25 @@
     "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol, but there is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The HTTP status is 200, and the request uses a headless browser user agent, but this alone does not establish a technique. No explicit malicious action or mechanism is present."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA HTTP invalid response chunk len"
+      "SURICATA HTTP invalid response chunk len",
+      "hugedomains.com",
+      "\"length\":\"309\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The browser fetched the root page of hugedomains.com. The HTTP 200 and HTML content type place the chunk-framing alert on an ordinary page response.",
+    "evidence": [
+      "hugedomains.com",
+      "HeadlessChrome/97.0.4692.71",
+      "\"http_content_type\":\"text/html\""
+    ]
   }
 }

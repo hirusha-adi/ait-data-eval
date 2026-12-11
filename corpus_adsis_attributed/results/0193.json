@@ -2,30 +2,34 @@
   "event_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
   "alert_id": "073832b12732e1faa36f1d442633b923ade87615aec4611a4db04cd0e1fa2948",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for pb.ladsp.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The TLS response from 52.68.40.210:443 names pb.ladsp.com. Suricata could not determine the version. The overlapping cracking window gives no link between this flow and a password operation.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid record/traffic"
+            "quote": "pb.ladsp.com"
           },
           {
             "field": "event_message",
-            "quote": "pb.ladsp.com"
+            "quote": "\"version\":\"UNDETERMINED\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"52.68.40.210\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for pb.ladsp.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The TLS response from 52.68.40.210:443 names pb.ladsp.com. Suricata could not determine the version. The overlapping cracking window gives no link between this flow and a password operation.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,26 @@
     "note": "The alert describes a Suricata detection of 'TLS invalid record/traffic' involving a connection to pb.ladsp.com over TCP port 37720. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, credential access, or other ATT&CK techniques. No technique is proposed due to insufficient context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid record/traffic"
+      "SURICATA TLS invalid record/traffic",
+      "pb.ladsp.com",
+      "\"version\":\"UNDETERMINED\"",
+      "\"src_ip\":\"52.68.40.210\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS response names pb.ladsp.com. The same endpoint pair, SNI, client fingerprint and parser alert were present the previous day outside the cracking window (shaw_wazuh.json lines 35307 and 35315).",
+    "evidence": [
+      "pb.ladsp.com",
+      "52.68.40.210",
+      "TLS invalid record/traffic"
+    ]
   }
 }

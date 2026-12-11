@@ -2,38 +2,46 @@
   "event_id": "44cfcaaf7f83e27ae5c74409831c62eeb8134516492d871ebd35010af56e81f1",
   "alert_id": "44cfcaaf7f83e27ae5c74409831c62eeb8134516492d871ebd35010af56e81f1",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The su process opens a session for kford from UID 33. AIT labels this use of the system account attacker_change_user, and alert 0028 corroborates the switch.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[6892"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The su session opens for the local account kford from UID 33 on the wheeler intranet server during AIT's account-switch event.",
+      "reason": "The session-open record identifies kford and UID 33. The companion su record ties PID 6892 to www-data on pts/2. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[6892"
         }
       ]
     }
   ],
-  "note": "The su session opens for the local account kford from UID 33 on the wheeler intranet server during AIT's account-switch event.",
+  "note": "The session-open record identifies kford and UID 33. The companion su record ties PID 6892 to www-data on pts/2.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +96,30 @@
     "note": "This alert shows a session opened for user 'kford' via the 'su' command, but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or misuse."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
+      "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)",
+      "su[6892"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "e0b16f351638adb684d693a5fd5ee55221635e96076361197c54fd50b340b43e",
+        "shared_quote": "kford"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[6892]: pam_unix(su:session): session opened for user kford by (uid=33)"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "event_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
   "alert_id": "1db6f0de8f80c41ed909fa12d6d4daf4f566abd43bf062ea9f817f9f43f8aaa3",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "dnsteal",
     "mappings": [
@@ -20,14 +20,11 @@
             "quote": "unit=officia comm=\"systemd\""
           }
         ]
-      }
-    ],
-    "model": "gpt-6.2-astra",
-    "subtechniques": [
+      },
       {
-        "id": "T1048.003",
-        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The wardbeck file share records a service stop for officia. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "AIT assigns the stop of officia to DNSteal. The numbered file fragments in alert 0077, about 46 hours and 12 minutes earlier, illustrate the scenario’s automated transfer of customers_2018.xlsx. This audit record shows a lifecycle transition and contains no file or network operation.",
         "evidence": [
           {
             "field": "event_message",
@@ -39,11 +36,33 @@
           }
         ]
       }
+    ],
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1048.003",
+        "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+        "reason": "The stop of officia carries AIT’s dnsteal label. The linked query for customers_2018.xlsx, about 46 hours and 12 minutes earlier, shows a file fragment in plain DNS in the same scenario. The link identifies the transport used in the episode.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=officia comm=\"systemd\""
+          }
+        ],
+        "related_event": {
+          "event_id": "cfef3950129f1a9456b81eecc9f3f3dc7a72b9495c9b52734b49e83f1e2538b8",
+          "quote": "customers_2018.xlsx"
+        }
+      }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The wardbeck file share records a service stop for officia. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+  "note": "Systemd recorded a successful stop of officia on the file share. The events in wardbeck_aminer.json lines 739 and 740 record the same unit starting and stopping four milliseconds apart. AIT links the unit to DNSteal. The transfer in alert 0077 occurred about 46 hours and 12 minutes earlier and illustrates the scenario’s automation. The audit record alone cannot identify a file transferred by this unit.",
   "calls": [
     {
       "attempt": 1,
@@ -98,14 +117,25 @@
     "note": "The alert shows a service stop event initiated by systemd, as recorded in the audit log. There is no evidence of adversarial activity, abuse, or suspicious context. The event only indicates that a service was stopped, but does not specify which service or whether this was malicious. No ATT&CK technique is justified based on the available evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=SERVICE_STOP",
-      "unit=officia comm=\"systemd\""
+      "unit=officia comm=\"systemd\"",
+      "res=success"
     ],
     "ait_event_labels": [
       "dnsteal"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wardbeck scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
   }
 }

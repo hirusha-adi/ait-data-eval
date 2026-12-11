@@ -2,14 +2,33 @@
   "event_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
   "alert_id": "67584034d188f3b3919a4b05600087a9a372423d46dfdf4cf7ad5f3ed9ac08ea",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
-    "basis": "telemetry_candidate",
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+        "reason": "The scanner opened two connections to the proxy’s TLS service less than a millisecond apart, using client ports 44830 and 44820 and presenting the same handshake fingerprint. Apache identifies client port 44830 with a service-specific /HNAP1 probe (fox.zip, webserver EVE lines 160521 and 160524, and fox_wazuh.json line 35712).",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.17.130.196:44820"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/html/"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The same client sent multiple Nmap-specific probes to the web service in the same second as the denied root request (fox_aminer.json, lines 1104–1118 and 1143).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.17.130.196:44820"
+          },
           {
             "field": "event_message",
             "quote": "client denied by server configuration: /var/www/html/"
@@ -17,11 +36,42 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
-  "status": "insufficient_evidence",
-  "techniques": [],
-  "note": "The web server denied access to /var/www/html/ during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The scanner opened two connections to the proxy’s TLS service less than a millisecond apart, using client ports 44830 and 44820 and presenting the same handshake fingerprint. Apache identifies client port 44830 with a service-specific /HNAP1 probe (fox.zip, webserver EVE lines 160521 and 160524, and fox_wazuh.json line 35712).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.17.130.196:44820"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The same client sent multiple Nmap-specific probes to the web service in the same second as the denied root request (fox_aminer.json, lines 1104–1118 and 1143).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.17.130.196:44820"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/"
+        }
+      ]
+    }
+  ],
+  "note": "The denied request on client port 44820 has the same TLS fingerprint, source and destination as the /HNAP1 probe on port 44830 less than a millisecond earlier (fox.zip, gather/webserver/logs/suricata/eve.json, lines 160521 and 160524 and fox_wazuh.json, line 35712). The same client sent Nmap-specific web probes in that second (fox_aminer.json, lines 1106–1118).",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +126,24 @@
     "note": "The alert shows an HTTP client was denied access to a directory by Apache server configuration. There is no evidence of a successful or attempted adversarial technique, exploitation, or credential abuse. The event could be a benign access attempt or a misconfiguration. No explicit adversarial action or mechanism is present."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "client denied by server configuration: /var/www/html/"
+      "client denied by server configuration: /var/www/html/",
+      "172.17.130.196:44820",
+      "/var/www/html/"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The denied request on client port 44820 has the same TLS fingerprint, source and destination as the /HNAP1 probe on port 44830 less than a millisecond earlier (fox.zip, gather/webserver/logs/suricata/eve.json, lines 160521 and 160524 and fox_wazuh.json, line 35712). The same client sent Nmap-specific web probes in that second (fox_aminer.json, lines 1106–1118).",
+    "evidence": [
+      "172.17.130.196:44820",
+      "client denied by server configuration: /var/www/html/"
+    ]
   }
 }

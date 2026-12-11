@@ -2,14 +2,18 @@
   "event_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
   "alert_id": "ed8f16411f62434f39ef1145f84059b49b8302081960b867e38f32f132ceb4ad",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+        "reason": "The Nmap-specific path probes a live web service. The corresponding Suricata event (wheeler_wazuh.json, line 151452) matches the client and port, URI and denial, and names the Nmap Scripting Engine.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125:56730"
+          },
           {
             "field": "event_message",
             "quote": "nmaplowercheck1643528358"
@@ -19,24 +23,51 @@
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request contains the scanner marker nmaplowercheck1643528358 in the wheeler service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+        "reason": "The scanner actively sent this request to the proxy’s HTTP service. The scanner marker and the matching Suricata record identify a concrete probe during target selection.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125:56730"
+          },
           {
             "field": "event_message",
             "quote": "nmaplowercheck1643528358"
           }
         ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The probe elicited an HTTP response from the internal proxy and thus supplied information about a reachable service. AIT Table 4 identifies network-information gathering as an objective of this Nmap scan.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "10.38.243.125:56730"
+          },
+          {
+            "field": "event_message",
+            "quote": "nmaplowercheck1643528358"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1046",
       "name": "Network Service Discovery",
-      "reason": "An Nmap-specific probe targets an HTTP service inside the AIT network. This is consistent with service discovery after the simulated VPN entry.",
+      "reason": "The Nmap-specific path probes a live web service. The corresponding Suricata event (wheeler_wazuh.json, line 151452) matches the client and port, URI and denial, and names the Nmap Scripting Engine.",
       "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.38.243.125:56730"
+        },
         {
           "field": "event_message",
           "quote": "nmaplowercheck1643528358"
@@ -46,16 +77,39 @@
     {
       "id": "T1595",
       "name": "Active Scanning",
-      "reason": "The request contains the scanner marker nmaplowercheck1643528358 in the wheeler service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+      "reason": "The scanner actively sent this request to the proxy’s HTTP service. The scanner marker and the matching Suricata record identify a concrete probe during target selection.",
       "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.38.243.125:56730"
+        },
         {
           "field": "event_message",
           "quote": "nmaplowercheck1643528358"
         }
       ]
+    },
+    {
+      "id": "T1590",
+      "name": "Gather Victim Network Information",
+      "reason": "The probe elicited an HTTP response from the internal proxy and thus supplied information about a reachable service. AIT Table 4 identifies network-information gathering as an objective of this Nmap scan.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "10.38.243.125:56730"
+        },
+        {
+          "field": "event_message",
+          "quote": "nmaplowercheck1643528358"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration"
+        }
+      ]
     }
   ],
-  "note": "The request contains the scanner marker nmaplowercheck1643528358 in the wheeler service-scan window. It actively probes the web server during AIT's documented target-selection step.",
+  "note": "Apache denied an Nmap probe. A matching Suricata observation identifies the same client port, unique path and 403 response on proxy.flores.wheeler.biz, tying the request to AIT’s target-selection scan.",
   "calls": [
     {
       "attempt": 1,
@@ -110,11 +164,24 @@
     "note": "The alert shows an HTTP request to /var/www/html/nmaplowercheck1643528358 was denied by Apache server configuration. The event message suggests an attempt to access a restricted file or directory, but there is no evidence of successful access, exploitation, or adversarial modification. The filename 'nmaplowercheck...' may indicate automated scanning, but this alone does not establish a specific ATT&CK technique without further context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "nmaplowercheck1643528358"
+      "nmaplowercheck1643528358",
+      "10.38.243.125:56730",
+      "client denied by server configuration"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The proxy denied a distinctive Nmap test path. Suricata recorded the same client port, URI and 403 response with the Nmap Scripting Engine user agent (wheeler_wazuh.json, lines 151441 and 151452).",
+    "evidence": [
+      "10.38.243.125:56730",
+      "nmaplowercheck1643528358"
+    ]
   }
 }

@@ -2,14 +2,33 @@
   "event_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
   "alert_id": "e13498d150845d6e6ffb7472ba2ee70f2747aa86b2c5e1eed95a788af9b1ec2d",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
-    "basis": "telemetry_candidate",
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The web server denied access to /var/www/html/sdk during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+        "reason": "The port-matched TLS session reached the proxy during the service scan. The proxy recorded Nmap testing its SDK endpoint from this client in the same second (russellmitchell.zip, webserver EVE line 138552, and russellmitchell_wazuh.json line 25492).",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174:48100"
+          },
+          {
+            "field": "event_message",
+            "quote": "client denied by server configuration: /var/www/html/sdk"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The scanner actively tested /sdk and additional probe paths. Its run log lists this specific host as a target (russellmitchell.zip, attacker sm.log line 119). The 403 identifies a denied probe.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "172.19.131.174:48100"
+          },
           {
             "field": "event_message",
             "quote": "client denied by server configuration: /var/www/html/sdk"
@@ -17,11 +36,42 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
-  "status": "insufficient_evidence",
-  "techniques": [],
-  "note": "The web server denied access to /var/www/html/sdk during the service-scan window. A service probe is a possible explanation. The request has no scanner marker or matching AIT event label.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The port-matched TLS session reached the proxy during the service scan. The proxy recorded Nmap testing its SDK endpoint from this client in the same second (russellmitchell.zip, webserver EVE line 138552, and russellmitchell_wazuh.json line 25492).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.19.131.174:48100"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/sdk"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The scanner actively tested /sdk and additional probe paths. Its run log lists this specific host as a target (russellmitchell.zip, attacker sm.log line 119). The 403 identifies a denied probe.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "172.19.131.174:48100"
+        },
+        {
+          "field": "event_message",
+          "quote": "client denied by server configuration: /var/www/html/sdk"
+        }
+      ]
+    }
+  ],
+  "note": "The original EVE record places client port 48100 on this web server’s TLS service (russellmitchell.zip, gather/webserver/logs/suricata/eve.json, line 138552). The proxy logged a 403 for an Nmap Scripting Engine POST to /sdk from the same client that second (russellmitchell_wazuh.json, line 25492). The attacker’s service-scan log names this host as a target (russellmitchell.zip, gather/attacker_0/logs/ait.aecid.attacker.wpdiscuz/sm.log, line 119).",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +126,24 @@
     "note": "The alert shows an HTTP request was denied by Apache server configuration, as indicated by the event_message. There is no evidence of a successful or attempted adversarial technique beyond a generic access denial. No explicit mechanism or technique is observable from the provided data."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "client denied by server configuration: /var/www/html/sdk"
+      "client denied by server configuration: /var/www/html/sdk",
+      "172.19.131.174:48100",
+      "/var/www/html/sdk"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The original EVE record places client port 48100 on this web server’s TLS service (russellmitchell.zip, gather/webserver/logs/suricata/eve.json, line 138552). The proxy logged a 403 for an Nmap Scripting Engine POST to /sdk from the same client that second (russellmitchell_wazuh.json, line 25492). The attacker’s service-scan log names this host as a target (russellmitchell.zip, gather/attacker_0/logs/ait.aecid.attacker.wpdiscuz/sm.log, line 119).",
+    "evidence": [
+      "172.19.131.174:48100",
+      "client denied by server configuration: /var/www/html/sdk"
+    ]
   }
 }

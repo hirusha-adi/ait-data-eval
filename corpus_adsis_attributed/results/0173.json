@@ -2,7 +2,7 @@
   "event_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
   "alert_id": "9b83a950b66ecef099f3c7dd5fcc068b0867f3ef9c03c66426c4e6e456e082db",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
@@ -38,9 +38,28 @@
             "quote": "customers_2017.xlsx"
           }
         ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The AIT scenario describes a process that reads and sends file chunks. In russellmitchell_aminer.json, lines 31 and 39 show this client sending consecutive fragments 596 and 597 of the same spreadsheet to the same domain.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.596-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2017.xlsx.email-19.kennedy-mendoza.info"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 192.168.230.4"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
@@ -77,9 +96,28 @@
           "quote": "customers_2017.xlsx"
         }
       ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "The AIT scenario describes a process that reads and sends file chunks. In russellmitchell_aminer.json, lines 31 and 39 show this client sending consecutive fragments 596 and 597 of the same spreadsheet to the same domain.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.596-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2017.xlsx.email-19.kennedy-mendoza.info"
+        },
+        {
+          "field": "event_message",
+          "quote": "from 192.168.230.4"
+        }
+      ]
     }
   ],
-  "note": "The DNS record carries a numbered fragment of customers_2017.xlsx. The 4 equal-length data labels show how the file was divided for transfer.",
+  "note": "The DNS question carries fragment 596 of customers_2017.xlsx. The same client sent fragment 597 to the same domain 22 seconds later, consistent with AIT’s automated DNSteal transfer.",
   "calls": [
     {
       "attempt": 1,
@@ -247,11 +285,14 @@
     "note": "The alert shows a DNS query for a suspiciously long and complex subdomain, which includes what appears to be a filename ('customers_2017.xlsx') and an email-like string. This pattern is consistent with data exfiltration over DNS, as described in T1048. There is no evidence of other techniques or context about the broader activity."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "query[A]",
       "3x6-.596-.IunWTzebVlyAhhHj*ZfWjOBu",
-      "customers_2017.xlsx"
+      "customers_2017.xlsx",
+      "3x6-.596-.",
+      "customers_2017.xlsx.email-19.kennedy-mendoza.info",
+      "from 192.168.230.4"
     ],
     "ait_event_labels": [],
     "corroboration": [
@@ -261,6 +302,17 @@
         "same_timestamp": true
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "evidence_review",
+    "reason": "The DNS question carries fragment 596 of customers_2017.xlsx. AIT-labeled alert 0050 records the identical encoded name at the forwarding resolver in the same second. The client sent fragment 597 of the same spreadsheet 22 seconds later (russellmitchell_aminer.json, lines 31, 36 and 39).",
+    "evidence": [
+      "3x6-.596-.",
+      "customers_2017.xlsx.email-19.kennedy-mendoza.info"
+    ]
   }
 }

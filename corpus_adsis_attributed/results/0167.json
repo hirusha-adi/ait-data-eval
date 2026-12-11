@@ -2,14 +2,22 @@
   "event_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
   "alert_id": "12fe1e1676bc876a231692ce2a17df13e1191d4ec9c1b6310b2f73d3d9e54b23",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw a DNS response without its matching query. DNS is the protocol associated with this candidate. The missing query leaves the purpose unresolved.",
+        "reason": "The resolver-side packet identifies an application exchange. The detector supplies no message content that identifies misuse.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.0.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"38393\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -17,13 +25,21 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The DNS response came from port 53 on 10.237.0.1. The missing request leaves both the queried domain and the reason for the lookup unknown.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.237.0.1\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_port\":\"38393\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA DNS Unsolicited response"
@@ -34,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Suricata saw a DNS response without its matching query. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "Suricata saw a DNS response from 10.237.0.1 to UDP port 38393 without the matching request.",
   "calls": [
     {
       "attempt": 1,
@@ -89,11 +105,25 @@
     "note": "The alert describes a DNS unsolicited response from 10.237.0.1:53 to 10.237.2.255:38393. There is no evidence of adversarial activity, command execution, or credential use. The event only shows a network anomaly (unsolicited DNS response), which could be benign or misconfiguration. No ATT&CK technique is justified based on the observable evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA DNS Unsolicited response"
+      "SURICATA DNS Unsolicited response",
+      "\"src_ip\":\"10.237.0.1\"",
+      "\"dest_port\":\"38393\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The DNS decoder saw the internal resolver’s response to the mail host without its corresponding query. The source classification is background. The endpoints and port fit the resolver’s ordinary role, and the record exposes no suspicious answer content.",
+    "evidence": [
+      "SURICATA DNS Unsolicited response",
+      "\"src_ip\":\"10.237.0.1\"",
+      "\"dest_ip\":\"10.237.2.255\""
+    ]
   }
 }

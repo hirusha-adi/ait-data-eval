@@ -2,13 +2,13 @@
   "event_id": "9bb608cdef6ff96c4fa2e42316dc296e37726e0028651a341f5eaa7c0b3c1b79",
   "alert_id": "9bb608cdef6ff96c4fa2e42316dc296e37726e0028651a341f5eaa7c0b3c1b79",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The named WordPress security scanner probes for an exposed backup configuration. This matches AIT's vulnerability-scan step.",
+        "reason": "The WPScan user agent and HEAD method identify an active check of a possible WordPress configuration backup on wardbeck.",
         "evidence": [
           {
             "field": "event_message",
@@ -19,16 +19,46 @@
             "quote": "WPScan v3.8.20"
           }
         ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The client tested whether a WordPress configuration backup was exposed on wardbeck. The metadata-only request and 404 record a check of that deployment condition.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "HEAD /wp-config.php.bak HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "404 146"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.002",
       "name": "Vulnerability Scanning",
-      "reason": "WPScan sends a HEAD request for /wp-config.php.bak while checking the WordPress installation for exposed backup files.",
+      "reason": "The backup filename specifies the misconfiguration WPScan tested for. The 404 response gives the outcome for that filename on wardbeck.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "HEAD /wp-config.php.bak HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 146"
+        }
+      ]
+    },
+    {
+      "id": "T1595.003",
+      "name": "Wordlist Scanning",
+      "reason": "This request is one filename in a series of WordPress backup names. In wardbeck_wazuh.json lines 74995–74999, the same WPScan client tests different names in the same second.",
       "evidence": [
         {
           "field": "event_message",
@@ -39,9 +69,24 @@
           "quote": "WPScan v3.8.20"
         }
       ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The client tested whether a WordPress configuration backup was exposed on wardbeck. The metadata-only request and 404 record a check of that deployment condition.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "HEAD /wp-config.php.bak HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 146"
+        }
+      ]
     }
   ],
-  "note": "WPScan sends a HEAD request for /wp-config.php.bak while checking the WordPress installation for exposed backup files.",
+  "note": "The wardbeck WPScan client tried the backup suffix on the WordPress configuration filename. Adjacent Wazuh entries show other suffixes tested in the same second. The response was 404.",
   "calls": [
     {
       "attempt": 1,
@@ -233,14 +278,25 @@
     "note": "The alert shows a HEAD request to \"/wp-config.php.bak\" from a user agent identifying as \"WPScan v3.8.20\", which is a known WordPress security scanner. The event message provides direct evidence of active scanning for backup configuration files, a common reconnaissance technique. There is no evidence of exploitation or further attack stages in this single alert."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "HEAD /wp-config.php.bak HTTP/1.1",
-      "WPScan v3.8.20"
+      "WPScan v3.8.20",
+      "404 146"
     ],
     "ait_event_labels": [
       "wpscan"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wardbeck scenario to the wpscan attack step.",
+    "evidence": [
+      "HEAD /wp-config.php.bak HTTP/1.1"
+    ]
   }
 }

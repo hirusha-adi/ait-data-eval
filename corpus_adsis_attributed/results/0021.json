@@ -2,13 +2,13 @@
   "event_id": "663f94567118b09ce6743d70bbaa06a368869a08b19d5702ee2618e76a730884",
   "alert_id": "663f94567118b09ce6743d70bbaa06a368869a08b19d5702ee2618e76a730884",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The su process opens a session for jward from UID 33. AIT labels this use of the system account attacker_change_user, and alert 0005 corroborates the switch.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,18 +17,22 @@
           {
             "field": "event_message",
             "quote": "uid=33"
+          },
+          {
+            "field": "event_message",
+            "quote": "pid=28321"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
+      "reason": "The successful session-open operation repeats jward, PID 28321 and pts/0 from the authentication record, linking the credential check to a local session. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
@@ -37,11 +41,15 @@
         {
           "field": "event_message",
           "quote": "uid=33"
+        },
+        {
+          "field": "event_message",
+          "quote": "pid=28321"
         }
       ]
     }
   ],
-  "note": "The su session opens for the local account jward from UID 33 on the harrison intranet server during AIT's account-switch event.",
+  "note": "The successful session-open operation repeats jward, PID 28321 and pts/0 from the authentication record, linking the credential check to a local session.",
   "calls": [
     {
       "attempt": 1,
@@ -96,14 +104,31 @@
     "note": "This alert shows a successful PAM session open via /bin/su for user 'jward'. There is no evidence of adversarial activity, credential abuse, or technique use beyond a standard session initiation. No ATT&CK technique is justified from this isolated event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "msg='op=PAM:session_open acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 res=success'",
-      "uid=33"
+      "uid=33",
+      "pid=28321"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+        "shared_quote": "jward"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "msg='op=PAM:session_open acct=\"jward\" exe=\"/bin/su\" hostname=? addr=? terminal=/dev/pts/0 "
+    ]
   }
 }

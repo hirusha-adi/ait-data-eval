@@ -2,38 +2,76 @@
   "event_id": "f0b982f41e158249d0a44f5ceb5ffa15f011f05c317ff2043efbcd841b9397f6",
   "alert_id": "f0b982f41e158249d0a44f5ceb5ffa15f011f05c317ff2043efbcd841b9397f6",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The fox server recorded a probe during the directory scan that AIT labels dirb. The path and server response identify this individual attempt.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "500 191"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "AIT identifies directory and application scans as reconnaissance on the target host. The requested component identifies the aspect of the host being tested.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "500 191"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /wp-content/themes/go/index.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "AIT identifies the fox probe as Dirb activity. The recorded filename or directory is an individual entry tested by that wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "500 191"
+        }
+      ]
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The requested path identifies the Go theme within the WordPress installation. Probing a named theme tests which software components the target exposes.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-content/themes/go/index.php HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "500 191"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /wp-content/themes/go/index.php as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "The fox scanner selected the index of the named Go theme. Its GET returned 500, which records the server response without confirming a theme version.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +126,24 @@
     "note": "The alert shows a single HTTP GET request to a PHP file within a WordPress theme directory, resulting in a 500 Internal Server Error. There is no evidence of exploitation, command execution, or adversarial modification. The event alone does not establish a technique, as 500 errors can occur for many benign reasons. No further context is provided."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /wp-content/themes/go/index.php HTTP/1.1"
+      "GET /wp-content/themes/go/index.php HTTP/1.1",
+      "500 191"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the fox scenario to the dirb attack step.",
+    "evidence": [
+      "GET /wp-content/themes/go/index.php HTTP/1.1"
+    ]
   }
 }

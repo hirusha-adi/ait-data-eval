@@ -2,38 +2,46 @@
   "event_id": "ea3eb31cbf34291078fe7198ca113c08063e21ec5bfca5c51fede17436f05e70",
   "alert_id": "ea3eb31cbf34291078fe7198ca113c08063e21ec5bfca5c51fede17436f05e70",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The successful su entry records www-data gaining access as jhall. AIT labels the event attacker_change_user, and alert 0003 confirms the authentication.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "su[27950]: + /dev/pts/1 www-data:jhall"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[27950"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su entry on the russellmitchell intranet server names www-data as the source account and jhall as the local account it switches to.",
+      "reason": "The positive su entry identifies both www-data and jhall. The corresponding authentication for PID 27950 supplies the local binary and the successful PAM result. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "su[27950]: + /dev/pts/1 www-data:jhall"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[27950"
         }
       ]
     }
   ],
-  "note": "The successful su entry on the russellmitchell intranet server names www-data as the source account and jhall as the local account it switches to.",
+  "note": "The positive su entry identifies both www-data and jhall. The corresponding authentication for PID 27950 supplies the local binary and the successful PAM result.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +96,30 @@
     "note": "The alert shows a successful UID change using 'su' from a terminal session, but does not indicate adversarial activity or abuse. No evidence of credential access, privilege escalation, or lateral movement is present. The event could be legitimate administrative activity. No ATT&CK technique is annotated due to insufficient adversarial context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "su[27950]: + /dev/pts/1 www-data:jhall"
+      "su[27950]: + /dev/pts/1 www-data:jhall",
+      "su[27950"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "711f2cda68797b710c344e5dc73eb23546541a785fda56d1c9d018e43fda686d",
+        "shared_quote": "jhall"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the russellmitchell scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[27950]: + /dev/pts/1 www-data:jhall"
+    ]
   }
 }

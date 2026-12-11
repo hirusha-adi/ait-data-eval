@@ -2,38 +2,46 @@
   "event_id": "55aad892557a95ff81b73c3f8934a23f7fc388903d76d786753cc599c67ed5ac",
   "alert_id": "55aad892557a95ff81b73c3f8934a23f7fc388903d76d786753cc599c67ed5ac",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The su process opens a session for gmorgan from UID 33. AIT labels this use of the system account attacker_change_user, and alert 0030 corroborates the switch.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[20749"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The su session opens for the local account gmorgan from UID 33 on the santos intranet server during AIT's account-switch event.",
+      "reason": "PAM granted gmorgan a session under su process 20749. Its companion auth.log record identifies a switch from www-data on pts/1. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[20749"
         }
       ]
     }
   ],
-  "note": "The su session opens for the local account gmorgan from UID 33 on the santos intranet server during AIT's account-switch event.",
+  "note": "PAM granted gmorgan a session under su process 20749. Its companion auth.log record identifies a switch from www-data on pts/1.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +96,30 @@
     "note": "This alert shows a session opened for user 'gmorgan' via 'su', but there is no evidence of adversarial activity, credential abuse, or technique use. It is an isolated authentication/session event without context of compromise or malicious behavior."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+      "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)",
+      "su[20749"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "cea2da6af0afd2fc91783ee31c79d06c0eb1a068d6e36d18b6234fe632438c27",
+        "shared_quote": "gmorgan"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+    ]
   }
 }

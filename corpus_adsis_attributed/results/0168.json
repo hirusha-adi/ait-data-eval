@@ -2,30 +2,34 @@
   "event_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
   "alert_id": "0f0fe45c599356382fb3c053af43ddd00eb191f03f9e66de80dd916edf37c7f4",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata flagged certificate encoding on a resumed TLS 1.2 session for euasync01.admantx.com. The handshake identifies an application connection, with no command or separate encryption scheme visible.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS certificate invalid der"
+            "quote": "euasync01.admantx.com"
           },
           {
             "field": "event_message",
-            "quote": "euasync01.admantx.com"
+            "quote": "\"session_resumed\":\"true\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS certificate invalid der"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for euasync01.admantx.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "Suricata flagged certificate encoding on a resumed TLS 1.2 session for euasync01.admantx.com. The handshake identifies an application connection, with no command or separate encryption scheme visible.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,26 @@
     "note": "This alert indicates that Suricata detected a TLS certificate with an invalid DER encoding during a TLS session. The event message does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. It only reports an anomaly in the certificate format, which could be due to misconfiguration or non-malicious causes. There is no evidence of credential access, command execution, or network exploitation."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS certificate invalid der"
+      "SURICATA TLS certificate invalid der",
+      "euasync01.admantx.com",
+      "\"session_resumed\":\"true\"",
+      "TLS certificate invalid der"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The client resumed a TLS 1.2 session for euasync01.admantx.com. The same host pair, SNI and client handshake fingerprint appear about three minutes earlier in santos_wazuh.json line 93881. The decoder flagged the certificate encoding.",
+    "evidence": [
+      "euasync01.admantx.com",
+      "\"session_resumed\":\"true\"",
+      "TLS certificate invalid der"
+    ]
   }
 }

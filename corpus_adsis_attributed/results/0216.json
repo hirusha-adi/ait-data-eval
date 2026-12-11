@@ -2,26 +2,76 @@
   "event_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
   "alert_id": "e8a0f90edb8cdab238e7df7118c439099be631be92eabddd8d09f928ecd64dc2",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
-    "basis": "telemetry_candidate",
+    "reviewed_on": "2026-12-11",
+    "basis": "supported",
     "mappings": [
       {
-        "id": "T1071",
-        "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 465. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "id": "T1046",
+        "name": "Network Service Discovery",
+        "reason": "The full TLS event puts this mail-service connection at 12:11:07. The same client used the same handshake fingerprint against a second mail port seven seconds later (wardbeck_wazuh.json, lines 79613 and 79651).",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230002:1] SURICATA TLS invalid record type"
+            "quote": "TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.132.56.171:465 -> 10.132.56.81:60254"
+          }
+        ]
+      },
+      {
+        "id": "T1595",
+        "name": "Active Scanning",
+        "reason": "The client probed two mail ports during the service scan. The invalid handshake from that client at the first port is independently visible in wardbeck_aminer.json, line 2103. The later IDS alert belongs to the earlier probe.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record type"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.132.56.171:465 -> 10.132.56.81:60254"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
-  "status": "insufficient_evidence",
-  "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly on traffic involving service port 465. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "status": "supported",
+  "techniques": [
+    {
+      "id": "T1046",
+      "name": "Network Service Discovery",
+      "reason": "The full TLS event puts this mail-service connection at 12:11:07. The same client used the same handshake fingerprint against a second mail port seven seconds later (wardbeck_wazuh.json, lines 79613 and 79651).",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "TLS invalid record type"
+        },
+        {
+          "field": "event_message",
+          "quote": "10.132.56.171:465 -> 10.132.56.81:60254"
+        }
+      ]
+    },
+    {
+      "id": "T1595",
+      "name": "Active Scanning",
+      "reason": "The client probed two mail ports during the service scan. The invalid handshake from that client at the first port is independently visible in wardbeck_aminer.json, line 2103. The later IDS alert belongs to the earlier probe.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "TLS invalid record type"
+        },
+        {
+          "field": "event_message",
+          "quote": "10.132.56.171:465 -> 10.132.56.81:60254"
+        }
+      ]
+    }
+  ],
+  "note": "The matching Wardbeck EVE record shows this connection began at 12:11:07 during the service scan. The same VPN client and TLS fingerprint probed the same mail host on TCP 587 seven seconds later (wardbeck_wazuh.json, lines 79613 and 79651). The mail service recorded an invalid TLS version from the client at 12:11:07 (wardbeck_aminer.json, line 2103). Suricata emitted this alert 86 seconds after the flow began.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +126,24 @@
     "note": "The alert describes a Suricata detection of an 'invalid record type' in a TLS session, but does not provide evidence of adversarial activity or a specific ATT&CK technique. There is no indication of exploitation, credential access, or command execution. The event could be caused by benign misconfiguration or non-malicious protocol error."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2230002:1] SURICATA TLS invalid record type"
+      "[1:2230002:1] SURICATA TLS invalid record type",
+      "TLS invalid record type",
+      "10.132.56.171:465 -> 10.132.56.81:60254"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "evidence_review",
+    "reason": "The matching Wardbeck EVE record shows this connection began at 12:11:07 during the service scan. The same VPN client and TLS fingerprint probed the same mail host on TCP 587 seven seconds later (wardbeck_wazuh.json, lines 79613 and 79651). The mail service recorded an invalid TLS version from the client at 12:11:07 (wardbeck_aminer.json, line 2103). Suricata emitted this alert 86 seconds after the flow began.",
+    "evidence": [
+      "TLS invalid record type",
+      "10.132.56.171:465 -> 10.132.56.81:60254"
+    ]
   }
 }

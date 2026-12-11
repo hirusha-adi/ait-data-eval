@@ -2,30 +2,34 @@
   "event_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
   "alert_id": "bb8868f0af8305971d8dfa50d1c8b8e993283799767ce34c16619f19a7431360",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for content.uplynk.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The client at 172.19.131.174 connected to content.uplynk.com on TCP 443. Suricata flagged TLS framing. No decoded upload, DNS question or file fragment identifies exfiltration on this connection.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid record/traffic"
+            "quote": "content.uplynk.com"
           },
           {
             "field": "event_message",
-            "quote": "content.uplynk.com"
+            "quote": "\"src_ip\":\"172.19.131.174\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid record/traffic"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for content.uplynk.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "On the original VPN sensor, the same client contacted content.uplynk.com, resolved two related Uplynk media hosts and negotiated TLS with one of them in the same second (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 256987 and 256997–257001). The same media host appears in baseline web traffic in shaw_wazuh.json, line 9932.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,25 @@
     "note": "This alert reports a Suricata detection of 'TLS invalid record/traffic' on a connection to port 443 with SNI 'content.uplynk.com'. The evidence only indicates anomalous or malformed TLS traffic, not a specific adversarial technique. There is no evidence of exploitation, command execution, credential access, or other ATT&CK techniques. The alert category is 'Generic Protocol Command Decode', which is too broad for precise mapping."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid record/traffic"
+      "SURICATA TLS invalid record/traffic",
+      "content.uplynk.com",
+      "\"src_ip\":\"172.19.131.174\"",
+      "TLS invalid record/traffic"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "On the original VPN sensor, the same client contacted content.uplynk.com, resolved two related Uplynk media hosts and negotiated TLS with one of them in the same second (russellmitchell.zip, gather/vpn/logs/suricata/eve.json, lines 256987 and 256997–257001). The same media host appears in baseline web traffic in shaw_wazuh.json, line 9932.",
+    "evidence": [
+      "content.uplynk.com",
+      "\"dest_port\":\"443\""
+    ]
   }
 }

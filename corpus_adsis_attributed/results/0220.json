@@ -2,30 +2,34 @@
   "event_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
   "alert_id": "ae80a85b6c61f467dfe80f0e632441dd0b60158c5ddb4b1ceb9b607adff3b2da",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for mail.dmz.flores.wheeler.biz on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The response from 10.38.242.195:443 was associated with mail.dmz.flores.wheeler.biz. A TLS handshake error cannot identify an HTTP path or connect the transaction to the simultaneous directory scan.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid handshake message"
+            "quote": "mail.dmz.flores.wheeler.biz"
           },
           {
             "field": "event_message",
-            "quote": "mail.dmz.flores.wheeler.biz"
+            "quote": "\"src_port\":\"443\""
+          },
+          {
+            "field": "event_message",
+            "quote": "TLS invalid handshake message"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for mail.dmz.flores.wheeler.biz on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The response from 10.38.242.195:443 was associated with mail.dmz.flores.wheeler.biz. A TLS handshake error cannot identify an HTTP path or connect the transaction to the simultaneous directory scan.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,25 @@
     "note": "This alert reports a Suricata signature for an invalid TLS handshake message. The evidence only shows a protocol anomaly in the TLS handshake, not a specific adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid handshake message"
+      "SURICATA TLS invalid handshake message",
+      "mail.dmz.flores.wheeler.biz",
+      "\"src_port\":\"443\"",
+      "TLS invalid handshake message"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The response comes from the internal mail host to its web server. The same endpoints, mail hostname, TLS client fingerprint and handshake anomaly appear four days before the directory scan in wheeler_wazuh.json, line 253. This is a recurrent internal web-to-mail connection.",
+    "evidence": [
+      "mail.dmz.flores.wheeler.biz",
+      "e0ff89ed9185dfb09184797a4c3f2e1c"
+    ]
   }
 }

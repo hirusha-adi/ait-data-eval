@@ -2,26 +2,30 @@
   "event_id": "1a97918a0b45175d07c45ab46a92d690b78ac5cc1358c9bb2fa78811e475eac2",
   "alert_id": "1a97918a0b45175d07c45ab46a92d690b78ac5cc1358c9bb2fa78811e475eac2",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The client at 10.182.193.78 reached TCP 443. The matching TLS event names search.usa.gov (wilson_wazuh.json, line 14917). A malformed handshake does not establish an encrypted command channel.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230003:1] SURICATA TLS invalid handshake message"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.182.193.78:38540 -> 54.86.118.58:443"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The client at 10.182.193.78 reached TCP 443. The matching TLS event names search.usa.gov (wilson_wazuh.json, line 14917). A malformed handshake does not establish an encrypted command channel.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +80,24 @@
     "note": "The alert describes a Suricata detection of an 'invalid handshake message' in TLS traffic. There is no evidence of adversarial activity, exploitation, or specific ATT&CK techniques. The event could be caused by benign protocol errors or misconfigurations. No observable adversarial action or mechanism is present."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2230003:1] SURICATA TLS invalid handshake message"
+      "[1:2230003:1] SURICATA TLS invalid handshake message",
+      "TLS invalid handshake message",
+      "10.182.193.78:38540 -> 54.86.118.58:443"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The same TLS handshake is visible at the VPN endpoint and firewall. Both identify search.usa.gov on TCP 443 (wilson_wazuh.json, lines 14917–14921). The parser anomaly occurred during the source-labeled background period.",
+    "evidence": [
+      "TLS invalid handshake message",
+      "10.182.193.78:38540 -> 54.86.118.58:443"
+    ]
   }
 }

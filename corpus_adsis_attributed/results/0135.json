@@ -2,15 +2,23 @@
   "event_id": "f09e1712c8a9f3dc267a57a37f07abd140fa00f7ba49207ec71aaf97708d54b9",
   "alert_id": "f09e1712c8a9f3dc267a57a37f07abd140fa00f7ba49207ec71aaf97708d54b9",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "service_scan",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "Suricata reports a malformed TLS header in traffic on the mail service port. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "reason": "Suricata identifies 10.38.242.195 as the port-587 endpoint in the flagged exchange. AIT’s service_scan label places its mail service in the wheeler service-discovery activity.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.38.242.195\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA TLS invalid SSLv2 header"
@@ -20,20 +28,43 @@
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "reason": "AIT labels this wheeler flow as part of the service scan used to select a target. The TLS anomaly identifies the observed exchange between 10.38.242.195 and 172.27.181.218.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.38.242.195\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA TLS invalid SSLv2 header"
           }
         ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "AIT groups its service scan under gathering victim network information in Table 4. This wheeler flow identifies one endpoint of the network survey, 10.38.242.195 on TCP 587. The scenario supplies the reconnaissance objective.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"10.38.242.195\""
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The sensor reports an invalid SSLv2 header. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+  "note": "The wheeler alert records traffic from the mail service on port 587 back to port 40584. Suricata flagged its TLS framing. AIT links the exchange to its target-selection survey. The alert alone identifies no particular vulnerability.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +119,25 @@
     "note": "The alert indicates detection of an invalid SSLv2 header in a TLS 1.2 session, which may suggest protocol misuse or malformed traffic. However, there is no evidence of adversarial activity, exploitation, or specific ATT&CK technique based solely on this protocol anomaly. No observable action directly maps to a MITRE ATT&CK technique without further context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid SSLv2 header"
+      "SURICATA TLS invalid SSLv2 header",
+      "\"src_port\":\"587\"",
+      "\"src_ip\":\"10.38.242.195\""
     ],
     "ait_event_labels": [
       "service_scan"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the service_scan attack step.",
+    "evidence": [
+      "SURICATA TLS invalid SSLv2 header"
+    ]
   }
 }

@@ -1,39 +1,48 @@
 {
-  "created_at": "2026-12-04",
+  "created_at": "2026-12-11",
   "total_records": 222,
   "processed_records": 222,
   "parent_attribution": {
     "records_with_parent": 222,
-    "assignments": 345,
+    "assignments": 508,
     "records_by_basis": {
       "scenario_context": 70,
-      "supported": 98,
-      "telemetry_candidate": 54
+      "supported": 104,
+      "telemetry_candidate": 48
     },
     "technique_counts": {
-      "T1003": 7,
+      "T1003": 15,
+      "T1005": 1,
       "T1016": 1,
       "T1018": 3,
+      "T1020": 32,
       "T1030": 18,
-      "T1046": 22,
+      "T1046": 24,
       "T1048": 32,
-      "T1059": 2,
-      "T1071": 68,
-      "T1078": 30,
-      "T1087": 2,
+      "T1059": 27,
+      "T1071": 69,
+      "T1078": 46,
+      "T1083": 5,
+      "T1087": 12,
+      "T1095": 2,
       "T1105": 10,
       "T1110": 24,
       "T1132": 27,
       "T1213": 9,
+      "T1496": 11,
       "T1505": 27,
+      "T1518": 1,
       "T1548": 30,
       "T1552": 1,
-      "T1595": 32
+      "T1555": 9,
+      "T1590": 16,
+      "T1592": 18,
+      "T1595": 38
     }
   },
   "counts": {
-    "supported": 98,
-    "insufficient_evidence": 124
+    "supported": 104,
+    "insufficient_evidence": 118
   },
   "suggested_technique_count": 57,
   "all_records_processed": true,
@@ -84,32 +93,59 @@
   },
   "output_hashes": {
     "events.clean.json": "bfc4a7746c9de9e4ae5d1bce5dcc17f18fbf84d1a2a0a6127b8e4260c9c105aa",
-    "events.json": "6c1f30627b5e583f46046ebd2629a636b799431bb1630117ba7c6789c3590dc0",
-    "legitimate/events.json": "31157ec2c69b7ba0b2b151da03d4a6a83994b79df6a5d2b08e3a4cc699e9b050",
-    "malicious/account_switching/events.json": "e8c764897db4706acc5e2394c0a2dc9e5e176bd50fe05054e8b66a64eb18c067",
-    "malicious/brute_force/events.json": "18cbd723627e3d2e3b0e5514f21e4af49b4abcc97b602c1b9bac24733617f2a2",
-    "malicious/data_exfiltration/events.json": "554f15f6a5a56b9020142756b06aa1e17ceb08c65143559f6213716c31ca4c90",
-    "malicious/events.json": "ab44dec163a1542c1c33b53a0bffd9cc9de461b3363b6f7b2343f8a86e60780a",
-    "malicious/privilege_escalation/events.json": "c8915003db288b1a53cc3a5b47a7e13ce2dcbfbb1e5fa2f03dff8aad4fb06f55",
-    "malicious/reconnaissance/events.json": "aa140a2b5dbf7fcec03a760f177ca4bbe43c6a05d4a1aeee2236dabb6e762a64",
-    "malicious/web_attacks/events.json": "070654822ae8e0ce7c1b542bcdcef5020c15f5ca18b9042dbd7bdf94f8e543b3",
-    "uncertain/events.json": "d8c49e4c2f45a4b2caa15ea4337e78e9ce94b0ad40f86fd1b8738d8a5eab14f1"
+    "events.json": "49ce6302b130c76f885887a5f3ab03c1598022f5d3f35bd20c40f43957d59730",
+    "legitimate/events.json": "50111d1ef0b89810ef468bf4541d574458805142398499dfe5de00bd6cd97dc9",
+    "malicious/account_switching/events.json": "46776a7cefd980337c7ef7648e681c84cfe8b423ce1e11cf5e16bbafadba4555",
+    "malicious/brute_force/events.json": "5cf4afff08346e682baac19e2d7efb3c0ef82dd14de7e3459bb0e2438b269cf2",
+    "malicious/data_exfiltration/events.json": "eb79e36b9936edcb9e9355ee9b187a4a933b8a278c8e857145afab6db71cb129",
+    "malicious/events.json": "ae9ed5f183bad846fd759450f18022a12d68d7332f3d280c4e39a9b130a7925d",
+    "malicious/privilege_escalation/events.json": "1861ccbee5afee2b36d4a114db0bcd249951da17b4979d8cd007fbc20c5e3c5d",
+    "malicious/reconnaissance/events.json": "3feb97c26658741253749706a333159c8c669e36354ed7abd558b1306d121aeb",
+    "malicious/web_attacks/events.json": "5dd09e50c29f11c0b814393ecaa57d956ef6da12c164a7c190ecf102953d359c",
+    "uncertain/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "classification_review": {
+    "records": 222,
+    "counts": {
+      "malicious": 174,
+      "legitimate": 48,
+      "uncertain": 0
+    },
+    "source_to_reviewed": {
+      "malicious": {
+        "malicious": 162
+      },
+      "legitimate": {
+        "legitimate": 28,
+        "malicious": 2
+      },
+      "uncertain": {
+        "legitimate": 20,
+        "malicious": 10
+      }
+    }
   },
   "model_counts": {
     "abstained": 165,
     "suggested": 57
   },
-  "supported_technique_count": 208,
+  "supported_technique_count": 316,
   "technique_counts": {
     "T1003.008": 7,
+    "T1005": 1,
     "T1016": 1,
+    "T1020": 18,
     "T1030": 18,
-    "T1046": 2,
+    "T1046": 8,
     "T1048.003": 18,
-    "T1059.004": 2,
+    "T1059": 18,
+    "T1059.004": 9,
     "T1071.001": 27,
-    "T1078.003": 25,
+    "T1078": 1,
+    "T1078.003": 34,
+    "T1087": 9,
     "T1087.001": 2,
+    "T1095": 2,
     "T1105": 7,
     "T1110.002": 7,
     "T1132.001": 27,
@@ -117,22 +153,26 @@
     "T1505.003": 27,
     "T1548.003": 9,
     "T1552.001": 1,
-    "T1595": 2,
+    "T1555": 9,
+    "T1590": 1,
+    "T1592": 11,
+    "T1592.002": 7,
+    "T1595": 8,
     "T1595.002": 3,
-    "T1595.003": 14
+    "T1595.003": 17
   },
   "attributions": {
-    "assignments": 605,
-    "subtechnique_assignments": 260,
-    "records_with_multiple": 193,
+    "assignments": 825,
+    "subtechnique_assignments": 317,
+    "records_with_multiple": 203,
     "assignments_by_basis": {
-      "scenario_context": 140,
-      "supported": 386,
-      "telemetry_candidate": 79
+      "scenario_context": 226,
+      "supported": 517,
+      "telemetry_candidate": 82
     }
   },
   "attribution_models": {
-    "gpt-6.2-astra": 222
+    "gpt-6": 222
   },
-  "records_with_a_subtechnique": 178
+  "records_with_a_subtechnique": 183
 }

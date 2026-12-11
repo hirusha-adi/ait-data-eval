@@ -2,14 +2,29 @@
   "event_id": "d2225f59b20cdaa5fdb1a8114628efed6f513a4def364ca277117e7ccfb1be14",
   "alert_id": "d2225f59b20cdaa5fdb1a8114628efed6f513a4def364ca277117e7ccfb1be14",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "dnsteal",
     "mappings": [
       {
         "id": "T1048",
         "name": "Exfiltration Over Alternative Protocol",
-        "reason": "AIT links the stop of systemd unit ut to DNSteal. The parent describes the documented DNS file-transfer episode. The unit lifecycle record contains no transfer.",
+        "reason": "AIT labels the stop of ut as dnsteal. On the same host, the ut process logged an attempted DNS transfer of DavisPooleAndMiller.docx in that second (santos_aminer.json line 558). Network records for fragments 8 and 9 identify the outgoing file-transfer channel (santos_wazuh.json lines 87951 and 87955).",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=ut comm=\"systemd\""
+          }
+        ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "At the same second as the stop, ut on the same file share logged a rejected DNS name for fragment 10 of DavisPooleAndMiller.docx (santos_aminer.json line 558). The file share had sent fragments 8 and 9 of that document at 07:15:46 and 07:16:04 UTC (santos_wazuh.json lines 87951 and 87955). That sequence ties the named process to the documented automated transfer.",
         "evidence": [
           {
             "field": "event_message",
@@ -22,12 +37,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1048.003",
         "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The santos file share records a service stop for ut. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+        "reason": "Suricata recorded the file share sending A-record queries for fragments 8 and 9 of DavisPooleAndMiller.docx (santos_wazuh.json lines 87951 and 87955). In the second of the service stop, ut logged that dig rejected the name for fragment 10 (santos_aminer.json line 558). The linked sample shows the same DNS transport earlier for a different document.",
         "evidence": [
           {
             "field": "event_message",
@@ -37,13 +52,17 @@
             "field": "event_message",
             "quote": "unit=ut comm=\"systemd\""
           }
-        ]
+        ],
+        "related_event": {
+          "event_id": "a7b15bc2868160115f601887caeface632c16aad390a96b07612673b6473bf7f",
+          "quote": "VasquezWangAndFox.docx"
+        }
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The santos file share records a service stop for ut. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+  "note": "The file share stopped the ut service at 07:16:18 UTC. At that second ut logged that dig rejected the DNS name for fragment 10 of DavisPooleAndMiller.docx (santos_aminer.json line 558). Suricata had observed fragments 8 and 9 of that same document on the wire (santos_wazuh.json lines 87951 and 87955).",
   "calls": [
     {
       "attempt": 1,
@@ -98,14 +117,25 @@
     "note": "The alert shows a service stop event for the 'ut' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No explicit adversarial technique is observable from the provided data."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=SERVICE_STOP",
-      "unit=ut comm=\"systemd\""
+      "unit=ut comm=\"systemd\"",
+      "res=success"
     ],
     "ait_event_labels": [
       "dnsteal"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the santos scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
   }
 }

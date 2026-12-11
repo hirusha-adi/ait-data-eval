@@ -2,15 +2,23 @@
   "event_id": "286d004351f62ab98b5a6ea8fdca9a8ead8bb0dbf63118657773f3cf36875a45",
   "alert_id": "286d004351f62ab98b5a6ea8fdca9a8ead8bb0dbf63118657773f3cf36875a45",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "service_scan",
     "mappings": [
       {
         "id": "T1046",
         "name": "Network Service Discovery",
-        "reason": "The missing SMTP greeting identifies one exchange with the mail service. AIT labels this event service_scan during its internal service-discovery activity. That label supplies the parent.",
+        "reason": "AIT labels the TCP exchange between 172.27.180.4:587 and 172.27.181.218:40564 as a service scan. Suricata identified an SMTP exchange with a missing server greeting, which locates one service that the scan probed.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.27.180.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA SMTP no server welcome message"
@@ -20,20 +28,43 @@
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+        "reason": "This missing SMTP greeting occurred during the wheeler service scan. AIT describes active probes of reachable services before selecting the intranet target.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.27.180.4\""
+          },
           {
             "field": "event_message",
             "quote": "SURICATA SMTP no server welcome message"
           }
         ]
+      },
+      {
+        "id": "T1590",
+        "name": "Gather Victim Network Information",
+        "reason": "The flow identifies an SMTP endpoint at 172.27.180.4:587. AIT Table 4 identifies the service scan as reconnaissance to learn which services were reachable on the victim network. The endpoint pair locates one such probe.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "\"src_ip\":\"172.27.180.4\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"src_port\":\"587\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"dest_ip\":\"172.27.181.218\""
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The sensor reports a missing SMTP greeting. AIT labels this exchange service_scan. AIT's scenario table identifies the service probes as active reconnaissance to select the intranet target.",
+  "note": "Suricata flagged the missing SMTP greeting on the 172.27.180.4:587 exchange with 172.27.181.218:40564. Suricata counted 3 packets toward the service and 2 toward the client. AIT’s service_scan label identifies the purpose of the probe.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +119,25 @@
     "note": "The alert indicates an SMTP session where no server welcome message was observed. This is an anomaly in protocol behavior but does not, by itself, demonstrate adversarial activity or a specific MITRE ATT&CK technique. There is no evidence of command execution, credential access, or data exfiltration. The event is based on protocol anomaly detection, not a confirmed attack."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA SMTP no server welcome message"
+      "SURICATA SMTP no server welcome message",
+      "\"src_ip\":\"172.27.180.4\"",
+      "\"src_port\":\"587\""
     ],
     "ait_event_labels": [
       "service_scan"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the service_scan attack step.",
+    "evidence": [
+      "SURICATA SMTP no server welcome message"
+    ]
   }
 }

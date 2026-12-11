@@ -2,30 +2,34 @@
   "event_id": "07ef4f8a9b2d4903ba2f563ee4b9ba8d5dba478fa82470f77af9071accc0b553",
   "alert_id": "07ef4f8a9b2d4903ba2f563ee4b9ba8d5dba478fa82470f77af9071accc0b553",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for i.smartnews-ads.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata saw a TLS response from 54.199.182.128:443 associated with i.smartnews-ads.com. The named host and parser error identify one connection during the scan window, with no evidence of port or host enumeration.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid record/traffic"
+            "quote": "i.smartnews-ads.com"
           },
           {
             "field": "event_message",
-            "quote": "i.smartnews-ads.com"
+            "quote": "\"src_ip\":\"54.199.182.128\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"version\":\"UNDETERMINED\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for i.smartnews-ads.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "Suricata saw a TLS response from 54.199.182.128:443 associated with i.smartnews-ads.com. The named host and parser error identify one connection during the scan window, with no evidence of port or host enumeration.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,26 @@
     "note": "This alert reports a Suricata signature for 'TLS invalid record/traffic' involving a connection to 'i.smartnews-ads.com' over TCP port 443. The evidence only shows anomalous or malformed TLS traffic, not a confirmed adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert category is 'Generic Protocol Command Decode', which is not specific to any ATT&CK technique. No ATT&CK technique can be confidently mapped based on this isolated protocol anomaly."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid record/traffic"
+      "SURICATA TLS invalid record/traffic",
+      "i.smartnews-ads.com",
+      "\"src_ip\":\"54.199.182.128\"",
+      "\"version\":\"UNDETERMINED\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The TLS server name and client fingerprint match the Wheeler client’s communication with i.smartnews-ads.com four days before the network scan (wheeler_wazuh.json line 7675). This is one external service connection.",
+    "evidence": [
+      "i.smartnews-ads.com",
+      "aa7744226c695c0b2e440419848cf700",
+      "\"src_port\":\"443\""
+    ]
   }
 }

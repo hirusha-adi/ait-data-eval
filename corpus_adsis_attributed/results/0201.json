@@ -2,14 +2,18 @@
   "event_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
   "alert_id": "aecc5c0d29e8130e1067e281f9d60f182df05140db9e451d6ae78b7f3f5a798b",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Apache identifies this loopback HTTP OPTIONS request as an internal dummy connection. HTTP is the only connection to this parent. The log itself describes local server activity.",
+        "reason": "The request used a local application endpoint. Apache identifies the activity as internal housekeeping, with no remote peer.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "::1 - -"
+          },
           {
             "field": "event_message",
             "quote": "OPTIONS * HTTP/1.0"
@@ -21,13 +25,17 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Apache identifies this loopback HTTP OPTIONS request as an internal dummy connection. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The loopback request used HTTP/1.0 OPTIONS * and received status 200. The server’s dummy-connection marker explains this web transaction.",
         "evidence": [
+          {
+            "field": "event_message",
+            "quote": "::1 - -"
+          },
           {
             "field": "event_message",
             "quote": "OPTIONS * HTTP/1.0"
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Apache identifies this loopback HTTP OPTIONS request as an internal dummy connection. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "Apache sent OPTIONS * from IPv6 loopback using its own internal dummy-connection user agent. This explains the request during the reverse-shell window.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +105,25 @@
     "note": "The event shows an internal dummy connection from Apache itself (\"Apache/2.4.29 (Ubuntu) OpenSSL/1.1.1 (internal dummy connection)\") using the OPTIONS method to '*', which is a normal Apache health check. There is no evidence of adversarial activity or MITRE ATT&CK technique in this isolated log entry."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "OPTIONS * HTTP/1.0",
-      "internal dummy connection"
+      "internal dummy connection",
+      "::1 - -"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Apache made an OPTIONS request to itself over IPv6 loopback and identified it as an internal dummy connection. The same housekeeping request appears outside the reverse-shell window (shaw_aminer.json line 166).",
+    "evidence": [
+      "::1 - -",
+      "OPTIONS * HTTP/1.0",
+      "internal dummy connection"
+    ]
   }
 }

@@ -2,31 +2,39 @@
   "event_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
   "alert_id": "5af30e2644960caad52a08656d9435102e62b4c8ec2518e8a8034c75124a8c49",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TXT lookup checks the ClamAV update domain. The DNS exchange provides protocol context only and supplies no evidence of commands.",
+        "reason": "The client used the resolver for a software-update check. The event’s timing alone cannot connect that activity to exfiltration.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[TXT] current.cvd.clamav.net from 172.27.182.4"
+            "quote": "query[TXT] current.cvd.clamav.net"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.27.182.4"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The fixed name current.cvd.clamav.net and TXT record type fit an antivirus version check. There is no reply content or encoded file data in the line.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[TXT] current.cvd.clamav.net from 172.27.182.4"
+            "quote": "query[TXT] current.cvd.clamav.net"
+          },
+          {
+            "field": "event_message",
+            "quote": "from 172.27.182.4"
           }
         ]
       }
@@ -34,7 +42,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TXT lookup checks the ClamAV update domain. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "The Wheeler resolver received a TXT question for ClamAV’s update hostname during the DNSteal window. The name carries neither a file identifier nor a fragment number.",
   "calls": [
     {
       "attempt": 1,
@@ -89,11 +97,24 @@
     "note": "This alert shows a DNS TXT query for 'current.cvd.clamav.net', which is related to ClamAV antivirus signature updates. There is no evidence of adversarial activity, command execution, process manipulation, or credential access. The event is a standard DNS query, and the only anomaly is the frequency, not the content or mechanism. No ATT&CK technique is justified based on this single DNS query for a legitimate domain."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "query[TXT] current.cvd.clamav.net from 172.27.182.4"
+      "query[TXT] current.cvd.clamav.net from 172.27.182.4",
+      "query[TXT] current.cvd.clamav.net",
+      "from 172.27.182.4"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The source repeatedly requests the ClamAV update service’s TXT record before and after this lookup (wheeler_aminer.json, lines 565, 738 and 777). The fixed question fits an antivirus check during the DNSteal window.",
+    "evidence": [
+      "query[TXT] current.cvd.clamav.net",
+      "from 172.27.182.4"
+    ]
   }
 }

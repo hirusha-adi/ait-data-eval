@@ -2,26 +2,30 @@
   "event_id": "925a40af0b9d3f5d8ed732f1e49b2e78987ff4192e0d53fb52690a5b6bfd1c8c",
   "alert_id": "925a40af0b9d3f5d8ed732f1e49b2e78987ff4192e0d53fb52690a5b6bfd1c8c",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "Suricata flagged TLS framing between two internal addresses. The EVE record names mail.dmz.mannsmith.harrison.com (harrison_wazuh.json, line 4989). The hostname and TCP 443 identify a mail host connection without establishing the application above TLS.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2230010:1] SURICATA TLS invalid record/traffic"
+            "quote": "TLS invalid record/traffic"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.237.0.166:51610 -> 10.237.2.255:443"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "Suricata flagged TLS framing between two internal addresses. The EVE record names mail.dmz.mannsmith.harrison.com (harrison_wazuh.json, line 4989). The hostname and TCP 443 identify a mail host connection without establishing the application above TLS.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +80,24 @@
     "note": "The alert indicates detection of 'SURICATA TLS invalid record/traffic', which suggests malformed or non-standard TLS traffic. However, there is no evidence of a specific adversarial technique or successful exploitation. No process, command, or explicit adversarial action is provided. The context is insufficient to map to a precise MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2230010:1] SURICATA TLS invalid record/traffic"
+      "[1:2230010:1] SURICATA TLS invalid record/traffic",
+      "TLS invalid record/traffic",
+      "10.237.0.166:51610 -> 10.237.2.255:443"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The internal web server contacted its mail service on TCP 443. The companion EVE records in harrison_wazuh.json, lines 4985–4989, name the mail host on this connection and report the same TLS framing anomaly in both directions. This web-to-mail traffic recurs throughout the scenario.",
+    "evidence": [
+      "TLS invalid record/traffic",
+      "10.237.0.166:51610 -> 10.237.2.255:443"
+    ]
   }
 }

@@ -146,11 +146,11 @@ def response_schema(allowed_ids=None):
         "required": ["techniques", "note"], "additionalProperties": False}
 
 
-def validate_response(value, event, catalog, allowed_ids=None):
+def validate_response(value, event, catalog, allowed_ids=None, *, max_techniques=5):
     """Check candidate IDs and their verbatim citations against the original alert."""
     if (not isinstance(value, dict) or set(value) != {"techniques", "note"}
             or not isinstance(value["note"], str) or not isinstance(value["techniques"], list)
-            or len(value["techniques"]) > 5):
+            or (max_techniques is not None and len(value["techniques"]) > max_techniques)):
         raise ValueError("Invalid response structure or candidate limit")
     accepted, rejected, seen = [], [], set()
     for item in value["techniques"]:
@@ -380,7 +380,8 @@ def validate_reviewed_mappings(mappings, event, catalog):
     if not isinstance(mappings, list) or not all(isinstance(item, dict) for item in mappings):
         raise ValueError("Invalid reviewed mappings")
     candidates = [{k: v for k, v in item.items() if k != "name"} for item in mappings]
-    checked, rejected = validate_response({"techniques": candidates, "note": ""}, event, catalog)
+    # The provider prompt caps its shortlist. An offline review can document further techniques.
+    checked, rejected = validate_response({"techniques": candidates, "note": ""}, event, catalog, max_techniques=None)
     if rejected or checked != mappings:
         raise ValueError("Reviewed mapping has an invalid ID, name or evidence quote")
 
@@ -480,7 +481,45 @@ def reference_bytes(path):
     return b"".join(lines)
 
 
-def export(source, output, events, results, manifest, *, reviewed_on=None):
+def reviewed_classification_views(source, events, results, labels):
+    """Group reviewed alert IDs in canonical order, including empty output views."""
+    views = {path.relative_to(source): [] for path in source.glob("*/**/events.json")}
+    for event in events:
+        eid = event["event_id"]
+        review = results[eid].get("classification_review")
+        if not isinstance(review, dict):
+            raise ValueError(f"Missing classification review for {eid}")
+        label = labels[eid]
+        group = review.get("classification")
+        category = review.get("attack_category")
+        if (group not in ("malicious", "legitimate", "uncertain")
+                or review.get("source_classification") != label["classification"]
+                or review.get("basis") not in ("ait_event_label", "evidence_review")
+                or not isinstance(review.get("reason"), str) or not review["reason"].strip()):
+            raise ValueError(f"Invalid classification review for {eid}")
+        if review["basis"] == "ait_event_label" and (
+                group != "malicious" or label["classification"] != group or not label["event_labels"]
+                or category not in label["all_attack_categories"]):
+            raise ValueError(f"Classification differs from the cited AIT event label for {eid}")
+        quotes = review.get("evidence")
+        if not isinstance(quotes, list) or not quotes or any(
+                not isinstance(q, str) or len(q.strip()) < 4 or q not in (event["event_message"] or "") for q in quotes):
+            raise ValueError(f"Classification evidence missing from alert {eid}")
+        paths = [Path(group, "events.json")]
+        if group == "malicious":
+            if not isinstance(category, str) or not re.fullmatch(r"[a-z0-9_]+", category):
+                raise ValueError(f"Missing or invalid malicious category for {eid}")
+            paths.append(Path(group, category, "events.json"))
+        elif category is not None:
+            raise ValueError(f"Attack category requires a malicious classification for {eid}")
+        for path in paths:
+            if path not in views:
+                raise ValueError(f"Unknown classification view {path}")
+            views[path].append(eid)
+    return views
+
+
+def export(source, output, events, results, manifest, *, reviewed_on=None, reviewed_views=None):
     originals = events_by_id(events)
     attributed = []
     for event in events:
@@ -498,6 +537,8 @@ def export(source, output, events, results, manifest, *, reviewed_on=None):
         else:
             provenance["requested_model"] = manifest["model"]
         enriched = dict(event)
+        if reviewed_views is not None:
+            enriched["classification_review"] = row["classification_review"]
         if "parent_attribution" in row:
             parent = row["parent_attribution"]
             enriched["mitre_parent_techniques"] = [m["id"] for m in parent["mappings"]]
@@ -524,7 +565,9 @@ def export(source, output, events, results, manifest, *, reviewed_on=None):
         view = json.loads(path.read_bytes())
         if any(row != originals.get(row["event_id"]) for row in view):
             raise ValueError("Category view differs from canonical events.json")
-        write_json(output / path.relative_to(source), [by_id[row["event_id"]] for row in view])
+        rel = path.relative_to(source)
+        ids = reviewed_views[rel] if reviewed_views is not None else [row["event_id"] for row in view]
+        write_json(output / rel, [by_id[eid] for eid in ids])
     ordered = [results[e["event_id"]] for e in events if e["event_id"] in results]
     (output / "annotations.jsonl").write_text("".join(packed(r) + "\n" for r in ordered), encoding="utf-8")
     statuses = ("supported", "insufficient_evidence") if reviewed_on else ("suggested", "abstained", "failed", "not_run")
@@ -559,6 +602,17 @@ def export(source, output, events, results, manifest, *, reviewed_on=None):
                           if p.name == "events.json" or p.name == "events.clean.json"}}
     if not summary["source_unchanged"]:
         raise ValueError("Source corpus changed during this run")
+    if reviewed_views is not None:
+        groups = ("malicious", "legitimate", "uncertain")
+        decisions = [r["classification_review"] for r in ordered]
+        summary["classification_review"] = {
+            "records": len(decisions),
+            "counts": {group: len(reviewed_views.get(Path(group, "events.json"), [])) for group in groups},
+            "source_to_reviewed": {
+                group: dict(sorted(Counter(r["classification"] for r in decisions
+                                           if r["source_classification"] == group).items()))
+                for group in groups},
+        }
     if reviewed_on:
         techniques = Counter(t["id"] for row in ordered for t in row["techniques"])
         assignments = [m for e in attributed for m in e["mitre_attributions"]]
@@ -657,8 +711,12 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
     used_ids = {t["id"] for row in results.values() for t in row["techniques"]}
     # Older reviewed exports have no parent layer. Once added, every record must have it.
     previous = output / "summary.json"
+    previous_summary = json.loads(previous.read_bytes()) if previous.exists() else {}
     has_parents = (any("parent_attribution" in row for row in results.values())
-                   or (previous.exists() and "parent_attribution" in json.loads(previous.read_bytes())))
+                   or "parent_attribution" in previous_summary)
+    reviewed_views = None
+    if "classification_review" in previous_summary or any("classification_review" in row for row in results.values()):
+        reviewed_views = reviewed_classification_views(source, events, results, labels)
     parents = attack_parents(catalog_path, catalog, catalog if has_parents else used_ids)
     if has_parents:
         for event in events:
@@ -670,7 +728,7 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
     with tempfile.TemporaryDirectory(dir=output) as temp:
         stage = Path(temp)
         (stage / "source").mkdir()
-        summary = export(source, stage, events, results, manifest, reviewed_on=reviewed_on)
+        summary = export(source, stage, events, results, manifest, reviewed_on=reviewed_on, reviewed_views=reviewed_views)
         by_id = events_by_id(json.loads((stage / "events.json").read_bytes()))
         for event in events:
             enriched = by_id[event["event_id"]]
@@ -684,6 +742,8 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
                     raise ValueError("Exported parents differ from the reviewed receipt")
                 expected_ids = list(dict.fromkeys([*parent_ids, *expected_ids, *(m["id"] for m in parent.get("subtechniques", []))]))
             mappings = enriched["mitre_attributions"]
+            if reviewed_views is not None and enriched.get("classification_review") != receipt["classification_review"]:
+                raise ValueError("Exported classification differs from the reviewed receipt")
             if ({k: enriched[k] for k in event} != event or enriched["mitre_techniques"] != expected_ids
                     or [m["id"] for m in mappings] != expected_ids or any(m.get("parent_id") != parents.get(m["id"]) for m in mappings)
                     or mappings != event_attributions(receipt) or enriched["reason"] != receipt["note"]):
@@ -692,7 +752,9 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
         malicious_coverage = {}
         for path in sorted(source.glob("*/**/events.json")):
             rel = path.relative_to(source)
-            expected = [by_id[r["event_id"]] for r in json.loads(path.read_bytes())]
+            expected_ids = reviewed_views[rel] if reviewed_views is not None else [
+                r["event_id"] for r in json.loads(path.read_bytes())]
+            expected = [by_id[eid] for eid in expected_ids]
             if json.loads((stage / rel).read_bytes()) != expected:
                 raise ValueError(f"Reviewed category view differs: {rel}")
             views[str(rel)] = len(expected)
@@ -714,6 +776,10 @@ def rebuild_reviewed(source, output, catalog_path, events, catalog):
             "attributions": summary["attributions"], "attribution_models": summary["attribution_models"],
             **({"parent_attribution": summary["parent_attribution"]} if has_parents else {}),
             **({"malicious_alerts": malicious_coverage} if malicious_coverage else {}),
+            **({"classification_review": summary["classification_review"],
+                "classification_evidence_quotes_checked": sum(len(r["classification_review"]["evidence"])
+                                                              for r in results.values())}
+               if reviewed_views is not None else {}),
             "original_model_receipts_replayed": len(results), "review_outcomes": summary["counts"],
             "supported_technique_assignments": summary["supported_technique_count"],
             "review_observation_quotes_checked": sum(len(r["evidence_review"]["observations"]) for r in results.values()),

@@ -2,38 +2,76 @@
   "event_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
   "alert_id": "d4357d452b2a91d679f9630fe3b165d60f50e829851204084ecced21e1ca60c4",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The client at 10.38.243.125 actively requested /wp-includes/images/smilies/.htpasswd from the web server. AIT classifies the request as part of its Dirb directory scan.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for a password-file name nested in the WordPress smilies directory. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /wp-includes/images/smilies/.htpasswd as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "Apache returned 403 for a password-file name nested in the WordPress smilies directory. The same path prefix and alternate access-control filenames appear in wheeler_aminer.json lines 3883–3886. The sequence corroborates the use of a path wordlist.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for a password-file name nested in the WordPress smilies directory. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /wp-includes/images/smilies/.htpasswd as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "Apache returned 403 for a password-file name nested in the WordPress smilies directory. The same path prefix and alternate access-control filenames appear in wheeler_aminer.json lines 3883–3886. These requests identify the paths tested and the access responses visible to the scanner.",
   "calls": [
     {
       "attempt": 1,
@@ -201,13 +239,24 @@
     "note": "The alert shows an HTTP GET request for the file \"/wp-includes/images/smilies/.htpasswd\" which is commonly associated with attempts to access sensitive files that may contain account information. The request was denied with a 403 status code. There is evidence of an attempt to access a file that could be used for account discovery, but no evidence of successful access or further malicious activity. No command, process, or authentication context is provided."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+      "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1",
+      "HTTP/1.1\" 403"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the dirb attack step.",
+    "evidence": [
+      "GET /wp-includes/images/smilies/.htpasswd HTTP/1.1"
+    ]
   }
 }

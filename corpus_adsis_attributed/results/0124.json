@@ -2,38 +2,76 @@
   "event_id": "225e54f904b226ce4b266b8eedeebe260569b2608f3a001b03ceec50ce124ab6",
   "alert_id": "225e54f904b226ce4b266b8eedeebe260569b2608f3a001b03ceec50ce124ab6",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The shaw server recorded a probe during the directory scan that AIT labels dirb. The path and server response identify this individual attempt.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /~lp HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "404 363"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The Dirb probe tests whether this host publishes a per-user directory under the tilde URL convention. The observed answer is 404.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /~lp HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "404 363"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /~lp as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "AIT identifies the shaw probe as Dirb activity. The recorded filename or directory is an individual entry tested by that wordlist scan.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /~lp HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
+        }
+      ]
+    },
+    {
+      "id": "T1592",
+      "name": "Gather Victim Host Information",
+      "reason": "The Dirb probe tests whether this host publishes a per-user directory under the tilde URL convention. The observed answer is 404.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /~lp HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "404 363"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /~lp as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "The shaw scanner tested a tilde-prefixed home-directory URL. Apache returned 404, so the access log gives no evidence that the corresponding account exists.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +126,24 @@
     "note": "The alert shows a single HTTP GET request for the path '/~lp' resulting in a 404 error. There is no evidence of successful exploitation, credential access, or adversarial modification. The request could be benign or a scan, but there is insufficient context to map this to a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /~lp HTTP/1.1"
+      "GET /~lp HTTP/1.1",
+      "404 363"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the dirb attack step.",
+    "evidence": [
+      "GET /~lp HTTP/1.1"
+    ]
   }
 }

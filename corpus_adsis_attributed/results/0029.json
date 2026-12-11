@@ -2,38 +2,46 @@
   "event_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
   "alert_id": "15303de9aabb94b2d7d3a4af98716b78c05bd6c5db81f5ef7260634359e342bf",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1078",
         "name": "Valid Accounts",
-        "reason": "The successful su authentication or switch identifies the target system user. AIT labels this event as the attacker's account change and documents the use of a compromised local account.",
+        "reason": "The successful su entry records www-data gaining access as jward. AIT labels the event attacker_change_user, and alert 0005 confirms the authentication.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+          },
+          {
+            "field": "event_message",
+            "quote": "su[28321"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1078.003",
       "name": "Local Accounts",
-      "reason": "The successful su entry on the harrison intranet server names www-data as the source account and jward as the local account it switches to.",
+      "reason": "www-data switched to jward through su process 28321. The audit trail corroborates the target, the terminal pts/0 and a successful PAM check. The operation took place on the intranet server during AIT’s labeled account change.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "su[28321]: + /dev/pts/0 www-data:jward"
+        },
+        {
+          "field": "event_message",
+          "quote": "su[28321"
         }
       ]
     }
   ],
-  "note": "The successful su entry on the harrison intranet server names www-data as the source account and jward as the local account it switches to.",
+  "note": "www-data switched to jward through su process 28321. The audit trail corroborates the target, the terminal pts/0 and a successful PAM check.",
   "calls": [
     {
       "attempt": 1,
@@ -167,13 +175,30 @@
     "note": "The alert shows a successful UID change using 'su' to the 'www-data' user by 'jward', as indicated by the event_message: 'su[28321]: + /dev/pts/0 www-data:jward'. However, there is no evidence in this single event that the credentials used were compromised or abused, nor is there context to establish adversarial use. This could be legitimate administrative activity. No ATT&CK technique is supported based on the observable evidence alone."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "su[28321]: + /dev/pts/0 www-data:jward"
+      "su[28321]: + /dev/pts/0 www-data:jward",
+      "su[28321"
     ],
     "ait_event_labels": [
       "attacker_change_user"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+        "shared_quote": "jward"
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "account_switching",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the attacker_change_user attack step.",
+    "evidence": [
+      "su[28321]: + /dev/pts/0 www-data:jward"
+    ]
   }
 }

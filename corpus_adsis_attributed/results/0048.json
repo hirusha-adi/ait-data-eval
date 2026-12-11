@@ -2,7 +2,7 @@
   "event_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
   "alert_id": "2246c91fae038a2dc7910a7649f958c572b4c01d685be0fb30d70d20863f0705",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "dnsteal",
     "mappings": [
@@ -20,14 +20,29 @@
             "quote": "unit=hic comm=\"systemd\""
           }
         ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "The Shaw file share records the stop of hic. Alert 0056 records the other transition at the same timestamp. AIT’s dnsteal label links the unit to the exercise’s automated file transfer. The two audit messages contain no filename, network activity or process that sent a query.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "type=SERVICE_STOP"
+          },
+          {
+            "field": "event_message",
+            "quote": "unit=hic comm=\"systemd\""
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1048.003",
         "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-        "reason": "The shaw file share records a service stop for hic. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+        "reason": "AIT labels the hic lifecycle event dnsteal. Its scenario documentation identifies ordinary DNS as the transport. Both records at this timestamp describe service state only.",
         "evidence": [
           {
             "field": "event_message",
@@ -43,7 +58,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The shaw file share records a service stop for hic. AIT assigns this event to DNSteal, which transfers files in ordinary DNS queries on a separate channel. The audit entry records the service transition only.",
+  "note": "The Shaw file share records the stop of hic. Alert 0056 records the other transition at the same timestamp. AIT’s dnsteal label links the unit to the exercise’s automated file transfer. The two audit messages contain no filename, network activity or process that sent a query.",
   "calls": [
     {
       "attempt": 1,
@@ -98,7 +113,7 @@
     "note": "The alert shows a service stop event for the 'hic' unit by systemd, but there is no evidence of adversarial activity or abuse. The event could be routine system administration. No ATT&CK technique is justified based on the available evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "type=SERVICE_STOP",
       "unit=hic comm=\"systemd\""
@@ -106,6 +121,22 @@
     "ait_event_labels": [
       "dnsteal"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "corroboration": [
+      {
+        "event_id": "c81e17cc758209be889bc4ce795cb069a1cf8cc3f1f83defd79ba4e76c4a9b13",
+        "shared_quote": "unit=hic comm=\"systemd\""
+      }
+    ]
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the dnsteal attack step.",
+    "evidence": [
+      "type=SERVICE_STOP"
+    ]
   }
 }

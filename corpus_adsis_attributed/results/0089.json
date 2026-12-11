@@ -2,7 +2,7 @@
   "event_id": "d9698716a4907b78a0afa07111629f9c6428a23f40be74e55ed1efe40edf97d1",
   "alert_id": "d9698716a4907b78a0afa07111629f9c6428a23f40be74e55ed1efe40edf97d1",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
@@ -16,9 +16,24 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/2 authentication in alert 0004 records a successful su to kford from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "kford : TTY=pts/2"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
@@ -30,12 +45,27 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names kford on pts/2. The matching pts/2 authentication in alert 0004 records a successful su to kford from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "kford : TTY=pts/2"
+          }
+        ],
+        "related_event": {
+          "event_id": "92a45a7575576ffe709cbfd12cc30a000224c8f8c5a795538728d16e7a811f01",
+          "quote": "acct=\"kford\" exe=\"/bin/su\""
+        }
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The sudo log records kford listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 17:52:10 UTC (wheeler_wazuh.json, line 598658).",
+  "note": "kford queried local sudo permissions from pts/2 after the account switch recorded in alert 0004. The later root command is recorded separately in wheeler_wazuh.json line 598658.",
   "calls": [
     {
       "attempt": 1,
@@ -90,13 +120,24 @@
     "note": "The alert shows a user 'kford' executing a sudo command for the first time, running the command 'list' as root. There is no evidence of adversarial behavior, credential abuse, or malicious activity. The command executed is 'list', which is not inherently suspicious. No ATT&CK technique is justified based on this isolated event."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "USER=root ; COMMAND=list"
+      "USER=root ; COMMAND=list",
+      "kford : TTY=pts/2"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wheeler scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
   }
 }

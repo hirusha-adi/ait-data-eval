@@ -2,26 +2,62 @@
   "event_id": "a13177625209a889bcc520da3fa53b89b0a621b4de9b8409c537287b975ab259",
   "alert_id": "a13177625209a889bcc520da3fa53b89b0a621b4de9b8409c537287b975ab259",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1105",
         "name": "Ingress Tool Transfer",
-        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "reason": "The APT signature identifies a client capable of retrieving packages. The matching EVE transaction in santos_wazuh.json, line 6, returned 304 with a zero-length body for the release metadata.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.229.0.4:60526 -> 91.189.88.142:80"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The outbound package-manager request reached a repository on TCP 80. Its matching transaction identifies package maintenance and gives no indication of remote control.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "91.189.88.142:80"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The EVE record at this timestamp and endpoint pair identifies an HTTP GET by Debian APT-HTTP/1.3 for /ubuntu/dists/bionic/InRelease. The sensor recorded a cache-validation response.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.229.0.4:60526 -> 91.189.88.142:80"
+          }
+        ]
+      }
+    ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+  "note": "The Santos APT client checked archive.ubuntu.com. The companion EVE record returned HTTP 304 for the repository’s Bionic release metadata.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +112,25 @@
     "note": "The alert describes outbound network traffic from a host to an external IP address on port 80, flagged due to the use of a GNU/Linux APT User-Agent, which is commonly associated with package management operations. There is no evidence of adversarial activity, exploitation, or modification of mechanisms. The event appears to be a benign package management operation, as also indicated by the classification 'Not Suspicious Traffic.' No ATT&CK techniques are applicable based on the provided evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+      "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+      "GNU/Linux APT User-Agent Outbound",
+      "10.229.0.4:60526 -> 91.189.88.142:80",
+      "91.189.88.142:80"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The time, addresses and ports match santos_wazuh.json, line 6, where Debian APT queried archive.ubuntu.com for repository metadata and received HTTP 304 with a zero-length response. This is a package-update check.",
+    "evidence": [
+      "GNU/Linux APT User-Agent Outbound",
+      "10.229.0.4:60526 -> 91.189.88.142:80"
+    ]
   }
 }

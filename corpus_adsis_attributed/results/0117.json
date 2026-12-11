@@ -2,38 +2,76 @@
   "event_id": "f34eaa37e104331345dbde4c2da04a75b61d9e8ba9a4397a1622476cc52e2327",
   "alert_id": "f34eaa37e104331345dbde4c2da04a75b61d9e8ba9a4397a1622476cc52e2327",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1595",
         "name": "Active Scanning",
-        "reason": "The request or denial identifies a specific web path. AIT assigns this event to its Dirb directory scan, which tests paths drawn from a wordlist.",
+        "reason": "The client at 10.182.193.78 actively requested /wp-admin/js/ from the web server. AIT classifies the request as part of its Dirb directory scan.",
         "evidence": [
           {
             "field": "event_message",
             "quote": "GET /wp-admin/js/ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
+          }
+        ]
+      },
+      {
+        "id": "T1592",
+        "name": "Gather Victim Host Information",
+        "reason": "The request tests which paths the intranet server exposes. Apache returned 403 for the WordPress administration scripts directory. AIT Table 4 identifies this directory scan as gathering information about the target host.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GET /wp-admin/js/ HTTP/1.1"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 403"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1595.003",
       "name": "Wordlist Scanning",
-      "reason": "AIT labels the request for /wp-admin/js/ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+      "reason": "Apache returned 403 for the WordPress administration scripts directory. The same client continued with candidate hidden filenames inside that directory in wilson_aminer.json lines 1579–1580. The sequence corroborates the use of a path wordlist.",
       "evidence": [
         {
           "field": "event_message",
           "quote": "GET /wp-admin/js/ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
+        }
+      ]
+    },
+    {
+      "id": "T1592.002",
+      "name": "Software",
+      "reason": "The scan tests the web application’s exposed WordPress components at /wp-admin/js/. The same client continued with candidate hidden filenames inside that directory in wilson_aminer.json lines 1579–1580. Apache returned 403 for the WordPress administration scripts directory.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "GET /wp-admin/js/ HTTP/1.1"
+        },
+        {
+          "field": "event_message",
+          "quote": "HTTP/1.1\" 403"
         }
       ]
     }
   ],
-  "note": "AIT labels the request for /wp-admin/js/ as Dirb activity. This path is one of the entries tested in the directory wordlist scan.",
+  "note": "Apache returned 403 for the WordPress administration scripts directory. The same client continued with candidate hidden filenames inside that directory in wilson_aminer.json lines 1579–1580. These requests identify the paths tested and the access responses visible to the scanner.",
   "calls": [
     {
       "attempt": 1,
@@ -88,13 +126,24 @@
     "note": "The alert shows a single HTTP GET request to \"/wp-admin/js/\" resulting in a 403 Forbidden response. There is no evidence of successful access, exploitation, or adversarial activity. The event could be a benign or automated request. No MITRE ATT&CK technique is justified based on this isolated log entry."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /wp-admin/js/ HTTP/1.1"
+      "GET /wp-admin/js/ HTTP/1.1",
+      "HTTP/1.1\" 403"
     ],
     "ait_event_labels": [
       "dirb"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "reconnaissance",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the dirb attack step.",
+    "evidence": [
+      "GET /wp-admin/js/ HTTP/1.1"
+    ]
   }
 }

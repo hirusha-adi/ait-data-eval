@@ -2,25 +2,21 @@
   "event_id": "fb601e2aa475929743cc399ec4ce89394802aa01b06afd34aa5f2bd2e704a1f4",
   "alert_id": "fb601e2aa475929743cc399ec4ce89394802aa01b06afd34aa5f2bd2e704a1f4",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "supported",
     "mappings": [
       {
         "id": "T1048",
         "name": "Exfiltration Over Alternative Protocol",
-        "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+        "reason": "The queried name carries part of customers_2014.xlsx to the DNS suffix jagwgfpkvsawgaysmkwcilvqcp.com. AIT identifies this file transfer as a channel separate from command and control.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "query[A]"
+            "quote": "customers_2014.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com"
           },
           {
             "field": "event_message",
-            "quote": "3x6-.221-.lVUpzhuJEZEeYHMXdhcifCEc"
-          },
-          {
-            "field": "event_message",
-            "quote": "customers_2014.xlsx"
+            "quote": "3x6-.221-."
           }
         ]
       },
@@ -38,16 +34,31 @@
             "quote": "customers_2014.xlsx"
           }
         ]
+      },
+      {
+        "id": "T1020",
+        "name": "Automated Exfiltration",
+        "reason": "DNSteal assigns fragment 221 to customers_2014.xlsx. The same client, 172.26.240.200, submits fragment 279 for the same filename and destination in wilson_aminer.json line 640. AIT describes a background process that reads and transmits successive file fragments.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "3x6-.221-."
+          },
+          {
+            "field": "event_message",
+            "quote": "customers_2014.xlsx"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "supported",
   "techniques": [
     {
       "id": "T1048.003",
       "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
-      "reason": "The DNS name carries a numbered data fragment and a document filename. AIT documents this channel as file data encoded into ordinary DNS requests, separate from command and control.",
+      "reason": "The A-record query carries fragment 221 of customers_2014.xlsx in the DNS name itself. The resolver can read that name, matching the plain DNS transport documented for DNSteal.",
       "evidence": [
         {
           "field": "event_message",
@@ -55,7 +66,7 @@
         },
         {
           "field": "event_message",
-          "quote": "3x6-.221-.lVUpzhuJEZEeYHMXdhcifCEc"
+          "quote": "3x6-.221-."
         },
         {
           "field": "event_message",
@@ -77,9 +88,24 @@
           "quote": "customers_2014.xlsx"
         }
       ]
+    },
+    {
+      "id": "T1020",
+      "name": "Automated Exfiltration",
+      "reason": "DNSteal assigns fragment 221 to customers_2014.xlsx. The same client, 172.26.240.200, submits fragment 279 for the same filename and destination in wilson_aminer.json line 640. AIT describes a background process that reads and transmits successive file fragments.",
+      "evidence": [
+        {
+          "field": "event_message",
+          "quote": "3x6-.221-."
+        },
+        {
+          "field": "event_message",
+          "quote": "customers_2014.xlsx"
+        }
+      ]
     }
   ],
-  "note": "The DNS record carries a numbered fragment of customers_2014.xlsx. The 3 equal-length data labels show how the file was divided for transfer.",
+  "note": "The DNS query contains fragment 221 of customers_2014.xlsx. The same client, 172.26.240.200, submits fragment 279 for the same filename and destination in wilson_aminer.json line 640. This sequence corroborates the automated file transfer described by AIT.",
   "calls": [
     {
       "attempt": 1,
@@ -247,15 +273,27 @@
     "note": "The event_message shows a DNS query for a domain that includes what appears to be a filename ('customers_2014.xlsx'), which may indicate data exfiltration via DNS. There is no evidence of command execution, process activity, or other protocol use. The context is limited to a single DNS query log entry."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "query[A]",
       "3x6-.221-.lVUpzhuJEZEeYHMXdhcifCEc",
-      "customers_2014.xlsx"
+      "customers_2014.xlsx",
+      "customers_2014.xlsx.jagwgfpkvsawgaysmkwcilvqcp.com",
+      "3x6-.221-."
     ],
     "ait_event_labels": [
       "dnsteal"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "data_exfiltration",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the wilson scenario to the dnsteal attack step.",
+    "evidence": [
+      "query[A]"
+    ]
   }
 }

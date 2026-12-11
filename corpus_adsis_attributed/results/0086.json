@@ -2,7 +2,7 @@
   "event_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
   "alert_id": "c14d0dc2b6e9dc608a045997a7ad198ecd72ec6a834d30b4eeec79fbba30a77c",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
@@ -16,9 +16,24 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/0 authentication in alert 0001 records a successful su to gmarsh from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
@@ -30,12 +45,27 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names gmarsh on pts/0. The matching pts/0 authentication in alert 0001 records a successful su to gmarsh from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "gmarsh : TTY=pts/0"
+          }
+        ],
+        "related_event": {
+          "event_id": "170d15d13c4a5b19148bcd420ee5f18cea60d06d8adc756b4e9f40fa73a3a57f",
+          "quote": "acct=\"gmarsh\" exe=\"/bin/su\""
+        }
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The sudo log records gmarsh listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to list the root home directory as root at 15:21:04 UTC (shaw_wazuh.json, line 50079).",
+  "note": "gmarsh queried local sudo permissions from pts/0 after the account switch recorded in alert 0001. The later root command is recorded separately in shaw_wazuh.json line 50079.",
   "calls": [
     {
       "attempt": 1,
@@ -90,13 +120,24 @@
     "note": "The alert shows a user 'gmarsh' executing a sudo command for the first time, but the command executed is simply 'list'. There is no evidence of adversarial or suspicious activity, privilege escalation, or credential abuse based solely on this event. The use of sudo alone does not indicate malicious behavior without further context."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "USER=root ; COMMAND=list"
+      "USER=root ; COMMAND=list",
+      "gmarsh : TTY=pts/0"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the shaw scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
   }
 }

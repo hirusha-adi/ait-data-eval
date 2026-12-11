@@ -2,7 +2,7 @@
   "event_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
   "alert_id": "71a50a48a41f9b9102f603c71f9815244d849e7fab157fccd6ac4c5187e95553",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "scenario_context",
     "ait_event_label": "escalated_sudo_command",
     "mappings": [
@@ -16,9 +16,24 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "reason": "The matching pts/0 authentication in alert 0005 records a successful su to jward from the web-service UID. This sudo request shows the acquired account in use on that terminal.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jward : TTY=pts/0"
+          },
+          {
+            "field": "event_message",
+            "quote": "USER=root ; COMMAND=list"
+          }
+        ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1548.003",
@@ -30,12 +45,27 @@
             "quote": "USER=root ; COMMAND=list"
           }
         ]
+      },
+      {
+        "id": "T1078.003",
+        "name": "Local Accounts",
+        "reason": "This request names jward on pts/0. The matching pts/0 authentication in alert 0005 records a successful su to jward from the web-service UID.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "jward : TTY=pts/0"
+          }
+        ],
+        "related_event": {
+          "event_id": "6e1a2b0868c6b3cdf7795840eb8aa17208664074922f249a181d46833425cd7f",
+          "quote": "acct=\"jward\" exe=\"/bin/su\""
+        }
       }
     ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The sudo log records jward listing their permissions. AIT labels this alert escalated_sudo_command. The same host records a sudo command to read the local password-hash file as root at 08:36:57 UTC (harrison_wazuh.json, line 570693).",
+  "note": "jward queried local sudo permissions from pts/0 after the account switch recorded in alert 0005. The later root command is recorded separately in harrison_wazuh.json line 570693.",
   "calls": [
     {
       "attempt": 1,
@@ -90,13 +120,24 @@
     "note": "The alert shows a user 'jward' executing the 'sudo' command to run 'list' as root. There is no evidence of adversarial behavior, only that a privileged command was executed. The command 'list' is not a standard Linux command, and there is no indication of what it does. No parent process or network activity is shown. The context is insufficient to map to a specific ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "USER=root ; COMMAND=list"
+      "USER=root ; COMMAND=list",
+      "jward : TTY=pts/0"
     ],
     "ait_event_labels": [
       "escalated_sudo_command"
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "malicious",
+    "classification": "malicious",
+    "attack_category": "privilege_escalation",
+    "basis": "ait_event_label",
+    "reason": "AIT matched this alert in the harrison scenario to the escalated_sudo_command attack step.",
+    "evidence": [
+      "USER=root ; COMMAND=list"
+    ]
   }
 }

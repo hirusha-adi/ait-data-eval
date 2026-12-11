@@ -2,13 +2,13 @@
   "event_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
   "alert_id": "f9433db77a68d6c62f1a5ff9e955df60e16bcac6bb494dbd4728d182b81a83ee",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. It shows ordinary DNS resolution with no embedded command or data transfer.",
+        "reason": "The client used an application protocol to resolve a named host. A concurrent exfiltration window does not tie this lookup to the transfer.",
         "evidence": [
           {
             "field": "event_message",
@@ -16,17 +16,21 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The AAAA question requests the IPv6 address of prod-tp.sumo.mozit.cloud. The rule matched its top-level domain and the flow shows zero response bytes.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +38,11 @@
           },
           {
             "field": "event_message",
-            "quote": "ET INFO Observed DNS Query to .cloud TLD"
+            "quote": "\"rrtype\":\"AAAA\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"bytes_toclient\":\"0\""
           }
         ]
       }
@@ -42,7 +50,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The observed lookup for prod-tp.sumo.mozit.cloud triggered a top-level-domain rule. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "The Fox resolver received an IPv6 lookup for prod-tp.sumo.mozit.cloud during DNSteal activity. This question names a fixed host and carries no numbered fragment.",
   "calls": [
     {
       "attempt": 1,
@@ -97,12 +105,25 @@
     "note": "This alert describes a DNS query for an AAAA record to a .cloud TLD. There is no evidence of command execution, process creation, or any adversarial action beyond the DNS query itself. The alert signature only notes that a DNS query to a .cloud TLD was observed, which is not inherently malicious or indicative of a specific ATT&CK technique without further context such as the use of the DNS query for command and control, exfiltration, or tunneling. No technique is annotated due to insufficient evidence of adversarial activity."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "prod-tp.sumo.mozit.cloud",
-      "ET INFO Observed DNS Query to .cloud TLD"
+      "ET INFO Observed DNS Query to .cloud TLD",
+      "\"rrtype\":\"AAAA\"",
+      "\"bytes_toclient\":\"0\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "This AAAA lookup for prod-tp.sumo.mozit.cloud recurs from the same client outside DNSteal activity (fox_wazuh.json lines 7627 and 28350). Its fixed hostname contains no filename or numbered fragment.",
+    "evidence": [
+      "prod-tp.sumo.mozit.cloud",
+      "\"rrtype\":\"AAAA\""
+    ]
   }
 }

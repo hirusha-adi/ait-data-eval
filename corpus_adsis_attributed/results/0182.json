@@ -2,31 +2,39 @@
   "event_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
   "alert_id": "20140509a1dedd9f9f7e3385a687cfe649219e255ad8b1a60ff4f5c086079b54",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "Suricata saw an HTTP response without its originating request. The wire protocol provides a candidate for application-protocol abuse. The purpose and payload of the missing request are unknown.",
+        "reason": "The response decoder identifies an application exchange with 172.27.180.4. Its missing request prevents identifying what the client asked for.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.67.70.191:80 -> 172.27.180.4:47004"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The fast log explicitly identifies HTTP. The companion EVE event records only a three-byte response length, which gives no evidence of a command or download.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2221010:1] SURICATA HTTP unable to match response to request"
+            "quote": "HTTP unable to match response to request"
+          },
+          {
+            "field": "event_message",
+            "quote": "172.67.70.191:80 -> 172.27.180.4:47004"
           }
         ]
       }
@@ -34,7 +42,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "Suricata saw an HTTP response without its originating request. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "Suricata saw a response from 172.67.70.191:80. The same transaction in wheeler_wazuh.json, line 579068, has an HTTP length of three bytes and no original request URI.",
   "calls": [
     {
       "attempt": 1,
@@ -89,11 +97,24 @@
     "note": "The alert describes a Suricata IDS event where an HTTP response could not be matched to a request. There is no evidence of adversarial activity, specific commands, process execution, or explicit attack techniques. The event may indicate protocol anomalies or network issues, but not necessarily adversarial behavior. No ATT&CK technique is justified based on the available evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2221010:1] SURICATA HTTP unable to match response to request"
+      "[1:2221010:1] SURICATA HTTP unable to match response to request",
+      "HTTP unable to match response to request",
+      "172.67.70.191:80 -> 172.27.180.4:47004"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The source designates this period as background. The corresponding EVE transaction reports three bytes of HTTP content and a missing request URI (wheeler_wazuh.json, line 579068). This is consistent with a parser anomaly; the requested resource is unknown.",
+    "evidence": [
+      "HTTP unable to match response to request",
+      "172.67.70.191:80 -> 172.27.180.4:47004"
+    ]
   }
 }

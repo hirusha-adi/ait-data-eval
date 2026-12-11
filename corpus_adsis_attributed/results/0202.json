@@ -2,31 +2,39 @@
   "event_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
   "alert_id": "698cb974d69aad05f8d69483cabffd635c4610a697a12a5aac18beb4adc04373",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The web client polls an application notification endpoint over HTTP. The protocol is observable, with no command content or evidence of adversary control.",
+        "reason": "The request polls one known API method. There is no sequence of guessed paths or instruction sent to an implant in this line.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+            "quote": "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200 3876"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The web client polls an application notification endpoint over HTTP. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The HTTP/1.1 GET asks the notifications API for JSON and received a 200 response. This identifies a browser-to-application web transaction.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+            "quote": "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json"
+          },
+          {
+            "field": "event_message",
+            "quote": "HTTP/1.1\" 200 3876"
           }
         ]
       }
@@ -34,7 +42,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The web client polls an application notification endpoint over HTTP. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "The client polled the cloud application’s notifications API and received 3,876 bytes. This path supplies an ordinary application explanation for the GET during the directory-scan window.",
   "calls": [
     {
       "attempt": 1,
@@ -89,11 +97,25 @@
     "note": "This alert shows a single HTTP GET request to a notifications API endpoint using a headless browser user agent. There is no evidence of adversarial activity, exploitation, or credential abuse. The event is an access log entry with a 200 response, and the signature only notes unusual frequency, not a specific attack. No MITRE ATT&CK techniques are justified based on this isolated evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "GET /ocs/v2.php/apps/notifications/api/v1/notifications"
+      "GET /ocs/v2.php/apps/notifications/api/v1/notifications",
+      "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json",
+      "HTTP/1.1\" 200 3876"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "HeadlessChrome polled the cloud application’s notification endpoint, receiving HTTP 200. The same client and endpoint appear in routine polling before the directory scan (wilson_aminer.json line 38).",
+    "evidence": [
+      "/ocs/v2.php/apps/notifications/api/v1/notifications?format=json",
+      "HTTP/1.1\" 200 3876",
+      "HeadlessChrome"
+    ]
   }
 }

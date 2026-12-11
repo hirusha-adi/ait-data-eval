@@ -2,39 +2,55 @@
   "event_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
   "alert_id": "0685c8498935190029870b6b6de7bdee378ad0b23057170dca606f8803b8cecb",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The web protocol is relevant to this parent, but the transaction contains no command-and-control evidence.",
+        "reason": "The named host and HTML response identify a browser exchange. The detector describes a framing error and supplies no command content.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"url\":\"/\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_content_type\":\"text/html\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.001",
         "name": "Web Protocols",
-        "reason": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+        "reason": "The request for the root URL used HTTP/1.1. Its 200 HTML response documents web browsing, with no recorded script or control message.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA HTTP invalid response chunk len"
+            "quote": "hugedomains.com"
           },
           {
             "field": "event_message",
-            "quote": "hugedomains.com"
+            "quote": "\"url\":\"/\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"http_content_type\":\"text/html\""
+          },
+          {
+            "field": "event_message",
+            "quote": "\"status\":\"200\""
           }
         ]
       }
@@ -42,7 +58,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The HTTP response from hugedomains.com triggered a chunk-length rule. The observed web protocol supplies a candidate for comparison. The alert gives no evidence of commands or control traffic.",
+  "note": "Firefox fetched the root page of hugedomains.com. The server returned HTML with status 200 and Suricata flagged the response chunk length.",
   "calls": [
     {
       "attempt": 1,
@@ -97,11 +113,27 @@
     "note": "The alert describes an HTTP response with an invalid chunk length detected by Suricata. The event message indicates an anomaly in the HTTP protocol but does not provide evidence of adversarial activity, exploitation, or a specific ATT&CK technique. There is no indication of a successful or attempted attack, only a protocol anomaly."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA HTTP invalid response chunk len"
+      "SURICATA HTTP invalid response chunk len",
+      "hugedomains.com",
+      "\"url\":\"/\"",
+      "\"http_content_type\":\"text/html\"",
+      "\"status\":\"200\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "Firefox fetched the root page of hugedomains.com and received HTML with HTTP 200. The alert identifies a chunk-length error in that response.",
+    "evidence": [
+      "hugedomains.com",
+      "\"http_content_type\":\"text/html\"",
+      "\"status\":\"200\""
+    ]
   }
 }

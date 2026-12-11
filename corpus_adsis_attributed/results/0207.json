@@ -2,13 +2,13 @@
   "event_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
   "alert_id": "7af3e247543d790df5d3e4c0aee2518fc15548017f95b505c64d888686d0ee98",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The resolver returned an address for youtu.be. Only DNS resolution is visible, with no command content or identifiable transfer.",
+        "reason": "The resolver answered an address query for one named public host. The alert gives no evidence of a command or transfer involving the returned address.",
         "evidence": [
           {
             "field": "event_message",
@@ -17,12 +17,12 @@
         ]
       }
     ],
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6",
     "subtechniques": [
       {
         "id": "T1071.004",
         "name": "DNS",
-        "reason": "The resolver returned an address for youtu.be. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+        "reason": "The DNS reply maps youtu.be to an IPv4 address. The answer contains neither a control message nor the numbered file labels seen in the DNSteal records.",
         "evidence": [
           {
             "field": "event_message",
@@ -34,7 +34,7 @@
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The resolver returned an address for youtu.be. DNS supplies the protocol-specific candidate. The alert gives no evidence that the lookup carries commands or control data.",
+  "note": "dnsmasq returned 172.217.20.14 for youtu.be. This answer appeared during DNSteal activity and contains no file fragment.",
   "calls": [
     {
       "attempt": 1,
@@ -89,11 +89,21 @@
     "note": "The alert shows a DNS reply for 'youtu.be' resolving to an IP address. The only observable action is a DNS resolution. The signature mentions 'High entropy in DNS domain', but the actual domain is a well-known legitimate service (YouTube). There is no evidence of adversarial technique or malicious activity in this isolated event. No ATT&CK technique is justified based on the provided evidence."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
       "reply youtu.be is 172.217.20.14"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The firewall and upstream DNS resolver recorded an ordinary IPv4 lookup for youtu.be and the matching address reply one second later (fox_aminer.json, lines 828–832). The DNS messages contain the public hostname and its address.",
+    "evidence": [
+      "reply youtu.be is 172.217.20.14"
+    ]
   }
 }

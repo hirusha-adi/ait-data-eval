@@ -2,30 +2,34 @@
   "event_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
   "alert_id": "093a8d5ff7e4b31c3688f3f59ddf0258c034d4ca3a9e436df097cb15cfdb2e78",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1071",
         "name": "Application Layer Protocol",
-        "reason": "The TLS decoder reports a protocol anomaly for g2.gumgum.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+        "reason": "The Shaw client initiated TLS toward g2.gumgum.com on TCP 443. Suricata counted four TLS anomalies and reported an invalid handshake. It recorded no operation connecting this hostname to the concurrent cracking activity.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "SURICATA TLS invalid handshake message"
+            "quote": "g2.gumgum.com"
           },
           {
             "field": "event_message",
-            "quote": "g2.gumgum.com"
+            "quote": "TLS invalid handshake message"
+          },
+          {
+            "field": "event_message",
+            "quote": "\"count\":\"4\""
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The TLS decoder reports a protocol anomaly for g2.gumgum.com on traffic involving service port 443. This is a candidate for application-protocol abuse. The alert contains no application command or evidence of adversary control.",
+  "note": "The Shaw client initiated TLS toward g2.gumgum.com on TCP 443. Suricata counted four TLS anomalies and reported an invalid handshake. It recorded no operation connecting this hostname to the concurrent cracking activity.",
   "calls": [
     {
       "attempt": 1,
@@ -80,11 +84,25 @@
     "note": "This alert describes a Suricata detection of an invalid TLS handshake message. The evidence only shows an anomaly in the TLS protocol exchange, not a confirmed adversarial technique. There is no evidence of exploitation, credential access, or command execution. The alert does not provide enough context to map to a specific MITRE ATT&CK technique."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "SURICATA TLS invalid handshake message"
+      "SURICATA TLS invalid handshake message",
+      "g2.gumgum.com",
+      "TLS invalid handshake message",
+      "\"count\":\"4\""
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "uncertain",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The same client requested g2.gumgum.com with the same TLS fingerprint and handshake anomaly three days before cracking (shaw_wazuh.json, line 14008). Lines 49516–49540 show this connection amid requests to other advertising hosts. This is recurring web traffic.",
+    "evidence": [
+      "g2.gumgum.com",
+      "a75de44db3e351bbd8d38b64c41f444e"
+    ]
   }
 }

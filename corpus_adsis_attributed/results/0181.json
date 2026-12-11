@@ -2,26 +2,62 @@
   "event_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
   "alert_id": "5344ccbe02518702a39f80a19cb19af1795375ba79da75fb0955b923a1c7a85d",
   "parent_attribution": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "basis": "telemetry_candidate",
     "mappings": [
       {
         "id": "T1105",
         "name": "Ingress Tool Transfer",
-        "reason": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+        "reason": "APT is capable of fetching packages. The same connection in russellmitchell_wazuh.json, line 16, identifies an InRelease check with status 304. This leaves tool transfer as a candidate only.",
         "evidence": [
           {
             "field": "event_message",
-            "quote": "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.143.0.103:38112 -> 91.189.88.142:80"
+          }
+        ]
+      },
+      {
+        "id": "T1071",
+        "name": "Application Layer Protocol",
+        "reason": "The APT user-agent rule matched an application request to a repository server. The matching transaction identifies an ordinary package-metadata check.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "91.189.88.142:80"
           }
         ]
       }
     ],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6",
+    "subtechniques": [
+      {
+        "id": "T1071.001",
+        "name": "Web Protocols",
+        "reason": "The matching EVE transaction identifies an HTTP/1.1 GET for /ubuntu/dists/bionic/InRelease on port 80. It reports no message body carrying commands.",
+        "evidence": [
+          {
+            "field": "event_message",
+            "quote": "GNU/Linux APT User-Agent Outbound"
+          },
+          {
+            "field": "event_message",
+            "quote": "10.143.0.103:38112 -> 91.189.88.142:80"
+          }
+        ]
+      }
+    ]
   },
   "status": "insufficient_evidence",
   "techniques": [],
-  "note": "The outbound APT user agent identifies a package retrieval mechanism. The alert does not identify the downloaded file, a compromised host or an adversary-directed transfer.",
+  "note": "APT contacted archive.ubuntu.com for the Bionic InRelease metadata. The EVE record for this connection reports HTTP 304 and zero response content.",
   "calls": [
     {
       "attempt": 1,
@@ -76,11 +112,25 @@
     "note": "The alert describes outbound network traffic from an internal host to an external IP on port 80, flagged due to a GNU/Linux APT User-Agent string, which is commonly associated with package management. There is no evidence of adversarial activity, exploitation, or suspicious modification—only that package management traffic was observed. No ATT&CK technique is justified based on this evidence alone."
   },
   "evidence_review": {
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-11",
     "observations": [
-      "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management"
+      "[1:2013504:6] ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+      "GNU/Linux APT User-Agent Outbound",
+      "10.143.0.103:38112 -> 91.189.88.142:80",
+      "91.189.88.142:80"
     ],
     "ait_event_labels": [],
-    "model": "gpt-6.2-astra"
+    "model": "gpt-6"
+  },
+  "classification_review": {
+    "source_classification": "legitimate",
+    "classification": "legitimate",
+    "attack_category": null,
+    "basis": "evidence_review",
+    "reason": "The matching HTTP transaction shows Debian APT fetching the Ubuntu Bionic InRelease metadata. The repository returned 304 with no response content (russellmitchell_wazuh.json, line 16).",
+    "evidence": [
+      "GNU/Linux APT User-Agent Outbound",
+      "10.143.0.103:38112 -> 91.189.88.142:80"
+    ]
   }
 }
